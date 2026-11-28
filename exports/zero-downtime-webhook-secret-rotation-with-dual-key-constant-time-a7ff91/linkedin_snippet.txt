@@ -1,0 +1,14 @@
+Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification
+
+Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
+
+3 takeaways from running the isolated Python 3.11+ benchmark (48.0 ms verification runtime):
+1. Production reliability bugs almost always hide in retry storms, lock-upgrade deadlocks, or stateless replay windows—not the happy path.
+2. You do not need Redis or heavyweight third-party frameworks for deterministic state machines, SQLite WAL visibility leases, or constant-time HMAC guards.
+3. Every snippet in our Friday teardown runs solely on Python's standard library and passes automated sandbox assertions before staging.
+
+Read the full benchmark + runnable code here:
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/
+
+Free $0+ Mini-Kit & MIT Starter Kit in my shop:
+https://whop.com/tharusha-nuwansara
