@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
+  "description": "Day 13/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold\u2014keeping extra call overhead under 6%. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 41.94 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #performance #ai #architecture",
+  "alt_text": "1000x1500 technical infographic for Day 13 of 30 (Fault-Tolerant AI & API Guardrails): Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps \u2014 verified in Python 3.11+ stdlib sandbox (839 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/pinterest_pin.svg",
+  "png_size_bytes": 11235,
+  "png_sha256": "d671b517821bdbbb43a8c9a9d6e67ea760e5072062987b8fa8fe5f0897e9c862",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14980
+  }
+}

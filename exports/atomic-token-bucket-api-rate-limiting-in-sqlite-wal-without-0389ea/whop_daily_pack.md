@@ -22,7 +22,7 @@ Today's lab tackles Enforcing exact burst-and-refill API rate limits across mult
 
 What we verified inside an isolated `python3 -I` sandbox (106.47 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (12/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (13/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/
