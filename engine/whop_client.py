@@ -1882,7 +1882,9 @@ class WhopClient:
             f"- Full runnable benchmark & code teardown: {article.canonical_url}\n"
             f"- 7-Day Hands-On Python & AI Reliability Challenge ($15 USD · MIT License): {challenge_url}\n"
         )
-        configured_exp = self.config.whop_forum_experience_id.strip()
+        configured_raw = self.config.whop_forum_experience_id.strip()
+        configured_list = [e.strip() for e in configured_raw.split(",") if e.strip()]
+        configured_exp = configured_list[0] if configured_list else ""
         forum_payload: dict[str, Any] = {
             "experience_id": configured_exp or "public",
             "title": post_title,
@@ -1908,8 +1910,38 @@ class WhopClient:
                 **pack_paths,
             }
 
-        # Layer 1: Already recorded in SQLite
+        def _ensure_secondary_experiences(extra_exps: list[str]) -> list[str]:
+            mirrored: list[str] = []
+            day_tag_l = f"[day {day_num}/30]"
+            norm_t_l = article.title.strip().lower()
+            for sec_exp in extra_exps:
+                sec_posts = self.list_forum_posts(experience_id=sec_exp)
+                already_there = any(
+                    day_tag_l in str(p.get("title") or "").strip().lower()
+                    or (norm_t_l and norm_t_l in str(p.get("title") or "").strip().lower())
+                    or article.slug.lower() in str(p.get("content") or "").strip().lower()
+                    for p in sec_posts
+                )
+                if already_there:
+                    continue
+                sec_body = {**forum_payload, "experience_id": sec_exp}
+                sec_ikey = f"whop-forum-{self.company_id or 'default'}-{sec_exp}-day{day_num:02d}-{article.slug[:24]}"
+                try:
+                    self._write_json_with_account_negotiation(
+                        "POST",
+                        "/forum_posts",
+                        body=sec_body,
+                        idempotency_key=sec_ikey,
+                    )
+                    mirrored.append(sec_exp)
+                except WhopApiError:
+                    pass
+            return mirrored
+
+        # Layer 1: Already recorded in SQLite (still reconcile any newly added secondary forum experiences)
         if article.whop_post_id:
+            if len(configured_list) > 1:
+                _ensure_secondary_experiences(configured_list[1:])
             return {
                 "status": "published_live",
                 "operation": "already_recorded",
@@ -1920,7 +1952,13 @@ class WhopClient:
                 **pack_paths,
             }
 
-        forum_exp_id, chat_exp_id = self.discover_forum_and_chat_experiences()
+        if configured_list:
+            forum_exp_id = configured_list[0]
+            _, chat_exp_id = self.discover_forum_and_chat_experiences()
+            extra_forum_exps = configured_list[1:]
+        else:
+            forum_exp_id, chat_exp_id = self.discover_forum_and_chat_experiences()
+            extra_forum_exps = []
         effective_exp = forum_exp_id or "public"
         forum_payload["experience_id"] = effective_exp
         payload_path.write_text(json.dumps(forum_payload, indent=2) + "\n", encoding="utf-8")
@@ -1948,6 +1986,8 @@ class WhopClient:
                     article.whop_url = matched_url
                     if db is not None:
                         db.save_article(article)
+                    if extra_forum_exps:
+                        _ensure_secondary_experiences(extra_forum_exps)
                     return {
                         "status": "published_live",
                         "operation": "reconciled",
@@ -1997,6 +2037,9 @@ class WhopClient:
             if db is not None:
                 db.save_article(article)
 
+        if extra_forum_exps:
+            _ensure_secondary_experiences(extra_forum_exps)
+
         chat_status = "not_configured"
         if chat_exp_id:
             chat_ikey = f"whop-chat-{self.company_id or 'default'}-day{day_num:02d}"
@@ -2035,8 +2078,21 @@ class WhopClient:
                 "reason": "WHOP_API_KEY not configured; skipped live Whop Forum analytics fetch.",
             }
 
-        forum_exp_id, _ = self.discover_forum_and_chat_experiences()
-        posts = self.list_forum_posts(experience_id=forum_exp_id)
+        cfg_raw = (self.config.whop_forum_experience_id if self.config else "").strip()
+        cfg_exps = [e.strip() for e in cfg_raw.split(",") if e.strip()]
+        if cfg_exps:
+            forum_exp_id = cfg_exps[0]
+            posts: list[dict[str, Any]] = []
+            seen_pids: set[str] = set()
+            for eid in cfg_exps:
+                for p in self.list_forum_posts(experience_id=eid):
+                    pid_s = str(p.get("id") or "").strip()
+                    if pid_s and pid_s not in seen_pids:
+                        seen_pids.add(pid_s)
+                        posts.append(p)
+        else:
+            forum_exp_id, _ = self.discover_forum_and_chat_experiences()
+            posts = self.list_forum_posts(experience_id=forum_exp_id)
         articles = db.list_articles(verified_only=True)
         by_id = {str(p.get("id") or "").strip(): p for p in posts if str(p.get("id") or "").strip()}
 
@@ -2045,26 +2101,29 @@ class WhopClient:
         eng_sum = 0
 
         for art in articles:
-            matched: Optional[dict[str, Any]] = None
-            if art.whop_post_id and art.whop_post_id in by_id:
-                matched = by_id[art.whop_post_id]
-            else:
-                day_tag = f"[day {art.series_day}/30]" if art.series_day else ""
-                norm_title = art.title.strip().lower()
-                for post in posts:
-                    r_title = str(post.get("title") or "").strip().lower()
-                    r_body = str(post.get("content") or "").strip().lower()
-                    if (
-                        (day_tag and day_tag in r_title)
-                        or (norm_title and norm_title in r_title)
-                        or art.slug.lower() in r_body
-                    ):
-                        matched = post
-                        break
+            day_tag = f"[day {art.series_day}/30]" if art.series_day else ""
+            norm_title = art.title.strip().lower()
+            matching_posts: list[dict[str, Any]] = []
+            for post in posts:
+                pid_cand = str(post.get("id") or "").strip()
+                r_title = str(post.get("title") or "").strip().lower()
+                r_body = str(post.get("content") or "").strip().lower()
+                if (
+                    (art.whop_post_id and pid_cand == art.whop_post_id)
+                    or (day_tag and day_tag in r_title)
+                    or (norm_title and norm_title in r_title)
+                    or art.slug.lower() in r_body
+                ):
+                    matching_posts.append(post)
 
-            if not matched:
+            if not matching_posts:
                 continue
 
+            matched = (
+                by_id[art.whop_post_id]
+                if (art.whop_post_id and art.whop_post_id in by_id)
+                else matching_posts[0]
+            )
             matched_n += 1
             pid = str(matched.get("id") or "").strip()
             if pid and art.whop_post_id != pid:
@@ -2076,9 +2135,9 @@ class WhopClient:
                 ).strip()
                 db.save_article(art)
 
-            views = max(0, int(matched.get("view_count") or 0))
-            likes = max(0, int(matched.get("like_count") or 0))
-            comments = max(0, int(matched.get("comment_count") or 0))
+            views = sum(max(0, int(mp.get("view_count") or 0)) for mp in matching_posts)
+            likes = sum(max(0, int(mp.get("like_count") or 0)) for mp in matching_posts)
+            comments = sum(max(0, int(mp.get("comment_count") or 0)) for mp in matching_posts)
             engagement = likes + comments
             views_sum += views
             eng_sum += engagement
