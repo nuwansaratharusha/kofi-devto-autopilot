@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import re
+import urllib.parse
 from typing import Optional
 
 from engine.config import AppConfig
 from engine.curriculum_30d import BLUEPRINT_SPECS, compose_extra_blueprint_prose
 from engine.models import PILLAR_META, ArticleRecord, TopicSignal
 from engine.storefronts import append_storefront_utm
+from engine.verifier import _lint_links_and_slop, count_prose_words
 
 
 def slugify(title: str, fingerprint: str = "") -> str:
@@ -1954,3 +1956,65 @@ def compose_article(
         published_mode=config.publish_mode,
         series_day=series_day,
     )
+
+
+_CODE_OR_INLINE_SPAN_RE = re.compile(r"(```.*?```|`[^`\n]+`)", re.DOTALL)
+_PROSE_MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)]*)\)")
+
+
+def refresh_article_storefront_links(article: ArticleRecord, config: AppConfig) -> bool:
+    """Deterministically upgrade prose storefront CTA URLs per SKU without touching code blocks."""
+    sku_targets = {
+        "free-idempotent-cron-mini-kit": config.free_checkout_url,
+        "production-agent-automation-kit": config.paid_checkout_url,
+        "nasio-7day-ai-automation-challenge-pack": config.challenge_checkout_url,
+    }
+
+    def _rewrite_link(match: re.Match[str]) -> str:
+        label = match.group(1)
+        target = match.group(2).strip()
+        if not target.lower().startswith("https://"):
+            return match.group(0)
+        parsed = urllib.parse.urlparse(target)
+        qs = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
+        sku = qs.get("sku", "").strip()
+        new_base = sku_targets.get(sku, "").strip()
+        if not sku or not new_base:
+            return match.group(0)
+        rewritten = append_storefront_utm(
+            new_base,
+            source=qs.get("utm_source", "").strip() or "devto",
+            medium=qs.get("utm_medium", "").strip() or "tutorial",
+            campaign=qs.get("utm_campaign", "").strip() or article.slug[:48],
+            slug=qs.get("slug", "").strip() or article.slug,
+            sku=sku,
+            configured_ls_url=config.lemonsqueezy_store_url,
+        )
+        return f"[{label}]({rewritten})"
+
+    parts = _CODE_OR_INLINE_SPAN_RE.split(article.markdown_body)
+    rebuilt_parts: list[str] = []
+    for idx, segment in enumerate(parts):
+        if idx % 2 == 0:
+            rebuilt_parts.append(_PROSE_MD_LINK_RE.sub(_rewrite_link, segment))
+        else:
+            rebuilt_parts.append(segment)
+
+    new_body = "".join(rebuilt_parts)
+    if new_body == article.markdown_body:
+        return False
+
+    storefront_links, errors = _lint_links_and_slop(new_body, config=config)
+    if errors:
+        raise ValueError(
+            f"Storefront link refresh failed hygiene gate for '{article.slug}': {errors}"
+        )
+
+    article.markdown_body = new_body
+    article.word_count = count_prose_words(new_body)
+    if isinstance(article.verification, dict):
+        article.verification = {
+            **article.verification,
+            "storefront_link_count": storefront_links,
+        }
+    return True

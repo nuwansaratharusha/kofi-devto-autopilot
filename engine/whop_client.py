@@ -43,6 +43,12 @@ CHALLENGE_SKU_ALIASES = frozenset(
     }
 )
 
+
+def _is_pinned_showcase_post(post: Mapping[str, Any]) -> bool:
+    """Return True if a Whop Forum post is the pinned 'Start Here' product showcase."""
+    title_low = str(post.get("title") or "").strip().lower()
+    return title_low.startswith("start here:") or title_low.startswith("[start here]")
+
 _CURRENCY_PREFIX_RE = re.compile(r"^(?:usd|us\$|\$)\s*", re.IGNORECASE)
 _CURRENCY_SUFFIX_RE = re.compile(r"\s*(?:usd)$", re.IGNORECASE)
 _ANY_CURRENCY_PREFIX_RE = re.compile(
@@ -1762,6 +1768,12 @@ class WhopClient:
                         or checkout_url
                     ).strip()
                 )
+            if checkout_url.lower().startswith("https://whop.com/checkout/"):
+                checkout_url = checkout_url.rstrip("/") + "/"
+
+            prod_route = str(prod_obj.get("route") or "").strip().strip("/")
+            whop_store_root = (self.config.whop_store_url if self.config else "").strip().rstrip("/")
+            product_url = f"{whop_store_root}/{prod_route}/" if (whop_store_root and prod_route) else ""
 
             provisioned.append(
                 {
@@ -1773,6 +1785,7 @@ class WhopClient:
                     "plan_id": str((plan_res.get("plan") or {}).get("id") or ""),
                     "plan_operation": plan_res["operation"],
                     "checkout_url": checkout_url,
+                    "product_url": product_url,
                     "zip_filename": str(spec.get("zip_filename") or ""),
                 }
             )
@@ -1838,6 +1851,160 @@ class WhopClient:
 
         return collected
 
+    def ensure_pinned_showcase_post(
+        self,
+        *,
+        provisioned_catalog: Optional[Mapping[str, Any]] = None,
+    ) -> dict[str, Any]:
+        """Idempotently ensure a single pinned 'Start Here' product directory post on the primary Whop Home Forum."""
+        if not self.has_live_credentials():
+            return {
+                "status": "dry_run",
+                "operation": "skipped_no_credentials",
+            }
+
+        cfg_raw = (self.config.whop_forum_experience_id if self.config else "").strip()
+        cfg_exps = [e.strip() for e in cfg_raw.split(",") if e.strip()]
+        if cfg_exps:
+            primary_exp = cfg_exps[0]
+        else:
+            primary_exp, _ = self.discover_forum_and_chat_experiences()
+        if not primary_exp:
+            return {
+                "status": "skipped",
+                "operation": "no_forum_experience",
+            }
+
+        existing_posts = self.list_forum_posts(experience_id=primary_exp)
+        for post in existing_posts:
+            if _is_pinned_showcase_post(post):
+                matched_id = str(post.get("id") or "").strip()
+                matched_url = str(
+                    post.get("url")
+                    or (self.config.whop_store_url if self.config else "")
+                    or (self.config.whop_dashboard_url if self.config else "")
+                ).strip()
+                return {
+                    "status": "published_live",
+                    "operation": "reused",
+                    "whop_post_id": matched_id or None,
+                    "whop_url": matched_url or None,
+                    "experience_id": primary_exp,
+                }
+
+        sku_urls: dict[str, str] = {}
+        if isinstance(provisioned_catalog, Mapping):
+            for item in provisioned_catalog.get("products_provisioned") or []:
+                if not isinstance(item, Mapping):
+                    continue
+                sku = str(item.get("sku") or "").strip()
+                c_url = str(item.get("checkout_url") or "").strip()
+                p_url = str(item.get("product_url") or "").strip()
+                if sku == "free-idempotent-cron-mini-kit":
+                    sku_urls[sku] = c_url or p_url
+                else:
+                    sku_urls[sku] = p_url or c_url
+
+        free_base = (
+            sku_urls.get("free-idempotent-cron-mini-kit")
+            or (self.config.free_checkout_url if self.config else "")
+            or "https://whop.com/tharusha-nuwansara"
+        )
+        paid_base = (
+            sku_urls.get("production-agent-automation-kit")
+            or (self.config.paid_checkout_url if self.config else "")
+            or "https://whop.com/tharusha-nuwansara"
+        )
+        challenge_base = (
+            sku_urls.get("nasio-7day-ai-automation-challenge-pack")
+            or (self.config.challenge_checkout_url if self.config else "")
+            or "https://whop.com/tharusha-nuwansara"
+        )
+        ls_cfg = self.config.lemonsqueezy_store_url if self.config else ""
+
+        free_link = append_storefront_utm(
+            free_base,
+            source="whop",
+            medium="pinned_home",
+            campaign="start_here",
+            sku="free-idempotent-cron-mini-kit",
+            configured_ls_url=ls_cfg,
+        )
+        paid_link = append_storefront_utm(
+            paid_base,
+            source="whop",
+            medium="pinned_home",
+            campaign="start_here",
+            sku="production-agent-automation-kit",
+            configured_ls_url=ls_cfg,
+        )
+        challenge_link = append_storefront_utm(
+            challenge_base,
+            source="whop",
+            medium="pinned_home",
+            campaign="start_here",
+            sku="nasio-7day-ai-automation-challenge-pack",
+            configured_ls_url=ls_cfg,
+        )
+
+        showcase_title = "Start Here: Free Python 3.11 Reliability Kit ($0) + Full Production Toolkits"
+        showcase_body = (
+            "**Welcome — Pick Your Zero-Dependency Python & AI Reliability Toolkit (MIT Licensed, Unit-Tested `.zip` Downloads)**\n\n"
+            "Every module in this catalog runs on **Python 3.11+ stdlib (`0` pip bloat)** and is verified inside an isolated `python3 -I` test suite before release:\n\n"
+            f"1. **Free `$0` Mini-Kit (1-Click Instant Download)** — Atomic SQLite WAL idempotent cron lock (`idempotent_cron.py`) + HTTP 429/503 circuit breaker (`api_guard.py`) + `unittest` suite:\n"
+            f"   {free_link}\n\n"
+            f"2. **`$14` Production AI Agent & Backend Starter Kit (Python + Node/TS + SQL + 4 GitHub Actions)** — Transactional SQLite WAL job queue & dead-letter CLI, self-repairing LLM JSON circuit breakers, constant-time HMAC webhook guard, and integer-cent double-entry SQL ledger:\n"
+            f"   {paid_link}\n\n"
+            f"3. **`$15` 7-Day Fault-Tolerant Python & AI Reliability Challenge Pack** — 7 runnable failure-injection daily labs (`--demo` telemetry) + 45-min/day `CHALLENGE_WORKBOOK.md`:\n"
+            f"   {challenge_link}\n"
+        )
+        body_payload: dict[str, Any] = {
+            "experience_id": primary_exp,
+            "title": showcase_title,
+            "content": showcase_body,
+            "pinned": True,
+            "is_mention": False,
+        }
+        ikey = f"whop-forum-showcase-{self.company_id or 'default'}-{primary_exp}"
+        try:
+            created = self._write_json_with_account_negotiation(
+                "POST",
+                "/forum_posts",
+                body=body_payload,
+                idempotency_key=ikey,
+            )
+        except WhopApiError as exc:
+            if any(code in str(exc) for code in ("HTTP 400", "HTTP 422")):
+                fallback_body = {**body_payload, "pinned": False}
+                created = self._write_json_with_account_negotiation(
+                    "POST",
+                    "/forum_posts",
+                    body=fallback_body,
+                    idempotency_key=f"{ikey}-unpinned",
+                )
+            else:
+                raise
+
+        post_obj = (
+            dict(created.get("data"))
+            if isinstance(created, Mapping) and isinstance(created.get("data"), Mapping)
+            else (dict(created) if isinstance(created, Mapping) else {})
+        )
+        remote_id = str(post_obj.get("id") or "").strip()
+        remote_url = str(
+            post_obj.get("url")
+            or (self.config.whop_store_url if self.config else "")
+            or (self.config.whop_dashboard_url if self.config else "")
+        ).strip()
+        return {
+            "status": "published_live" if remote_id else "created_unverified",
+            "operation": "created",
+            "whop_post_id": remote_id or None,
+            "whop_url": remote_url or None,
+            "experience_id": primary_exp,
+            "pinned": bool(post_obj.get("pinned", True)),
+        }
+
     def publish_daily_post(
         self,
         article: ArticleRecord,
@@ -1860,7 +2027,7 @@ class WhopClient:
         day_num = article.series_day or 1
         dur_ms = article.verification.get("total_duration_ms", 0)
         blocks_n = article.verification.get("code_blocks_tested", 2)
-        whop_base = self.config.whop_store_url or self.config.patreon_url or self.config.paid_checkout_url
+        whop_base = self.config.challenge_checkout_url
         challenge_url = append_storefront_utm(
             whop_base,
             source="whop",
@@ -1917,9 +2084,12 @@ class WhopClient:
             for sec_exp in extra_exps:
                 sec_posts = self.list_forum_posts(experience_id=sec_exp)
                 already_there = any(
-                    day_tag_l in str(p.get("title") or "").strip().lower()
-                    or (norm_t_l and norm_t_l in str(p.get("title") or "").strip().lower())
-                    or article.slug.lower() in str(p.get("content") or "").strip().lower()
+                    not _is_pinned_showcase_post(p)
+                    and (
+                        day_tag_l in str(p.get("title") or "").strip().lower()
+                        or (norm_t_l and norm_t_l in str(p.get("title") or "").strip().lower())
+                        or article.slug.lower() in str(p.get("content") or "").strip().lower()
+                    )
                     for p in sec_posts
                 )
                 if already_there:
@@ -1968,6 +2138,8 @@ class WhopClient:
         day_tag_low = f"[day {day_num}/30]"
         norm_title_low = article.title.strip().lower()
         for post in existing_posts:
+            if _is_pinned_showcase_post(post):
+                continue
             r_title = str(post.get("title") or "").strip().lower()
             r_body = str(post.get("content") or "").strip().lower()
             if (
@@ -2105,6 +2277,8 @@ class WhopClient:
             norm_title = art.title.strip().lower()
             matching_posts: list[dict[str, Any]] = []
             for post in posts:
+                if _is_pinned_showcase_post(post):
+                    continue
                 pid_cand = str(post.get("id") or "").strip()
                 r_title = str(post.get("title") or "").strip().lower()
                 r_body = str(post.get("content") or "").strip().lower()
@@ -2230,7 +2404,8 @@ def export_whop_daily_pack(
 
     company_id = config.whop_company_id or DEFAULT_WHOP_COMPANY_ID
     dashboard_url = f"https://whop.com/dashboard/{company_id}/"
-    whop_base = config.whop_store_url or config.patreon_url or config.paid_checkout_url
+    whop_base = config.challenge_checkout_url
+    free_base = config.free_checkout_url
 
     challenge_ann_url = append_storefront_utm(
         whop_base,
@@ -2242,7 +2417,7 @@ def export_whop_daily_pack(
         configured_ls_url=config.lemonsqueezy_store_url,
     )
     free_ann_url = append_storefront_utm(
-        whop_base,
+        free_base,
         source="whop",
         medium="announcements",
         campaign=f"30d_day{day_num:02d}",

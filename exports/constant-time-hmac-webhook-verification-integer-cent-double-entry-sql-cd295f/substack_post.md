@@ -25,7 +25,7 @@ In this Friday reliability teardown—*Defending payment webhooks against timing
 | **Floating-Point Drift** | `REAL` / `FLOAT` dollar columns | Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`) |
 | **Unbalanced Mutations** | `UPDATE accounts SET balance = ...` | Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)` |
 
-Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://nuwansaratharusha.github.io/kofi-devto-autopilot?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=free-idempotent-cron-mini-kit) to get started at zero cost.
+Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=free-idempotent-cron-mini-kit) to get started at zero cost.
 
 ## Runnable Constant-Time HMAC & Double-Entry Ledger Verification
 
@@ -223,7 +223,7 @@ When you later add a refund or dispute webhook handler (`charge.refunded`), neve
 
 ## Get the Full SQL Schema, Python/Node Guards & Queue Kit
 
-To skip wiring boilerplate from scratch, grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://nuwansaratharusha.github.io/kofi-devto-autopilot?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=production-agent-automation-kit)—it includes the portable SQLite/PostgreSQL `sql/idempotent_ledger.sql` schema with account-balance views, `webhook_hmac.py`, Node/TypeScript `verifyWebhookSignature` (`agent_guardrails.mjs`), the transactional SQLite WAL queue + dead-letter CLI, and 4 GitHub Actions blueprints.
+To skip wiring boilerplate from scratch, grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=production-agent-automation-kit)—it includes the portable SQLite/PostgreSQL `sql/idempotent_ledger.sql` schema with account-balance views, `webhook_hmac.py`, Node/TypeScript `verifyWebhookSignature` (`agent_guardrails.mjs`), the transactional SQLite WAL queue + dead-letter CLI, and 4 GitHub Actions blueprints.
 
 ---
 
@@ -232,5 +232,5 @@ To skip wiring boilerplate from scratch, grab the [Production AI Agent & Zero-Co
 ---
 
 ### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=production-agent-automation-kit)
+- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=free-idempotent-cron-mini-kit)
+- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=production-agent-automation-kit)

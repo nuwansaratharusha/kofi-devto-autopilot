@@ -31,7 +31,7 @@ Before adding a single retry loop, production reliability code needs four explic
 | **Strict Scalar Coercion** | `isinstance(True, int)` silently passes boolean hallucinations into numeric math | Reject booleans explicitly when `int` is required and extract fenced JSON deterministically |
 | **Bounded Repair Attempts** | Unbounded retry loops burn tens of thousands of tokens overnight | Cap repair retries per provider and enforce a hard cumulative token budget per job |
 
-If you want a drop-in HTTP `Retry-After` guard and idempotent cron runner ready for immediate use, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://nuwansaratharusha.github.io/kofi-devto-autopilot?utm_source=medium&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this walkthrough.
+If you want a drop-in HTTP `Retry-After` guard and idempotent cron runner ready for immediate use, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this walkthrough.
 
 ## Self-Contained Python Implementation & Outage Benchmark
 
@@ -198,7 +198,7 @@ When you deploy this pattern in front of LLM tool loops or webhook dispatchers, 
 
 ## Shipping the Full Reliability Stack on $0 Infrastructure
 
-If you are building autonomous workflows, scheduled scrapers, or SaaS backends without paying monthly Redis/broker bills, the complete [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://nuwansaratharusha.github.io/kofi-devto-autopilot?utm_source=medium&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=production-agent-automation-kit) packages this multi-provider router together with a transactional SQLite WAL job queue + dead-letter CLI, Node/TypeScript guardrails (`agent_guardrails.mjs` + `.d.ts`), constant-time HMAC webhook verification, double-entry SQL ledgers, and 4 production GitHub Actions workflows.
+If you are building autonomous workflows, scheduled scrapers, or SaaS backends without paying monthly Redis/broker bills, the complete [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=production-agent-automation-kit) packages this multi-provider router together with a transactional SQLite WAL job queue + dead-letter CLI, Node/TypeScript guardrails (`agent_guardrails.mjs` + `.d.ts`), constant-time HMAC webhook verification, double-entry SQL ledgers, and 4 production GitHub Actions workflows.
 
 ---
 

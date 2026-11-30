@@ -37,6 +37,9 @@ jobs:
       PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'draft' }}
       WHOP_COMPANY_ID: ${{ vars.WHOP_COMPANY_ID || secrets.WHOP_COMPANY_ID || 'biz_Af4z3lgivbct7t' }}
       WHOP_STORE_URL: ${{ vars.WHOP_STORE_URL || secrets.WHOP_STORE_URL || '' }}
+      WHOP_FREE_CHECKOUT_URL: ${{ vars.WHOP_FREE_CHECKOUT_URL || secrets.WHOP_FREE_CHECKOUT_URL || '' }}
+      WHOP_PAID_CHECKOUT_URL: ${{ vars.WHOP_PAID_CHECKOUT_URL || secrets.WHOP_PAID_CHECKOUT_URL || '' }}
+      WHOP_CHALLENGE_CHECKOUT_URL: ${{ vars.WHOP_CHALLENGE_CHECKOUT_URL || secrets.WHOP_CHALLENGE_CHECKOUT_URL || '' }}
       WHOP_API_KEY: ${{ secrets.WHOP_API_KEY || '' }}
       WHOP_WEBHOOK_SECRET: ${{ secrets.WHOP_WEBHOOK_SECRET || '' }}
       WHOP_FORUM_EXPERIENCE_ID: ${{ vars.WHOP_FORUM_EXPERIENCE_ID || secrets.WHOP_FORUM_EXPERIENCE_ID || '' }}

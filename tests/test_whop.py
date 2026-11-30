@@ -34,7 +34,7 @@ from autopilot import (
     render_dashboard_html,
 )
 from engine.analytics import sync_all_analytics
-from engine.composer import compose_article
+from engine.composer import compose_article, refresh_article_storefront_links
 from engine.config import AppConfig
 from engine.db import PipelineDatabase
 from engine.devto_client import HttpResult
@@ -1074,6 +1074,124 @@ class TestWhopIntegration(unittest.TestCase):
             dash_no_scripts = re.sub(r"<script.*?</script>", "", dash_html, flags=re.DOTALL)
             self.assertNotIn("`", dash_no_scripts)
             self.assertIn("LIVE FORUM SYNCED", dash_no_scripts)
+
+    def test_per_sku_deep_links_rewriter_and_pinned_showcase(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp) / "workspace"
+            shutil.copytree(PROJECT_ROOT / "products", ws / "products")
+            manifest_dir = ws / "exports" / "storefront"
+            manifest_dir.mkdir(parents=True, exist_ok=True)
+            manifest_file = manifest_dir / "whop_provisioned_catalog.json"
+            manifest_file.write_text(
+                json.dumps(
+                    {
+                        "status": "provisioned",
+                        "company_id": "biz_Af4z3lgivbct7t",
+                        "products_provisioned": [
+                            {
+                                "sku": "free-idempotent-cron-mini-kit",
+                                "checkout_url": "https://whop.com/checkout/plan_rNDWoO6bujfMk",
+                                "product_url": "https://whop.com/tharusha-nuwansara/free-idempotent-cron-api-circuit-breaker-mini-kit-python-3-11-zero-dep/",
+                            },
+                            {
+                                "sku": "production-agent-automation-kit",
+                                "checkout_url": "https://whop.com/checkout/plan_yDFlhL3QaqB9D",
+                                "product_url": "https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit",
+                            },
+                            {
+                                "sku": "nasio-7day-ai-automation-challenge-pack",
+                                "checkout_url": "https://whop.com/checkout/plan_mDecvQopACUdc",
+                                "product_url": "https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            cfg = AppConfig.load(
+                ws,
+                environ={
+                    "WHOP_COMPANY_ID": "biz_Af4z3lgivbct7t",
+                    "WHOP_STORE_URL": "https://whop.com/tharusha-nuwansara",
+                    "WHOP_FORUM_EXPERIENCE_ID": "exp_home_main",
+                    "WHOP_API_KEY": "apik_test_showcase",
+                    "CANONICAL_BASE_URL": "https://nuwansaratharusha.github.io/kofi-devto-autopilot",
+                },
+            )
+            self.assertEqual(cfg.free_checkout_url, "https://whop.com/checkout/plan_rNDWoO6bujfMk/")
+            self.assertEqual(
+                cfg.paid_checkout_url,
+                "https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/",
+            )
+            self.assertEqual(
+                cfg.challenge_checkout_url,
+                "https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/",
+            )
+
+            # Compose with legacy GitHub Pages fallback URL, then rewrite deterministically without mutating code
+            legacy_cfg = AppConfig.load(
+                ws / "clean_no_manifest",
+                environ={
+                    "CANONICAL_BASE_URL": "https://nuwansaratharusha.github.io/kofi-devto-autopilot",
+                },
+            )
+            sig = DETERMINISTIC_PILLAR_SEEDS[0].with_defaults("2026-11-18T13:00:00Z")
+            art = compose_article(sig, legacy_cfg, series_day=1)
+            art, v_rep = verify_article(art, config=legacy_cfg)
+            self.assertTrue(v_rep.passed)
+            code_before = re.findall(r"```.*?```", art.markdown_body, flags=re.DOTALL)
+
+            changed = refresh_article_storefront_links(art, cfg)
+            self.assertTrue(changed)
+            self.assertFalse(refresh_article_storefront_links(art, cfg))
+            code_after = re.findall(r"```.*?```", art.markdown_body, flags=re.DOTALL)
+            self.assertEqual(code_before, code_after)
+            self.assertIn("https://whop.com/checkout/plan_rNDWoO6bujfMk/?", art.markdown_body)
+            self.assertIn(
+                "https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?",
+                art.markdown_body,
+            )
+
+            # Verify pinned showcase creation, idempotent reuse, and zero collision with daily posts / analytics
+            posts_store: list[dict[str, object]] = []
+
+            def fake_showcase_api(req: urllib.request.Request, _timeout: float) -> HttpResult:
+                p_url = urllib.parse.urlparse(req.full_url)
+                if req.method == "GET" and p_url.path.endswith("/forum_posts"):
+                    return HttpResult(status=200, headers={}, body=json.dumps({"data": posts_store}).encode("utf-8"))
+                if req.method == "POST" and p_url.path.endswith("/forum_posts"):
+                    body = json.loads((req.data or b"{}").decode("utf-8"))
+                    rec = {
+                        "id": f"fp_show_{len(posts_store) + 1}",
+                        "title": body["title"],
+                        "content": body["content"],
+                        "pinned": body.get("pinned", False),
+                        "view_count": 999 if body.get("pinned") else 42,
+                        "like_count": 10 if body.get("pinned") else 3,
+                        "comment_count": 0,
+                    }
+                    posts_store.append(rec)
+                    return HttpResult(status=201, headers={}, body=json.dumps(rec).encode("utf-8"))
+                return HttpResult(status=404, headers={}, body=b"{}")
+
+            wc = WhopClient(config=cfg, sender=fake_showcase_api)
+            s1 = wc.ensure_pinned_showcase_post()
+            self.assertEqual(s1["operation"], "created")
+            self.assertTrue(s1["pinned"])
+            s2 = wc.ensure_pinned_showcase_post()
+            self.assertEqual(s2["operation"], "reused")
+            self.assertEqual(len(posts_store), 1)
+
+            db = PipelineDatabase(cfg.db_path)
+            db.upsert_signals([sig])
+            saved_art = db.save_article(art)
+            pub_daily = wc.publish_daily_post(saved_art, db=db)
+            self.assertEqual(pub_daily["operation"], "created")
+            self.assertEqual(len(posts_store), 2)
+
+            metrics = wc.sync_forum_metrics(db)
+            self.assertEqual(metrics["views_total"], 42)
 
 
 if __name__ == "__main__":

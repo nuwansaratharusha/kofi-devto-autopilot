@@ -2,10 +2,28 @@
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping, Optional
+
+
+def _clean_public_whop_url(raw_val: str) -> str:
+    """Sanitize a public Whop checkout/product URL, rejecting seller `/dashboard/` links."""
+    val = str(raw_val or "").strip()
+    if not val:
+        return ""
+    low = val.lower()
+    if "/dashboard/" in low or not low.startswith("https://"):
+        return ""
+    trimmed = val.rstrip("/")
+    if "whop.com/" in low:
+        after_host = trimmed.split("://", 1)[1].split("/", 1)
+        path_segs = [s for s in (after_host[1].split("/") if len(after_host) > 1 else []) if s]
+        if len(path_segs) >= 2:
+            return trimmed + "/"
+    return trimmed
 
 
 def parse_dotenv_file(env_path: Path) -> dict[str, str]:
@@ -66,6 +84,9 @@ class AppConfig:
     patreon_creator_refresh_token: str = ""
     whop_company_id: str = ""
     whop_store_url: str = ""
+    whop_free_checkout_url: str = ""
+    whop_paid_checkout_url: str = ""
+    whop_challenge_checkout_url: str = ""
     whop_api_key: str = ""
     whop_webhook_secret: str = ""
     whop_forum_experience_id: str = ""
@@ -88,6 +109,9 @@ class AppConfig:
             and not (
                 self.whop_company_id
                 or self.whop_store_url
+                or self.whop_free_checkout_url
+                or self.whop_paid_checkout_url
+                or self.whop_challenge_checkout_url
                 or self.whop_api_key
                 or self.whop_webhook_secret
                 or self.whop_forum_experience_id
@@ -98,7 +122,8 @@ class AppConfig:
     @property
     def free_checkout_url(self) -> str:
         return (
-            self.whop_store_url
+            self.whop_free_checkout_url
+            or self.whop_store_url
             or self.nasio_store_url
             or self.gumroad_store_url
             or self.patreon_url
@@ -111,7 +136,8 @@ class AppConfig:
     @property
     def paid_checkout_url(self) -> str:
         return (
-            self.whop_store_url
+            self.whop_paid_checkout_url
+            or self.whop_store_url
             or self.nasio_store_url
             or self.patreon_url
             or self.lemonsqueezy_store_url
@@ -119,6 +145,17 @@ class AppConfig:
             or self.mirror_store_url
             or self.primary_store_url
             or self.kofi_profile_url
+        )
+
+    @property
+    def challenge_checkout_url(self) -> str:
+        if self.is_legacy_nasio_mode:
+            return self.nasio_store_url or self.patreon_url or self.paid_checkout_url
+        return (
+            self.whop_challenge_checkout_url
+            or self.whop_store_url
+            or self.patreon_url
+            or self.paid_checkout_url
         )
 
     @classmethod
@@ -164,6 +201,32 @@ class AppConfig:
             whop_store = ""
         else:
             whop_store = raw_whop_store
+        whop_free_url = _clean_public_whop_url(env_map.get("WHOP_FREE_CHECKOUT_URL", ""))
+        whop_paid_url = _clean_public_whop_url(env_map.get("WHOP_PAID_CHECKOUT_URL", ""))
+        whop_challenge_url = _clean_public_whop_url(env_map.get("WHOP_CHALLENGE_CHECKOUT_URL", ""))
+        if whop_store and not (whop_free_url and whop_paid_url and whop_challenge_url):
+            prov_manifest = root / "exports" / "storefront" / "whop_provisioned_catalog.json"
+            if prov_manifest.is_file():
+                try:
+                    raw_prov = json.loads(prov_manifest.read_text(encoding="utf-8"))
+                except (OSError, ValueError, TypeError):
+                    raw_prov = {}
+                if isinstance(raw_prov, Mapping) and raw_prov.get("status") == "provisioned":
+                    m_cid = str(raw_prov.get("company_id") or "").strip()
+                    if not raw_whop_cid or not m_cid or m_cid == raw_whop_cid:
+                        for item in raw_prov.get("products_provisioned") or []:
+                            if not isinstance(item, Mapping):
+                                continue
+                            sku = str(item.get("sku") or "").strip()
+                            c_url = _clean_public_whop_url(str(item.get("checkout_url") or ""))
+                            p_url = _clean_public_whop_url(str(item.get("product_url") or ""))
+                            if sku == "free-idempotent-cron-mini-kit" and not whop_free_url:
+                                whop_free_url = c_url or p_url
+                            elif sku == "production-agent-automation-kit" and not whop_paid_url:
+                                whop_paid_url = p_url or c_url
+                            elif sku == "nasio-7day-ai-automation-challenge-pack" and not whop_challenge_url:
+                                whop_challenge_url = p_url or c_url
+
         nasio_store = env_map.get("NASIO_STORE_URL", "").strip().rstrip("/")
         patreon_store = env_map.get("PATREON_URL", "").strip().rstrip("/")
         kofi_profile = (
@@ -220,6 +283,9 @@ class AppConfig:
             patreon_creator_refresh_token=env_map.get("PATREON_CREATOR_REFRESH_TOKEN", "").strip(),
             whop_company_id=raw_whop_cid,
             whop_store_url=whop_store,
+            whop_free_checkout_url=whop_free_url,
+            whop_paid_checkout_url=whop_paid_url,
+            whop_challenge_checkout_url=whop_challenge_url,
             whop_api_key=env_map.get("WHOP_API_KEY", "").strip(),
             whop_webhook_secret=env_map.get("WHOP_WEBHOOK_SECRET", "").strip(),
             whop_forum_experience_id=env_map.get("WHOP_FORUM_EXPERIENCE_ID", "").strip(),

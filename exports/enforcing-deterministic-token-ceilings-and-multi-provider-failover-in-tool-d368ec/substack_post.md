@@ -2,7 +2,7 @@
 
 **Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.**
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`87.89 ms` total verification runtime across `2` blocks).
+Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`106.84 ms` total verification runtime across `2` blocks).
 
 ---
 
@@ -25,7 +25,7 @@ In this teardown covering *Preventing runaway overnight API bills with strict sc
 | **Malformed JSON Output** | Crashing the entire job on the first invalid field | Append a concise `REPAIR_JSON` hint for at most 1 local retry before escalating |
 | **Primary Gateway `502`/`503`** | Sleeping on the broken primary provider | Break out of the primary retry loop immediately on transport errors and route to `lean-secondary` |
 
-For a standalone HTTP `Retry-After` client and SQLite cron guard you can drop into any Python script at zero cost, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=free-idempotent-cron-mini-kit).
+For a standalone HTTP `Retry-After` client and SQLite cron guard you can drop into any Python script at zero cost, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=free-idempotent-cron-mini-kit).
 
 ## Runnable Token-Ceiling & Multi-Provider Failover Benchmark
 
@@ -155,7 +155,7 @@ Both blocks above were executed inside an isolated environment before staging. H
 
 <!-- EMPIRICAL_OUTPUT_START -->
 ```text
-# Block 1 (python, exit=0, 50.9 ms)
+# Block 1 (python, exit=0, 59.7 ms)
 {
   "completed_steps": 12,
   "secondary_rescues": 2,
@@ -163,10 +163,10 @@ Both blocks above were executed inside an isolated environment before staging. H
   "token_ceiling": 4000,
   "cost_cents": 5.25,
   "halted_cleanly_at_ceiling": true,
-  "elapsed_ms": 0.07
+  "elapsed_ms": 0.1
 }
 
-# Block 2 (bash, exit=0, 37.0 ms)
+# Block 2 (bash, exit=0, 47.2 ms)
 Verified hard token ceiling: halted runaway loop at 3900 tokens ($0.0525) with 2 seamless failovers.
 ```
 <!-- EMPIRICAL_OUTPUT_END -->
@@ -187,7 +187,7 @@ To keep visibility sharp without pulling in heavy observability agents, log a si
 
 ## Get the Full Python + Node/TypeScript Guardrail Kit
 
-Want production-ready Python (`llm_circuit_breaker.py`) and Node/TypeScript (`agent_guardrails.mjs` + `.d.ts`) routers paired with a transactional SQLite WAL job queue, constant-time HMAC webhook guards, double-entry SQL ledgers, and 4 GitHub Actions workflows? Pick up the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=production-agent-automation-kit).
+Want production-ready Python (`llm_circuit_breaker.py`) and Node/TypeScript (`agent_guardrails.mjs` + `.d.ts`) routers paired with a transactional SQLite WAL job queue, constant-time HMAC webhook guards, double-entry SQL ledgers, and 4 GitHub Actions workflows? Pick up the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=production-agent-automation-kit).
 
 ---
 
@@ -196,5 +196,5 @@ Want production-ready Python (`llm_circuit_breaker.py`) and Node/TypeScript (`ag
 ---
 
 ### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=production-agent-automation-kit)
+- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=free-idempotent-cron-mini-kit)
+- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=production-agent-automation-kit)

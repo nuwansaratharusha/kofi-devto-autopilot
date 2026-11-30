@@ -2,7 +2,7 @@
 
 **How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.**
 
-Hey builders — happy Wednesday! Today's issue of **Zero-Cost Production Reliability** breaks down **Zero-Cost Backend, SQLite WAL Queues & Cron Automation** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`197.02 ms` total verification runtime across `2` blocks).
+Hey builders — happy Wednesday! Today's issue of **Zero-Cost Production Reliability** breaks down **Zero-Cost Backend, SQLite WAL Queues & Cron Automation** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`166.06 ms` total verification runtime across `2` blocks).
 
 ---
 
@@ -27,7 +27,7 @@ In this teardown exploring *Isolating malformed background payloads so 1 failing
 | **Attempt 3 Reaches `max_attempts`** | Retries forever or drops row on `DELETE` | Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'` |
 | **Operator Deploys Fix** | Lost payload must be reconstructed from raw HTTP logs | Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly |
 
-Need a lightweight idempotent cron lock and HTTP retry guard first? Grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=free-idempotent-cron-mini-kit) to protect scheduled scripts in 30 seconds.
+Need a lightweight idempotent cron lock and HTTP retry guard first? Grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=free-idempotent-cron-mini-kit) to protect scheduled scripts in 30 seconds.
 
 ## Runnable Priority Backoff, Quarantine & Hotfix Replay Benchmark
 
@@ -174,16 +174,16 @@ Both blocks above executed cleanly inside an isolated sandbox before staging. He
 
 <!-- EMPIRICAL_OUTPUT_START -->
 ```text
-# Block 1 (python, exit=0, 175.9 ms)
+# Block 1 (python, exit=0, 118.3 ms)
 {
   "healthy_completed_while_poison_backed_off": 150,
   "quarantined_in_dlq": 2,
   "requeued_after_hotfix": 2,
   "total_completed_final": 152,
-  "elapsed_ms": 146.01
+  "elapsed_ms": 65.33
 }
 
-# Block 2 (bash, exit=0, 21.1 ms)
+# Block 2 (bash, exit=0, 47.8 ms)
 Verified zero head-of-line blocking: all 150 healthy jobs finished while 2 poison jobs backed off to DLQ, then replayed to 152/152.
 ```
 <!-- EMPIRICAL_OUTPUT_END -->
@@ -202,7 +202,7 @@ Before running an unfiltered `UPDATE` across thousands of dead-letter rows in pr
 
 ## Download the Complete SQLite WAL Queue CLI & Starter Kit
 
-The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=production-agent-automation-kit) ships `wal_queue.py` (with `enqueue`, `stats`, and `requeue-dlq` CLI subcommands), Python + Node/TypeScript LLM circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 GitHub Actions workflows including an automated dead-letter canary audit.
+The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=production-agent-automation-kit) ships `wal_queue.py` (with `enqueue`, `stats`, and `requeue-dlq` CLI subcommands), Python + Node/TypeScript LLM circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 GitHub Actions workflows including an automated dead-letter canary audit.
 
 ---
 
@@ -211,5 +211,5 @@ The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, 
 ---
 
 ### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=production-agent-automation-kit)
+- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=free-idempotent-cron-mini-kit)
+- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=production-agent-automation-kit)

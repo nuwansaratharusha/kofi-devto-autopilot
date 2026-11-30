@@ -2,7 +2,7 @@
 
 **Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.**
 
-Hey builders — happy Friday! Today's issue of **Zero-Cost Production Reliability** breaks down **Idempotent Webhooks & Double-Entry Ledger Teardowns** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`101.97 ms` total verification runtime across `2` blocks).
+Hey builders — happy Friday! Today's issue of **Zero-Cost Production Reliability** breaks down **Idempotent Webhooks & Double-Entry Ledger Teardowns** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`135.55 ms` total verification runtime across `2` blocks).
 
 ---
 
@@ -25,7 +25,7 @@ In this Friday financial-systems teardown—*Detecting missing webhooks and unba
 | **Dropped Webhook Detection** | Discovered only when an angry buyer emails support | Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s |
 | **Balance Integrity Audit** | Manual spreadsheet spot-checks | SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id` |
 
-To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit).
+To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit).
 
 ## Runnable SQL Reconciliation, Compensating Refund & Backfill Benchmark
 
@@ -173,7 +173,7 @@ Both blocks above were executed inside a clean isolated sandbox prior to staging
 
 <!-- EMPIRICAL_OUTPUT_START -->
 ```text
-# Block 1 (python, exit=0, 79.7 ms)
+# Block 1 (python, exit=0, 88.7 ms)
 {
   "detected_missing_webhooks": [
     "ord_missing_13"
@@ -181,10 +181,10 @@ Both blocks above were executed inside a clean isolated sandbox prior to staging
   "unbalanced_transactions": 0,
   "pre_backfill_net_cents": 14619,
   "remaining_gaps_after_backfill": 0,
-  "elapsed_ms": 47.7
+  "elapsed_ms": 38.64
 }
 
-# Block 2 (bash, exit=0, 22.3 ms)
+# Block 2 (bash, exit=0, 46.8 ms)
 Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 unbalanced postings across refund + backfill.
 ```
 <!-- EMPIRICAL_OUTPUT_END -->
@@ -203,7 +203,7 @@ If you sell digital toolkits across USD storefronts (`Patreon`, `Gumroad`, `Lemo
 
 ## Ship the Portable SQLite/PostgreSQL Ledger & Automation Kit
 
-Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite WAL job queues, and polyglot AI circuit breakers straight into your repo? Grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=production-agent-automation-kit) for the complete `sql/idempotent_ledger.sql` schema, Python + Node/TS modules, unit test suites, and 4 GitHub Actions workflows.
+Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite WAL job queues, and polyglot AI circuit breakers straight into your repo? Grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=production-agent-automation-kit) for the complete `sql/idempotent_ledger.sql` schema, Python + Node/TS modules, unit test suites, and 4 GitHub Actions workflows.
 
 ---
 
@@ -212,5 +212,5 @@ Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite W
 ---
 
 ### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=production-agent-automation-kit)
+- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit)
+- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=production-agent-automation-kit)

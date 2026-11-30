@@ -28,7 +28,7 @@ In this empirical teardown—focused on *Empirical simulation comparing synchron
 | **Equal Jitter** | `ceiling/2 + uniform(0, ceiling/2)` | Halves collision density but still clusters wakeups in the upper half of every window | Partial unless combined with header floor |
 | **Retry-After + Full Jitter** | `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` | Spreads retries across continuous time slots while respecting upstream penalty windows | Full — honors server floor plus anti-herd spread |
 
-If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://www.patreon.com/NuwansaraT?utm_source=devto&utm_medium=tutorial&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit).
+If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit).
 
 ## Runnable 60-Worker HTTP 429 Contention Benchmark
 
@@ -143,7 +143,7 @@ Every code block in this teardown ran inside a clean isolated environment prior 
 
 <!-- EMPIRICAL_OUTPUT_START -->
 ```text
-# Block 1 (python, exit=0, 53.5 ms)
+# Block 1 (python, exit=0, 49.3 ms)
 {
   "naive_fixed": {
     "strategy": "naive_fixed",
@@ -162,10 +162,10 @@ Every code block in this teardown ran inside a clean isolated environment prior 
     "p95_completion_sec": 2.02
   },
   "retry_reduction_pct": 58.3,
-  "elapsed_ms": 0.33
+  "elapsed_ms": 0.4
 }
 
-# Block 2 (bash, exit=0, 49.3 ms)
+# Block 2 (bash, exit=0, 47.9 ms)
 Verified Retry-After + Full Jitter: 60/60 succeeded while cutting wasted 429 retries by 58.3% (192 -> 80).
 ```
 <!-- EMPIRICAL_OUTPUT_END -->
@@ -182,7 +182,7 @@ When combining jittered retries with a circuit breaker, remember one critical ru
 
 ## Ship the Complete Multi-Language Guardrail Stack
 
-Building production scrapers, webhook dispatchers, or AI tool pipelines on `$0` infrastructure? The [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://www.patreon.com/NuwansaraT?utm_source=devto&utm_medium=tutorial&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=production-agent-automation-kit) bundles Python and Node/TypeScript circuit breakers, strict JSON schema validators, a transactional SQLite WAL job queue + dead-letter CLI, constant-time HMAC webhook guards, and 4 GitHub Actions workflows.
+Building production scrapers, webhook dispatchers, or AI tool pipelines on `$0` infrastructure? The [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=devto&utm_medium=tutorial&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=production-agent-automation-kit) bundles Python and Node/TypeScript circuit breakers, strict JSON schema validators, a transactional SQLite WAL job queue + dead-letter CLI, constant-time HMAC webhook guards, and 4 GitHub Actions workflows.
 
 ---
 

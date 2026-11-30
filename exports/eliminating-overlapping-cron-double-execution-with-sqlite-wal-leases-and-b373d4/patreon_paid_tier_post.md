@@ -27,7 +27,7 @@ In this Wednesday reliability teardown—*How to stop overlapping GitHub Actions
 | **Post-OOM Recovery Trigger** | `status='running'` and `lease_until <= now` | `UPDATE` owner, `attempts + 1`, extend `lease_until` | Safe crash takeover (`recovered_stale_lease`) |
 | **Late Retry / Re-Trigger** | `status='completed'` | Immediate `COMMIT` & exit | Permanent window idempotency (`skipped_completed`) |
 
-Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://www.patreon.com/NuwansaraT?utm_source=devto&utm_medium=tutorial&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=free-idempotent-cron-mini-kit).
+Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=free-idempotent-cron-mini-kit).
 
 ## Self-Contained SQLite WAL Cron Lease & OOM Takeover Simulation
 
@@ -148,7 +148,7 @@ Both snippets above ran inside an isolated environment before staging. Here is t
 
 <!-- EMPIRICAL_OUTPUT_START -->
 ```text
-# Block 1 (python, exit=0, 57.9 ms)
+# Block 1 (python, exit=0, 56.8 ms)
 {
   "timeline": [
     "acquired_fresh",
@@ -159,10 +159,10 @@ Both snippets above ran inside an isolated environment before staging. Here is t
   "final_owner": "worker-c",
   "final_attempts": 2,
   "side_effects_committed": 1,
-  "elapsed_ms": 5.93
+  "elapsed_ms": 2.66
 }
 
-# Block 2 (bash, exit=0, 42.2 ms)
+# Block 2 (bash, exit=0, 47.5 ms)
 Verified cron lease state machine: ['acquired_fresh', 'skipped_active_lease', 'recovered_stale_lease', 'skipped_completed'] -> exactly 1 committed side effect.
 ```
 <!-- EMPIRICAL_OUTPUT_END -->
@@ -181,7 +181,7 @@ When running this pattern on a single Linux VM or container host, place `cron_le
 
 ## Upgrade to Full Queues, Dead-Letter Replay & CI Blueprints
 
-When your workload outgrows single-window cron locks and needs priority queues, exponential NACK backoff, dead-letter replay CLIs, HMAC webhook verification, and polyglot AI circuit breakers, grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://www.patreon.com/NuwansaraT?utm_source=devto&utm_medium=tutorial&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=production-agent-automation-kit).
+When your workload outgrows single-window cron locks and needs priority queues, exponential NACK backoff, dead-letter replay CLIs, HMAC webhook verification, and polyglot AI circuit breakers, grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=devto&utm_medium=tutorial&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=production-agent-automation-kit).
 
 ---
 

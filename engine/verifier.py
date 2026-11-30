@@ -160,6 +160,9 @@ def _lint_links_and_slop(
             config.gumroad_store_url,
             config.patreon_url,
             config.whop_store_url,
+            config.whop_free_checkout_url,
+            config.whop_paid_checkout_url,
+            config.whop_challenge_checkout_url,
             config.nasio_store_url,
         ):
             if url_candidate:

@@ -18,8 +18,8 @@ from urllib.parse import unquote, urlparse
 
 from engine.analytics import sync_all_analytics
 from engine.blogger_client import BloggerClient, run_blogger_pkce_loopback
-from engine.composer import compose_article
-from engine.config import AppConfig
+from engine.composer import compose_article, refresh_article_storefront_links
+from engine.config import AppConfig, _clean_public_whop_url
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.devto_client import DevtoClient, DevtoPublishError
 from engine.experiment import (
@@ -335,6 +335,8 @@ def cmd_run_daily(
             saved = db.save_article(verified_record)
             db.mark_signal_used(sig.fingerprint)
             composed_fresh = True
+    elif refresh_article_storefront_links(saved, config):
+        saved = db.save_article(saved)
 
     blogger_res: dict[str, Any] = {"status": "no_article_available"}
     patreon_res: dict[str, Any] = {"status": "no_article_available"}
@@ -639,23 +641,73 @@ def cmd_setup_whop(
     *,
     as_json: bool = False,
 ) -> dict[str, Any]:
-    """Idempotently provision/verify all 3 catalog SKUs, plans & experiences on Whop API v1."""
+    """Idempotently provision/verify all 3 catalog SKUs, plans, pinned showcase & experiences on Whop API v1."""
     product_info = _load_or_build_products(config, force_rebuild=False)
     catalog = load_catalog(config.project_root)
     whop = WhopClient(config)
     prov_res = whop.ensure_catalog_products(catalog)
-    guide_path = write_whop_setup_guide(config)
-    db = PipelineDatabase(config.db_path)
-    exp_artifacts = write_experiment_artifacts(db, config)
+
+    eff_cfg = config
+    if prov_res.get("status") == "provisioned" and config.whop_store_url:
+        free_u = config.whop_free_checkout_url
+        paid_u = config.whop_paid_checkout_url
+        chal_u = config.whop_challenge_checkout_url
+        for item in prov_res.get("products_provisioned") or []:
+            sku = str(item.get("sku") or "").strip()
+            c_url = _clean_public_whop_url(str(item.get("checkout_url") or ""))
+            p_url = _clean_public_whop_url(str(item.get("product_url") or ""))
+            if sku == "free-idempotent-cron-mini-kit" and not free_u:
+                free_u = c_url or p_url
+            elif sku == "production-agent-automation-kit" and not paid_u:
+                paid_u = p_url or c_url
+            elif sku == "nasio-7day-ai-automation-challenge-pack" and not chal_u:
+                chal_u = p_url or c_url
+        if (free_u, paid_u, chal_u) != (
+            config.whop_free_checkout_url,
+            config.whop_paid_checkout_url,
+            config.whop_challenge_checkout_url,
+        ):
+            eff_cfg = AppConfig(
+                **{
+                    **config.__dict__,
+                    "whop_free_checkout_url": free_u,
+                    "whop_paid_checkout_url": paid_u,
+                    "whop_challenge_checkout_url": chal_u,
+                }
+            )
+
+    pinned_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
+    if whop.has_live_credentials():
+        try:
+            pinned_res = WhopClient(eff_cfg).ensure_pinned_showcase_post(provisioned_catalog=prov_res)
+        except WhopApiError as exc:
+            pinned_res = {"status": "error_non_fatal", "error": str(exc)}
+
+    guide_path = write_whop_setup_guide(eff_cfg)
+    db = PipelineDatabase(eff_cfg.db_path)
     all_verified = db.list_articles(verified_only=True)
+    refreshed_count = 0
+    for art in all_verified:
+        if refresh_article_storefront_links(art, eff_cfg):
+            db.save_article(art)
+            refreshed_count += 1
+    if refreshed_count:
+        all_verified = db.list_articles(verified_only=True)
+        for art in all_verified:
+            export_article_bundle(art, eff_cfg, series_articles=all_verified)
+            BloggerClient(eff_cfg).export_artifacts(art, series_articles=all_verified)
+
+    exp_artifacts = write_experiment_artifacts(db, eff_cfg)
     build_static_site(
         all_verified,
         product_info["products"],
-        config,
+        eff_cfg,
         experiment_report=exp_artifacts["report"],
     )
     out = {
         **prov_res,
+        "pinned_showcase": pinned_res,
+        "articles_cta_refreshed": refreshed_count,
         "setup_guide": str(guide_path),
         "experiment_report_json": exp_artifacts["json_path"],
     }
@@ -670,6 +722,7 @@ def cmd_setup_whop(
             )
         if not out.get("products_provisioned"):
             print(f"  - {out.get('reason', 'No live API key configured yet.')}")
+        print(f"  - Pinned Showcase: {pinned_res.get('status')} ({pinned_res.get('operation', '')})")
         print(f"Setup guide ready at: {guide_path}")
     return out
 
@@ -837,10 +890,24 @@ def cmd_push_devto(
     if article is None:
         raise DevtoPublishError(f"No article found in SQLite ledger with slug '{slug}'")
 
+    if refresh_article_storefront_links(article, config):
+        article = db.save_article(article)
+
     client = DevtoClient(config)
     mode_override = "live" if live else config.publish_mode
     result = client.stage_or_publish(article, mode_override=mode_override)
-    db.save_article(article)
+    article = db.save_article(article)
+
+    all_verified = db.list_articles(verified_only=True)
+    export_article_bundle(article, config, series_articles=all_verified)
+    product_info = _load_or_build_products(config, force_rebuild=False)
+    exp_artifacts = write_experiment_artifacts(db, config)
+    build_static_site(
+        all_verified,
+        product_info["products"],
+        config,
+        experiment_report=exp_artifacts["report"],
+    )
 
     if as_json:
         print(json.dumps(result, indent=2))
@@ -884,6 +951,9 @@ def gather_status(config: AppConfig) -> dict[str, Any]:
         "whop_company_id": config.whop_company_id or DEFAULT_WHOP_COMPANY_ID,
         "whop_dashboard_url": config.whop_dashboard_url,
         "whop_store_url": config.whop_store_url,
+        "whop_free_checkout_url": config.whop_free_checkout_url,
+        "whop_paid_checkout_url": config.whop_paid_checkout_url,
+        "whop_challenge_checkout_url": config.whop_challenge_checkout_url,
         "whop_forum_experience_id": config.whop_forum_experience_id,
         "whop_chat_experience_id": config.whop_chat_experience_id,
         "whop_webhook_secret_configured": bool(config.whop_webhook_secret),
@@ -894,6 +964,7 @@ def gather_status(config: AppConfig) -> dict[str, Any]:
         "gumroad_store_url": config.gumroad_store_url,
         "free_checkout_url": config.free_checkout_url,
         "paid_checkout_url": config.paid_checkout_url,
+        "challenge_checkout_url": config.challenge_checkout_url,
         "canonical_base_url": config.canonical_base_url,
         "counts": counts,
         "products": products,

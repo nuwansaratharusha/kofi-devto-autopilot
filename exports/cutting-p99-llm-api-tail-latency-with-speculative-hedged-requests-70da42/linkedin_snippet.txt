@@ -11,4 +11,4 @@ Read the full benchmark + runnable code here:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/
 
 Free $0+ Mini-Kit & MIT Starter Kit in my shop:
-https://whop.com/tharusha-nuwansara
+https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit

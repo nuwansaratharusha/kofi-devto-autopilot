@@ -29,7 +29,7 @@ In this Friday security teardown—*Blocking captured-payload replay attacks ins
 | **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** | Concurrent thread races & intra-window replays | Table growth over months unless paired with TTL pruning |
 | **4. Opportunistic `expires_at <= now` Prune** | Unbounded index growth on disk | Bounded to `2 * window_sec` (10 minutes of active rows) |
 
-Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://www.patreon.com/NuwansaraT?utm_source=medium&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=free-idempotent-cron-mini-kit).
+Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=free-idempotent-cron-mini-kit).
 
 ## Runnable 16-Thread Parallel Webhook Replay Race Benchmark
 
@@ -155,17 +155,17 @@ Both blocks above ran inside a clean isolated sandbox prior to staging. Here is 
 
 <!-- EMPIRICAL_OUTPUT_START -->
 ```text
-# Block 1 (python, exit=0, 117.8 ms)
+# Block 1 (python, exit=0, 118.5 ms)
 {
   "parallel_attempts": 16,
   "accepted_exactly_once": 1,
   "replays_blocked": 15,
   "post_ttl_fresh_status": "accepted",
   "retained_nonce_rows_after_ttl": 1,
-  "elapsed_ms": 35.75
+  "elapsed_ms": 32.81
 }
 
-# Block 2 (bash, exit=0, 41.6 ms)
+# Block 2 (bash, exit=0, 46.4 ms)
 Verified parallel replay race: 1/16 accepted, 15 concurrent replays blocked, TTL table pruned to 1 row.
 ```
 <!-- EMPIRICAL_OUTPUT_END -->
@@ -184,7 +184,7 @@ During live webhook secret rotation, gateways such as Stripe and Polar temporari
 
 ## Get Both Python & Node.js Hardened HMAC Guards ($14 Kit)
 
-Skip subtle crypto and concurrency pitfalls: the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://www.patreon.com/NuwansaraT?utm_source=medium&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=production-agent-automation-kit) includes hardened Python (`webhook_hmac.py`) and Node/TypeScript (`agent_guardrails.mjs`) HMAC replay guards, portable SQLite/PostgreSQL double-entry ledgers, a transactional SQLite WAL job queue + CLI, and 4 GitHub Actions blueprints.
+Skip subtle crypto and concurrency pitfalls: the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=production-agent-automation-kit) includes hardened Python (`webhook_hmac.py`) and Node/TypeScript (`agent_guardrails.mjs`) HMAC replay guards, portable SQLite/PostgreSQL double-entry ledgers, a transactional SQLite WAL job queue + CLI, and 4 GitHub Actions blueprints.
 
 ---
 

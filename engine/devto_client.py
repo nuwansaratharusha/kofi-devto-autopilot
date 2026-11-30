@@ -147,7 +147,7 @@ class DevtoClient:
             if res.status == 429 and attempt < max_attempts:
                 retry_after = res.headers.get("retry-after", "")
                 try:
-                    wait = min(10.0, max(0.5, float(retry_after)))
+                    wait = min(35.0, max(0.5, float(retry_after)))
                 except ValueError:
                     wait = float(attempt)
                 self._sleep(wait)

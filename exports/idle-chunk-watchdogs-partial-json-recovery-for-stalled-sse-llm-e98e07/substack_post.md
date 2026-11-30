@@ -2,7 +2,7 @@
 
 **Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.**
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`48.26 ms` total verification runtime across `2` blocks).
+Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`92.67 ms` total verification runtime across `2` blocks).
 
 ---
 
@@ -28,7 +28,7 @@ Before writing implementation code, compare how naive shortcuts behave under fai
 | **Half-Written JSON Frame** | Passes truncated string straight to parser | Buffers `data:` frames until `[DONE]` and validates balanced object schema |
 | **Stalled Primary Endpoint** | Retries sluggish primary 3 times in a row | Fails over immediately to secondary non-streaming route on watchdog abort |
 
-If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
+If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
 
 ## Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark
 
@@ -127,16 +127,16 @@ Every Python and shell block in this article was executed inside a clean isolate
 
 <!-- EMPIRICAL_OUTPUT_START -->
 ```text
-# Block 1 (python, exit=0, 27.3 ms)
+# Block 1 (python, exit=0, 46.3 ms)
 {
   "streams_processed": 40,
   "watchdog_aborts": 8,
   "backup_rescues": 8,
   "worker_seconds_saved": 948.0,
-  "elapsed_ms": 0.43
+  "elapsed_ms": 0.32
 }
 
-# Block 2 (bash, exit=0, 20.9 ms)
+# Block 2 (bash, exit=0, 46.4 ms)
 Verified SSE watchdog: 8 stalled streams aborted early, saving 948.0s with 100% backup recovery.
 ```
 <!-- EMPIRICAL_OUTPUT_END -->
@@ -159,7 +159,7 @@ When integrating this pattern into a larger service, keep failure boundaries exp
 
 ## Ship the Complete Zero-Cost Reliability Stack
 
-Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=production-agent-automation-kit) bundles the transactional SQLite WAL job queue + dead-letter CLI (`wal_queue.py`), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.
+Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=production-agent-automation-kit) bundles the transactional SQLite WAL job queue + dead-letter CLI (`wal_queue.py`), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.
 
 ---
 
@@ -168,5 +168,5 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 ---
 
 ### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://www.patreon.com/NuwansaraT?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=production-agent-automation-kit)
+- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=free-idempotent-cron-mini-kit)
+- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=production-agent-automation-kit)

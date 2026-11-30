@@ -2,7 +2,7 @@
 
 **Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.**
 
-Welcome to **Day 4 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Fault-Tolerant AI & API Guardrails). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `102.82 ms` with `returncode == 0`).
+Welcome to **Day 4 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Fault-Tolerant AI & API Guardrails). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `97.21 ms` with `returncode == 0`).
 
 ---
 
@@ -14,8 +14,8 @@ Welcome to **Day 4 of 30** in *30 Days of Zero-Cost Production Python & AI Relia
 ---
 
 ## Download Today's Runnable Kits
-1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://www.patreon.com/NuwansaraT?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit)
-2. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://www.patreon.com/NuwansaraT?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=production-agent-automation-kit)
+1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit)
+2. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 
 ### Recent 30 Days of Zero-Cost Production Python & AI Reliability Drops

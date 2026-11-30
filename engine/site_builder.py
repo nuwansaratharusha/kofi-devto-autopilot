@@ -1013,7 +1013,7 @@ def _render_index_page(
                 raw_store = config.nasio_store_url or config.patreon_url or config.paid_checkout_url
                 store_tag = "Nas.io 7-Day Challenge & Patreon Shop"
             else:
-                raw_store = config.whop_store_url or config.patreon_url or config.paid_checkout_url
+                raw_store = config.challenge_checkout_url
                 store_tag = "Whop Challenges / Courses / Files & Patreon Shop"
         elif is_free:
             raw_store = config.free_checkout_url
@@ -1139,7 +1139,7 @@ def _render_index_page(
     challenge_store_base = (
         (config.nasio_store_url or config.patreon_url or config.paid_checkout_url)
         if config.is_legacy_nasio_mode
-        else (config.whop_store_url or config.patreon_url or config.paid_checkout_url)
+        else config.challenge_checkout_url
     )
     hero_challenge_url = _canonical_store_url(
         challenge_store_base,
