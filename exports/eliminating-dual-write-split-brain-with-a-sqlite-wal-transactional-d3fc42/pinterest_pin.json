@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay",
+  "description": "Day 14/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 77.45 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #architecture #backend",
+  "alt_text": "1000x1500 technical infographic for Day 14 of 30 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay \u2014 verified in Python 3.11+ stdlib sandbox (825 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/pinterest_pin.svg",
+  "png_size_bytes": 10684,
+  "png_sha256": "82286e564ec943446af32ebfe8e885f69ad612eb71e17ba43a89fb92b3debb2a",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14248
+  }
+}
