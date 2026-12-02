@@ -1,7 +1,7 @@
 # 30-Day Omnichannel Experiment Report (`2026-11-18` → `2026-12-18`)
 
-- **As-Of Date (`Asia/Colombo`):** `2026-12-01` (Day `14` / `30` · `17` days remaining)
-- **Verified Series Articles Built:** `14 / 30`
+- **As-Of Date (`Asia/Colombo`):** `2026-12-02` (Day `15` / `30` · `16` days remaining)
+- **Verified Series Articles Built:** `15 / 30`
 - **Total Net Revenue (Refunds Excluded):** `$0.00 USD` (`0` paid orders, `0` free leads, `0` refunded excluded)
 
 ---
@@ -21,12 +21,12 @@
 
 | Channel | Assets Ready | Views | Clicks | CTR | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `whop` | 14 | 11 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `patreon` | 14 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `blogger` | 14 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `devto` | 14 | 30 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `canonical_site` | 14 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `pinterest` | 14 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `whop` | 15 | 18 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `patreon` | 15 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `blogger` | 15 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `devto` | 15 | 30 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `canonical_site` | 15 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `pinterest` | 15 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 
 ---
 
@@ -34,9 +34,9 @@
 
 | Pillar Track | Verified Posts | Views | Clicks | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 5 | 16 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 5 | 24 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 4 | 1 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 5 | 17 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 5 | 27 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 5 | 4 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 
 ---
 
@@ -44,12 +44,12 @@
 
 | Channel | Integration Mode | Live Remote / Staged | Missing Credentials | Root-Cause Diagnostic |
 | :--- | :--- | :--- | :--- | :--- |
-| `whop` | `LIVE_ACTIVE` | 14 / 14 | None | Low reach & zero conversions (11 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
-| `patreon` | `UNCONFIGURED_DRY_RUN` | 0 / 14 | None | Patreon API v2 sync is live, but 0 public/tier posts on Patreon match [Day N/30] yet. |
-| `blogger` | `UNCONFIGURED_DRY_RUN` | 0 / 14 | `BLOGGER_BLOG_ID`, `BLOGGER_REFRESH_TOKEN` | Running in dry_run mode (missing BLOGGER_BLOG_ID, BLOGGER_REFRESH_TOKEN). |
-| `devto` | `LIVE_ACTIVE` | 4 / 14 | None | Low reach & zero conversions (30 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
-| `canonical_site` | `LIVE_ACTIVE` | 14 / 14 | None | Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to. |
-| `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 14 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
+| `whop` | `LIVE_ACTIVE` | 15 / 15 | None | Low reach & zero conversions (18 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `patreon` | `UNCONFIGURED_DRY_RUN` | 0 / 15 | None | Patreon API v2 sync is live, but 0 public/tier posts on Patreon match [Day N/30] yet. |
+| `blogger` | `UNCONFIGURED_DRY_RUN` | 0 / 15 | `BLOGGER_BLOG_ID`, `BLOGGER_REFRESH_TOKEN` | Running in dry_run mode (missing BLOGGER_BLOG_ID, BLOGGER_REFRESH_TOKEN). |
+| `devto` | `LIVE_ACTIVE` | 5 / 15 | None | Low reach & zero conversions (30 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `canonical_site` | `LIVE_ACTIVE` | 15 / 15 | None | Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to. |
+| `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 15 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
 
 ### Recommended Activation Steps
 - Run python3 autopilot.py sync-analytics && python3 autopilot.py sync-stores daily to ingest Whop Forum views, DEV.to views, and checkout conversions.

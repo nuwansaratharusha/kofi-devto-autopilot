@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases...",
+  "content": "**[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL**\n\nPreventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.\n\nVerified inside an isolated `python3 -I` sandbox (50.34 ms across 2 executable blocks, 100% Python 3.11+ standard library):\n- Full runnable benchmark & code teardown: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/\n- 7-Day Hands-On Python & AI Reliability Challenge ($15 USD \u00b7 MIT License): https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day15&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=nasio-7day-ai-automation-challenge-pack\n",
+  "pinned": false,
+  "is_mention": false
+}

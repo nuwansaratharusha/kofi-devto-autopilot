@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-01T03:36:32Z",
+  "generated_at": "2026-12-02T11:37:09Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
     "end_date": "2026-12-18",
-    "as_of_date": "2026-12-01",
+    "as_of_date": "2026-12-02",
     "timezone": "Asia/Colombo",
-    "days_elapsed": 14,
-    "days_remaining": 17,
+    "days_elapsed": 15,
+    "days_remaining": 16,
     "target_daily_articles": 30,
-    "verified_articles_built": 14
+    "verified_articles_built": 15
   },
   "totals": {
     "paid_orders": 0,
@@ -119,9 +119,9 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 14,
-      "posts_remote_id_logged": 14,
-      "views": 11,
+      "posts_prepared": 15,
+      "posts_remote_id_logged": 15,
+      "views": 18,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -130,14 +130,14 @@
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (11 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (18 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (11 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (18 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 14,
+      "posts_prepared": 15,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 14,
+      "posts_prepared": 15,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,8 +176,8 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 14,
-      "posts_remote_id_logged": 4,
+      "posts_prepared": 15,
+      "posts_remote_id_logged": 5,
       "views": 30,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -194,8 +194,8 @@
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 14,
-      "posts_remote_id_logged": 14,
+      "posts_prepared": 15,
+      "posts_remote_id_logged": 15,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 14,
+      "posts_prepared": 15,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -237,7 +237,7 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 5,
-      "views": 16,
+      "views": 17,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -245,13 +245,13 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (16 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (17 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_b": {
       "pillar": "pillar_b",
       "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
       "articles_verified": 5,
-      "views": 24,
+      "views": 27,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -259,13 +259,13 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (24 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (27 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_c": {
       "pillar": "pillar_c",
       "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
-      "articles_verified": 4,
-      "views": 1,
+      "articles_verified": 5,
+      "views": 4,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -273,7 +273,7 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (1 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (4 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "diagnostics": {
@@ -292,17 +292,17 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 14,
-        "posts_remote_id_logged": 14,
-        "views": 11,
+        "posts_prepared": 15,
+        "posts_remote_id_logged": 15,
+        "views": 18,
         "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (11 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Low reach & zero conversions (18 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "patreon": {
         "channel": "patreon",
         "readiness": "UNCONFIGURED_DRY_RUN",
         "missing_env_keys": [],
-        "posts_prepared": 14,
+        "posts_prepared": 15,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -315,7 +315,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 14,
+        "posts_prepared": 15,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -325,8 +325,8 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 14,
-        "posts_remote_id_logged": 4,
+        "posts_prepared": 15,
+        "posts_remote_id_logged": 5,
         "views": 30,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (30 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -335,8 +335,8 @@
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 14,
-        "posts_remote_id_logged": 14,
+        "posts_prepared": 15,
+        "posts_remote_id_logged": 15,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to."
@@ -348,7 +348,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 14,
+        "posts_prepared": 15,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
