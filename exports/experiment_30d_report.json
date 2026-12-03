@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:00:40Z",
+  "generated_at": "2026-12-03T15:39:32Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -178,7 +178,7 @@
       "channel": "devto",
       "posts_prepared": 16,
       "posts_remote_id_logged": 5,
-      "views": 32,
+      "views": 42,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -187,10 +187,10 @@
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (32 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (32 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -251,7 +251,7 @@
       "pillar": "pillar_b",
       "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
       "articles_verified": 5,
-      "views": 27,
+      "views": 37,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -259,7 +259,7 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (27 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (37 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_c": {
       "pillar": "pillar_c",
@@ -327,9 +327,9 @@
         "missing_env_keys": [],
         "posts_prepared": 16,
         "posts_remote_id_logged": 5,
-        "views": 32,
+        "views": 42,
         "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (32 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "canonical_site": {
         "channel": "canonical_site",
