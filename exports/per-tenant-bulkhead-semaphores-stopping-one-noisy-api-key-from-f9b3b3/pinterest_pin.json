@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools",
+  "description": "Day 16/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 110.67 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #architecture #backend #security",
+  "alt_text": "1000x1500 technical infographic for Day 16 of 30 (Fault-Tolerant AI & API Guardrails): Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools \u2014 verified in Python 3.11+ stdlib sandbox (806 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/pinterest_pin.svg",
+  "png_size_bytes": 10917,
+  "png_sha256": "d6935ded0f31e5509518b93de495ccbe9037f754fe0a1ba783be69582789823c",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14556
+  }
+}

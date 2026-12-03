@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-02T11:37:09Z",
+  "generated_at": "2026-12-03T15:00:40Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
     "end_date": "2026-12-18",
-    "as_of_date": "2026-12-02",
+    "as_of_date": "2026-12-03",
     "timezone": "Asia/Colombo",
-    "days_elapsed": 15,
-    "days_remaining": 16,
+    "days_elapsed": 16,
+    "days_remaining": 15,
     "target_daily_articles": 30,
-    "verified_articles_built": 15
+    "verified_articles_built": 16
   },
   "totals": {
     "paid_orders": 0,
@@ -119,8 +119,8 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 15,
-      "posts_remote_id_logged": 15,
+      "posts_prepared": 16,
+      "posts_remote_id_logged": 16,
       "views": 18,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -137,7 +137,7 @@
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 15,
+      "posts_prepared": 16,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 15,
+      "posts_prepared": 16,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,9 +176,9 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 15,
+      "posts_prepared": 16,
       "posts_remote_id_logged": 5,
-      "views": 30,
+      "views": 32,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -187,15 +187,15 @@
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (30 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (32 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (30 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (32 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 15,
-      "posts_remote_id_logged": 15,
+      "posts_prepared": 16,
+      "posts_remote_id_logged": 16,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 15,
+      "posts_prepared": 16,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -236,7 +236,7 @@
     "pillar_a": {
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
-      "articles_verified": 5,
+      "articles_verified": 6,
       "views": 17,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -265,7 +265,7 @@
       "pillar": "pillar_c",
       "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
       "articles_verified": 5,
-      "views": 4,
+      "views": 6,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -273,7 +273,7 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (4 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (6 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "diagnostics": {
@@ -292,8 +292,8 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 15,
-        "posts_remote_id_logged": 15,
+        "posts_prepared": 16,
+        "posts_remote_id_logged": 16,
         "views": 18,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (18 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -302,7 +302,7 @@
         "channel": "patreon",
         "readiness": "UNCONFIGURED_DRY_RUN",
         "missing_env_keys": [],
-        "posts_prepared": 15,
+        "posts_prepared": 16,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -315,7 +315,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 15,
+        "posts_prepared": 16,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -325,18 +325,18 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 15,
+        "posts_prepared": 16,
         "posts_remote_id_logged": 5,
-        "views": 30,
+        "views": 32,
         "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (30 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Low reach & zero conversions (32 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "canonical_site": {
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 15,
-        "posts_remote_id_logged": 15,
+        "posts_prepared": 16,
+        "posts_remote_id_logged": 16,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to."
@@ -348,7 +348,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 15,
+        "posts_prepared": 16,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
