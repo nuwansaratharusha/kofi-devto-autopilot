@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-04T03:29:33Z",
+  "generated_at": "2026-12-04T21:22:55Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
     "end_date": "2026-12-18",
-    "as_of_date": "2026-12-04",
+    "as_of_date": "2026-12-05",
     "timezone": "Asia/Colombo",
-    "days_elapsed": 17,
-    "days_remaining": 14,
+    "days_elapsed": 18,
+    "days_remaining": 13,
     "target_daily_articles": 30,
-    "verified_articles_built": 17
+    "verified_articles_built": 18
   },
   "totals": {
     "paid_orders": 0,
@@ -119,8 +119,8 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 17,
-      "posts_remote_id_logged": 17,
+      "posts_prepared": 18,
+      "posts_remote_id_logged": 18,
       "views": 19,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -137,7 +137,7 @@
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 17,
+      "posts_prepared": 18,
       "posts_remote_id_logged": 1,
       "views": 0,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 17,
+      "posts_prepared": 18,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,26 +176,26 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 17,
+      "posts_prepared": 18,
       "posts_remote_id_logged": 6,
-      "views": 42,
-      "clicks": 0,
-      "ctr_pct": 0.0,
+      "views": 54,
+      "clicks": 2,
+      "ctr_pct": 3.7,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (54 views, 2 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (54 views, 2 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 17,
-      "posts_remote_id_logged": 17,
+      "posts_prepared": 18,
+      "posts_remote_id_logged": 18,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 17,
+      "posts_prepared": 18,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -236,16 +236,16 @@
     "pillar_a": {
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
-      "articles_verified": 6,
-      "views": 18,
-      "clicks": 0,
-      "ctr_pct": 0.0,
+      "articles_verified": 7,
+      "views": 30,
+      "clicks": 2,
+      "ctr_pct": 6.67,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (18 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (30 views, 2 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -292,8 +292,8 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 17,
-        "posts_remote_id_logged": 17,
+        "posts_prepared": 18,
+        "posts_remote_id_logged": 18,
         "views": 19,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (19 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -302,7 +302,7 @@
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 17,
+        "posts_prepared": 18,
         "posts_remote_id_logged": 1,
         "views": 0,
         "clicks": 0,
@@ -315,7 +315,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 17,
+        "posts_prepared": 18,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -325,18 +325,18 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 17,
+        "posts_prepared": 18,
         "posts_remote_id_logged": 6,
-        "views": 42,
-        "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "views": 54,
+        "clicks": 2,
+        "diagnostic_note": "Low reach & zero conversions (54 views, 2 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "canonical_site": {
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 17,
-        "posts_remote_id_logged": 17,
+        "posts_prepared": 18,
+        "posts_remote_id_logged": 18,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to."
@@ -348,7 +348,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 17,
+        "posts_prepared": 18,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -360,7 +360,7 @@
     ]
   },
   "content_velocity": {
-    "as_of_date": "2026-12-04",
+    "as_of_date": "2026-12-05",
     "top_articles": [
       {
         "slug": "atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea",
@@ -373,10 +373,10 @@
           "backend",
           "api"
         ],
-        "age_days": 8,
+        "age_days": 9,
         "total_views": 22,
         "total_clicks": 0,
-        "views_per_day": 2.75,
+        "views_per_day": 2.44,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -391,11 +391,11 @@
           "architecture",
           "backend"
         ],
-        "age_days": 16,
-        "total_views": 12,
-        "total_clicks": 0,
-        "views_per_day": 0.75,
-        "engagement_rate_pct": 0.0,
+        "age_days": 17,
+        "total_views": 24,
+        "total_clicks": 2,
+        "views_per_day": 1.41,
+        "engagement_rate_pct": 8.33,
         "devto_live": true
       },
       {
@@ -409,10 +409,10 @@
           "database",
           "backend"
         ],
-        "age_days": 16,
+        "age_days": 17,
         "total_views": 11,
         "total_clicks": 0,
-        "views_per_day": 0.69,
+        "views_per_day": 0.65,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -427,10 +427,10 @@
           "fintech",
           "backend"
         ],
-        "age_days": 3,
+        "age_days": 4,
         "total_views": 2,
         "total_clicks": 0,
-        "views_per_day": 0.67,
+        "views_per_day": 0.5,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -445,10 +445,10 @@
           "backend",
           "security"
         ],
-        "age_days": 2,
+        "age_days": 3,
         "total_views": 1,
         "total_clicks": 0,
-        "views_per_day": 0.5,
+        "views_per_day": 0.33,
         "engagement_rate_pct": 0.0,
         "devto_live": false
       }
@@ -459,6 +459,12 @@
         "articles": 5,
         "total_views": 37,
         "avg_views_per_article": 7.4
+      },
+      {
+        "tag": "backend",
+        "articles": 9,
+        "total_views": 64,
+        "avg_views_per_article": 7.11
       },
       {
         "tag": "api",
@@ -473,28 +479,22 @@
         "avg_views_per_article": 6.0
       },
       {
-        "tag": "backend",
-        "articles": 9,
-        "total_views": 52,
-        "avg_views_per_article": 5.78
-      },
-      {
-        "tag": "python",
-        "articles": 17,
-        "total_views": 61,
-        "avg_views_per_article": 3.59
+        "tag": "architecture",
+        "articles": 6,
+        "total_views": 30,
+        "avg_views_per_article": 5.0
       },
       {
         "tag": "ai",
-        "articles": 5,
-        "total_views": 16,
-        "avg_views_per_article": 3.2
+        "articles": 6,
+        "total_views": 28,
+        "avg_views_per_article": 4.67
       },
       {
-        "tag": "architecture",
-        "articles": 6,
-        "total_views": 18,
-        "avg_views_per_article": 3.0
+        "tag": "python",
+        "articles": 18,
+        "total_views": 73,
+        "avg_views_per_article": 4.06
       },
       {
         "tag": "automation",
@@ -509,13 +509,14 @@
       "sql",
       "reliability",
       "security",
+      "programming",
       "webdev"
     ],
     "underperforming_pillars": [
       "pillar_c"
     ],
     "trending_recommendations": [
-      "Double down on highest-velocity tags (#sqlite, #api, #database) via live DEV.to & HN trend harvesting.",
+      "Double down on highest-velocity tags (#sqlite, #backend, #api) via live DEV.to & HN trend harvesting.",
       "Auto-demoted low-CTR static tags (#devops, #fintech, #sql, #reliability) below live AI/MCP/SQLite trending signals."
     ]
   }

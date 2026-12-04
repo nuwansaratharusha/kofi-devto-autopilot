@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scori...",
+  "content": "**[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python**\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.\n\nVerified inside an isolated `python3 -I` sandbox (41.95 ms across 2 executable blocks, 100% Python 3.11+ standard library):\n- Full runnable benchmark & code teardown: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\n- 7-Day Hands-On Python & AI Reliability Challenge ($15 USD \u00b7 MIT License): https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day18&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=nasio-7day-ai-automation-challenge-pack\n",
+  "pinned": false,
+  "is_mention": false
+}
