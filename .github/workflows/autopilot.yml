@@ -40,6 +40,7 @@ jobs:
       WHOP_FREE_CHECKOUT_URL: ${{ vars.WHOP_FREE_CHECKOUT_URL || secrets.WHOP_FREE_CHECKOUT_URL || '' }}
       WHOP_PAID_CHECKOUT_URL: ${{ vars.WHOP_PAID_CHECKOUT_URL || secrets.WHOP_PAID_CHECKOUT_URL || '' }}
       WHOP_CHALLENGE_CHECKOUT_URL: ${{ vars.WHOP_CHALLENGE_CHECKOUT_URL || secrets.WHOP_CHALLENGE_CHECKOUT_URL || '' }}
+      WHOP_AFFILIATE_HANDLE: ${{ vars.WHOP_AFFILIATE_HANDLE || secrets.WHOP_AFFILIATE_HANDLE || 'widerrung53' }}
       WHOP_API_KEY: ${{ secrets.WHOP_API_KEY || '' }}
       WHOP_WEBHOOK_SECRET: ${{ secrets.WHOP_WEBHOOK_SECRET || '' }}
       WHOP_FORUM_EXPERIENCE_ID: ${{ vars.WHOP_FORUM_EXPERIENCE_ID || secrets.WHOP_FORUM_EXPERIENCE_ID || '' }}
@@ -85,7 +86,7 @@ jobs:
           node-version: '22'
 
       - name: Run full offline deterministic test suite
-        run: python3 -m unittest discover -s tests -v
+        run: python3 -m unittest discover -s tests -t . -v
 
       - name: Self-test and package deterministic .zip product kits
         run: python3 autopilot.py build-products --json

@@ -8,10 +8,11 @@ import os
 import shutil
 import subprocess
 import sys
+import urllib.parse
 import zipfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Mapping, Optional
 
 DETERMINISTIC_ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
 EXCLUDED_NAMES = frozenset({"__pycache__", ".DS_Store", "Thumbs.db"})
@@ -43,6 +44,94 @@ def load_catalog(project_root: Path) -> dict[str, Any]:
     if not catalog_path.is_file():
         raise ProductBuildError(f"Missing product catalog: {catalog_path}")
     return json.loads(catalog_path.read_text(encoding="utf-8"))
+
+
+def append_whop_affiliate_param(url: str, affiliate_handle: str) -> str:
+    """Attach `?a=<handle>` cleanly to a Whop URL while preserving existing query parameters."""
+    clean_url = str(url or "").strip()
+    clean_handle = str(affiliate_handle or "").strip().lstrip("@")
+    if not clean_url or not clean_handle:
+        return clean_url
+    parsed = urllib.parse.urlparse(clean_url)
+    if "whop.com" not in parsed.netloc.lower():
+        return clean_url
+    qs = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
+    qs["a"] = clean_handle
+    return urllib.parse.urlunparse(parsed._replace(query=urllib.parse.urlencode(qs)))
+
+
+def load_affiliate_partners(project_root: Path, affiliate_handle: str = "") -> dict[str, Any]:
+    """Load `products/affiliate_partners.json` and resolve live `?a=<handle>` referral URLs."""
+    partner_path = project_root / "products" / "affiliate_partners.json"
+    if not partner_path.is_file():
+        return {"affiliate_handle": affiliate_handle.strip(), "own_affiliate_program": {}, "partners": []}
+    try:
+        raw = json.loads(partner_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return {"affiliate_handle": affiliate_handle.strip(), "own_affiliate_program": {}, "partners": []}
+    if not isinstance(raw, Mapping):
+        return {"affiliate_handle": affiliate_handle.strip(), "own_affiliate_program": {}, "partners": []}
+
+    eff_handle = (affiliate_handle.strip() or str(raw.get("affiliate_handle") or "").strip()).lstrip("@")
+    own_prog = dict(raw.get("own_affiliate_program") or {}) if isinstance(raw.get("own_affiliate_program"), Mapping) else {}
+    resolved_partners: list[dict[str, Any]] = []
+    for item in raw.get("partners") or []:
+        if not isinstance(item, Mapping):
+            continue
+        base_url = str(item.get("base_url") or "").strip()
+        if not base_url:
+            continue
+        resolved_partners.append(
+            {
+                **dict(item),
+                "affiliate_url": append_whop_affiliate_param(base_url, eff_handle),
+            }
+        )
+    return {
+        "affiliate_handle": eff_handle,
+        "own_affiliate_program": own_prog,
+        "partners": resolved_partners,
+    }
+
+
+def render_recommended_stack_markdown(
+    partner_data: Mapping[str, Any],
+    *,
+    paid_kit_url: str = "https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/",
+    challenge_kit_url: str = "https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/",
+) -> str:
+    """Render `RECOMMENDED_STACK.md` bundled inside every `.zip` download with explicit FTC disclosure."""
+    handle = str(partner_data.get("affiliate_handle") or "widerrung53").strip()
+    own_prog = partner_data.get("own_affiliate_program") if isinstance(partner_data.get("own_affiliate_program"), Mapping) else {}
+    portal_url = str(own_prog.get("portal_url") or "https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/").strip()
+    comm_pct = int(own_prog.get("commission_pct") or 50)
+
+    lines = [
+        "# Recommended Production AI & Creator Companion Stack",
+        "",
+        "## 1. Upgrade Your First-Party Reliability Toolkits (MIT Commercial License)",
+        f"- **$14 Production AI Agent & Backend Reliability Starter Kit** (Python + Node/TS + SQL + 4 GitHub Actions): {paid_kit_url}",
+        f"- **$15 7-Day Fault-Tolerant Python & AI Reliability Challenge Pack** (7 Runnable Failure-Injection Labs + Workbook): {challenge_kit_url}",
+        "",
+        f"## 2. Earn {comm_pct}% Affiliate Commission Sharing These Kits",
+        f"- Grab your instant `{comm_pct}%` Whop affiliate link in 1 click (`$0` cost): {portal_url}",
+        "",
+    ]
+    partners = list(partner_data.get("partners") or [])
+    if partners:
+        lines.extend(
+            [
+                "## 3. Vetted Third-Party AI & Automation SaaS Companions (Partner Links)",
+                f"> **Affiliate Disclosure:** Links in Section 3 include our Whop partner code (`?a={handle}`) at no extra cost to you.",
+                "",
+            ]
+        )
+        for p in partners:
+            lines.append(
+                f"- **{p.get('title')}** ({p.get('category')} · {p.get('price_label')}): {p.get('summary')} -> {p.get('affiliate_url')}"
+            )
+        lines.append("")
+    return "\n".join(lines)
 
 
 def _clean_subprocess_env() -> dict[str, str]:
@@ -120,7 +209,14 @@ def _collect_deterministic_files(toolkit_dir: Path, required_files: list[str]) -
     return collected
 
 
-def _write_deterministic_zip(slug: str, toolkit_dir: Path, files: list[Path], out_zip: Path) -> tuple[int, str]:
+def _write_deterministic_zip(
+    slug: str,
+    toolkit_dir: Path,
+    files: list[Path],
+    out_zip: Path,
+    *,
+    extra_text_files: Optional[Mapping[str, str]] = None,
+) -> tuple[int, str]:
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     tmp_zip = out_zip.with_suffix(".zip.tmp")
     with zipfile.ZipFile(tmp_zip, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -135,6 +231,14 @@ def _write_deterministic_zip(slug: str, toolkit_dir: Path, files: list[Path], ou
             info.create_system = 3  # Unix
             data = file_path.read_bytes()
             zf.writestr(info, data)
+        if extra_text_files:
+            for extra_name in sorted(extra_text_files.keys()):
+                arcname = f"{slug}/{extra_name.lstrip('/')}"
+                info = zipfile.ZipInfo(filename=arcname, date_time=DETERMINISTIC_ZIP_TIMESTAMP)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = (0o644 & 0xFFFF) << 16
+                info.create_system = 3  # Unix
+                zf.writestr(info, extra_text_files[extra_name].encode("utf-8"))
 
     tmp_zip.replace(out_zip)
     raw = out_zip.read_bytes()
@@ -660,11 +764,16 @@ def build_all_products(
     gumroad_store_url: str = "",
     whop_company_id: str = "biz_Af4z3lgivbct7t",
     whop_store_url: str = "",
+    whop_affiliate_handle: str = "",
     nasio_store_url: str = "",
     patreon_url: str = "",
 ) -> dict[str, Any]:
     """Validate, unit-test, and deterministically package all digital products."""
     catalog = load_catalog(project_root)
+    partner_data = load_affiliate_partners(project_root, affiliate_handle=whop_affiliate_handle)
+    extra_zip_docs: dict[str, str] = {}
+    if partner_data.get("partners") or partner_data.get("own_affiliate_program"):
+        extra_zip_docs["RECOMMENDED_STACK.md"] = render_recommended_stack_markdown(partner_data)
     dist_dir = project_root / "products" / "dist"
     dist_dir.mkdir(parents=True, exist_ok=True)
 
@@ -679,7 +788,13 @@ def build_all_products(
         py_ok, node_ok = _run_toolkit_tests(toolkit_dir, spec)
         zip_filename = str(spec["zip_filename"])
         out_zip = dist_dir / zip_filename
-        size_bytes, sha256_hex = _write_deterministic_zip(slug, toolkit_dir, files, out_zip)
+        size_bytes, sha256_hex = _write_deterministic_zip(
+            slug,
+            toolkit_dir,
+            files,
+            out_zip,
+            extra_text_files=extra_zip_docs,
+        )
 
         built_artifacts.append(
             BuiltProductArtifact(
@@ -692,7 +807,7 @@ def build_all_products(
                 zip_filename=zip_filename,
                 size_bytes=size_bytes,
                 sha256=sha256_hex,
-                file_count=len(files),
+                file_count=len(files) + len(extra_zip_docs),
                 python_tests_passed=py_ok,
                 node_tests_passed=node_ok,
             )

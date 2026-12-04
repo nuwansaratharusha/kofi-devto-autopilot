@@ -173,6 +173,7 @@ def _load_or_build_products(config: AppConfig, *, force_rebuild: bool = False) -
         gumroad_store_url=config.gumroad_store_url,
         whop_company_id=config.whop_company_id or DEFAULT_WHOP_COMPANY_ID,
         whop_store_url=config.whop_store_url,
+        whop_affiliate_handle=config.whop_affiliate_handle,
         nasio_store_url=config.nasio_store_url,
         patreon_url=config.patreon_url,
     )
@@ -677,11 +678,17 @@ def cmd_setup_whop(
             )
 
     pinned_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
+    affiliate_post_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
     if whop.has_live_credentials():
+        eff_whop = WhopClient(eff_cfg)
         try:
-            pinned_res = WhopClient(eff_cfg).ensure_pinned_showcase_post(provisioned_catalog=prov_res)
+            pinned_res = eff_whop.ensure_pinned_showcase_post(provisioned_catalog=prov_res)
         except WhopApiError as exc:
             pinned_res = {"status": "error_non_fatal", "error": str(exc)}
+        try:
+            affiliate_post_res = eff_whop.ensure_affiliate_stack_post()
+        except WhopApiError as exc:
+            affiliate_post_res = {"status": "error_non_fatal", "error": str(exc)}
 
     guide_path = write_whop_setup_guide(eff_cfg)
     db = PipelineDatabase(eff_cfg.db_path)
@@ -707,6 +714,7 @@ def cmd_setup_whop(
     out = {
         **prov_res,
         "pinned_showcase": pinned_res,
+        "affiliate_stack_post": affiliate_post_res,
         "articles_cta_refreshed": refreshed_count,
         "setup_guide": str(guide_path),
         "experiment_report_json": exp_artifacts["json_path"],
@@ -954,6 +962,7 @@ def gather_status(config: AppConfig) -> dict[str, Any]:
         "whop_free_checkout_url": config.whop_free_checkout_url,
         "whop_paid_checkout_url": config.whop_paid_checkout_url,
         "whop_challenge_checkout_url": config.whop_challenge_checkout_url,
+        "whop_affiliate_handle": config.whop_affiliate_handle,
         "whop_forum_experience_id": config.whop_forum_experience_id,
         "whop_chat_experience_id": config.whop_chat_experience_id,
         "whop_webhook_secret_configured": bool(config.whop_webhook_secret),

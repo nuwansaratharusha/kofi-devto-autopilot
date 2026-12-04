@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-03T15:39:32Z",
+  "generated_at": "2026-12-04T01:59:26Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
     "end_date": "2026-12-18",
-    "as_of_date": "2026-12-03",
+    "as_of_date": "2026-12-04",
     "timezone": "Asia/Colombo",
-    "days_elapsed": 16,
-    "days_remaining": 15,
+    "days_elapsed": 17,
+    "days_remaining": 14,
     "target_daily_articles": 30,
     "verified_articles_built": 16
   },

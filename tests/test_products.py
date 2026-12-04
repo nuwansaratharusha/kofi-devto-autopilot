@@ -48,6 +48,10 @@ class TestDigitalProductBuilder(unittest.TestCase):
                     names = zf.namelist()
                     self.assertTrue(all(n.startswith(f"{p1['slug']}/") for n in names))
                     self.assertFalse(any("__pycache__" in n or n.endswith(".pyc") for n in names))
+                    self.assertIn(f"{p1['slug']}/RECOMMENDED_STACK.md", names)
+                    stack_md = zf.read(f"{p1['slug']}/RECOMMENDED_STACK.md").decode("utf-8")
+                    self.assertIn("?a=widerrung53", stack_md)
+                    self.assertIn("Affiliate Disclosure", stack_md)
 
             copy_md = Path(first["storefront_copy_path"]).read_text(encoding="utf-8")
             self.assertIn("https://ko-fi.com/tharushanuwansara", copy_md)

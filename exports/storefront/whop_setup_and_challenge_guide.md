@@ -25,7 +25,7 @@ Open **`https://whop.com/dashboard/biz_Af4z3lgivbct7t/`** and configure three cl
 2. **Product Name:** `Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)`
 3. **Pricing:** **Free (`$0.00`)** — One-time free access.
 4. **Attach Whop Apps to This Product:**
-   - **Files App:** Upload `products/dist/free-idempotent-cron-mini-kit.zip` (`9,859` bytes • SHA-256 `c2d03abcc0a0f346`).
+   - **Files App:** Upload `products/dist/free-idempotent-cron-mini-kit.zip` (`10,920` bytes • SHA-256 `e402cdeeb97f4b10`).
    - **Announcements App:** Broadcast daily `[Day N/30]` benchmarks to every free member (triggers Whop push + email notifications at `$0` ESP cost).
    - **Chat App:** Public welcome channel to greet new downloaders and invite warm leads into the `$15` Challenge.
 5. **Ready-to-Paste Description:**
@@ -49,7 +49,7 @@ python3 idempotent_cron.py --demo
 1. Click **Create Product** in `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` -> Name: `7-Day Fault-Tolerant Python & AI Agent Reliability Challenge Pack (7 Daily Labs + Workbook)`
 2. **Pricing:** **`$15.00 USD`** One-Time Payment (`~$13.84` net after `~3% + 2.7% + $0.30` -> `4` Challenge seats = **`$55.36 USD` net**!).
 3. **Attach Whop Apps to This Product:**
-   - **Files App (and/or Courses App):** Upload `products/dist/nasio-7day-ai-automation-challenge-pack.zip` (`23,678` bytes • SHA-256 `ec8804dbbbe5e3fb`), and optionally create 7 Course lessons (`Day 1` → `Day 7`) pasting the failure-injection drills from `CHALLENGE_WORKBOOK.md`.
+   - **Files App (and/or Courses App):** Upload `products/dist/nasio-7day-ai-automation-challenge-pack.zip` (`24,759` bytes • SHA-256 `8cdf32bcd2092a71`), and optionally create 7 Course lessons (`Day 1` → `Day 7`) pasting the failure-injection drills from `CHALLENGE_WORKBOOK.md`.
    - **Forum + Chat Apps:** Private Challenge Builders thread where buyers post their `python3 day07_end_to_end_agent_pipeline.py --demo` JSON output for review.
 4. **Ready-to-Paste Challenge Description:**
 ```markdown
@@ -71,7 +71,7 @@ python3 day07_end_to_end_agent_pipeline.py --demo
 ### Offer #3 — `$14 USD` Complete Production Starter Kit (`Python + Node/TS + SQL + GitHub Actions`)
 1. Click **Create Product** in `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` -> Name: `Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)`
 2. **Pricing:** **`$14.00 USD`** One-Time Payment (MIT Commercial License).
-3. **Attach Whop Apps:** **Files App** (`products/dist/production-agent-automation-kit.zip` — `21,102` bytes • SHA-256 `c3f1cdcda9af6021`) + **Announcements App**.
+3. **Attach Whop Apps:** **Files App** (`products/dist/production-agent-automation-kit.zip` — `22,167` bytes • SHA-256 `e6ffc3528e1f9da6`) + **Announcements App**.
 4. **Ready-to-Paste Description:**
 ```markdown
 Ship fault-tolerant AI workflows, transactional SQLite WAL queues, HMAC webhooks, and double-entry ledgers on $0 infrastructure.

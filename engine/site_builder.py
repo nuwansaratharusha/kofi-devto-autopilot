@@ -16,6 +16,7 @@ from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord
 from engine.pin_renderer import PIN_HEIGHT, PIN_WIDTH, generate_pin_assets
 from engine.pinterest_client import build_pinterest_pin_copy
 from engine.storefronts import append_storefront_utm
+from products.builder import load_affiliate_partners
 
 SITE_STYLESHEET = """/* Zero-Dependency Accessible Engineering Publication Stylesheet */
 :root {
@@ -899,6 +900,95 @@ def _page_shell(
 """
 
 
+def _render_partner_stack_section_html(config: AppConfig, *, compact: bool = False) -> str:
+    """Render accessible, FTC-disclosed Whop Partner AI/SaaS cards + 50% Creator Affiliate program."""
+    partner_data = load_affiliate_partners(
+        config.project_root,
+        affiliate_handle=config.whop_affiliate_handle,
+    )
+    partners = list(partner_data.get("partners") or [])
+    own_prog = partner_data.get("own_affiliate_program") or {}
+    if not partners and not own_prog:
+        return ""
+
+    eff_handle = str(partner_data.get("affiliate_handle") or config.whop_affiliate_handle or "widerrung53").strip()
+    own_pct = int(own_prog.get("commission_pct") or 50)
+    portal_url = str(own_prog.get("portal_url") or "https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/").strip()
+    own_headline = str(own_prog.get("headline") or f"Earn {own_pct}% Commission Promoting Our Python & AI Kits")
+    own_summary = str(
+        own_prog.get("summary")
+        or f"Creators and developers earn an automatic {own_pct}% Whop affiliate payout promoting our MIT-licensed toolkits."
+    )
+
+    cards: list[str] = [
+        f"""        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">CREATOR PARTNER PROGRAM</span>
+              <span class="badge tabular">{own_pct}% COMMISSION</span>
+            </div>
+            <h3>{html.escape(own_headline)}</h3>
+            <p>{html.escape(own_summary)}</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{html.escape(portal_url, quote=True)}" rel="noopener">Get {own_pct}% Whop Affiliate Link</a>
+          </div>
+        </div>"""
+    ]
+
+    for p in partners:
+        p_title = str(p.get("title") or "")
+        p_cat = str(p.get("category") or "AI & SaaS")
+        p_price = str(p.get("price_label") or "")
+        p_summary = str(p.get("summary") or "")
+        p_url = str(p.get("affiliate_url") or p.get("base_url") or "")
+        if not p_title or not p_url:
+            continue
+        cards.append(
+            f"""        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge">PARTNER SAAS</span>
+              <span class="badge">{html.escape(p_cat)}</span>
+              <span class="badge tabular">{html.escape(p_price)}</span>
+            </div>
+            <h3>{html.escape(p_title)}</h3>
+            <p>{html.escape(p_summary)}</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="{html.escape(p_url, quote=True)}" rel="noopener sponsored">Explore {html.escape(p_title)} on Whop</a>
+          </div>
+        </div>"""
+        )
+
+    disclosure_html = (
+        f'<p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 1rem 0;">'
+        f"<strong>Affiliate &amp; Partner Disclosure:</strong> Third-party partner links below include our Whop referral code "
+        f"(<code>?a={html.escape(eff_handle)}</code>) and may earn us a commission at no extra cost to you. "
+        f"First-party reliability toolkits remain 100% MIT-licensed and zero-dependency."
+        f"</p>"
+    )
+
+    if compact:
+        return f"""      <section class="section-block" aria-labelledby="article-partner-heading" style="margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--border);">
+        <h2 id="article-partner-heading" class="section-title">Companion AI &amp; Creator Stack + {own_pct}% Affiliate Program</h2>
+        {disclosure_html}
+        <div class="grid-cards">
+{chr(10).join(cards)}
+        </div>
+      </section>"""
+
+    return f"""    <section class="section-block" aria-labelledby="partner-stack-heading">
+      <div class="container">
+        <h2 id="partner-stack-heading" class="section-title">Companion AI &amp; Automation Stack + {own_pct}% Creator Affiliate Program</h2>
+        {disclosure_html}
+        <div class="grid-cards">
+{chr(10).join(cards)}
+        </div>
+      </div>
+    </section>"""
+
+
 def _render_article_page(article: ArticleRecord, config: AppConfig) -> str:
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
     pub_iso = article.created_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -931,6 +1021,7 @@ def _render_article_page(article: ArticleRecord, config: AppConfig) -> str:
         <div class="e-content">
 {rendered_body}
         </div>
+{_render_partner_stack_section_html(config, compact=True)}
       </article>
     </div>"""
 
@@ -1281,6 +1372,7 @@ def _render_index_page(
         </div>
       </div>
     </section>
+{_render_partner_stack_section_html(config, compact=False)}
     <section class="section-block" aria-labelledby="tutorials-heading">
       <div class="container">
         <h2 id="tutorials-heading" class="section-title">Verified Engineering Teardowns &amp; 2:3 Pins (<span class="tabular">{len(articles)}</span> / 30)</h2>

@@ -1,6 +1,6 @@
 # 30-Day Omnichannel Experiment Report (`2026-11-18` → `2026-12-18`)
 
-- **As-Of Date (`Asia/Colombo`):** `2026-12-03` (Day `16` / `30` · `15` days remaining)
+- **As-Of Date (`Asia/Colombo`):** `2026-12-04` (Day `17` / `30` · `14` days remaining)
 - **Verified Series Articles Built:** `16 / 30`
 - **Total Net Revenue (Refunds Excluded):** `$0.00 USD` (`0` paid orders, `0` free leads, `0` refunded excluded)
 

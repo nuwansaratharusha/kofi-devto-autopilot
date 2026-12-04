@@ -69,8 +69,9 @@ def _http_post(
 ) -> tuple[int, dict[str, object]]:
     req_headers = {"Content-Type": "application/json", **(headers or {})}
     req = urllib.request.Request(url=url, data=raw_body, headers=req_headers, method="POST")
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with opener.open(req, timeout=15) as resp:
             return int(resp.status), json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as err:
         try:
@@ -1183,12 +1184,18 @@ class TestWhopIntegration(unittest.TestCase):
             self.assertEqual(s2["operation"], "reused")
             self.assertEqual(len(posts_store), 1)
 
+            aff1 = wc.ensure_affiliate_stack_post()
+            self.assertEqual(aff1["operation"], "created")
+            aff2 = wc.ensure_affiliate_stack_post()
+            self.assertEqual(aff2["operation"], "reused")
+            self.assertEqual(len(posts_store), 2)
+
             db = PipelineDatabase(cfg.db_path)
             db.upsert_signals([sig])
             saved_art = db.save_article(art)
             pub_daily = wc.publish_daily_post(saved_art, db=db)
             self.assertEqual(pub_daily["operation"], "created")
-            self.assertEqual(len(posts_store), 2)
+            self.assertEqual(len(posts_store), 3)
 
             metrics = wc.sync_forum_metrics(db)
             self.assertEqual(metrics["views_total"], 42)

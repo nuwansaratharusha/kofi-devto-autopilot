@@ -21,7 +21,7 @@
 ## 2. 3-Product Nas.io Funnel Setup (One-Time 15-Minute Upload)
 
 ### Step A — Free Lead Magnet & Community Entry (`$0` Digital Resource -> Magic Reach List)
-- **Upload File:** `products/dist/free-idempotent-cron-mini-kit.zip` (`9,859` bytes • SHA-256 `c2d03abcc0a0f346`)
+- **Upload File:** `products/dist/free-idempotent-cron-mini-kit.zip` (`10,920` bytes • SHA-256 `e402cdeeb97f4b10`)
 - **Title:** `Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)`
 - **Price:** `Free ($0)` — Every downloader joins your Nas.io community and becomes reachable via **Magic Reach** email/chat broadcasts at `$0` ESP cost.
 
@@ -29,7 +29,7 @@
 - **Feature to Use:** `Nas.io -> Challenges -> Create Challenge`
 - **Challenge Title:** `7-Day Fault-Tolerant Python & AI Agent Reliability Challenge Pack (7 Daily Labs + Workbook)`
 - **Entry Price:** **`$15.00 USD`** (`Pass fees to buyers = ON`)
-- **Upload Resource Bundle:** `products/dist/nasio-7day-ai-automation-challenge-pack.zip` (`23,678` bytes • SHA-256 `ec8804dbbbe5e3fb`)
+- **Upload Resource Bundle:** `products/dist/nasio-7day-ai-automation-challenge-pack.zip` (`24,759` bytes • SHA-256 `8cdf32bcd2092a71`)
 - **Challenge Copy (Ready to Paste):**
 ```markdown
 Master production AI & Python reliability in 7 self-tested daily labs—zero pip packages, zero cloud bills.
@@ -48,7 +48,7 @@ python3 day07_end_to_end_agent_pipeline.py --demo
 ```
 
 ### Step C — Complete Pro Architecture Upsell (`$14 USD` Digital Product)
-- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`21,102` bytes • SHA-256 `c3f1cdcda9af6021`)
+- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`22,167` bytes • SHA-256 `e6ffc3528e1f9da6`)
 - **Title:** `Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)`
 - **Price:** **`$14.00 USD`** (Includes Node/TypeScript guardrails, double-entry SQL ledger schemas, and 4 production GitHub Actions workflows).
 

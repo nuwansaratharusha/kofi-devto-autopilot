@@ -45,9 +45,14 @@ CHALLENGE_SKU_ALIASES = frozenset(
 
 
 def _is_pinned_showcase_post(post: Mapping[str, Any]) -> bool:
-    """Return True if a Whop Forum post is the pinned 'Start Here' product showcase."""
+    """Return True if a Whop Forum post is a system showcase/partner directory post (never `[Day N/30]`)."""
     title_low = str(post.get("title") or "").strip().lower()
-    return title_low.startswith("start here:") or title_low.startswith("[start here]")
+    return (
+        title_low.startswith("start here:")
+        or title_low.startswith("[start here]")
+        or title_low.startswith("partner stack:")
+        or title_low.startswith("[partner stack]")
+    )
 
 _CURRENCY_PREFIX_RE = re.compile(r"^(?:usd|us\$|\$)\s*", re.IGNORECASE)
 _CURRENCY_SUFFIX_RE = re.compile(r"\s*(?:usd)$", re.IGNORECASE)
@@ -2003,6 +2008,123 @@ class WhopClient:
             "whop_url": remote_url or None,
             "experience_id": primary_exp,
             "pinned": bool(post_obj.get("pinned", True)),
+        }
+
+    def ensure_affiliate_stack_post(self) -> dict[str, Any]:
+        """Idempotently ensure a single `[Partner Stack]` AI/SaaS directory + 50% affiliate invite on Whop Forum."""
+        if not self.has_live_credentials() or self.config is None:
+            return {
+                "status": "dry_run",
+                "operation": "skipped_no_credentials",
+            }
+
+        from products.builder import load_affiliate_partners
+
+        partner_data = load_affiliate_partners(
+            self.config.project_root,
+            affiliate_handle=self.config.whop_affiliate_handle,
+        )
+        partners = list(partner_data.get("partners") or [])
+        own_prog = partner_data.get("own_affiliate_program") or {}
+        if not partners and not own_prog:
+            return {"status": "skipped", "operation": "no_partner_catalog"}
+
+        cfg_raw = self.config.whop_forum_experience_id.strip()
+        cfg_exps = [e.strip() for e in cfg_raw.split(",") if e.strip()]
+        if len(cfg_exps) >= 2:
+            target_exp = cfg_exps[1]
+            pin_flag = True
+        elif cfg_exps:
+            target_exp = cfg_exps[0]
+            pin_flag = False
+        else:
+            target_exp, _ = self.discover_forum_and_chat_experiences()
+            pin_flag = False
+
+        if not target_exp:
+            return {"status": "skipped", "operation": "no_forum_experience"}
+
+        existing = self.list_forum_posts(experience_id=target_exp)
+        for post in existing:
+            t_low = str(post.get("title") or "").strip().lower()
+            if t_low.startswith("[partner stack]") or t_low.startswith("partner stack:"):
+                matched_id = str(post.get("id") or "").strip()
+                matched_url = str(
+                    post.get("url")
+                    or self.config.whop_store_url
+                    or self.config.whop_dashboard_url
+                ).strip()
+                return {
+                    "status": "published_live",
+                    "operation": "reused",
+                    "whop_post_id": matched_id or None,
+                    "whop_url": matched_url or None,
+                    "experience_id": target_exp,
+                }
+
+        eff_handle = str(partner_data.get("affiliate_handle") or self.config.whop_affiliate_handle or "widerrung53").strip()
+        own_pct = int(own_prog.get("commission_pct") or 50)
+        portal_url = str(own_prog.get("portal_url") or "https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/").strip()
+
+        lines = [
+            f"**1. Earn `{own_pct}%` Commission Promoting Our MIT-Licensed Python & AI Kits**",
+            f"Developers, newsletter authors, and creators earn an automatic `{own_pct}%` Whop affiliate payout (`$7.00–$7.50` per sale) sharing our toolkits:",
+            f"{portal_url}",
+            "",
+            "**2. Companion AI & Automation SaaS Stack on Whop**",
+            f"*(Disclosure: Partner links below include `?a={eff_handle}` at no extra cost to you.)*",
+            "",
+        ]
+        for idx, p in enumerate(partners, start=1):
+            lines.append(
+                f"{idx}. **{p.get('title')}** ({p.get('category')} · {p.get('price_label')}) — {p.get('summary')}\n   {p.get('affiliate_url')}"
+            )
+
+        post_title = f"[Partner Stack] Companion AI Tools + Earn {own_pct}% Promoting Our Kits"[:80]
+        body_payload: dict[str, Any] = {
+            "experience_id": target_exp,
+            "title": post_title,
+            "content": "\n".join(lines) + "\n",
+            "pinned": pin_flag,
+            "is_mention": False,
+        }
+        ikey = f"whop-forum-partner-stack-{self.company_id or 'default'}-{target_exp}"
+        try:
+            created = self._write_json_with_account_negotiation(
+                "POST",
+                "/forum_posts",
+                body=body_payload,
+                idempotency_key=ikey,
+            )
+        except WhopApiError as exc:
+            if pin_flag and any(code in str(exc) for code in ("HTTP 400", "HTTP 422")):
+                created = self._write_json_with_account_negotiation(
+                    "POST",
+                    "/forum_posts",
+                    body={**body_payload, "pinned": False},
+                    idempotency_key=f"{ikey}-unpinned",
+                )
+            else:
+                raise
+
+        post_obj = (
+            dict(created.get("data"))
+            if isinstance(created, Mapping) and isinstance(created.get("data"), Mapping)
+            else (dict(created) if isinstance(created, Mapping) else {})
+        )
+        remote_id = str(post_obj.get("id") or "").strip()
+        remote_url = str(
+            post_obj.get("url")
+            or self.config.whop_store_url
+            or self.config.whop_dashboard_url
+        ).strip()
+        return {
+            "status": "published_live" if remote_id else "created_unverified",
+            "operation": "created",
+            "whop_post_id": remote_id or None,
+            "whop_url": remote_url or None,
+            "experience_id": target_exp,
+            "pinned": bool(post_obj.get("pinned", pin_flag)),
         }
 
     def publish_daily_post(

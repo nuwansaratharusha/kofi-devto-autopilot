@@ -5,7 +5,11 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 import re
+
+os.environ["NO_PROXY"] = "127.0.0.1,localhost"
+os.environ["no_proxy"] = "127.0.0.1,localhost"
 import shutil
 import sqlite3
 import struct
@@ -15,6 +19,8 @@ import threading
 import unittest
 import urllib.parse
 import urllib.request
+
+urllib.request.install_opener(urllib.request.build_opener(urllib.request.ProxyHandler({})))
 import xml.etree.ElementTree as ET
 import zlib
 from http.server import ThreadingHTTPServer

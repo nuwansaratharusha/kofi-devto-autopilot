@@ -3,13 +3,19 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+
+os.environ["NO_PROXY"] = "127.0.0.1,localhost"
+os.environ["no_proxy"] = "127.0.0.1,localhost"
 import sys
 import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
+
+urllib.request.install_opener(urllib.request.build_opener(urllib.request.ProxyHandler({})))
 import xml.etree.ElementTree as ET
 from http.server import ThreadingHTTPServer
 from pathlib import Path

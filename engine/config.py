@@ -87,6 +87,7 @@ class AppConfig:
     whop_free_checkout_url: str = ""
     whop_paid_checkout_url: str = ""
     whop_challenge_checkout_url: str = ""
+    whop_affiliate_handle: str = ""
     whop_api_key: str = ""
     whop_webhook_secret: str = ""
     whop_forum_experience_id: str = ""
@@ -249,6 +250,17 @@ class AppConfig:
         lemonsqueezy_store = env_map.get("LEMONSQUEEZY_STORE_URL", "").strip().rstrip("/")
         gumroad_store = env_map.get("GUMROAD_STORE_URL", "").strip().rstrip("/")
 
+        raw_aff_handle = env_map.get("WHOP_AFFILIATE_HANDLE", "").strip().lstrip("@")
+        if not raw_aff_handle:
+            aff_file = root / "products" / "affiliate_partners.json"
+            if aff_file.is_file():
+                try:
+                    aff_obj = json.loads(aff_file.read_text(encoding="utf-8"))
+                except (OSError, ValueError, TypeError):
+                    aff_obj = {}
+                if isinstance(aff_obj, Mapping):
+                    raw_aff_handle = str(aff_obj.get("affiliate_handle") or "").strip().lstrip("@")
+
         return cls(
             project_root=root,
             db_path=db_path or (root / "state" / "pipeline.db"),
@@ -286,6 +298,7 @@ class AppConfig:
             whop_free_checkout_url=whop_free_url,
             whop_paid_checkout_url=whop_paid_url,
             whop_challenge_checkout_url=whop_challenge_url,
+            whop_affiliate_handle=raw_aff_handle,
             whop_api_key=env_map.get("WHOP_API_KEY", "").strip(),
             whop_webhook_secret=env_map.get("WHOP_WEBHOOK_SECRET", "").strip(),
             whop_forum_experience_id=env_map.get("WHOP_FORUM_EXPERIENCE_ID", "").strip(),

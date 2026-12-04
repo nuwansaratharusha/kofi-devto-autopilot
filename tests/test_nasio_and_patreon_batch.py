@@ -5,7 +5,11 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import os
 import re
+
+os.environ["NO_PROXY"] = "127.0.0.1,localhost"
+os.environ["no_proxy"] = "127.0.0.1,localhost"
 import shutil
 import subprocess
 import sys
@@ -14,6 +18,8 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+
+urllib.request.install_opener(urllib.request.build_opener(urllib.request.ProxyHandler({})))
 import zipfile
 from http.server import ThreadingHTTPServer
 from pathlib import Path

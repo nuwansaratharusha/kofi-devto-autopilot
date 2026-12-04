@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "affiliate_handle": "widerrung53",
+  "own_affiliate_program": {
+    "commission_pct": 50,
+    "portal_url": "https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/",
+    "storefront_url": "https://whop.com/tharusha-nuwansara/",
+    "headline": "Earn 50% Commission Promoting Our Python & AI Kits",
+    "summary": "Newsletter writers, developers, and AI creators earn an automatic 50% Whop affiliate commission ($7.00-$7.50 per sale) promoting our MIT-licensed reliability toolkits."
+  },
+  "partners": [
+    {
+      "slug": "aishot-automate",
+      "title": "AIshot Automate",
+      "category": "AI Video Workflow SaaS",
+      "price_label": "$49.99/mo",
+      "commission_pct": 30,
+      "base_url": "https://whop.com/aishot/aishot-automate/",
+      "summary": "Automated faceless AI video creation and multi-channel publishing workflow platform for technical and educational creators."
+    },
+    {
+      "slug": "luxury-ai",
+      "title": "Luxury AI Studio",
+      "category": "AI Media & Ad Analytics SaaS",
+      "price_label": "$25.00/mo",
+      "commission_pct": 25,
+      "base_url": "https://whop.com/luxuryai/luxury-ai/",
+      "summary": "All-in-one AI media workspace for ad diagnostics, consistent visual asset generation, and product demo creatives."
+    },
+    {
+      "slug": "clapclip-local-ai",
+      "title": "ClapClip Local AI Studio",
+      "category": "Local-Privacy Desktop AI App",
+      "price_label": "$19.00/mo (3-Day Trial)",
+      "commission_pct": 50,
+      "base_url": "https://whop.com/clapclip-ai/facefusion/",
+      "summary": "100% local-privacy desktop AI video processing app featuring real-time preview and batch export."
+    }
+  ]
+}
