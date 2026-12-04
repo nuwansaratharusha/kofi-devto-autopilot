@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T03:04:42Z",
+  "generated_at": "2026-12-04T03:29:33Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -138,7 +138,7 @@
     "patreon": {
       "channel": "patreon",
       "posts_prepared": 17,
-      "posts_remote_id_logged": 0,
+      "posts_remote_id_logged": 1,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -149,9 +149,9 @@
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
       "action_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
-      "readiness": "UNCONFIGURED_DRY_RUN",
+      "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Patreon API v2 sync is live, but 0 public/tier posts on Patreon match [Day N/30] yet."
+      "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "blogger": {
       "channel": "blogger",
@@ -278,12 +278,12 @@
   },
   "diagnostics": {
     "unconfigured_channels": [
-      "patreon",
       "blogger",
       "pinterest"
     ],
     "live_zero_conversion_channels": [
       "whop",
+      "patreon",
       "devto",
       "canonical_site"
     ],
@@ -300,13 +300,13 @@
       },
       "patreon": {
         "channel": "patreon",
-        "readiness": "UNCONFIGURED_DRY_RUN",
+        "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 17,
-        "posts_remote_id_logged": 0,
+        "posts_remote_id_logged": 1,
         "views": 0,
         "clicks": 0,
-        "diagnostic_note": "Patreon API v2 sync is live, but 0 public/tier posts on Patreon match [Day N/30] yet."
+        "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "blogger": {
         "channel": "blogger",
