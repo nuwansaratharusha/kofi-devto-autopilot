@@ -9,7 +9,7 @@ from typing import Any, Callable
 from engine.config import AppConfig
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.devto_client import DevtoClient, DevtoPublishError, HttpResult, _urllib_sender
-from engine.experiment import normalize_utm_channel
+from engine.experiment import compute_content_velocity_insights, normalize_utm_channel
 from engine.models import VALID_CHANNELS
 from engine.patreon_client import PatreonApiError, PatreonClient
 from engine.whop_client import WhopApiError, WhopClient
@@ -85,6 +85,7 @@ def sync_all_analytics(
         patreon_res = {"status": "error", "error": str(exc), "posts_matched": 0, "views_total": 0}
 
     floors_applied = reconcile_order_click_floors(db)
+    velocity = compute_content_velocity_insights(db)
 
     return {
         "synced_at": utc_now_iso(),
@@ -92,4 +93,5 @@ def sync_all_analytics(
         "devto": devto_res,
         "patreon": patreon_res,
         "order_click_floors_applied": floors_applied,
+        "content_velocity": velocity,
     }

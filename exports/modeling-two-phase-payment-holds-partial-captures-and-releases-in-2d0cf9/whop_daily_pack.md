@@ -22,7 +22,7 @@ Today's lab tackles Preventing over-capture and orphaned holds in two-phase paym
 
 What we verified inside an isolated `python3 -I` sandbox (50.34 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (16/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (17/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/

@@ -61,6 +61,7 @@ def build_devto_payload(
     *,
     publish_mode: str = "draft",
     include_ai_disclosure: bool = True,
+    organization_id: Optional[int] = None,
 ) -> dict[str, Any]:
     """Construct the exact Forem v1 JSON payload."""
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
@@ -74,6 +75,8 @@ def build_devto_payload(
         "canonical_url": article.canonical_url,
         "description": article.subtitle[:240],
     }
+    if organization_id is not None and int(organization_id) > 0:
+        article_obj["organization_id"] = int(organization_id)
     if include_ai_disclosure:
         article_obj["ai_disclosure_level"] = "some_ai"
     return {"article": article_obj}
@@ -175,7 +178,14 @@ class DevtoClient:
         if effective_mode not in {"draft", "live"}:
             effective_mode = "draft"
 
-        payload = build_devto_payload(article, publish_mode=effective_mode, include_ai_disclosure=True)
+        is_update = article.devto_article_id is not None
+        org_id_for_call = self.config.devto_organization_id if not is_update else None
+        payload = build_devto_payload(
+            article,
+            publish_mode=effective_mode,
+            include_ai_disclosure=True,
+            organization_id=org_id_for_call,
+        )
         payload_path = self._export_dry_run_payload(article.slug, payload)
 
         if not self.config.devto_api_key:
@@ -187,7 +197,6 @@ class DevtoClient:
                 "tags": payload["article"]["tags"],
             }
 
-        is_update = article.devto_article_id is not None
         method = "PUT" if is_update else "POST"
         target_url = (
             f"{DEVTO_BASE_URL}/{article.devto_article_id}" if is_update else DEVTO_BASE_URL
@@ -199,7 +208,10 @@ class DevtoClient:
         used_422_fallback = False
         if res.status == 422:
             fallback_payload = build_devto_payload(
-                article, publish_mode=effective_mode, include_ai_disclosure=False
+                article,
+                publish_mode=effective_mode,
+                include_ai_disclosure=False,
+                organization_id=org_id_for_call,
             )
             self._export_dry_run_payload(article.slug, fallback_payload)
             res = self._send_with_rate_limit_retry(method, target_url, fallback_payload)

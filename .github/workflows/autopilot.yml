@@ -34,6 +34,8 @@ jobs:
     timeout-minutes: 10
     env:
       DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+      DEVTO_ORGANIZATION_ID: ${{ vars.DEVTO_ORGANIZATION_ID || secrets.DEVTO_ORGANIZATION_ID || '16720' }}
+      BRAND_NAME: ${{ vars.BRAND_NAME || 'Faultless AI' }}
       PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'draft' }}
       WHOP_COMPANY_ID: ${{ vars.WHOP_COMPANY_ID || secrets.WHOP_COMPANY_ID || 'biz_Af4z3lgivbct7t' }}
       WHOP_STORE_URL: ${{ vars.WHOP_STORE_URL || secrets.WHOP_STORE_URL || '' }}

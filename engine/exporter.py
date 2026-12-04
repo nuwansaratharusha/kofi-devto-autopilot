@@ -74,7 +74,11 @@ def export_article_bundle(
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
 
     # 1. DEV.to Forem v1 JSON payload
-    devto_payload = build_devto_payload(article, publish_mode=config.publish_mode)
+    devto_payload = build_devto_payload(
+        article,
+        publish_mode=config.publish_mode,
+        organization_id=config.devto_organization_id if article.devto_article_id is None else None,
+    )
     devto_path = bundle_dir / "devto_payload.json"
     devto_path.write_text(json.dumps(devto_payload, indent=2) + "\n", encoding="utf-8")
 

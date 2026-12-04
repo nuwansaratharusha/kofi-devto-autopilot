@@ -7,10 +7,12 @@
   <meta name="description" content="Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/" />
-  <link rel="alternate" type="application/rss+xml" title="Tharusha Nuwansara — Verified Reliability RSS" href="../../feed.xml" />
+  <link rel="icon" type="image/png" href="../../logo.png" />
+  <link rel="alternate" type="application/rss+xml" title="Faultless AI — Verified AI &amp; Python RSS" href="../../feed.xml" />
   <meta property="og:title" content="Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) — Tharusha Nuwansara" />
   <meta property="og:description" content="Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/" />
+  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
   <meta property="og:type" content="article" />
   <link rel="stylesheet" href="../../style.css" />
 </head>
@@ -19,7 +21,10 @@
   <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="../../index.html">Tharusha Nuwansara · Reliability Lab</a>
+      <a class="brand-link" href="../../index.html" style="display:inline-flex;align-items:center;gap:0.6rem;">
+        <img src="../../logo.png" alt="Faultless AI logo" width="28" height="28" style="border-radius:6px;display:block;" />
+        <span>Faultless AI</span>
+      </a>
       <nav aria-label="Primary">
         <ul class="nav-list">
           <li><a class="nav-link" href="../../index.html">Tutorials</a></li>
@@ -251,7 +256,7 @@ Verified parallel replay race: 1/16 accepted, 15 concurrent replays blocked, TTL
   </main>
   <footer class="site-footer">
     <div class="container">
-      <p>Curated by <a href="https://www.patreon.com/NuwansaraT" rel="noopener" style="color:var(--accent);font-weight:600;">Tharusha Nuwansara</a> (Asia/Colombo). Every published Python &amp; shell snippet is verified inside an isolated <code>python3 -I</code> sandbox before release.</p>
+      <p><strong>Faultless AI</strong> — Founded by <a href="https://www.patreon.com/NuwansaraT" rel="noopener" style="color:var(--accent);font-weight:600;">Tharusha Nuwansara</a> (Asia/Colombo). Every published Python &amp; AI agent benchmark is verified inside an isolated <code>python3 -I</code> sandbox before release.</p>
     </div>
   </footer>
   <script>

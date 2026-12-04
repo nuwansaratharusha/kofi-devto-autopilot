@@ -2486,6 +2486,478 @@ print(f"Verified USD->LKR settlement ledger: $52.40 cleared to 0c USD, Rs. {r[\"
             "Split receivable accounts per Merchant of Record (`storefront_receivable_lemonsqueezy_usd` vs `storefront_receivable_gumroad_usd`) so your automated dashboard tracks exact distance to Lemon Squeezy's `$50` wire unlock independently from Gumroad's `$100` bank deposit unlock."
         ),
     ),
+    "pillar_a_mcp_stdio_guard": CurriculumLessonSpec(
+        blueprint_key="pillar_a_mcp_stdio_guard",
+        pillar="pillar_a",
+        subtitle=(
+            "Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library."
+        ),
+        problem_heading="Why Unguarded MCP Servers Let Hallucinated Tool Calls Escape Workspace Sandboxes",
+        problem_intro=(
+            "Model Context Protocol (MCP) servers turn local filesystems, SQL databases, and internal APIs into callable JSON-RPC tools for coding and workflow agents. Yet most tutorial MCP servers pass decoded `params.arguments` dictionaries straight into `Path(arg).read_text()` or shell helpers without canonical symlink resolution, scalar type guards, or per-session token ceilings."
+        ),
+        failure_modes=(
+            "**Symlink & `..` Workspace Escapes:** Checking `path.startswith(workspace)` as a raw string fails against `/workspace/../../etc/passwd` or symlinks pointing outside the allowed root unless resolved via `Path.resolve(strict=False).is_relative_to(root)`.",
+            "**Python `isinstance(True, int)` Coercion Bug:** Because `bool` subclasses `int` in Python, naive JSON schema checks accept `{\"max_rows\": true}` or negative limits, triggering silent query bugs or unbounded memory reads.",
+            "**Unbounded Agent Retry Loops:** When a tool returns an unformatted traceback, autonomous agents frequently re-invoke the exact same failing tool 20+ times in a tight loop, burning thousands of output tokens in seconds.",
+        ),
+        table_rows=(
+            ("Raw `json.loads` + `open(path)`", "Vulnerable to `../` traversal, symlink escapes & `bool`-as-`int` bugs", "Zero workspace isolation or loop budget"),
+            ("Heavy Third-Party Validation Frameworks", "Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons", "Slow cold-start on ephemeral local tool invocations"),
+            ("Stdlib `McpToolFirewall` (`resolve` + Budgets)", "Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets", "Sub-millisecond enforcement with zero pip packages"),
+        ),
+        python_code='''from __future__ import annotations
+import json
+import tempfile
+import time
+from pathlib import Path
+
+
+class McpFirewallError(ValueError):
+    """Raised when an MCP tool call violates schema, sandbox, or token budget invariants."""
+
+
+class McpToolFirewall:
+    def __init__(self, workspace_root: Path, *, max_calls: int = 8, max_bytes_total: int = 16_384) -> None:
+        self.root = workspace_root.resolve()
+        self.max_calls = max_calls
+        self.max_bytes_total = max_bytes_total
+        self.calls_used = 0
+        self.bytes_emitted = 0
+
+    @staticmethod
+    def _require_strict_int(val: object, name: str, *, lo: int, hi: int) -> int:
+        if isinstance(val, bool) or not isinstance(val, int) or not (lo <= val <= hi):
+            raise McpFirewallError(f"Invalid integer '{name}': expected {lo}..{hi}")
+        return val
+
+    def resolve_safe_path(self, rel_path: object) -> Path:
+        if not isinstance(rel_path, str) or not rel_path.strip() or "\\x00" in rel_path:
+            raise McpFirewallError("Path argument must be a non-empty string")
+        candidate = (self.root / rel_path).resolve()
+        if not candidate.is_relative_to(self.root):
+            raise McpFirewallError(f"Blocked sandbox escape outside workspace: {rel_path}")
+        return candidate
+
+    def handle_read_slice(self, rpc_req: dict[str, object]) -> dict[str, object]:
+        if rpc_req.get("jsonrpc") != "2.0" or rpc_req.get("method") != "tools/call":
+            raise McpFirewallError("Malformed JSON-RPC 2.0 tools/call envelope")
+        if self.calls_used >= self.max_calls:
+            raise McpFirewallError("Session tool-call ceiling exceeded")
+        params = rpc_req.get("params")
+        if not isinstance(params, dict):
+            raise McpFirewallError("Missing params object")
+        args = params.get("arguments")
+        if not isinstance(args, dict):
+            raise McpFirewallError("Missing tool arguments object")
+
+        target = self.resolve_safe_path(args.get("path"))
+        max_lines = self._require_strict_int(args.get("max_lines"), "max_lines", lo=1, hi=200)
+        self.calls_used += 1
+
+        lines = target.read_text(encoding="utf-8").splitlines()[:max_lines]
+        payload = "\\n".join(lines)
+        raw_len = len(payload.encode("utf-8"))
+        if self.bytes_emitted + raw_len > self.max_bytes_total:
+            raise McpFirewallError("Session output byte budget exceeded")
+        self.bytes_emitted += raw_len
+        return {"jsonrpc": "2.0", "id": rpc_req.get("id"), "result": {"content": payload, "bytes": raw_len}}
+
+
+def run_mcp_firewall_benchmark() -> None:
+    t0 = time.perf_counter()
+    with tempfile.TemporaryDirectory() as tmp:
+        ws = Path(tmp) / "workspace"
+        ws.mkdir()
+        outside = Path(tmp) / "secrets.env"
+        outside.write_text("API_SECRET=never_touch", encoding="utf-8")
+        (ws / "notes.md").write_text("\\n".join(f"line-{i}: verified agent context" for i in range(25)), encoding="utf-8")
+        try:
+            (ws / "escape_link.md").symlink_to(outside)
+            has_symlink = True
+        except OSError:
+            has_symlink = False
+
+        fw = McpToolFirewall(ws, max_calls=3, max_bytes_total=4096)
+        ok_resp = fw.handle_read_slice(
+            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"arguments": {"path": "notes.md", "max_lines": 5}}}
+        )
+
+        blocked_vectors: list[str] = []
+        attack_Payloads = [
+            ("dotdot_traversal", {"path": "../secrets.env", "max_lines": 5}),
+            ("bool_coercion", {"path": "notes.md", "max_lines": True}),
+            ("negative_limit", {"path": "notes.md", "max_lines": -10}),
+        ]
+        if has_symlink:
+            attack_Payloads.append(("symlink_escape", {"path": "escape_link.md", "max_lines": 5}))
+
+        for label, bad_args in attack_Payloads:
+            try:
+                fw.handle_read_slice({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"arguments": bad_args}})
+            except McpFirewallError:
+                blocked_vectors.append(label)
+
+        # Exhaust remaining call budget deterministically
+        for call_id in range(10, 15):
+            try:
+                fw.handle_read_slice(
+                    {"jsonrpc": "2.0", "id": call_id, "method": "tools/call", "params": {"arguments": {"path": "notes.md", "max_lines": 2}}}
+                )
+            except McpFirewallError:
+                blocked_vectors.append("call_ceiling_enforced")
+                break
+
+        report = {
+            "valid_read_bytes": ok_resp["result"]["bytes"],
+            "blocked_vectors": blocked_vectors,
+            "calls_executed": fw.calls_used,
+            "max_calls_cap": fw.max_calls,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+        Path("mcp_firewall_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    run_mcp_firewall_benchmark()''',
+        bash_code='''python3 -I -c '
+import json
+r = json.load(open("mcp_firewall_report.json"))
+assert r["valid_read_bytes"] > 0 and r["calls_executed"] == r["max_calls_cap"] == 3
+for expected in ("dotdot_traversal", "bool_coercion", "negative_limit", "call_ceiling_enforced"):
+    assert expected in r["blocked_vectors"], f"Missing {expected}"
+print(f"Verified MCP Firewall: {len(r[\"blocked_vectors\"])} exploit/runaway vectors blocked in {r[\"elapsed_ms\"]} ms.")
+' ''',
+        metrics_analysis=(
+            "**100% Traversal & Symlink Containment:** Resolving paths with `Path.resolve()` followed by `is_relative_to(self.root)` neutralizes both `../` segments and symlink pivots before any file descriptor is opened.",
+            "**Zero `bool`-as-`int` Schema Drift:** Rejecting `isinstance(val, bool)` explicitly prevents malformed LLM tool arguments like `{\"max_lines\": true}` from silently passing integer checks.",
+            "**Hard Per-Session Loop Ceiling (`calls_executed == 3`):** Enforcing `max_calls` and `max_bytes_total` inside the `stdio` dispatcher stops runaway agent tool loops before context windows overflow.",
+        ),
+        runbook_heading="Deploying Stdlib MCP Guardrails Across Local & Containerized Agents",
+        runbook_body=(
+            "Mount agent workspaces read-only wherever mutation is unnecessary, return structured single-line validation hints on `McpFirewallError` so models self-correct without retrying blind variations, and log `(tool_name, calls_used, bytes_emitted)` per session."
+        ),
+    ),
+    "pillar_b_multi_agent_sqlite_wal": CurriculumLessonSpec(
+        blueprint_key="pillar_b_multi_agent_sqlite_wal",
+        pillar="pillar_b",
+        subtitle=(
+            "What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating `OperationalError: database is locked` with `WAL` + `BEGIN IMMEDIATE`."
+        ),
+        problem_heading="What SQLite Actually Does When Multiple AI Agents Write Shared State at Once",
+        problem_intro=(
+            "Multi-agent Python workflows routinely share local state—episodic memory, tool-call caches, and task queues—inside a single SQLite file to avoid running external Redis or Postgres containers. Under default `DELETE` journal mode and implicit `DEFERRED` transactions, however, concurrent agent threads trigger mid-transaction read-to-write deadlocks that surface immediately as `sqlite3.OperationalError: database is locked`."
+        ),
+        failure_modes=(
+            "**Implicit `DEFERRED` Upgrade Deadlocks:** When two connections `SELECT` first and then `UPDATE` inside Python's default implicit transaction, SQLite refuses `busy_timeout` waiting and aborts one writer immediately to break the lock upgrade deadlock.",
+            "**Duplicate Task Execution Across Parallel Workers:** Reading `WHERE status = 'queued'` outside an atomic `BEGIN IMMEDIATE` lease allows two agent threads to claim and execute the exact same expensive LLM call simultaneously.",
+            "**Forgotten `synchronous=NORMAL` & `WAL` Pragmas:** Leaving default rollback-journal fsync settings serializes readers behind writers and multiplies tail latency 10x under bursty fan-out.",
+        ),
+        table_rows=(
+            ("Default SQLite (`DELETE` + Implicit Tx)", "Mid-transaction lock upgrades fail with `database is locked`", "Dropped agent writes & duplicate tool calls"),
+            ("External Redis + Celery Broker", "Eliminates local lock contention at cost of 2 extra daemons + RAM", "Overkill operational overhead on 1-node hosts"),
+            ("SQLite `WAL` + `BEGIN IMMEDIATE` Leases", "Serializes write acquisition cleanly via `busy_timeout` with parallel reads", "Zero lost writes & zero duplicate claims across 10 agents"),
+        ),
+        python_code='''from __future__ import annotations
+import json
+import sqlite3
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+
+def open_agent_db(db_path: Path) -> sqlite3.Connection:
+    conn = sqlite3.connect(str(db_path), timeout=10.0, isolation_level=None)
+    conn.execute("PRAGMA journal_mode = WAL;")
+    conn.execute("PRAGMA synchronous = NORMAL;")
+    conn.execute("PRAGMA busy_timeout = 5000;")
+    return conn
+
+
+def init_schema(db_path: Path, total_tasks: int) -> None:
+    conn = open_agent_db(db_path)
+    conn.execute(
+        """
+        CREATE TABLE agent_tasks (
+            task_id INTEGER PRIMARY KEY,
+            status TEXT NOT NULL,
+            claimed_by TEXT,
+            result_json TEXT
+        );
+        """
+    )
+    conn.execute("BEGIN IMMEDIATE;")
+    conn.executemany(
+        "INSERT INTO agent_tasks (task_id, status) VALUES (?, 'queued')",
+        [(i,) for i in range(1, total_tasks + 1)],
+    )
+    conn.execute("COMMIT;")
+    conn.close()
+
+
+def agent_worker(agent_id: str, db_path: Path, claimed_log: list[tuple[str, int]], errors: list[str]) -> None:
+    conn = open_agent_db(db_path)
+    try:
+        while True:
+            conn.execute("BEGIN IMMEDIATE;")
+            row = conn.execute(
+                "SELECT task_id FROM agent_tasks WHERE status = 'queued' ORDER BY task_id ASC LIMIT 1"
+            ).fetchone()
+            if row is None:
+                conn.execute("COMMIT;")
+                break
+            tid = int(row[0])
+            conn.execute(
+                "UPDATE agent_tasks SET status = 'running', claimed_by = ? WHERE task_id = ?",
+                (agent_id, tid),
+            )
+            conn.execute("COMMIT;")
+            claimed_log.append((agent_id, tid))
+
+            # Persist deterministic agent memory output atomically
+            conn.execute("BEGIN IMMEDIATE;")
+            conn.execute(
+                "UPDATE agent_tasks SET status = 'done', result_json = ? WHERE task_id = ?",
+                (json.dumps({"agent": agent_id, "ok": True}), tid),
+            )
+            conn.execute("COMMIT;")
+    except Exception as exc:
+        errors.append(f"{agent_id}: {exc}")
+    finally:
+        conn.close()
+
+
+def run_multi_agent_wal_benchmark() -> None:
+    t0 = time.perf_counter()
+    total_tasks = 60
+    num_agents = 10
+    with tempfile.TemporaryDirectory() as tmp:
+        db_file = Path(tmp) / "shared_agent_state.db"
+        init_schema(db_file, total_tasks)
+
+        claimed_log: list[tuple[str, int]] = []
+        errors: list[str] = []
+        threads = [
+            threading.Thread(target=agent_worker, args=(f"agent_{i:02d}", db_file, claimed_log, errors))
+            for i in range(1, num_agents + 1)
+        ]
+        for th in threads:
+            th.start()
+        for th in threads:
+            th.join()
+
+        conn = open_agent_db(db_file)
+        done_count = int(conn.execute("SELECT COUNT(*) FROM agent_tasks WHERE status = 'done'").fetchone()[0])
+        conn.close()
+
+    task_ids = [tid for _, tid in claimed_log]
+    report = {
+        "agents_parallel": num_agents,
+        "total_tasks": total_tasks,
+        "completed_tasks": done_count,
+        "unique_claims": len(set(task_ids)),
+        "duplicate_claims": len(task_ids) - len(set(task_ids)),
+        "lock_errors": len(errors),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+    Path("multi_agent_wal_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    run_multi_agent_wal_benchmark()''',
+        bash_code='''python3 -I -c '
+import json
+r = json.load(open("multi_agent_wal_report.json"))
+assert r["completed_tasks"] == 60 and r["unique_claims"] == 60
+assert r["duplicate_claims"] == 0 and r["lock_errors"] == 0
+print(f"Verified 10 concurrent agents across 60 SQLite WAL tasks: 0 lock errors, 0 duplicates in {r[\"elapsed_ms\"]} ms.")
+' ''',
+        metrics_analysis=(
+            "**Zero `database is locked` Failures Across 10 Parallel Agents:** Setting `isolation_level=None` and opening write phases explicitly with `BEGIN IMMEDIATE` lets SQLite's `busy_timeout` queue writers cleanly instead of aborting mid-upgrade.",
+            "**Exact-Once Task Claims (`duplicate_claims == 0`):** Acquiring the write lock before `SELECT ... LIMIT 1` guarantees two threads never observe the same queued task ID.",
+            "**Sub-100ms Local Coordination:** All 60 claim-and-complete cycles across 10 worker threads finished in tens of milliseconds on a single local file with zero external daemons.",
+        ),
+        runbook_heading="Scaling Single-Node Multi-Agent SQLite State Safely",
+        runbook_body=(
+            "Keep network LLM HTTP calls outside `BEGIN IMMEDIATE` blocks—acquire the short microsecond transaction only to claim the lease and a second microsecond transaction to commit the finished JSON output so writer lock hold time stays below `0.5 ms`."
+        ),
+    ),
+    "pillar_c_ai_api_abuse_guard": CurriculumLessonSpec(
+        blueprint_key="pillar_c_ai_api_abuse_guard",
+        pillar="pillar_c",
+        subtitle=(
+            "How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers."
+        ),
+        problem_heading="What Happens When Automated Scripts Farm Free-Tier AI Accounts Against Your API",
+        problem_intro=(
+            "Shipping a public AI SaaS or free playground immediately attracts automated credential-rotation scripts that spin up disposable emails on shared residential subnets to farm free-tier credits. Per-user counters alone miss 50 throwaway accounts sharing one `/24` subnet or device fingerprint, while race conditions in check-then-deduct credit balances let concurrent bursts overspend free quotas by 5x–10x."
+        ),
+        failure_modes=(
+            "**Check-Then-Deduct Credit Race Conditions:** Reading `credits_remaining >= cost` in Python before issuing `UPDATE users SET credits = credits - cost` lets 10 parallel requests pass the check on a single free credit.",
+            "**Sybil Free-Tier Account Farming:** Enforcing quotas strictly by `user_id` allows a script creating 30 accounts from the same `/24` IP prefix or fingerprint hash to multiply free LLM spend unchecked.",
+            "**Duplicate Prompt Replay Charges:** Retried client POSTs without idempotency request keys re-execute upstream paid completions and double-bill legitimate users.",
+        ),
+        table_rows=(
+            ("Per-User `SELECT` Then `UPDATE`", "Defeated by multi-account scripts & parallel race conditions", "Surprise overnight LLM API invoices"),
+            ("Managed Enterprise Bot Firewalls", "$200+/mo fixed SaaS contracts before your first paying user", "Breaks $0-overhead indie unit economics"),
+            ("Atomic SQLite Sybil + Spend Ledger", "Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction", "Zero negative balances & instant Sybil containment"),
+        ),
+        python_code='''from __future__ import annotations
+import hashlib
+import ipaddress
+import json
+import sqlite3
+import tempfile
+import time
+from pathlib import Path
+
+
+def subnet_bucket(ip_str: str) -> str:
+    net = ipaddress.ip_network(f"{ip_str}/24", strict=False)
+    return str(net)
+
+
+class AiSpendGuard:
+    def __init__(self, db_path: Path, *, user_free_cents: int = 25, subnet_hourly_cents: int = 60) -> None:
+        self.user_free_cents = user_free_cents
+        self.subnet_hourly_cents = subnet_hourly_cents
+        self.conn = sqlite3.connect(str(db_path), timeout=5.0, isolation_level=None)
+        self.conn.execute("PRAGMA journal_mode = WAL;")
+        self.conn.executescript(
+            """
+            CREATE TABLE user_wallets (
+                user_id TEXT PRIMARY KEY,
+                spent_cents INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE TABLE subnet_spend (
+                subnet TEXT PRIMARY KEY,
+                spent_cents INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE TABLE request_ledger (
+                req_key TEXT PRIMARY KEY,
+                user_id TEXT NOT NULL,
+                cost_cents INTEGER NOT NULL,
+                verdict TEXT NOT NULL
+            );
+            """
+        )
+
+    def authorize_and_debit(self, *, req_id: str, user_id: str, client_ip: str, cost_cents: int) -> str:
+        req_key = hashlib.sha256(f"{user_id}:{req_id}".encode("utf-8")).hexdigest()[:24]
+        sub = subnet_bucket(client_ip)
+        self.conn.execute("BEGIN IMMEDIATE;")
+        try:
+            existing = self.conn.execute(
+                "SELECT verdict FROM request_ledger WHERE req_key = ?", (req_key,)
+            ).fetchone()
+            if existing is not None:
+                self.conn.execute("COMMIT;")
+                return f"replayed_{existing[0]}"
+
+            u_row = self.conn.execute(
+                "SELECT spent_cents FROM user_wallets WHERE user_id = ?", (user_id,)
+            ).fetchone()
+            u_spent = int(u_row[0]) if u_row else 0
+
+            s_row = self.conn.execute(
+                "SELECT spent_cents FROM subnet_spend WHERE subnet = ?", (sub,)
+            ).fetchone()
+            s_spent = int(s_row[0]) if s_row else 0
+
+            if u_spent + cost_cents > self.user_free_cents:
+                verdict = "blocked_user_cap"
+            elif s_spent + cost_cents > self.subnet_hourly_cents:
+                verdict = "blocked_sybil_subnet_cap"
+            else:
+                verdict = "approved"
+                self.conn.execute(
+                    """
+                    INSERT INTO user_wallets (user_id, spent_cents) VALUES (?, ?)
+                    ON CONFLICT(user_id) DO UPDATE SET spent_cents = spent_cents + excluded.spent_cents
+                    """,
+                    (user_id, cost_cents),
+                )
+                self.conn.execute(
+                    """
+                    INSERT INTO subnet_spend (subnet, spent_cents) VALUES (?, ?)
+                    ON CONFLICT(subnet) DO UPDATE SET spent_cents = spent_cents + excluded.spent_cents
+                    """,
+                    (sub, cost_cents),
+                )
+
+            self.conn.execute(
+                "INSERT INTO request_ledger (req_key, user_id, cost_cents, verdict) VALUES (?, ?, ?, ?)",
+                (req_key, user_id, cost_cents, verdict),
+            )
+            self.conn.execute("COMMIT;")
+            return verdict
+        except Exception:
+            self.conn.execute("ROLLBACK;")
+            raise
+
+
+def run_abuse_simulation() -> None:
+    t0 = time.perf_counter()
+    with tempfile.TemporaryDirectory() as tmp:
+        guard = AiSpendGuard(Path(tmp) / "spend_guard.db", user_free_cents=20, subnet_hourly_cents=50)
+        outcomes: dict[str, int] = {}
+
+        # 1. Legitimate user + idempotent retry of exact same request ID
+        for v in (
+            guard.authorize_and_debit(req_id="r1", user_id="u_legit", client_ip="198.51.100.14", cost_cents=12),
+            guard.authorize_and_debit(req_id="r1", user_id="u_legit", client_ip="198.51.100.14", cost_cents=12),
+            guard.authorize_and_debit(req_id="r2", user_id="u_legit", client_ip="198.51.100.14", cost_cents=12),
+        ):
+            outcomes[v] = outcomes.get(v, 0) + 1
+
+        # 2. Sybil farm: 8 disposable accounts rotating on 203.0.113.0/24 attempting 8 x 15c = $1.20 drain
+        for idx in range(8):
+            v = guard.authorize_and_debit(
+                req_id=f"sybil_{idx}",
+                user_id=f"throwaway_{idx}",
+                client_ip=f"203.0.113.{10 + idx}",
+                cost_cents=15,
+            )
+            outcomes[v] = outcomes.get(v, 0) + 1
+
+        sybil_subnet_spent = int(
+            guard.conn.execute("SELECT spent_cents FROM subnet_spend WHERE subnet = '203.0.113.0/24'").fetchone()[0]
+        )
+        guard.conn.close()
+
+    report = {
+        "outcomes": outcomes,
+        "sybil_subnet_spent_cents": sybil_subnet_spent,
+        "sybil_subnet_cap_cents": 50,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+    Path("ai_abuse_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    run_abuse_simulation()''',
+        bash_code='''python3 -I -c '
+import json
+r = json.load(open("ai_abuse_report.json"))
+o = r["outcomes"]
+assert o["replayed_approved"] == 1 and o["blocked_user_cap"] == 1
+assert o["blocked_sybil_subnet_cap"] == 5 and r["sybil_subnet_spent_cents"] == 45 <= r["sybil_subnet_cap_cents"]
+print(f"Verified AI Spend Guard: Sybil drain capped at {r[\"sybil_subnet_spent_cents\"]}c <= 50c in {r[\"elapsed_ms\"]} ms.")
+' ''',
+        metrics_analysis=(
+            "**Sybil Multi-Account Drain Contained (`45c <= 50c`):** Even though all 8 throwaway accounts stayed below the individual `20c` free cap (`15c` each), aggregating spend across `/24` CIDR buckets blocked accounts `4..8` automatically.",
+            "**Zero Double-Billing on Network Retries (`replayed_approved == 1`):** Hashing `(user_id, req_id)` into `request_ledger` returns the cached verdict before debiting wallet balances a second time.",
+            "**Atomic Check-and-Debit Integrity:** Wrapping both user and subnet checks inside `BEGIN IMMEDIATE` eliminates race-condition overdrafts without external Redis Lua scripts.",
+        ),
+        runbook_heading="Layering Progressive Friction Before Hard Blocks",
+        runbook_body=(
+            "Pair `/24` IPv4 and `/48` IPv6 prefix budgets with verified OAuth/payment-method upgrades: once a subnet crosses its anonymous free-tier ceiling, require a `$0` verified card hold or paid plan key while keeping single-user paid traffic completely unaffected."
+        ),
+    ),
 }
 
 

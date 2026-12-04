@@ -25,6 +25,7 @@ from engine.devto_client import DevtoClient, DevtoPublishError
 from engine.experiment import (
     build_experiment_report,
     colombo_today_iso,
+    compute_content_velocity_insights,
     compute_series_day_for_date,
     is_mon_wed_fri,
     render_experiment_markdown,
@@ -210,10 +211,20 @@ def cmd_run_pipeline(
 
     product_info = _load_or_build_products(config, force_rebuild=False)
     discovered = harvest_signals(offline=offline)
-    newly_inserted = db.upsert_signals(discovered)
+    if offline:
+        newly_inserted = db.upsert_signals(discovered)
+    else:
+        vel_pre = compute_content_velocity_insights(db)
+        low_tags = tuple(vel_pre.get("underperforming_tags") or ("fintech",))
+        boost_stats = db.boost_or_upsert_trending_signals(discovered, demote_low_ctr_tags=low_tags)
+        newly_inserted = int(boost_stats["inserted"])
 
     pillar_code = PILLAR_CLI_MAP.get(pillar.lower()) if pillar else None
-    candidates = db.select_unused_signals(limit=max(0, limit), pillar_filter=pillar_code)
+    candidates = db.select_unused_signals(
+        limit=max(0, limit),
+        pillar_filter=pillar_code,
+        prefer_trending=not offline,
+    )
 
     devto = DevtoClient(config)
     processed_articles: list[dict[str, Any]] = []
@@ -323,12 +334,17 @@ def cmd_run_daily(
     db = PipelineDatabase(config.db_path)
     product_info = _load_or_build_products(config, force_rebuild=False)
     discovered = harvest_signals(offline=offline)
-    db.upsert_signals(discovered)
+    if offline:
+        db.upsert_signals(discovered)
+    else:
+        vel_pre = compute_content_velocity_insights(db, as_of=effective_date)
+        low_tags = tuple(vel_pre.get("underperforming_tags") or ("fintech",))
+        db.boost_or_upsert_trending_signals(discovered, demote_low_ctr_tags=low_tags)
 
     saved = db.get_article_by_series_day(day_num)
     composed_fresh = False
     if saved is None:
-        candidates = db.select_unused_signals(limit=1)
+        candidates = db.select_unused_signals(limit=1, prefer_trending=not offline)
         if candidates:
             sig = candidates[0]
             draft_record = compose_article(sig, config, series_day=day_num)

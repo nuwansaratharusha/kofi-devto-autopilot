@@ -64,6 +64,8 @@ class AppConfig:
     canonical_base_url: str
     author_name: str
     timezone: str
+    brand_name: str = "Faultless AI"
+    devto_organization_id: Optional[int] = None
     lemonsqueezy_store_url: str = ""
     lemonsqueezy_api_key: str = ""
     lemonsqueezy_store_id: str = ""
@@ -261,6 +263,9 @@ class AppConfig:
                 if isinstance(aff_obj, Mapping):
                     raw_aff_handle = str(aff_obj.get("affiliate_handle") or "").strip().lstrip("@")
 
+        raw_org_id = env_map.get("DEVTO_ORGANIZATION_ID", "").strip()
+        devto_org_id: Optional[int] = int(raw_org_id) if raw_org_id.isdigit() and int(raw_org_id) > 0 else None
+
         return cls(
             project_root=root,
             db_path=db_path or (root / "state" / "pipeline.db"),
@@ -274,6 +279,8 @@ class AppConfig:
             mirror_store_url=mirror_store,
             canonical_base_url=canonical_base,
             author_name=env_map.get("AUTHOR_NAME", "Tharusha Nuwansara").strip() or "Tharusha Nuwansara",
+            brand_name=env_map.get("BRAND_NAME", "Faultless AI").strip() or "Faultless AI",
+            devto_organization_id=devto_org_id,
             timezone=env_map.get("TIMEZONE", "Asia/Colombo").strip() or "Asia/Colombo",
             lemonsqueezy_store_url=lemonsqueezy_store,
             lemonsqueezy_api_key=env_map.get("LEMONSQUEEZY_API_KEY", "").strip(),

@@ -848,6 +848,9 @@ def _page_shell(
     safe_desc = html.escape(description, quote=True)
     safe_canon = html.escape(canonical_url, quote=True)
     safe_author = html.escape(config.author_name)
+    safe_brand = html.escape(config.brand_name or "Faultless AI")
+    logo_href = "./logo.png" if home_href == "./index.html" else "../../logo.png"
+    og_banner = f"{config.canonical_base_url}/banner.png"
     safe_kofi = html.escape(config.kofi_profile_url, quote=True)
     safe_store = html.escape(
         _canonical_store_url(config.paid_checkout_url, config, medium="nav"),
@@ -863,10 +866,12 @@ def _page_shell(
   <meta name="description" content="{safe_desc}" />
   <meta name="author" content="{safe_author}" />
   <link rel="canonical" href="{safe_canon}" />
-  <link rel="alternate" type="application/rss+xml" title="{safe_author} — Verified Reliability RSS" href="{html.escape(feed_href, quote=True)}" />
+  <link rel="icon" type="image/png" href="{html.escape(logo_href, quote=True)}" />
+  <link rel="alternate" type="application/rss+xml" title="{safe_brand} — Verified AI &amp; Python RSS" href="{html.escape(feed_href, quote=True)}" />
   <meta property="og:title" content="{safe_title}" />
   <meta property="og:description" content="{safe_desc}" />
   <meta property="og:url" content="{safe_canon}" />
+  <meta property="og:image" content="{html.escape(og_banner, quote=True)}" />
   <meta property="og:type" content="article" />
   <link rel="stylesheet" href="{html.escape(css_href, quote=True)}" />
 </head>
@@ -875,7 +880,10 @@ def _page_shell(
   <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="{html.escape(home_href, quote=True)}">{safe_author} · Reliability Lab</a>
+      <a class="brand-link" href="{html.escape(home_href, quote=True)}" style="display:inline-flex;align-items:center;gap:0.6rem;">
+        <img src="{html.escape(logo_href, quote=True)}" alt="{safe_brand} logo" width="28" height="28" style="border-radius:6px;display:block;" />
+        <span>{safe_brand}</span>
+      </a>
       <nav aria-label="Primary">
         <ul class="nav-list">
           <li><a class="nav-link" href="{html.escape(home_href, quote=True)}">Tutorials</a></li>
@@ -891,7 +899,7 @@ def _page_shell(
   </main>
   <footer class="site-footer">
     <div class="container">
-      <p>Curated by <a href="{safe_kofi}" rel="noopener" style="color:var(--accent);font-weight:600;">{safe_author}</a> ({html.escape(config.timezone)}). Every published Python &amp; shell snippet is verified inside an isolated <code>python3 -I</code> sandbox before release.</p>
+      <p><strong>{safe_brand}</strong> — Founded by <a href="{safe_kofi}" rel="noopener" style="color:var(--accent);font-weight:600;">{safe_author}</a> ({html.escape(config.timezone)}). Every published Python &amp; AI agent benchmark is verified inside an isolated <code>python3 -I</code> sandbox before release.</p>
     </div>
   </footer>
   {THEME_AND_COPY_JS}
@@ -1382,9 +1390,10 @@ def _render_index_page(
       </div>
     </section>"""
 
+    brand_label = config.brand_name or "Faultless AI"
     return _page_shell(
-        title=f"{config.author_name} — Zero-Cost Production Reliability Lab",
-        description="Empirically benchmarked Python, SQLite WAL, HMAC webhook, and AI circuit-breaker teardowns.",
+        title=f"{brand_label} — Production AI Agent & Python Systems ({config.author_name})",
+        description="Production AI agent guardrails, MCP sandboxes, SQLite WAL concurrency, and zero-dependency Python reliability benchmarks.",
         canonical_url=f"{config.canonical_base_url}/",
         css_href="./style.css",
         home_href="./index.html",

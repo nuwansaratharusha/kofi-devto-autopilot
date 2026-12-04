@@ -217,6 +217,94 @@ class PipelineDatabase:
                 raise
         return inserted
 
+    def boost_or_upsert_trending_signals(
+        self,
+        signals: Iterable[TopicSignal],
+        *,
+        demote_low_ctr_tags: tuple[str, ...] = ("fintech",),
+    ) -> dict[str, int]:
+        """Upsert live signals, boosting unused signal scores and demoting low-CTR static tags."""
+        inserted = 0
+        boosted = 0
+        demoted = 0
+        now_iso = utc_now_iso()
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE;")
+            try:
+                for raw in signals:
+                    sig = raw.with_defaults(now_iso)
+                    existing = conn.execute(
+                        "SELECT score, used_at FROM signals WHERE fingerprint = ?",
+                        (sig.fingerprint,),
+                    ).fetchone()
+                    if existing is None:
+                        conn.execute(
+                            """
+                            INSERT INTO signals (
+                                fingerprint, pillar, blueprint_key, title, source,
+                                source_url, score, tags_json, summary, discovered_at
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """,
+                            (
+                                sig.fingerprint,
+                                sig.pillar,
+                                sig.blueprint_key,
+                                sig.title,
+                                sig.source,
+                                sig.source_url,
+                                sig.score,
+                                json.dumps(sig.tags),
+                                sig.summary,
+                                sig.discovered_at,
+                            ),
+                        )
+                        inserted += 1
+                    elif existing["used_at"] is None and sig.score > int(existing["score"]):
+                        conn.execute(
+                            """
+                            UPDATE signals
+                               SET pillar = ?,
+                                   blueprint_key = ?,
+                                   title = ?,
+                                   score = ?,
+                                   tags_json = ?,
+                                   summary = ?
+                             WHERE fingerprint = ? AND used_at IS NULL
+                            """,
+                            (
+                                sig.pillar,
+                                sig.blueprint_key,
+                                sig.title,
+                                sig.score,
+                                json.dumps(sig.tags),
+                                sig.summary,
+                                sig.fingerprint,
+                            ),
+                        )
+                        boosted += 1
+
+                for low_tag in demote_low_ctr_tags:
+                    t_clean = str(low_tag or "").strip().lower()
+                    if not t_clean:
+                        continue
+                    cur = conn.execute(
+                        """
+                        UPDATE signals
+                           SET score = MIN(score, 110)
+                         WHERE used_at IS NULL
+                           AND source = 'deterministic_seed'
+                           AND score > 110
+                           AND LOWER(tags_json) LIKE ?
+                        """,
+                        (f'%"{t_clean}"%',),
+                    )
+                    demoted += max(0, int(cur.rowcount or 0))
+                conn.execute("COMMIT;")
+            except Exception:
+                conn.execute("ROLLBACK;")
+                raise
+        return {"inserted": inserted, "boosted": boosted, "demoted_static": demoted}
+
     @staticmethod
     def _row_to_signal(row: sqlite3.Row) -> TopicSignal:
         return TopicSignal(
@@ -237,13 +325,41 @@ class PipelineDatabase:
         *,
         limit: int = 3,
         pillar_filter: Optional[str] = None,
+        prefer_trending: bool = False,
     ) -> list[TopicSignal]:
-        """Pick up to `limit` unused signals rotating cleanly across Mon/Wed/Fri pillars."""
+        """Pick up to `limit` unused signals, prioritizing high-velocity live trends when `prefer_trending=True`."""
         ring = ["pillar_a", "pillar_b", "pillar_c"]
         selected: list[TopicSignal] = []
         chosen_fps: set[str] = set()
 
         with self._connect() as conn:
+            if prefer_trending and pillar_filter is None and limit > 0:
+                while len(selected) < limit:
+                    placeholders = ",".join("?" for _ in chosen_fps)
+                    not_in_clause = f"AND fingerprint NOT IN ({placeholders})" if chosen_fps else ""
+                    trend_row = conn.execute(
+                        f"""
+                        SELECT * FROM signals
+                         WHERE used_at IS NULL
+                           AND source != 'deterministic_seed'
+                           AND score >= 265
+                           AND blueprint_key NOT IN (
+                               SELECT blueprint_key FROM signals WHERE used_at IS NOT NULL
+                           )
+                           {not_in_clause}
+                         ORDER BY score DESC, id ASC
+                         LIMIT 1
+                        """,
+                        list(chosen_fps),
+                    ).fetchone()
+                    if trend_row is None:
+                        break
+                    sig_t = self._row_to_signal(trend_row)
+                    selected.append(sig_t)
+                    chosen_fps.add(sig_t.fingerprint)
+                if len(selected) >= limit:
+                    return selected
+
             if pillar_filter:
                 pillars = [pillar_filter]
             else:

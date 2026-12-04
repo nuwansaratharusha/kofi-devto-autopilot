@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)",
+  "description": "Day 17/30 of 30 Days of Zero-Cost Production Python & AI Reliability: How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 169.46 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #ai #python #security #webdev",
+  "alt_text": "1000x1500 technical infographic for Day 17 of 30 (Idempotent Webhooks & Double-Entry Ledger Teardowns): What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails) \u2014 verified in Python 3.11+ stdlib sandbox (859 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/pinterest_pin.svg",
+  "png_size_bytes": 10863,
+  "png_sha256": "04d86cde3108f1a9eb08bf884ccb28692ac9a92d1af86cc9a6c327ae19f5b91a",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14484
+  }
+}

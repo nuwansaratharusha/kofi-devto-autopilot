@@ -48,8 +48,10 @@ def _source_label(signal: TopicSignal) -> str:
     if "aws.amazon.com" in url:
         return "AWS Architecture Blog"
     source_labels = {
+        "devto_trending": "DEV Community Trending Engineering Discussion",
         "hn_algolia": "Hacker News Engineering Discussion",
         "github_trending": "GitHub Trending Repository",
+        "github_rest": "GitHub Trending Repository",
         "pypi_rss": "PyPI Package Release",
         "python_blog_rss": "Python Core Developer Blog",
         "deterministic_seed": "Upstream Architecture Specification",

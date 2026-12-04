@@ -13,14 +13,19 @@ _PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
+from engine.composer import compose_article
+from engine.config import AppConfig
 from engine.db import PipelineDatabase
+from engine.experiment import compute_content_velocity_insights
 from engine.harvester import (
+    fetch_devto_trending_signals,
     fetch_github_trending_signals,
     fetch_hn_signals,
     fetch_pypi_rss_signals,
     harvest_signals,
 )
 from engine.models import ArticleRecord, TopicSignal
+from engine.verifier import verify_article
 
 
 class TestDatabaseAndHarvester(unittest.TestCase):
@@ -142,6 +147,90 @@ class TestDatabaseAndHarvester(unittest.TestCase):
 
         fallback = harvest_signals(offline=False, http_get=failing_get, sleeper=lambda _s: None)
         self.assertGreaterEqual(len(fallback), 9)
+
+    def test_devto_trending_harvester_velocity_analytics_and_three_new_ai_blueprints(self) -> None:
+        devto_mock = json.dumps(
+            [
+                {
+                    "title": "What to do when users create multiple accounts to abuse your AI",
+                    "description": "Stopping Sybil free-tier scripts against LLM APIs",
+                    "url": "https://dev.to/otherdev/multi-account-ai-abuse-123",
+                    "public_reactions_count": 77,
+                    "comments_count": 112,
+                    "tag_list": ["ai", "security", "webdev"],
+                    "user": {"username": "otherdev"},
+                },
+                {
+                    "title": "A Minimal WebMCP Demo: Typed, Tested, and Driven by an Agent",
+                    "description": "JSON-RPC MCP tool sandboxing for coding agents",
+                    "url": "https://dev.to/agentbuilder/minimal-webmcp-demo-456",
+                    "public_reactions_count": 35,
+                    "comments_count": 20,
+                    "tag_list": ["ai", "mcp", "agents"],
+                    "user": {"username": "agentbuilder"},
+                },
+                {
+                    "title": "What SQLite does when two processes write at once",
+                    "description": "Concurrent agent writes in SQLite WAL",
+                    "url": "https://dev.to/dbeng/sqlite-two-processes-789",
+                    "public_reactions_count": 18,
+                    "comments_count": 9,
+                    "tag_list": ["sqlite", "python"],
+                    "user": {"username": "dbeng"},
+                },
+                {
+                    "title": "Atomic Token-Bucket API Rate Limiting in SQLite WAL",
+                    "description": "Self-authored article must be skipped",
+                    "url": "https://dev.to/tharushanuwansara/atomic-token-bucket-4mgc",
+                    "public_reactions_count": 20,
+                    "comments_count": 0,
+                    "tag_list": ["python"],
+                    "user": {"username": "tharushanuwansara"},
+                },
+            ]
+        ).encode("utf-8")
+
+        live_trends = fetch_devto_trending_signals(http_get=lambda _u, _t: devto_mock, sleeper=lambda _s: None)
+        self.assertEqual(len(live_trends), 3)
+        self.assertTrue(all(s.score >= 272 for s in live_trends))
+        bp_keys = {s.blueprint_key for s in live_trends}
+        self.assertEqual(
+            bp_keys,
+            {"pillar_c_ai_api_abuse_guard", "pillar_a_mcp_stdio_guard", "pillar_b_multi_agent_sqlite_wal"},
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp) / "ws"
+            cfg = AppConfig.load(
+                ws,
+                environ={
+                    "WHOP_STORE_URL": "https://whop.com/tharusha-nuwansara",
+                    "CANONICAL_BASE_URL": "https://nuwansaratharusha.github.io/kofi-devto-autopilot",
+                },
+            )
+            db = PipelineDatabase(cfg.db_path)
+            seeds = harvest_signals(offline=True)
+            db.upsert_signals(seeds)
+            boost_res = db.boost_or_upsert_trending_signals(live_trends, demote_low_ctr_tags=("fintech",))
+            self.assertEqual(boost_res["inserted"], 3)
+            self.assertGreaterEqual(boost_res["demoted_static"], 1)
+
+            picked = db.select_unused_signals(limit=3, prefer_trending=True)
+            self.assertEqual(len(picked), 3)
+            self.assertTrue(all(p.source == "devto_trending" for p in picked))
+
+            # Verify all 3 new AI/MCP/Agent blueprints pass isolated python3 -I sandbox execution!
+            for idx, sig in enumerate(picked, start=1):
+                draft = compose_article(sig, cfg, series_day=idx)
+                verified, rep = verify_article(draft, config=cfg)
+                self.assertTrue(rep.passed, f"{sig.blueprint_key} failed: {rep.lint_errors}")
+                saved = db.save_article(verified)
+                db.mark_signal_used(sig.fingerprint)
+                db.upsert_channel_metrics(slug=saved.slug, channel="devto", views=30 * idx, clicks=3 * idx)
+
+            vel = compute_content_velocity_insights(db, as_of="2026-12-04")
+            self.assertGreaterEqual(len(vel["top_performing_tags"]), 2)
+            self.assertIn(vel["top_performing_tags"][0]["tag"], {"sqlite", "ai"})
 
 
 if __name__ == "__main__":

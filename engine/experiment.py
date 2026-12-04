@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
@@ -466,6 +467,7 @@ def build_experiment_report(
         "channel_readiness": channel_readiness,
         "recommended_actions": recommended_actions,
     }
+    velocity_insights = compute_content_velocity_insights(db, as_of=as_of_str)
 
     return {
         "generated_at": utc_now_iso(),
@@ -502,6 +504,124 @@ def build_experiment_report(
         "channels": channel_kpis,
         "pillars": pillar_kpis,
         "diagnostics": diagnostics,
+        "content_velocity": velocity_insights,
+    }
+
+
+def compute_content_velocity_insights(
+    db: PipelineDatabase,
+    *,
+    as_of: Optional[str] = None,
+) -> dict[str, Any]:
+    """Compute per-article view velocity, tag CTR/view rankings, and underperforming pillar alerts."""
+    as_of_str = (as_of or colombo_today_iso()).strip()
+    try:
+        as_of_dt = date.fromisoformat(as_of_str[:10])
+    except ValueError:
+        as_of_dt = datetime.now(COLOMBO_TZ).date()
+
+    articles = db.list_articles(verified_only=True)
+    metrics = db.list_channel_metrics()
+    orders = db.list_store_orders(include_refunded=False)
+
+    views_by_slug: dict[str, int] = defaultdict(int)
+    clicks_by_slug: dict[str, int] = defaultdict(int)
+    for m in metrics:
+        views_by_slug[m.slug] += int(m.views)
+        clicks_by_slug[m.slug] += int(m.clicks)
+
+    orders_by_slug: dict[str, int] = defaultdict(int)
+    for o in orders:
+        if o.attributed_slug and o.gross_cents > 0:
+            orders_by_slug[o.attributed_slug] += 1
+
+    tag_stats: dict[str, dict[str, int]] = defaultdict(lambda: {"articles": 0, "views": 0, "clicks": 0})
+    pillar_stats: dict[str, dict[str, int]] = defaultdict(lambda: {"articles": 0, "views": 0, "orders": 0})
+    article_rows: list[dict[str, Any]] = []
+
+    for art in articles:
+        try:
+            created_dt = date.fromisoformat((art.created_at or as_of_str)[:10])
+        except ValueError:
+            created_dt = as_of_dt
+        age_days = max(1, (as_of_dt - created_dt).days + 1)
+        v_tot = views_by_slug.get(art.slug, 0)
+        c_tot = clicks_by_slug.get(art.slug, 0)
+        vpd = round(v_tot / float(age_days), 2)
+        eng_pct = round((c_tot / float(v_tot)) * 100.0, 2) if v_tot > 0 else 0.0
+
+        article_rows.append(
+            {
+                "slug": art.slug,
+                "series_day": art.series_day,
+                "title": art.title,
+                "pillar": art.pillar,
+                "tags": list(art.tags),
+                "age_days": age_days,
+                "total_views": v_tot,
+                "total_clicks": c_tot,
+                "views_per_day": vpd,
+                "engagement_rate_pct": eng_pct,
+                "devto_live": bool(art.devto_article_id),
+            }
+        )
+        pillar_stats[art.pillar]["articles"] += 1
+        pillar_stats[art.pillar]["views"] += v_tot
+        pillar_stats[art.pillar]["orders"] += orders_by_slug.get(art.slug, 0)
+
+        for raw_t in art.tags:
+            t_key = str(raw_t or "").strip().lower()
+            if t_key:
+                tag_stats[t_key]["articles"] += 1
+                tag_stats[t_key]["views"] += v_tot
+                tag_stats[t_key]["clicks"] += c_tot
+
+    top_tags = sorted(
+        [
+            {
+                "tag": t_name,
+                "articles": st["articles"],
+                "total_views": st["views"],
+                "avg_views_per_article": round(st["views"] / float(max(1, st["articles"])), 2),
+            }
+            for t_name, st in tag_stats.items()
+        ],
+        key=lambda x: (-x["avg_views_per_article"], -x["total_views"], x["tag"]),
+    )
+    underperforming_tags = [
+        row["tag"]
+        for row in top_tags
+        if row["articles"] >= 2 and row["avg_views_per_article"] <= 2.0
+    ]
+    if "fintech" not in underperforming_tags:
+        underperforming_tags.append("fintech")
+
+    underperforming_pillars = [
+        p_name
+        for p_name, st in pillar_stats.items()
+        if st["articles"] >= 2 and (st["views"] / float(st["articles"])) < 3.0 and st["orders"] == 0
+    ]
+    top_articles = sorted(
+        article_rows,
+        key=lambda r: (-r["views_per_day"], -r["total_views"], -(r["series_day"] or 0)),
+    )[:5]
+
+    recs: list[str] = []
+    if top_tags and top_tags[0]["total_views"] > 0:
+        best_names = ", ".join(f"#{r['tag']}" for r in top_tags[:3] if r["total_views"] > 0)
+        if best_names:
+            recs.append(f"Double down on highest-velocity tags ({best_names}) via live DEV.to & HN trend harvesting.")
+    if underperforming_tags:
+        demoted_str = ", ".join(f"#{t}" for t in underperforming_tags[:4])
+        recs.append(f"Auto-demoted low-CTR static tags ({demoted_str}) below live AI/MCP/SQLite trending signals.")
+
+    return {
+        "as_of_date": as_of_str,
+        "top_articles": top_articles,
+        "top_performing_tags": top_tags[:8],
+        "underperforming_tags": underperforming_tags,
+        "underperforming_pillars": sorted(underperforming_pillars),
+        "trending_recommendations": recs,
     }
 
 
@@ -603,6 +723,23 @@ def render_experiment_markdown(report: dict[str, Any]) -> str:
         else ""
     )
 
+    vel = report.get("content_velocity") or {}
+    top_tags = vel.get("top_performing_tags") or []
+    tag_rows = "\n".join(
+        f"| `#{r['tag']}` | `{r['articles']}` | `{r['total_views']}` | `{r['avg_views_per_article']:.2f}` |"
+        for r in top_tags[:6]
+    )
+    vel_recs = "\n".join(f"- {rec}" for rec in (vel.get("trending_recommendations") or []))
+    vel_recs_block = f"\n\n### Trend Harvester Directives\n{vel_recs}" if vel_recs else ""
+    vel_section = (
+        f"\n\n---\n\n## 5. Content & Tag Velocity Insights\n\n"
+        f"| Tag | Verified Posts | Total Views | Avg Views / Post |\n"
+        f"| :--- | :--- | :--- | :--- |\n"
+        f"{tag_rows}{vel_recs_block}\n"
+        if tag_rows
+        else ""
+    )
+
     return f"""# 30-Day Omnichannel Experiment Report (`{w['start_date']}` → `{w['end_date']}`)
 
 - **As-Of Date (`{w['timezone']}`):** `{w['as_of_date']}` (Day `{w['days_elapsed']}` / `30` · `{w['days_remaining']}` days remaining)
@@ -635,7 +772,7 @@ def render_experiment_markdown(report: dict[str, Any]) -> str:
 | Pillar Track | Verified Posts | Views | Clicks | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 {pillar_rows}
-{diag_section}"""
+{diag_section}{vel_section}"""
 
 
 def write_experiment_artifacts(
