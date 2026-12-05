@@ -14,16 +14,16 @@
     Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.
   </p>
 
-  <h2>Why Valid HMAC Signatures + 300-Second Timestamp Checks Still Allow Double-Fulfillment</h2>
+  <h2 id="sec-1-why-valid-hmac-signatures-300-second-times">Why Valid HMAC Signatures + 300-Second Timestamp Checks Still Allow Double-Fulfillment</h2>
 <p>Many webhook tutorials stop right after verifying <code>hmac.compare_digest(expected, v1)</code> and checking <code>abs(now - timestamp) &lt;= 300</code>. While those two checks block forged payloads and stale recordings from yesterday, they leave a glaring 5-minute replay window wide open against two very real scenarios:</p>
 <ol><li><strong>Aggressive Gateway &amp; Proxy Retries:</strong> If your HTTP ingress times out at the load balancer just as your app finishes processing a webhook—or if an upstream webhook sender retries on transient TCP resets—two identical, cryptographically valid signed requests hit your worker pool seconds (or microseconds) apart.</li><li><strong>Parallel Race Conditions on <code>SELECT</code> Before <code>INSERT</code>:</strong> Checking <code>if nonce not in db</code> in application memory or inside a deferred SQLite transaction allows 8 Gunicorn/Uvicorn threads receiving the same captured <code>curl</code> replay simultaneously to <em>all</em> read <code>None</code> before the first <code>INSERT</code> commits—granting 8 license keys or 8 account credits for a single payment.</li><li><strong>Unbounded Nonce Table Growth:</strong> Teams that do add a <code>seen_nonces</code> table often forget TTL pruning, letting millions of historical nonces bloat indexes even though any request older than <code>300s</code> is already rejected at the timestamp gate before touching disk.</li></ol>
 <p>In this Friday security teardown—<em>Blocking captured-payload replay attacks inside the 300-second tolerance window using atomic WAL nonce tables.</em> (stdlib reference: <a href="https://docs.python.org/3/library/sqlite3.html" rel="noopener">Python 3 Standard Library Docs</a>)—we fire 16 concurrent threads carrying the exact same valid signed webhook against an atomic SQLite WAL <code>INSERT OR IGNORE</code> nonce guard and verify bounded TTL pruning.</p>
-<h2>Replay Defense Layering</h2>
+<h2 id="sec-2-replay-defense-layering">Replay Defense Layering</h2>
 <div class="table-scroll"><table><thead><tr><th scope="col">Defense Layer</th><th scope="col">Attack / Bug Mitigated</th><th scope="col">What Still Slips Through Without Next Layer</th></tr></thead><tbody><tr><td><strong>1. Raw-Byte <code>hmac.compare_digest</code></strong></td><td>Payload tampering &amp; timing side-channel leaks</td><td>Any unmodified captured request replayed indefinitely</td></tr><tr><td><strong>2. Timestamp Window (<code>abs(now - ts) &lt;= 300</code>)</strong></td><td>Replays of old captured logs (<code>&gt; 5 min</code> old)</td><td>Intra-window replays and parallel retry storms inside the 300s window</td></tr><tr><td><strong>3. Atomic <code>BEGIN IMMEDIATE</code> Nonce <code>PRIMARY KEY</code></strong></td><td>Concurrent thread races &amp; intra-window replays</td><td>Table growth over months unless paired with TTL pruning</td></tr><tr><td><strong>4. Opportunistic <code>expires_at &lt;= now</code> Prune</strong></td><td>Unbounded index growth on disk</td><td>Bounded to <code>2 * window_sec</code> (10 minutes of active rows)</td></tr></tbody></table></div>
 <p>Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the <a href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free Idempotent Cron &amp; Circuit-Breaker Mini-Kit ($0+ PWYW)</a>.</p>
-<h2>Runnable 16-Thread Parallel Webhook Replay Race Benchmark</h2>
+<h2 id="sec-3-runnable-16-thread-parallel-webhook-replay">Runnable 16-Thread Parallel Webhook Replay Race Benchmark</h2>
 <p>The pure Python 3.11+ benchmark below launches 16 concurrent threads via <code>ThreadPoolExecutor</code> racing the exact same valid HMAC-signed payment webhook against a SQLite WAL database, then advances the clock past <code>2 * window_sec</code> (<code>702s</code>) to confirm expired nonces prune automatically:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">PYTHON</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>from __future__ import annotations
+<div class="code-frame" data-lang="PYTHON"><pre><code class="language-python">from __future__ import annotations
 
 import concurrent.futures
 import hashlib
@@ -123,16 +123,16 @@ def run_concurrent_replay_benchmark() -&gt; None:
 if __name__ == &quot;__main__&quot;:
     run_concurrent_replay_benchmark()</code></pre></div>
 <p>Next, we assert that exactly <code>1</code> of the <code>16</code> parallel threads was accepted while all <code>15</code> concurrent replays were blocked and expired rows were pruned cleanly:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">BASH</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
 import json
 n = json.load(open(&quot;nonce_race_report.json&quot;))
 assert n[&quot;accepted_exactly_once&quot;] == 1 and n[&quot;replays_blocked&quot;] == 15
 assert n[&quot;retained_nonce_rows_after_ttl&quot;] == 1
 print(f&quot;Verified parallel replay race: {n[&quot;accepted_exactly_once&quot;]}/16 accepted, {n[&quot;replays_blocked&quot;]} concurrent replays blocked, TTL table pruned to {n[&quot;retained_nonce_rows_after_ttl&quot;]} row.&quot;)
 &#x27;</code></pre></div>
-<h2>Real Captured Execution Output</h2>
+<h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Both blocks above ran inside a clean isolated sandbox prior to staging. Here is the exact stdout captured from the run:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">TEXT</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code># Block 1 (python, exit=0, 118.5 ms)
+<div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 118.5 ms)
 {
   &quot;parallel_attempts&quot;: 16,
   &quot;accepted_exactly_once&quot;: 1,
@@ -144,12 +144,12 @@ print(f&quot;Verified parallel replay race: {n[&quot;accepted_exactly_once&quot;
 
 # Block 2 (bash, exit=0, 46.4 ms)
 Verified parallel replay race: 1/16 accepted, 15 concurrent replays blocked, TTL table pruned to 1 row.</code></pre></div>
-<h2>Why <code>BEGIN IMMEDIATE</code> + <code>INSERT OR IGNORE</code> Wins Under Contention</h2>
+<h2 id="sec-5-why-begin-immediate-insert-or-ignore-wins-">Why <code>BEGIN IMMEDIATE</code> + <code>INSERT OR IGNORE</code> Wins Under Contention</h2>
 <p>Look at what happened across those 16 simultaneous threads in <code>nonce_race_report.json</code>:</p>
 <ul><li><strong>Zero Race Window (<code>1/16</code> Accepted, <code>15/16</code> Blocked):</strong> Because <code>BEGIN IMMEDIATE</code> acquires SQLite&#x27;s write lock before executing <code>INSERT OR IGNORE INTO seen_nonces</code>, SQLite serializes all 16 threads cleanly via <code>busy_timeout=10000</code>. Exactly one thread sees <code>cur.rowcount == 1</code>; the other 15 observe <code>cur.rowcount == 0</code> and return <code>replay_blocked</code> in milliseconds without raising unhandled <code>IntegrityError</code> tracebacks.</li><li><strong>Self-Pruning Storage Footprint:</strong> Rejecting <code>abs(now - ts) &gt; 300</code> <em>before</em> opening a write transaction means expired nonces can never pass the timestamp gate anyway. Pruning <code>WHERE expires_at &lt;= now</code> (<code>now + 600s</code> TTL) inside legitimate writes keeps <code>seen_nonces</code> tiny (<code>retained_nonce_rows_after_ttl == 1</code>) without needing a separate cleanup daemon.</li><li><strong>Strict Hex Validation Note:</strong> If you also verify HMAC headers in Node.js (<code>Buffer.from(sigHex, &quot;hex&quot;)</code>), always validate <code>/^[0-9a-f]64$/i.test(sigHex)</code> before decoding—Node&#x27;s hex decoder silently ignores trailing non-hex characters!</li></ul>
-<h3>Secret Rotation Without Dropping In-Flight Webhooks</h3>
+<h3 id="sec-6-secret-rotation-without-dropping-in-flight">Secret Rotation Without Dropping In-Flight Webhooks</h3>
 <p>During live webhook secret rotation, gateways such as Stripe and Polar temporarily sign outgoing deliveries with both the retiring key and the newly rolled key (<code>v1=&lt;sig_old&gt;,v1=&lt;sig_new&gt;</code>). Support zero-downtime key rotation by accepting an ordered tuple of active secrets <code>(current_secret, previous_secret)</code> during the 24-hour rotation window, computing <code>hmac.compare_digest</code> against each candidate before entering the <code>BEGIN IMMEDIATE</code> nonce transaction, and retiring <code>previous_secret</code> as soon as all upstream endpoints confirm cutover.</p>
-<h2>Get Both Python &amp; Node.js Hardened HMAC Guards ($14 Kit)</h2>
+<h2 id="sec-7-get-both-python-node-js-hardened-hmac-guar">Get Both Python &amp; Node.js Hardened HMAC Guards ($14 Kit)</h2>
 <p>Skip subtle crypto and concurrency pitfalls: the <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> includes hardened Python (<code>webhook_hmac.py</code>) and Node/TypeScript (<code>agent_guardrails.mjs</code>) HMAC replay guards, portable SQLite/PostgreSQL double-entry ledgers, a transactional SQLite WAL job queue + CLI, and 4 GitHub Actions blueprints.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>

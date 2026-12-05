@@ -14,18 +14,18 @@
     How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.
   </p>
 
-  <h2>What Happens When Automated Scripts Farm Free-Tier AI Accounts Against Your API</h2>
+  <h2 id="sec-1-what-happens-when-automated-scripts-farm-f">What Happens When Automated Scripts Farm Free-Tier AI Accounts Against Your API</h2>
 <p>Shipping a public AI SaaS or free playground immediately attracts automated credential-rotation scripts that spin up disposable emails on shared residential subnets to farm free-tier credits. Per-user counters alone miss 50 throwaway accounts sharing one <code>/24</code> subnet or device fingerprint, while race conditions in check-then-deduct credit balances let concurrent bursts overspend free quotas by 5x–10x.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
 <ol><li><strong>Check-Then-Deduct Credit Race Conditions:</strong> Reading <code>credits_remaining &gt;= cost</code> in Python before issuing <code>UPDATE users SET credits = credits - cost</code> lets 10 parallel requests pass the check on a single free credit.</li><li><strong>Sybil Free-Tier Account Farming:</strong> Enforcing quotas strictly by <code>user_id</code> allows a script creating 30 accounts from the same <code>/24</code> IP prefix or fingerprint hash to multiply free LLM spend unchecked.</li><li><strong>Duplicate Prompt Replay Charges:</strong> Retried client POSTs without idempotency request keys re-execute upstream paid completions and double-bill legitimate users.</li></ol>
 <p>In this empirical reliability teardown—<em>Inspired by trending community debate on What to do when users create multiple accounts to abuse your AI (77 reactions, 112 comments)</em> (upstream reference: <a href="https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2" rel="noopener">DEV Community Trending Engineering Discussion</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
-<h2>Architecture &amp; Invariant Trade-Off Matrix</h2>
+<h2 id="sec-2-architecture-invariant-trade-off-matrix">Architecture &amp; Invariant Trade-Off Matrix</h2>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Approach</th><th scope="col">Failure Behavior Under Load / Crash</th><th scope="col">Production Guarantee</th></tr></thead><tbody><tr><td><strong>Per-User <code>SELECT</code> Then <code>UPDATE</code></strong></td><td>Defeated by multi-account scripts &amp; parallel race conditions</td><td>Surprise overnight LLM API invoices</td></tr><tr><td><strong>Managed Enterprise Bot Firewalls</strong></td><td>$200+/mo fixed SaaS contracts before your first paying user</td><td>Breaks $0-overhead indie unit economics</td></tr><tr><td><strong>Atomic SQLite Sybil + Spend Ledger</strong></td><td>Enforces per-user, per-subnet <code>/24</code> &amp; idempotency caps in 1 transaction</td><td>Zero negative balances &amp; instant Sybil containment</td></tr></tbody></table></div>
 <p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free Idempotent Cron &amp; Circuit-Breaker Mini-Kit ($0+ PWYW)</a> and run its unit tests locally alongside this lesson.</p>
-<h2>Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
+<h2 id="sec-3-self-contained-python-3-11-implementation-">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
 <p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">PYTHON</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>from __future__ import annotations
+<div class="code-frame" data-lang="PYTHON"><pre><code class="language-python">from __future__ import annotations
 import hashlib
 import ipaddress
 import json
@@ -161,7 +161,7 @@ def run_abuse_simulation() -&gt; None:
 if __name__ == &quot;__main__&quot;:
     run_abuse_simulation()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">BASH</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
 import json
 r = json.load(open(&quot;ai_abuse_report.json&quot;))
 o = r[&quot;outcomes&quot;]
@@ -169,9 +169,9 @@ assert o[&quot;replayed_approved&quot;] == 1 and o[&quot;blocked_user_cap&quot;]
 assert o[&quot;blocked_sybil_subnet_cap&quot;] == 5 and r[&quot;sybil_subnet_spent_cents&quot;] == 45 &lt;= r[&quot;sybil_subnet_cap_cents&quot;]
 print(f&quot;Verified AI Spend Guard: Sybil drain capped at {r[&quot;sybil_subnet_spent_cents&quot;]}c &lt;= 50c in {r[&quot;elapsed_ms&quot;]} ms.&quot;)
 &#x27;</code></pre></div>
-<h2>Real Captured Execution Output</h2>
+<h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">TEXT</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code># Block 1 (python, exit=0, 108.2 ms)
+<div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 108.2 ms)
 {
   &quot;outcomes&quot;: {
     &quot;approved&quot;: 4,
@@ -186,14 +186,14 @@ print(f&quot;Verified AI Spend Guard: Sybil drain capped at {r[&quot;sybil_subne
 
 # Block 2 (bash, exit=0, 61.3 ms)
 Verified AI Spend Guard: Sybil drain capped at 45c &lt;= 50c in 10.19 ms.</code></pre></div>
-<h2>Dissecting the Empirical Benchmark Results</h2>
+<h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
 <ul><li><strong>Sybil Multi-Account Drain Contained (<code>45c &lt;= 50c</code>):</strong> Even though all 8 throwaway accounts stayed below the individual <code>20c</code> free cap (<code>15c</code> each), aggregating spend across <code>/24</code> CIDR buckets blocked accounts <code>4..8</code> automatically.</li><li><strong>Zero Double-Billing on Network Retries (<code>replayed_approved == 1</code>):</strong> Hashing <code>(user_id, req_id)</code> into <code>request_ledger</code> returns the cached verdict before debiting wallet balances a second time.</li><li><strong>Atomic Check-and-Debit Integrity:</strong> Wrapping both user and subnet checks inside <code>BEGIN IMMEDIATE</code> eliminates race-condition overdrafts without external Redis Lua scripts.</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
-<h3>Layering Progressive Friction Before Hard Blocks</h3>
+<h3 id="sec-6-layering-progressive-friction-before-hard-">Layering Progressive Friction Before Hard Blocks</h3>
 <p>Pair <code>/24</code> IPv4 and <code>/48</code> IPv6 prefix budgets with verified OAuth/payment-method upgrades: once a subnet crosses its anonymous free-tier ceiling, require a <code>$0</code> verified card hold or paid plan key while keeping single-user paid traffic completely unaffected.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
-<h2>Ship the Complete Zero-Cost Reliability Stack</h2>
+<h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>

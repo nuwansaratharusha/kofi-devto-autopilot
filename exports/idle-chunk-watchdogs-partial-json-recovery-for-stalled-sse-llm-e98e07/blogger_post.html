@@ -14,18 +14,18 @@
     Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
   </p>
 
-  <h2>Why Total Request Timeouts Fail on Half-Dead SSE Token Streams</h2>
+  <h2 id="sec-1-why-total-request-timeouts-fail-on-half-de">Why Total Request Timeouts Fail on Half-Dead SSE Token Streams</h2>
 <p>Streaming Server-Sent Events (<code>text/event-stream</code>) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns <code>HTTP 200 OK</code> and flushes the first four token chunks in 180 milliseconds, satisfying your connection timeout, only to stall silently mid-generation behind a congested proxy while holding your worker thread hostage for the entire 120-second read ceiling.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
 <ol><li><strong>Header-Only Timeout Blindness:</strong> Once <code>HTTP 200</code> headers arrive, naive client wrappers treat the request as healthy even if zero bytes arrive for the next 90 seconds.</li><li><strong>Truncated JSON State Corruption:</strong> Aborting a stalled stream halfway through a tool-call JSON object leaves unclosed braces that crash downstream <code>json.loads</code> callers unless buffered chunks are validated atomically.</li><li><strong>Unbounded Reconnect Amplification:</strong> Retrying stalled streams from token zero without carrying an <code>attempt</code> budget triples token spend during upstream brownouts.</li></ol>
 <p>In this empirical reliability teardown—<em>Aborting mid-stream TCP stalls with monotonic inter-chunk watchdogs instead of waiting on 120-second total request timeouts.</em> (upstream reference: <a href="https://docs.python.org/3/library/selectors.html" rel="noopener">Python 3 Standard Library Docs</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
-<h2>Architecture &amp; Invariant Trade-Off Matrix</h2>
+<h2 id="sec-2-architecture-invariant-trade-off-matrix">Architecture &amp; Invariant Trade-Off Matrix</h2>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Approach</th><th scope="col">Failure Behavior Under Load / Crash</th><th scope="col">Production Guarantee</th></tr></thead><tbody><tr><td><strong>Mid-Stream TCP Freeze</strong></td><td>Waits full 120s read timeout per worker</td><td>Enforces monotonic <code>max_idle_gap_sec = 1.5</code> between consecutive SSE frames</td></tr><tr><td><strong>Half-Written JSON Frame</strong></td><td>Passes truncated string straight to parser</td><td>Buffers <code>data:</code> frames until <code>[DONE]</code> and validates balanced object schema</td></tr><tr><td><strong>Stalled Primary Endpoint</strong></td><td>Retries sluggish primary 3 times in a row</td><td>Fails over immediately to secondary non-streaming route on watchdog abort</td></tr></tbody></table></div>
 <p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free Idempotent Cron &amp; Circuit-Breaker Mini-Kit ($0+ PWYW)</a> and run its unit tests locally alongside this lesson.</p>
-<h2>Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
+<h2 id="sec-3-self-contained-python-3-11-implementation-">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
 <p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">PYTHON</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>from __future__ import annotations
+<div class="code-frame" data-lang="PYTHON"><pre><code class="language-python">from __future__ import annotations
 
 import json
 import time
@@ -98,16 +98,16 @@ def run_watchdog_benchmark() -&gt; None:
 if __name__ == &quot;__main__&quot;:
     run_watchdog_benchmark()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">BASH</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
 import json
 r = json.load(open(&quot;sse_watchdog_report.json&quot;))
 assert r[&quot;watchdog_aborts&quot;] == 8 and r[&quot;backup_rescues&quot;] == 8
 assert r[&quot;worker_seconds_saved&quot;] &gt; 900
 print(f&quot;Verified SSE watchdog: {r[&quot;watchdog_aborts&quot;]} stalled streams aborted early, saving {r[&quot;worker_seconds_saved&quot;]}s with 100% backup recovery.&quot;)
 &#x27;</code></pre></div>
-<h2>Real Captured Execution Output</h2>
+<h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">TEXT</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code># Block 1 (python, exit=0, 46.3 ms)
+<div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 46.3 ms)
 {
   &quot;streams_processed&quot;: 40,
   &quot;watchdog_aborts&quot;: 8,
@@ -118,14 +118,14 @@ print(f&quot;Verified SSE watchdog: {r[&quot;watchdog_aborts&quot;]} stalled str
 
 # Block 2 (bash, exit=0, 46.4 ms)
 Verified SSE watchdog: 8 stalled streams aborted early, saving 948.0s with 100% backup recovery.</code></pre></div>
-<h2>Dissecting the Empirical Benchmark Results</h2>
+<h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
 <ul><li><strong>Sub-Second Stall Isolation:</strong> All 8 mid-stream stalls were cut off at the 1.5-second inter-chunk boundary instead of pinning threads until a 120-second socket deadline (<code>948.0</code> worker-seconds saved across just 40 calls).</li><li><strong>Zero Corrupted Partial Parses:</strong> Buffering <code>delta</code> fragments until <code>[DONE]</code> prevented half-streamed JSON prefixes (<code>{&quot;route&quot;: &quot;queue_worker&quot;,</code>) from ever mutating downstream state.</li><li><strong>Deterministic Backup Recovery:</strong> Routing aborted streams immediately to a compact secondary completion achieved <code>8/8</code> rescues (<code>40/40</code> net completion).</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
-<h3>Tuning Inter-Chunk Deadlines on Real Sockets</h3>
+<h3 id="sec-6-tuning-inter-chunk-deadlines-on-real-socke">Tuning Inter-Chunk Deadlines on Real Sockets</h3>
 <p>In live <code>http.client</code> or <code>urllib.request</code> readers, pair a <code>3.0s</code> initial time-to-first-byte timeout with a tighter <code>1.5s</code> per-chunk socket timeout via <code>resp.fp.raw._sock.settimeout(1.5)</code> once headers arrive. Always cap total stream duration (<code>max_wall_sec = 25.0</code>) as well so an upstream server trickling 1-byte keepalive comments every second cannot hold workers open indefinitely.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
-<h2>Ship the Complete Zero-Cost Reliability Stack</h2>
+<h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>

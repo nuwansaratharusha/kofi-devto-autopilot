@@ -14,18 +14,18 @@
     Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.
   </p>
 
-  <h2>The Dual-Write Trap Between Your Database and External APIs</h2>
+  <h2 id="sec-1-the-dual-write-trap-between-your-database-">The Dual-Write Trap Between Your Database and External APIs</h2>
 <p>Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps creates split-brain state: reversing the order risks sending a notification for a transaction that later rolls back, whereas committing first loses the outbound event forever if the process restarts.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
 <ol><li><strong>Commit-Then-HTTP Drop:</strong> Database write succeeds, outbound <code>POST</code> hits <code>503</code> or OOM, and the downstream notification vanishes.</li><li><strong>HTTP-Before-Commit Ghost Events:</strong> Downstream webhook fires before SQLite hits a constraint violation and rolls back.</li><li><strong>Duplicate Relay Dispatch Without Idempotency Keys:</strong> Retrying unacknowledged outbox rows without a deterministic <code>event_id</code> creates duplicates downstream.</li></ol>
 <p>In this empirical reliability teardown—<em>Committing domain state changes and outbound webhook events in one atomic SQLite transaction with guaranteed relay delivery.</em> (upstream reference: <a href="https://www.sqlite.org/atomiccommit.html" rel="noopener">SQLite Official Specification</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
-<h2>Architecture &amp; Invariant Trade-Off Matrix</h2>
+<h2 id="sec-2-architecture-invariant-trade-off-matrix">Architecture &amp; Invariant Trade-Off Matrix</h2>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Approach</th><th scope="col">Failure Behavior Under Load / Crash</th><th scope="col">Production Guarantee</th></tr></thead><tbody><tr><td><strong>Inline HTTP After <code>COMMIT</code></strong></td><td>Fast happy path; drops events on network/process crash</td><td>Lost webhooks &amp; emails</td></tr><tr><td><strong>Inline HTTP Inside DB Transaction</strong></td><td>Holds SQLite write lock across 2s external network I/O!</td><td>Severe <code>database is locked</code> stalls</td></tr><tr><td><strong>Transactional Outbox + Relay Worker</strong></td><td>Commits row + <code>outbox</code> insert in <code>&lt; 1ms</code>; relays outside lock</td><td>At-least-once delivery + fast DB writes</td></tr></tbody></table></div>
 <p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free Idempotent Cron &amp; Circuit-Breaker Mini-Kit ($0+ PWYW)</a> and run its unit tests locally alongside this lesson.</p>
-<h2>Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
+<h2 id="sec-3-self-contained-python-3-11-implementation-">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
 <p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">PYTHON</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>from __future__ import annotations
+<div class="code-frame" data-lang="PYTHON"><pre><code class="language-python">from __future__ import annotations
 
 import json
 import sqlite3
@@ -108,16 +108,16 @@ def run_outbox_simulation() -&gt; None:
 if __name__ == &quot;__main__&quot;:
     run_outbox_simulation()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">BASH</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
 import json
 r = json.load(open(&quot;outbox_report.json&quot;))
 assert r[&quot;duplicate_rolled_back_atomically&quot;] is True
 assert r[&quot;downstream_unique_delivered&quot;] == 20 and r[&quot;pending_remaining&quot;] == 0
 print(f&quot;Verified transactional outbox: {r[&quot;downstream_unique_delivered&quot;]}/20 delivered cleanly across {r[&quot;transient_relay_retries&quot;]} retry with 0 split-brain.&quot;)
 &#x27;</code></pre></div>
-<h2>Real Captured Execution Output</h2>
+<h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">TEXT</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code># Block 1 (python, exit=0, 58.0 ms)
+<div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 58.0 ms)
 {
   &quot;orders_committed&quot;: 20,
   &quot;duplicate_rolled_back_atomically&quot;: true,
@@ -129,14 +129,14 @@ print(f&quot;Verified transactional outbox: {r[&quot;downstream_unique_delivered
 
 # Block 2 (bash, exit=0, 19.4 ms)
 Verified transactional outbox: 20/20 delivered cleanly across 1 retry with 0 split-brain.</code></pre></div>
-<h2>Dissecting the Empirical Benchmark Results</h2>
+<h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
 <ul><li><strong>Zero Split-Brain Commits:</strong> Inserting <code>orders</code> and <code>outbox</code> inside the same <code>BEGIN IMMEDIATE</code> transaction guaranteed that <code>20</code> committed orders produced <code>20</code> durable outbox events, while the duplicate rollback left zero ghost events.</li><li><strong>Write Locks Never Wait on Network I/O:</strong> Network delivery happens asynchronously in the relay loop, keeping SQLite write transactions sub-millisecond.</li><li><strong>Automatic Retry Survival:</strong> When <code>evt_ord_05</code> hit a simulated <code>502</code> on pass 1, it remained <code>&#x27;pending&#x27;</code> and delivered cleanly on the next relay sweep (<code>pending_remaining == 0</code>).</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
-<h3>Passing <code>event_id</code> Downstream as <code>Idempotency-Key</code></h3>
+<h3 id="sec-6-passing-event-id-downstream-as-idempotency">Passing <code>event_id</code> Downstream as <code>Idempotency-Key</code></h3>
 <p>Because an outbox relay guarantees <em>at-least-once</em> delivery (for instance, if the relay crashes after downstream <code>200 OK</code> but before <code>SET status = &#x27;sent&#x27;</code>), always send <code>outbox.event_id</code> in the HTTP <code>Idempotency-Key</code> header so downstream receivers deduplicate replays effortlessly.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
-<h2>Ship the Complete Zero-Cost Reliability Stack</h2>
+<h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>

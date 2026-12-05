@@ -14,18 +14,18 @@
     Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
   </p>
 
-  <h2>Why Single-String <code>WEBHOOK_SECRET</code> Configs Drop Orders During Key Rotation</h2>
+  <h2 id="sec-1-why-single-string-webhook-secret-configs-d">Why Single-String <code>WEBHOOK_SECRET</code> Configs Drop Orders During Key Rotation</h2>
 <p>Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single <code>WEBHOOK_SECRET</code> env var, rolling the secret in Lemon Squeezy, Gumroad, or Stripe creates an unavoidable race window where in-flight retries signed with the retiring key fail with <code>HTTP 401</code>, dropping real customer fulfillments.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
 <ol><li><strong>Cutover Blackout Window:</strong> Updating the provider secret 30 seconds before your container redeploys rejects every live webhook in between.</li><li><strong>Dropped Retry Queues:</strong> Delayed retries of earlier events remain signed with the old key and fail after cutover.</li><li><strong>Short-Circuit Timing Leaks:</strong> Comparing candidate keys with <code>==</code> instead of <code>hmac.compare_digest</code> or accepting empty string secrets (<code>&#x27;&#x27;</code>) creates critical auth bypasses.</li></ol>
 <p>In this empirical reliability teardown—<em>Accepting overlapping primary and retiring signing keys safely during 24-hour gateway secret rollovers without dropping orders.</em> (upstream reference: <a href="https://docs.python.org/3/library/hmac.html" rel="noopener">Python 3 Standard Library Docs</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
-<h2>Architecture &amp; Invariant Trade-Off Matrix</h2>
+<h2 id="sec-2-architecture-invariant-trade-off-matrix">Architecture &amp; Invariant Trade-Off Matrix</h2>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Approach</th><th scope="col">Failure Behavior Under Load / Crash</th><th scope="col">Production Guarantee</th></tr></thead><tbody><tr><td><strong>Single <code>WEBHOOK_SECRET</code> String</strong></td><td>Drops webhooks during deploy skew</td><td>Manual CSV backfill required</td></tr><tr><td><strong>Temporarily Disabling Signature Check</strong></td><td>Zero dropped events, wide open to forged <code>order.paid</code> POSTs!</td><td>Severe financial vulnerability</td></tr><tr><td><strong>Dual-Key Ring (<code>current, retiring</code>)</strong></td><td>Verifies <code>hmac.compare_digest</code> across non-empty active keys + tags key ID</td><td>Zero downtime, full cryptographic safety</td></tr></tbody></table></div>
 <p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free Idempotent Cron &amp; Circuit-Breaker Mini-Kit ($0+ PWYW)</a> and run its unit tests locally alongside this lesson.</p>
-<h2>Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
+<h2 id="sec-3-self-contained-python-3-11-implementation-">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
 <p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">PYTHON</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>from __future__ import annotations
+<div class="code-frame" data-lang="PYTHON"><pre><code class="language-python">from __future__ import annotations
 
 import hashlib
 import hmac
@@ -84,16 +84,16 @@ def run_rotation_simulation() -&gt; None:
 if __name__ == &quot;__main__&quot;:
     run_rotation_simulation()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">BASH</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code>python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
 import json
 r = json.load(open(&quot;rotation_report.json&quot;))
 assert r[&quot;retiring_key_accepted&quot;] is True and r[&quot;primary_key_accepted&quot;] is True
 assert r[&quot;forged_key_rejected&quot;] is True and r[&quot;primary_key_id&quot;] == &quot;key_dec_primary&quot;
 print(f&quot;Verified zero-downtime HMAC key rotation: accepted {r[&quot;primary_key_id&quot;]} + {r[&quot;retiring_key_id&quot;]}, blocked forged key.&quot;)
 &#x27;</code></pre></div>
-<h2>Real Captured Execution Output</h2>
+<h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
-<div style="margin:18px 0;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;"><div style="background:#1e293b;color:#e2e8f0;padding:6px 12px;font-size:12px;font-family:monospace;font-weight:700;">TEXT</div><pre style="margin:0;padding:14px;overflow-x:auto;background:#0f172a;color:#f8fafc;font-size:13px;line-height:1.55;"><code># Block 1 (python, exit=0, 28.2 ms)
+<div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 28.2 ms)
 {
   &quot;retiring_key_accepted&quot;: true,
   &quot;retiring_key_id&quot;: &quot;key_nov_retiring&quot;,
@@ -105,14 +105,14 @@ print(f&quot;Verified zero-downtime HMAC key rotation: accepted {r[&quot;primary
 
 # Block 2 (bash, exit=0, 19.8 ms)
 Verified zero-downtime HMAC key rotation: accepted key_dec_primary + key_nov_retiring, blocked forged key.</code></pre></div>
-<h2>Dissecting the Empirical Benchmark Results</h2>
+<h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
 <ul><li><strong>Seamless Overlap Window:</strong> Both in-flight retries signed with <code>key_nov_retiring</code> and fresh orders signed with <code>key_dec_primary</code> verified cleanly during rollover.</li><li><strong>Empty-Secret Footgun Blocked:</strong> Filtering <code>len(sec.strip()) &gt;= 16</code> prevented an unset trailing comma in <code>WEBHOOK_SECRETS=new_key,</code> from ever matching an empty-key HMAC.</li><li><strong>Safe Retirement Signal:</strong> Logging <code>matched_kid</code> tells you with 100% certainty when traffic on <code>key_nov_retiring</code> hits zero so you can remove it safely after 24 hours.</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
-<h3>4-Step Zero-Downtime Rotation Checklist</h3>
+<h3 id="sec-6-4-step-zero-downtime-rotation-checklist">4-Step Zero-Downtime Rotation Checklist</h3>
 <p>1) Generate <code>key_new</code> and deploy <code>WEBHOOK_SECRETS=key_new,key_old</code>; 2) Update the signing secret in your storefront dashboard to <code>key_new</code>; 3) Wait 24 hours until <code>matched_kid == &#x27;key_old&#x27;</code> logs reach zero; 4) Remove <code>key_old</code> from <code>.env</code>.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
-<h2>Ship the Complete Zero-Cost Reliability Stack</h2>
+<h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
