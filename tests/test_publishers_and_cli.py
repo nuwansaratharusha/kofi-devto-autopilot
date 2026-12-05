@@ -144,7 +144,7 @@ class TestPublishersAndCli(unittest.TestCase):
 
             hub_html = (cfg.site_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="ed-front-grid"', hub_html)
-            self.assertIn('class="ed-ticker-bar"', hub_html)
+            self.assertIn('class="featured-story"', hub_html)
             self.assertIn('id="dispatch-search"', hub_html)
             self.assertTrue((cfg.site_dir / ".nojekyll").is_file())
             catalog = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))

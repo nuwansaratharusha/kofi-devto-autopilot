@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings — Faultless AI (Tharusha Nuwansara)</title>
+  <title>Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings — Faultless AI</title>
   <meta name="description" content="Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
-  <link rel="alternate" type="application/rss+xml" title="Faultless AI — Verified AI &amp; Python RSS" href="../../feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings — Faultless AI (Tharusha Nuwansara)" />
+  <meta property="og:title" content="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings — Faultless AI" />
   <meta property="og:description" content="Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings — Faultless AI (Tharusha Nuwansara)" />
+  <meta name="twitter:title" content="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings — Faultless AI" />
   <meta name="twitter:description" content="Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
   <meta property="article:published_time" content="2026-11-25T22:10:11Z" />
@@ -27,81 +27,49 @@
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-  <div class="ed-utility-bar">
-    <div class="container ed-utility-inner">
-      <div class="ed-utility-meta">
-        <span><span class="ed-utility-dot">●</span> EDITION 2026-12-04</span>
-        <span>PYTHON 3.11+ ISOLATED SANDBOX</span>
-        <span>ZERO PIP DEPS</span>
-      </div>
-      <div class="ed-utility-actions">
-        <a class="ed-util-link" href="../../feed.xml">RSS 2.0</a>
-        <a class="ed-util-link" href="../../pinterest_feed.xml">2:3 Pins XML</a>
-        <button type="button" id="theme-toggle" class="ed-util-btn" aria-pressed="false" aria-label="Switch between Editorial Paper and Terminal Dark mode">Terminal Mode</button>
-        <a class="ed-util-link ed-util-cta" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">Storefront &amp; Kits →</a>
-      </div>
-    </div>
-  </div>
-  <div class="ed-ticker-bar" role="region" aria-label="Live Engineering Telemetry">
-    <div class="container ed-ticker-track">
-      <span class="ed-ticker-item"><span class="ed-ticker-label">DISPATCHES</span> <span class="ed-ticker-val">18/30</span> <span class="ed-ticker-up">▲</span></span>
-      <span class="ed-ticker-item"><span class="ed-ticker-label">SANDBOX PASS</span> <span class="ed-ticker-up">100.0% ●</span></span>
-      <span class="ed-ticker-item"><span class="ed-ticker-label">MEDIAN VERIFY</span> <span class="ed-ticker-val">100.8ms</span></span>
-      <span class="ed-ticker-item"><span class="ed-ticker-label">SQLITE WAL</span> <span class="ed-ticker-up">ZERO-LOCK</span></span>
-      <a class="ed-ticker-item" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=ticker&amp;utm_campaign=30d_exp_2026_11&amp;sku=free-idempotent-cron-mini-kit" rel="noopener"><span class="ed-ticker-label">FREE MINI-KIT</span> <span class="ed-ticker-val">$0.00</span></a>
-      <a class="ed-ticker-item" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=ticker&amp;utm_campaign=30d_exp_2026_11&amp;sku=production-agent-automation-kit" rel="noopener"><span class="ed-ticker-label">PRO STARTER KIT</span> <span class="ed-ticker-val">$14.00</span></a>
-      <a class="ed-ticker-item" href="https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=canonical_site&amp;utm_medium=ticker&amp;utm_campaign=30d_exp_2026_11&amp;sku=nasio-7day-ai-automation-challenge-pack" rel="noopener"><span class="ed-ticker-label">7-DAY CHALLENGE</span> <span class="ed-ticker-val">$15.00</span></a>
-    </div>
-  </div>
   <header class="site-header">
     <div class="container header-inner">
-      <div class="ed-masthead-brand">
-        <a class="brand-link" href="../../index.html">
-          <img class="brand-mark" src="../../logo.png" alt="Faultless AI monogram" width="34" height="34" />
-          <span>Faultless AI</span>
-        </a>
-        <div class="ed-masthead-sub">Production AI Agent &amp; Python Systems Intelligence · Founded by Tharusha Nuwansara</div>
-      </div>
-      <div class="cta-row"><a class="btn" href="../../index.html">All Dispatches</a><a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">Research Toolkits</a></div>
-    </div>
-    <nav class="ed-desk-nav" aria-label="Editorial Desks">
-      <div class="container">
+      <a class="brand-link" href="../../index.html">
+        <img class="brand-mark" src="../../logo.png" alt="Faultless AI" width="26" height="26" />
+        <span>Faultless AI</span>
+      </a>
+      <nav aria-label="Topics">
         <ul class="ed-desk-list">
-          <li><a class="ed-desk-tab" href="../../index.html">Front Page</a></li>
-          <li><a class="ed-desk-tab" href="../../index.html?topic=pillar_a">AI Agents &amp; Guardrails</a></li>
-          <li><a class="ed-desk-tab" href="../../index.html?topic=pillar_b">SQLite &amp; State</a></li>
-          <li><a class="ed-desk-tab" href="../../index.html?topic=latency">Latency &amp; Rate Limits</a></li>
-          <li><a class="ed-desk-tab" href="../../index.html?topic=pillar_c">FinOps &amp; Ledgers</a></li>
-          <li><a class="ed-desk-tab" href="../../index.html#kits-heading">Toolkits &amp; Labs</a></li>
+          <li><a class="ed-desk-tab" href="../../index.html">All</a></li>
+          <li><a class="ed-desk-tab" href="../../index.html?topic=pillar_a">AI Agents</a></li>
+          <li><a class="ed-desk-tab" href="../../index.html?topic=backend">SQLite &amp; Backend</a></li>
+          <li><a class="ed-desk-tab" href="../../index.html#toolkits">Toolkits</a></li>
         </ul>
+      </nav>
+      <div class="ed-header-controls">
+        
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" aria-label="Toggle color theme">Dark</button>
+        <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">Get Starter Kits</a>
       </div>
-    </nav>
+    </div>
   </header>
   <main id="main-content">
-    <div class="container article-shell">
-      <nav class="ed-breadcrumb" aria-label="Breadcrumb">
-        <a href="../../index.html">Faultless AI</a>
-        <span>/</span>
-        <a href="../../index.html?topic=pillar_c">FinOps &amp; Ledgers</a>
-        <span>/</span>
-        <span>Dispatch #9</span>
-      </nav>
-      <div class="ed-article-layout">
-        <div>
-          <article class="h-entry">
-            <header class="article-header">
-              <div class="meta-row">
-                <span class="badge badge-verified">SANDBOX VERIFIED · 2 BLOCKS (135.55 ms)</span>
-                <span class="badge">Friday Desk</span>
-                <span class="badge tabular">5 MIN READ · 835 WORDS</span>
-                <time class="dt-published tabular" datetime="2026-11-25T22:10:11Z">2026-11-25</time>
-                <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
-              </div>
-              <h1 class="p-name">Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</h1>
-              <p class="p-summary article-subtitle">Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.</p>
-              <div class="meta-row"><span class="badge">#sql</span><span class="badge">#python</span><span class="badge">#fintech</span><span class="badge">#architecture</span></div>
-            </header>
-            <div class="e-content">
+    <div class="container">
+      <div class="article-shell">
+        <div class="article-back-row">
+          <a class="article-back-link" href="../../index.html">← All Articles</a>
+          <span>·</span>
+          <span class="stream-topic">Webhooks &amp; Ledgers</span>
+        </div>
+        <article class="h-entry">
+          <header class="article-header">
+            <h1 class="p-name">Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</h1>
+            <p class="p-summary article-subtitle">Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.</p>
+            <div class="meta-row">
+              <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
+              <span>·</span>
+              <time class="dt-published tabular" datetime="2026-11-25T22:10:11Z">Nov 25, 2026</time>
+              <span>·</span>
+              <span class="tabular">5 min read</span>
+              <span class="badge badge-verified">Verified in Python 3.11</span>
+            </div>
+          </header>
+          <div class="e-content">
 <h2 id="sec-1-webhooks-are-best-effort-notifications-not">Webhooks Are Best-Effort Notifications—Not Your Sole Source of Financial Truth</h2>
 <p>Even when your webhook endpoint verifies HMAC signatures and deduplicates nonces flawlessly, external networks still drop packets, DNS records misroute during deploys, and payment gateways eventually give up delivering an <code>order.paid</code> event after their retry schedule expires. If your application only grants access or updates revenue numbers on live webhook arrival—and mutates rows in place with <code>UPDATE orders SET refunded = 1</code>—two painful accounting failures surface at month-end:</p>
 <ol><li><strong>Silent Dropped-Webhook Revenue Gaps:</strong> A customer completes checkout on Stripe, Patreon, Gumroad, or Lemon Squeezy during a 20-minute DNS outage; their card is charged, the payout lands in your settlement CSV, and your database has zero record of the order.</li><li><strong>Destructive Refund Overwrites:</strong> Mutating or deleting original sale amounts when a refund arrives destroys point-in-time auditability, making it impossible to reconcile gross sales, processor fee reversals, and net cash across month boundaries.</li><li><strong>Unbalanced Partial Adjustments:</strong> Ad-hoc <code>balance -= amount</code> math silently drifts whenever a payment processor retains its processing fee on a refund (<code>fee_returned == 0</code>) versus returning the fee (<code>fee_returned == 71</code>).</li></ol>
@@ -264,119 +232,30 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
 <p>Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite WAL job queues, and polyglot AI circuit breakers straight into your repo? Grab the <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> for the complete <code>sql/idempotent_ledger.sql</code> schema, Python + Node/TS modules, unit test suites, and 4 GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
-            </div>
-          </article>
-          <nav class="ed-series-pager" aria-label="Series Navigation"><div class="card"><div><span class="ed-kicker">← PREVIOUS DISPATCH</span><h3><a href="../poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a></h3><p>How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.</p></div></div><div class="card"><div><span class="ed-kicker">NEXT DISPATCH →</span><h3><a href="../idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a></h3><p>Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.</p></div></div></nav>
-          <section class="section-block" aria-labelledby="related-dispatches-heading"><h2 id="related-dispatches-heading" class="section-title">Related Engineering Dispatches</h2><div class="grid-cards"><div class="card"><div><span class="ed-kicker">FINOPS &amp; LEDGERS · DAY 17</span><h3><a href="../what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3><p>How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.</p></div></div><div class="card"><div><span class="ed-kicker">FINOPS &amp; LEDGERS · DAY 15</span><h3><a href="../modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL</a></h3><p>Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.</p></div></div><div class="card"><div><span class="ed-kicker">FINOPS &amp; LEDGERS · DAY 12</span><h3><a href="../zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</a></h3><p>Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.</p></div></div></div></section>
-      <section class="section-block" aria-labelledby="article-partner-heading" style="margin-top:2.5rem;padding-top:1.75rem;border-bottom:0;">
-        <h2 id="article-partner-heading" class="section-title">Companion AI &amp; Creator Stack + 50% Affiliate Program</h2>
-        <p style="font-size:0.86rem;color:var(--text-muted);margin:0 0 1rem 0;"><strong>Affiliate &amp; Partner Disclosure:</strong> Third-party partner links below include our Whop referral code (<code>?a=widerrung53</code>) and may earn us a commission at no extra cost to you. First-party reliability toolkits remain 100% MIT-licensed and zero-dependency.</p>
-        <div class="grid-cards">
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">CREATOR PARTNER PROGRAM</span>
-              <span class="badge tabular">50% COMMISSION</span>
-            </div>
-            <h3>Earn 50% Commission Promoting Our Python &amp; AI Kits</h3>
-            <p>Newsletter writers, developers, and AI creators earn an automatic 50% Whop affiliate commission ($7.00-$7.50 per sale) promoting our MIT-licensed reliability toolkits.</p>
           </div>
+        </article>
+        <div class="article-end-callout">
+          <h2>Drop-in Python modules from this article</h2>
+          <p>Download the MIT-licensed, zero-dependency reference implementations and unit tests.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/" rel="noopener">Get 50% Whop Affiliate Link</a>
+            <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article_end&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&amp;sku=production-agent-automation-kit" rel="noopener">Get $14 Pro Starter Kit</a>
+            <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=article_end&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge">PARTNER SAAS</span>
-              <span class="badge">AI Video Workflow SaaS</span>
-              <span class="badge tabular">$49.99/mo</span>
-            </div>
-            <h3>AIshot Automate</h3>
-            <p>Automated faceless AI video creation and multi-channel publishing workflow platform for technical and educational creators.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn" href="https://whop.com/aishot/aishot-automate/?a=widerrung53" rel="noopener sponsored">Explore AIshot Automate on Whop</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge">PARTNER SAAS</span>
-              <span class="badge">AI Media &amp; Ad Analytics SaaS</span>
-              <span class="badge tabular">$25.00/mo</span>
-            </div>
-            <h3>Luxury AI Studio</h3>
-            <p>All-in-one AI media workspace for ad diagnostics, consistent visual asset generation, and product demo creatives.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn" href="https://whop.com/luxuryai/luxury-ai/?a=widerrung53" rel="noopener sponsored">Explore Luxury AI Studio on Whop</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge">PARTNER SAAS</span>
-              <span class="badge">Local-Privacy Desktop AI App</span>
-              <span class="badge tabular">$19.00/mo (3-Day Trial)</span>
-            </div>
-            <h3>ClapClip Local AI Studio</h3>
-            <p>100% local-privacy desktop AI video processing app featuring real-time preview and batch export.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn" href="https://whop.com/clapclip-ai/facefusion/?a=widerrung53" rel="noopener sponsored">Explore ClapClip Local AI Studio on Whop</a>
-          </div>
-        </div>
-        </div>
-      </section>
-        </div>
-        <aside class="ed-article-rail" aria-label="Dispatch Navigation and Toolkits">
-          <div class="ed-exec-briefing" style="margin-bottom:0;">
-            <h2>Verification Telemetry</h2>
-            <ul>
-              <li>Executed <strong>2 Python stdlib blocks</strong> inside isolated <code>python3 -I</code> in <strong>135.55 ms</strong>.</li>
-              <li>Zero external package dependencies; deterministic exit code <code>0</code>.</li>
-            </ul>
-          </div>
-          <div class="ed-toc-box">
-            <h2 class="ed-toc-title">In This Dispatch</h2>
-            <ul class="ed-toc-list"><li><a class="ed-toc-link" href="#sec-1-webhooks-are-best-effort-notifications-not">Webhooks Are Best-Effort Notifications—Not Your Sole Source of Financial Truth</a></li><li><a class="ed-toc-link" href="#sec-2-append-only-reconciliation-invariants">Append-Only Reconciliation Invariants</a></li><li><a class="ed-toc-link" href="#sec-3-runnable-sql-reconciliation-compensating-r">Runnable SQL Reconciliation, Compensating Refund &amp; Backfill Benchmark</a></li><li><a class="ed-toc-link" href="#sec-4-real-captured-execution-output">Real Captured Execution Output</a></li><li><a class="ed-toc-link" href="#sec-5-why-append-only-postings-simplify-tax-payo">Why Append-Only Postings Simplify Tax &amp; Payout Audits</a></li><li><a class="ed-toc-link" href="#sec-7-ship-the-portable-sqlite-postgresql-ledger">Ship the Portable SQLite/PostgreSQL Ledger &amp; Automation Kit</a></li></ul>
-          </div>
-<div class="ed-toc-box"><h2 class="ed-toc-title">Community Mirrors</h2><div class="cta-row"><a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div></div>
-        <div class="ed-toolkit-box" aria-label="Research Toolkits">
-          <span class="ed-kicker">RESEARCH DESK · 3 MIT PACKAGES</span>
-          <h3>Production Python &amp; AI Reliability Toolkits</h3>
-          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Drop-in SQLite WAL queues, circuit breakers, HMAC ledgers, and shadow-eval harnesses tested on Python 3.11+.</p>
-          <ul class="ed-sku-list">
-            <li class="ed-sku-row">
-              <div class="meta-row"><span class="badge badge-verified">$0 FREE LEAD MAGNET</span><span class="tabular">MIT .ZIP</span></div>
-              <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=article_rail&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Download Free $0+ Mini-Kit →</a>
-            </li>
-            <li class="ed-sku-row">
-              <div class="meta-row"><span class="badge tabular">$14 USD · PRO KIT</span><span class="tabular">FULL SUITE</span></div>
-              <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article_rail&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&amp;sku=production-agent-automation-kit" rel="noopener">Get $14 Pro Starter Kit →</a>
-            </li>
-            <li class="ed-sku-row">
-              <div class="meta-row"><span class="badge tabular">$15 USD · 7-DAY LABS</span><span class="tabular">COHORT PACK</span></div>
-              <a class="btn" href="https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=canonical_site&amp;utm_medium=article_rail&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&amp;sku=nasio-7day-ai-automation-challenge-pack" rel="noopener">Join $15 7-Day Challenge →</a>
-            </li>
-          </ul>
-        </div>
-        </aside>
+        <nav class="read-next-strip" aria-label="Read Next"><div style="font-size:0.84rem;font-weight:600;color:var(--text-muted);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">Webhooks &amp; Ledgers</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-display);font-size:1.12rem;line-height:1.3;"><a href="../what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3></div><div><div class="stream-meta"><span class="stream-topic">Webhooks &amp; Ledgers</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-display);font-size:1.12rem;line-height:1.3;"><a href="../modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL</a></h3></div></div></nav>
       </div>
     </div>
   </main>
   <footer class="site-footer">
-    <div class="container ed-footer-grid">
-      <div>
-        <p style="margin:0 0 0.4rem;"><strong>Faultless AI</strong> — Independent AI Agent &amp; Python Systems Research Publication by <a href="https://www.patreon.com/NuwansaraT" rel="noopener">Tharusha Nuwansara</a> (Asia/Colombo).</p>
-        <p style="margin:0;">Every published benchmark and state machine is executed inside an isolated <code>python3 -I</code> sandbox with zero third-party dependencies before release.</p>
+    <div class="container">
+      <div class="footer-colophon">
+        <p style="margin:0;"><strong>Faultless AI</strong> · Practical AI agent &amp; Python engineering by <a href="https://www.patreon.com/NuwansaraT" rel="noopener">Tharusha Nuwansara</a>.</p>
+        <div class="cta-row">
+          <a class="quiet-link" href="../../feed.xml">RSS Feed</a>
+          <a class="quiet-link" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">Python Toolkits</a>
+        </div>
       </div>
-      <div class="cta-row">
-        <a class="btn" href="../../index.html">Editorial Front Page</a>
-        <a class="btn" href="../../feed.xml">RSS 2.0 Feed</a>
-        <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">MIT Reliability Toolkits</a>
-      </div>
+
     </div>
   </footer>
   <script>
@@ -395,7 +274,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
     if (!toggle) return;
     var isDark = root.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    toggle.textContent = isDark ? 'Paper Edition' : 'Terminal Mode';
+    toggle.textContent = isDark ? 'Light' : 'Dark';
   }
   syncPressed();
   if (toggle) {
@@ -405,7 +284,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('autopilot_theme', next); } catch (e) {}
       syncPressed();
-      if (announcer) announcer.textContent = next === 'dark' ? 'Terminal dark mode enabled.' : 'Editorial paper edition enabled.';
+      if (announcer) announcer.textContent = next === 'dark' ? 'Dark theme enabled.' : 'Light theme enabled.';
     });
   }
 
@@ -414,17 +293,17 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
   for (var f = 0; f < frames.length; f++) {
     var fr = frames[f];
     if (fr.querySelector('.code-toolbar')) continue;
-    var lang = fr.getAttribute('data-lang') || 'PYTHON';
+    var lang = (fr.getAttribute('data-lang') || 'python').toLowerCase();
     var bar = document.createElement('div');
     bar.className = 'code-toolbar';
     var span = document.createElement('span');
-    span.textContent = lang + ' · STDLIB SANDBOX';
+    span.textContent = lang;
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-code-btn';
-    btn.setAttribute('data-label', 'Copy code');
+    btn.setAttribute('data-label', 'Copy');
     btn.setAttribute('aria-label', 'Copy ' + lang + ' code snippet');
-    btn.textContent = 'Copy code';
+    btn.textContent = 'Copy';
     bar.appendChild(span);
     bar.appendChild(btn);
     fr.insertBefore(bar, fr.firstChild);
@@ -438,7 +317,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
     if (!codeEl) return;
     var text = codeEl.textContent || '';
     function markCopied() {
-      var orig = btn.getAttribute('data-label') || 'Copy code';
+      var orig = btn.getAttribute('data-label') || 'Copy';
       btn.textContent = 'Copied';
       if (announcer) announcer.textContent = 'Code snippet copied to clipboard.';
       setTimeout(function () { btn.textContent = orig; }, 1800);
@@ -450,7 +329,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
     }
   });
 
-  /* Reading progress hairline on longform article pages */
+  /* Subtle reading progress hairline on article pages */
   var progBar = document.getElementById('reading-progress-bar');
   if (progBar) {
     var ticking = false;
@@ -469,10 +348,11 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
     updateProgress();
   }
 
-  /* Client-side Editorial Desk Filter & Live Search on Hub */
+  /* Calm Topic Filter & Search */
   var searchInput = document.getElementById('dispatch-search');
   var deskTabs = document.querySelectorAll('[data-desk-filter]');
   var filterItems = document.querySelectorAll('[data-dispatch-item]');
+  var featuredEl = document.getElementById('featured-story');
   var filterBanner = document.getElementById('ed-filter-banner');
   var filterStatus = document.getElementById('ed-filter-status');
   var filterReset = document.getElementById('ed-filter-reset');
@@ -482,30 +362,23 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
     if (!filterItems.length) return;
     var q = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
     var shown = 0;
-    var totalArchive = 0;
     for (var i = 0; i < filterItems.length; i++) {
       var el = filterItems[i];
-      var isArchive = el.getAttribute('data-archive-card') === '1';
-      if (isArchive) totalArchive++;
       var pillar = el.getAttribute('data-pillar') || '';
       var hay = (el.getAttribute('data-search') || '').toLowerCase();
       var deskMatch = true;
-      if (activeDesk === 'pillar_a' || activeDesk === 'pillar_b' || activeDesk === 'pillar_c') {
-        deskMatch = (pillar === activeDesk);
-      } else if (activeDesk === 'latency') {
-        deskMatch = (
-          hay.indexOf('latency') !== -1 ||
-          hay.indexOf('rate') !== -1 ||
-          hay.indexOf('circuit') !== -1 ||
-          hay.indexOf('quota') !== -1 ||
-          hay.indexOf('token') !== -1 ||
-          hay.indexOf('hedged') !== -1
-        );
+      if (activeDesk === 'pillar_a') {
+        deskMatch = (pillar === 'pillar_a');
+      } else if (activeDesk === 'backend') {
+        deskMatch = (pillar === 'pillar_b' || pillar === 'pillar_c');
       }
       var queryMatch = !q || hay.indexOf(q) !== -1;
       var match = deskMatch && queryMatch;
       el.hidden = !match;
-      if (isArchive && match) shown++;
+      if (match) shown++;
+    }
+    if (featuredEl) {
+      featuredEl.hidden = (activeDesk !== 'all' || Boolean(q));
     }
     for (var t = 0; t < deskTabs.length; t++) {
       var tabDesk = deskTabs[t].getAttribute('data-desk-filter');
@@ -517,7 +390,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
     if (filterBanner && filterStatus) {
       if (activeDesk !== 'all' || q) {
         filterBanner.classList.add('is-visible');
-        var msg = 'Showing ' + shown + ' of ' + totalArchive + ' verified dispatches';
+        var msg = shown + (shown === 1 ? ' article' : ' articles');
         if (q) msg += ' matching "' + q + '"';
         filterStatus.textContent = msg;
         if (announcer) announcer.textContent = msg;
@@ -540,10 +413,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
   if (searchInput) {
     searchInput.addEventListener('input', applyFilters);
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === '/' && document.activeElement !== searchInput && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) {
-        ev.preventDefault();
-        searchInput.focus();
-      } else if (ev.key === 'Escape' && (document.activeElement === searchInput || activeDesk !== 'all')) {
+      if (ev.key === 'Escape' && (document.activeElement === searchInput || activeDesk !== 'all')) {
         if (searchInput) searchInput.value = '';
         activeDesk = 'all';
         applyFilters();
@@ -563,7 +433,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
     var initParams = new URLSearchParams(window.location.search || '');
     var topicParam = initParams.get('topic');
     if (topicParam && filterItems.length) {
-      activeDesk = topicParam;
+      activeDesk = (topicParam === 'pillar_b' || topicParam === 'pillar_c') ? 'backend' : topicParam;
       applyFilters();
     }
   } catch (e) {}

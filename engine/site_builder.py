@@ -1,4 +1,4 @@
-"""Bloomberg-grade Editorial Article Center, RSS 2.0, JSON Feed & Sitemap builder."""
+"""Calm, luxury-editorial Article Center, RSS 2.0, JSON Catalog & Sitemap builder."""
 
 from __future__ import annotations
 
@@ -21,71 +21,65 @@ from engine.storefronts import append_storefront_utm
 from products.builder import load_affiliate_partners
 
 DESK_LABELS: dict[str, str] = {
-    "pillar_a": "AI Agents & Guardrails",
-    "pillar_b": "SQLite & State",
-    "pillar_c": "FinOps & Ledgers",
+    "pillar_a": "AI Agents",
+    "pillar_b": "SQLite & Queues",
+    "pillar_c": "Webhooks & Ledgers",
 }
 
 DESK_SHORT_KICKERS: dict[str, str] = {
-    "pillar_a": "AI GUARDRAILS",
-    "pillar_b": "SQLITE & STATE",
-    "pillar_c": "FINOPS & LEDGERS",
+    "pillar_a": "AI Agents",
+    "pillar_b": "SQLite & Queues",
+    "pillar_c": "Webhooks & Ledgers",
 }
 
-SITE_STYLESHEET = """/* Faultless AI — Bloomberg Editorial Paper & Terminal Design System */
+SITE_STYLESHEET = """/* Faultless AI — Calm Editorial Design System (Warm Paper & Quiet Ink) */
 :root {
   color-scheme: light dark;
   --font-display: Charter, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  /* Default: Crisp Bloomberg Editorial Paper & Ink */
-  --bg: #ffffff;
+  /* Warm, glare-free editorial paper */
+  --bg: #fcfcfa;
   --surface: #ffffff;
-  --surface-subtle: #f6f6f4;
-  --surface-terminal: #0a0a0c;
-  --surface-ticker: #121318;
-  --border: #d6d6d2;
-  --rule-heavy: #0b0b0c;
-  --text: #0b0b0c;
-  --text-muted: #424248;
-  --text-caption: #5c5c64;
-  --accent: #0047ff;
-  --accent-strong: #0035c9;
+  --surface-subtle: #f4f3ef;
+  --border: #e6e5e0;
+  --text: #141413;
+  --text-muted: #575653;
+  --text-caption: #6b6a66;
+  --accent: #0f52ba;
+  --accent-strong: #0a3d8f;
   --accent-contrast: #ffffff;
   --accent-soft: #eef4ff;
   --badge-ok-bg: #ecfdf5;
   --badge-ok-fg: #065f46;
   --badge-warn-bg: #fffbeb;
   --badge-warn-fg: #92400e;
-  --code-bg: #0a0a0c;
-  --code-fg: #f4f4f5;
-  --focus-ring: #0047ff;
-  --max-prose: 70ch;
+  --code-bg: #0f1117;
+  --code-fg: #f1f5f9;
+  --focus-ring: #0f52ba;
+  --max-prose: 68ch;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0a0c;
-  --surface: #111216;
-  --surface-subtle: #18191f;
-  --surface-terminal: #050608;
-  --surface-ticker: #0d0e12;
-  --border: #27272f;
-  --rule-heavy: #f4f4f5;
-  --text: #f4f4f5;
-  --text-muted: #b4b4be;
-  --text-caption: #8e8e98;
-  --accent: #2dd4bf;
-  --accent-strong: #5eead4;
-  --accent-contrast: #042f2e;
-  --accent-soft: #134e4a;
+  --bg: #0f1012;
+  --surface: #16181c;
+  --surface-subtle: #1c1e24;
+  --border: #282b33;
+  --text: #ededec;
+  --text-muted: #a1a2aa;
+  --text-caption: #8b8d96;
+  --accent: #5eb0ef;
+  --accent-strong: #7cc2f8;
+  --accent-contrast: #08121e;
+  --accent-soft: #13273a;
   --badge-ok-bg: #052e16;
   --badge-ok-fg: #86efac;
   --badge-warn-bg: #451a03;
   --badge-warn-fg: #fde68a;
-  --code-bg: #050608;
+  --code-bg: #090a0d;
   --code-fg: #e4e4e7;
-  --focus-ring: #38bdf8;
+  --focus-ring: #5eb0ef;
 }
 
 *, *::before, *::after {
@@ -104,13 +98,13 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.62;
+  line-height: 1.65;
   max-width: 100%;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-main, section, article, aside, header, footer, nav, div, p, li, h1, h2, h3, h4 {
+main, section, article, aside, header, footer, nav, details, summary, div, p, li, h1, h2, h3, h4 {
   min-width: 0;
   max-width: 100%;
 }
@@ -128,7 +122,7 @@ p, li {
   word-break: break-word;
 }
 
-.tabular, time, table, code, .stat-value, .badge, .ed-kicker, .ed-rank-num, .ed-ticker-item {
+.tabular, time, table, code, .stat-value, .badge {
   font-variant-numeric: tabular-nums;
 }
 
@@ -153,8 +147,8 @@ p, li {
   min-height: 44px;
   background: var(--accent);
   color: var(--accent-contrast);
-  font-weight: 700;
-  border-radius: 2px;
+  font-weight: 600;
+  border-radius: 6px;
   text-decoration: none;
 }
 
@@ -163,7 +157,7 @@ p, li {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -172,7 +166,7 @@ p, li {
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2px;
   z-index: 950;
   background: transparent;
   pointer-events: none;
@@ -188,244 +182,65 @@ p, li {
 
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1060px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 0.9rem;
+    padding: 0 1rem;
   }
 }
 
-/* Tier 1: Obsidian Utility Bar */
-.ed-utility-bar {
-  background: var(--surface-terminal);
-  color: #e4e4e7;
-  border-bottom: 1px solid #27272f;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.ed-utility-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.25rem 0;
-}
-
-.ed-utility-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.85rem;
-  color: #a1a1aa;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ed-utility-dot {
-  color: #10b981;
-  font-weight: 700;
-}
-
-.ed-utility-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.ed-util-link, .ed-util-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.35rem 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #f4f4f5;
-  background: transparent;
-  border: 1px solid #27272f;
-  border-radius: 2px;
-  text-decoration: none;
-  cursor: pointer;
-  letter-spacing: 0.03em;
-}
-
-.ed-util-link:hover, .ed-util-btn:hover {
-  border-color: #71717a;
-  background: #18181b;
-}
-
-.ed-util-cta {
-  background: #0047ff;
-  border-color: #0047ff;
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.ed-util-cta:hover {
-  background: #2563eb;
-  border-color: #2563eb;
-}
-
-/* Tier 2: Bloomberg Live Engineering Telemetry Ticker */
-.ed-ticker-bar {
-  background: var(--surface-ticker);
-  color: #f4f4f5;
-  border-bottom: 1px solid #27272f;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-}
-
-.ed-ticker-track {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1.25rem;
-  padding: 0.4rem 0;
-}
-
-.ed-ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 32px;
-  color: #d4d4d8;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-a.ed-ticker-item {
-  min-height: 44px;
-  padding: 0.2rem 0.35rem;
-  border-bottom: 1px dotted #52525b;
-}
-
-a.ed-ticker-item:hover {
-  color: #ffffff;
-  border-bottom-color: #2dd4bf;
-}
-
-.ed-ticker-label {
-  color: #a1a1aa;
-  font-weight: 600;
-}
-
-.ed-ticker-val {
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.ed-ticker-up {
-  color: #34d399;
-  font-weight: 700;
-}
-
-/* Tier 3: Masthead & Desk Navigation (also preserves shared .site-header / .nav-list) */
+/* Single Calm Sticky Editorial Navbar */
 .site-header {
-  background: var(--surface);
-  border-top: 4px solid var(--rule-heavy);
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
-  padding: 1.15rem 0 0.95rem;
-}
-
-.ed-masthead-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.75rem 1.25rem;
+  min-height: 64px;
+  padding: 0.45rem 0;
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.6rem;
   min-height: 44px;
   min-width: 44px;
-  max-width: 100%;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.95rem, 4vw, 3rem);
-  line-height: 1;
+  font-weight: 700;
+  font-size: 1.28rem;
   color: var(--text);
   text-decoration: none;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
   display: block;
   flex-shrink: 0;
-  border: 1px solid var(--border);
-}
-
-.ed-masthead-sub {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-caption);
-}
-
-.ed-search-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 0 1 340px;
-  width: 100%;
-}
-
-.ed-search-input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.5rem 0.85rem;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  color: var(--text);
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-}
-
-.ed-search-input::placeholder {
-  color: var(--text-caption);
-}
-
-.ed-desk-nav {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
 }
 
 .nav-list, .ed-desk-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.35rem;
+  gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 100%;
-}
-
-.nav-list > li, .ed-desk-list > li {
-  min-width: 0;
-  max-width: 100%;
 }
 
 .ed-desk-tab {
@@ -434,30 +249,63 @@ a.ed-ticker-item:hover {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  padding: 0.5rem 0.85rem;
+  padding: 0.4rem 0.75rem;
   border: 0;
-  border-bottom: 3px solid transparent;
+  border-radius: 6px;
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
 
 .ed-desk-tab:hover {
   color: var(--text);
-  border-bottom-color: var(--border);
+  background: var(--surface-subtle);
 }
 
 .ed-desk-tab[aria-pressed="true"], .ed-desk-tab.is-active {
   color: var(--text);
-  font-weight: 700;
-  border-bottom-color: var(--accent);
+  font-weight: 600;
+  background: var(--surface-subtle);
 }
 
-/* Shared Buttons & Badges */
+.ed-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ed-search-input {
+  width: 185px;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .ed-search-input {
+    width: 100%;
+  }
+  .ed-header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.ed-search-input::placeholder {
+  color: var(--text-caption);
+}
+
+/* Calm Buttons & Badges (also shared with localhost review dashboard) */
 .nav-link, .btn {
   display: inline-flex;
   align-items: center;
@@ -465,10 +313,10 @@ a.ed-ticker-item:hover {
   min-height: 44px;
   min-width: 44px;
   max-width: 100%;
-  padding: 0.5rem 0.9rem;
-  border-radius: 2px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   white-space: normal;
   text-align: center;
@@ -477,24 +325,38 @@ a.ed-ticker-item:hover {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
   color: var(--text);
 }
 
 .nav-link:hover, .btn:hover {
-  border-color: var(--rule-heavy);
+  background: var(--surface-subtle);
+  border-color: var(--text-caption);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-subtle);
+  border-color: transparent;
+  color: var(--text);
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-  font-weight: 700;
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 600;
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  opacity: 0.88;
+  background: var(--text);
+  border-color: var(--text);
 }
 
 .badge {
@@ -502,16 +364,14 @@ a.ed-ticker-item:hover {
   align-items: center;
   max-width: 100%;
   padding: 0.16rem 0.5rem;
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 500;
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
   background: var(--surface-subtle);
-  color: var(--text);
+  color: var(--text-muted);
   border: 1px solid var(--border);
 }
 
@@ -527,15 +387,112 @@ a.ed-ticker-item:hover {
   border-color: transparent;
 }
 
-.ed-kicker {
+/* Zone 1: Breathable Featured Story */
+.featured-story {
+  padding: 3.5rem 0 2.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .featured-story {
+    padding: 2.25rem 0 2rem;
+  }
+}
+
+.featured-inner {
+  max-width: 740px;
+}
+
+.topic-label {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--accent);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.featured-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.featured-title a {
+  color: var(--text);
+  text-decoration: none;
+  display: inline-block;
+  min-height: 44px;
+}
+
+.featured-title a:hover {
+  color: var(--accent);
+}
+
+.featured-summary {
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 64ch;
+}
+
+.quiet-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+  font-size: 0.88rem;
+  color: var(--text-caption);
+}
+
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quiet-link:hover {
+  color: var(--text);
+}
+
+/* Zone 2: Calm 2-Column Editorial Stream + Single Sticky Toolkit Card */
+.ed-front-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.92fr);
+  gap: 3.75rem;
+  padding: 2.75rem 0 4rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .ed-front-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 2rem 0 3rem;
+  }
+}
+
+.stream-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .ed-filter-banner {
@@ -544,575 +501,240 @@ a.ed-ticker-item:hover {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  margin-top: 1rem;
+  padding: 0.6rem 0.9rem;
+  margin: 0.75rem 0;
   background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  font-size: 0.9rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
 }
 
 .ed-filter-banner.is-visible {
   display: flex;
 }
 
-/* Homepage Bloomberg Asymmetric 3-Column Front Page */
-.ed-frontpage {
-  padding: 1.5rem 0 2rem;
-  border-bottom: 2px solid var(--rule-heavy);
+.stream-list {
+  display: flex;
+  flex-direction: column;
 }
 
-.ed-front-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr) minmax(0, 0.92fr);
-  gap: 0;
-  align-items: start;
+.stream-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.ed-col-lead {
-  padding-right: 1.5rem;
-  border-right: 1px solid var(--border);
+.stream-item[hidden], .featured-story[hidden] {
+  display: none !important;
 }
 
-.ed-col-wire {
-  padding: 0 1.5rem;
-  border-right: 1px solid var(--border);
+.stream-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.83rem;
+  color: var(--text-caption);
+  margin-bottom: 0.3rem;
 }
 
-.ed-col-rail {
-  padding-left: 1.5rem;
+.stream-topic {
+  color: var(--accent);
+  font-weight: 600;
 }
 
-@media (max-width: 1079px) {
-  .ed-front-grid {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    row-gap: 2rem;
-  }
-  .ed-col-wire {
-    padding-right: 0;
-    border-right: 0;
-  }
-  .ed-col-rail {
-    grid-column: 1 / -1;
-    padding-left: 0;
-    padding-top: 1.5rem;
-    border-top: 2px solid var(--rule-heavy);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 1.5rem;
-  }
-}
-
-@media (max-width: 767px) {
-  .ed-front-grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.75rem;
-  }
-  .ed-col-lead {
-    padding-right: 0;
-    padding-bottom: 1.5rem;
-    border-right: 0;
-    border-bottom: 2px solid var(--rule-heavy);
-  }
-  .ed-col-wire {
-    padding: 0 0 1.5rem;
-    border-bottom: 2px solid var(--rule-heavy);
-  }
-  .ed-col-rail {
-    padding-top: 0;
-    border-top: 0;
-  }
-}
-
-.ed-desk-header {
-  margin: 0 0 0.9rem;
-  padding-top: 0.45rem;
-  border-top: 2px solid var(--rule-heavy);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-.ed-lead-story h1, .ed-lead-title {
-  margin: 0.25rem 0 0.75rem;
+.stream-item h3 {
+  margin: 0 0 0.4rem;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-size: 1.32rem;
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.28;
 }
 
-.ed-lead-title a, .ed-secondary-item h3 a, .ed-wire-item h3 a, .ed-rank-item h3 a {
-  color: var(--text);
-  text-decoration: none;
+.stream-item h3 a {
   display: inline-block;
   min-height: 44px;
   padding: 0.15rem 0;
+  color: var(--text);
+  text-decoration: none;
 }
 
-.ed-lead-title a:hover, .ed-secondary-item h3 a:hover, .ed-wire-item h3 a:hover, .ed-rank-item h3 a:hover {
+.stream-item h3 a:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-.ed-lead-deck {
+.stream-item p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+/* Single Calm Sticky Toolkit Card */
+.editorial-sidebar {
+  position: sticky;
+  top: 5.25rem;
+}
+
+.toolkit-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.toolkit-card h2 {
+  margin: 0.25rem 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.toolkit-card p {
   margin: 0 0 1rem;
-  font-size: 1.08rem;
+  font-size: 0.9rem;
   line-height: 1.55;
   color: var(--text-muted);
 }
 
-.ed-telemetry-callout {
+.toolkit-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toolkit-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 1rem;
-  padding: 0.7rem 0.9rem;
-  margin-bottom: 1rem;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.ed-secondary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-}
-
-@media (max-width: 639px) {
-  .ed-secondary-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.ed-secondary-item {
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: 0.65rem;
-}
-
-.ed-secondary-item + .ed-secondary-item {
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--border);
-}
-
-@media (max-width: 639px) {
-  .ed-secondary-item + .ed-secondary-item {
-    padding-left: 0;
-    padding-top: 1.15rem;
-    border-left: 0;
-    border-top: 1px solid var(--border);
-  }
-}
-
-.ed-secondary-item h3 {
-  margin: 0.15rem 0 0.35rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.18rem, 1.7vw, 1.38rem);
-  line-height: 1.22;
-}
-
-.ed-secondary-item p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-/* Wire Column */
-.ed-wire-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.ed-wire-item {
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.ed-wire-item:first-child {
-  padding-top: 0;
-}
-
-.ed-wire-item:last-child {
-  border-bottom: 0;
-}
-
-.ed-wire-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-caption);
-  margin-bottom: 0.2rem;
-}
-
-.ed-wire-item h3 {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.32;
-}
-
-.ed-wire-item p {
-  margin: 0 0 0.35rem;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.ed-inline-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.2rem 0.35rem 0.2rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.ed-inline-link:hover {
-  text-decoration: underline;
-}
-
-/* Right Rail: Ranked Cornerstone Briefings + Research Toolkits Box */
-.ed-rank-list {
-  list-style: none;
-  margin: 0 0 1.75rem;
-  padding: 0;
-}
-
-.ed-rank-item {
-  display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  gap: 0.65rem;
+  gap: 0.75rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid var(--border);
-  align-items: start;
-}
-
-.ed-rank-num {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--accent);
-  padding-top: 0.2rem;
-}
-
-.ed-rank-item h3 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.ed-toolkit-box {
-  border: 2px solid var(--rule-heavy);
-  background: var(--surface-subtle);
-  padding: 1.15rem;
-}
-
-.ed-toolkit-box h2, .ed-toolkit-box h3 {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.2;
-}
-
-.ed-sku-list {
-  list-style: none;
-  margin: 0.75rem 0 0;
-  padding: 0;
-}
-
-.ed-sku-row {
-  padding: 0.75rem 0;
   border-top: 1px solid var(--border);
+}
+
+.toolkit-row-info {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.1rem;
 }
 
-/* Shared / Below-Fold Editorial Sections */
-.hero {
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-subtle);
-}
-
-.hero h1, .hero h2 {
-  margin: 0 0 0.45rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-  line-height: 1.2;
-}
-
-.hero p {
-  margin: 0 0 0.85rem;
-  max-width: 78ch;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.section-block {
-  padding: 2rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-title {
-  margin: 0 0 1.15rem;
-  padding-top: 0.5rem;
-  border-top: 2px solid var(--rule-heavy);
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-  line-height: 1.2;
-}
-
-.grid-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 1rem;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--rule-heavy);
-  border-radius: 0;
-  padding: 1.15rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.9rem;
-}
-
-.card[hidden], .ed-wire-item[hidden], .ed-secondary-item[hidden] {
-  display: none !important;
-}
-
-.card h3 {
-  margin: 0.3rem 0 0.45rem;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  line-height: 1.28;
-}
-
-.card h3 a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  max-width: 100%;
-  padding: 0.25rem 0;
+.toolkit-row-title {
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  word-break: break-word;
 }
 
-.card h3 a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-.card p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
+.toolkit-row-price {
   font-size: 0.8rem;
-  color: var(--text-muted);
-  min-width: 0;
-  max-width: 100%;
+  color: var(--text-caption);
 }
 
-.meter-track {
-  width: 100%;
-  height: 0.55rem;
-  border-radius: 0;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  margin: 0.5rem 0;
-}
-
-.meter-fill {
-  height: 100%;
-  background: var(--accent);
-}
-
-.pin-thumb-link {
+.toolkit-row-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  max-width: 100%;
-}
-
-.pin-thumb {
-  display: block;
-  width: 100%;
-  max-width: 150px;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  border-radius: 2px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
   border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-/* Longform Article Page Layout (2-Column Editorial + Sticky Rail outside <article>) */
+.toolkit-row-link:hover {
+  border-color: var(--text);
+}
+
+/* Distraction-Free Single-Column Article Reader (680px centered) */
 .article-shell {
-  padding: 1.5rem 0 3rem;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.75rem 0 4rem;
 }
 
-.ed-breadcrumb {
+.article-back-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
   color: var(--text-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
-.ed-breadcrumb a {
+.article-back-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.25rem;
-  color: var(--accent);
+  color: var(--text-muted);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 500;
 }
 
-.ed-breadcrumb a:hover {
-  text-decoration: underline;
-}
-
-.ed-article-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 74ch) minmax(260px, 320px);
-  gap: 3rem;
-  align-items: start;
-  justify-content: space-between;
-}
-
-@media (max-width: 1039px) {
-  .ed-article-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
+.article-back-link:hover {
+  color: var(--text);
 }
 
 .article-header {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 2px solid var(--rule-heavy);
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .article-header h1 {
-  margin: 0.5rem 0 0.75rem;
+  margin: 0 0 0.85rem;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.6vw, 2.95rem);
-  line-height: 1.12;
+  font-size: clamp(1.95rem, 3.6vw, 2.65rem);
+  line-height: 1.16;
   font-weight: 700;
 }
 
 .article-subtitle {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   font-size: 1.16rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text-muted);
-}
-
-.ed-exec-briefing {
-  margin: 0 0 1.75rem;
-  padding: 1rem 1.15rem;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--rule-heavy);
-}
-
-.ed-exec-briefing h2 {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-.ed-exec-briefing ul {
-  margin: 0;
-  padding-left: 1.2rem;
-  font-size: 0.94rem;
-  color: var(--text-muted);
-}
-
-.ed-exec-briefing li + li {
-  margin-top: 0.35rem;
 }
 
 .e-content {
   overflow-wrap: break-word;
   font-size: 1.0625rem;
-  line-height: 1.72;
+  line-height: 1.76;
+}
+
+.e-content p {
+  margin: 0 0 1.3rem;
+  max-width: var(--max-prose);
+}
+
+.e-content ul, .e-content ol {
+  margin: 0 0 1.3rem;
+  padding-left: 1.35rem;
+  max-width: var(--max-prose);
+}
+
+.e-content li + li {
+  margin-top: 0.4rem;
 }
 
 .e-content h2 {
-  margin: 2.25rem 0 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  margin: 2.4rem 0 0.8rem;
   font-family: var(--font-display);
-  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
-  line-height: 1.24;
-  scroll-margin-top: 1.5rem;
+  font-size: clamp(1.38rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  scroll-margin-top: 5rem;
 }
 
 .e-content h3 {
-  margin: 1.6rem 0 0.55rem;
+  margin: 1.75rem 0 0.55rem;
   font-family: var(--font-sans);
-  font-size: 1.16rem;
-  font-weight: 700;
-  scroll-margin-top: 1.5rem;
-}
-
-.e-content p, .e-content li {
-  max-width: var(--max-prose);
+  font-size: 1.15rem;
+  font-weight: 600;
+  scroll-margin-top: 5rem;
 }
 
 .e-content a, .p-author, .site-footer a {
@@ -1122,29 +744,28 @@ a.ed-ticker-item:hover {
   min-height: 44px;
   min-width: 44px;
   max-width: 100%;
-  padding: 0.2rem 0.15rem;
+  padding: 0.15rem 0.1rem;
   color: var(--accent);
   text-underline-offset: 3px;
-  font-weight: 600;
+  font-weight: 500;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 :not(pre) > code, .e-content code {
   font-family: var(--font-mono);
-  font-size: 0.87em;
+  font-size: 0.86em;
   background: var(--surface-subtle);
-  padding: 0.12rem 0.35rem;
-  border-radius: 2px;
-  border: 1px solid var(--border);
+  padding: 0.14rem 0.36rem;
+  border-radius: 4px;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .code-frame {
-  margin: 1.35rem 0;
-  border: 1px solid #27272f;
-  border-radius: 2px;
+  margin: 1.5rem 0;
+  border: 1px solid #232730;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--code-bg);
 }
@@ -1153,140 +774,183 @@ a.ed-ticker-item:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.3rem 0.75rem;
-  background: #16181d;
-  border-bottom: 1px solid #27272f;
-  color: #a1a1aa;
+  padding: 0.25rem 0.85rem;
+  background: #161922;
+  border-bottom: 1px solid #232730;
+  color: #94a3b8;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.76rem;
 }
 
 .copy-code-btn {
   min-height: 44px;
-  min-width: 92px;
-  padding: 0.3rem 0.75rem;
-  border-radius: 2px;
-  border: 1px solid #3f3f46;
-  background: #0a0a0c;
-  color: #f4f4f5;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
+  min-width: 72px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 5px;
+  border: 1px solid #334155;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .copy-code-btn:hover {
-  border-color: #2dd4bf;
-  color: #2dd4bf;
+  background: #1e293b;
+  color: #ffffff;
 }
 
 .code-frame pre {
   margin: 0;
-  padding: 1rem 1.1rem;
+  padding: 1.1rem 1.2rem;
   overflow-x: auto;
   max-width: 100%;
   color: var(--code-fg);
   font-family: var(--font-mono);
   font-size: 0.86rem;
-  line-height: 1.56;
+  line-height: 1.58;
 }
 
 .code-frame pre code {
   background: transparent;
-  border: 0;
   padding: 0;
   color: inherit;
 }
 
-.ed-article-rail {
-  position: sticky;
-  top: 1.25rem;
-  display: flex;
-  flex-direction: column;
+.article-end-callout {
+  margin-top: 2.75rem;
+  padding: 1.5rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.article-end-callout h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.article-end-callout p {
+  margin: 0 0 1rem;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.read-next-strip {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.read-next-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1.5rem;
+  margin-top: 0.85rem;
 }
 
-.ed-toc-box {
-  border-top: 2px solid var(--rule-heavy);
-  padding-top: 0.65rem;
-}
-
-.ed-toc-title {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-.ed-toc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.ed-toc-list li {
+/* Shared Dashboard & Collapsed Telemetry Drawer Classes */
+.hero {
+  padding: 2rem 0 1.5rem;
   border-bottom: 1px solid var(--border);
 }
 
-.ed-toc-link {
+.cta-row {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
   align-items: center;
-  min-height: 44px;
-  padding: 0.35rem 0;
-  font-size: 0.86rem;
-  line-height: 1.3;
-  color: var(--text-muted);
-  text-decoration: none;
 }
 
-.ed-toc-link:hover, .ed-toc-link.is-active {
-  color: var(--accent);
-  font-weight: 700;
+.section-block {
+  padding: 1.75rem 0;
 }
 
-.ed-series-pager {
+.section-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1rem;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 2px solid var(--rule-heavy);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.card h3 {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.32;
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.meter-track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 0.45rem 0;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--accent);
 }
 
 .table-scroll {
   width: 100%;
   overflow-x: auto;
-  margin: 1.25rem 0;
+  margin: 1rem 0;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--rule-heavy);
-  border-radius: 0;
+  border-radius: 8px;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 th, td {
   text-align: left;
-  padding: 0.65rem 0.85rem;
+  padding: 0.6rem 0.85rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 
 th {
   background: var(--surface-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 hr {
@@ -1296,20 +960,40 @@ hr {
 }
 
 .site-footer {
-  border-top: 4px solid var(--rule-heavy);
+  border-top: 1px solid var(--border);
   background: var(--surface-subtle);
-  padding: 2rem 0;
+  padding: 2.25rem 0;
   margin-top: 2rem;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-.ed-footer-grid {
+.footer-colophon {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.25rem 2rem;
+  gap: 0.75rem 1.5rem;
+}
+
+.creator-telemetry-drawer {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.creator-telemetry-drawer > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.83rem;
+  color: var(--text-caption);
+  list-style: none;
+}
+
+.creator-telemetry-drawer > summary:hover {
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1337,7 +1021,7 @@ THEME_AND_COPY_JS = """<script>
     if (!toggle) return;
     var isDark = root.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    toggle.textContent = isDark ? 'Paper Edition' : 'Terminal Mode';
+    toggle.textContent = isDark ? 'Light' : 'Dark';
   }
   syncPressed();
   if (toggle) {
@@ -1347,7 +1031,7 @@ THEME_AND_COPY_JS = """<script>
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('autopilot_theme', next); } catch (e) {}
       syncPressed();
-      if (announcer) announcer.textContent = next === 'dark' ? 'Terminal dark mode enabled.' : 'Editorial paper edition enabled.';
+      if (announcer) announcer.textContent = next === 'dark' ? 'Dark theme enabled.' : 'Light theme enabled.';
     });
   }
 
@@ -1356,17 +1040,17 @@ THEME_AND_COPY_JS = """<script>
   for (var f = 0; f < frames.length; f++) {
     var fr = frames[f];
     if (fr.querySelector('.code-toolbar')) continue;
-    var lang = fr.getAttribute('data-lang') || 'PYTHON';
+    var lang = (fr.getAttribute('data-lang') || 'python').toLowerCase();
     var bar = document.createElement('div');
     bar.className = 'code-toolbar';
     var span = document.createElement('span');
-    span.textContent = lang + ' · STDLIB SANDBOX';
+    span.textContent = lang;
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-code-btn';
-    btn.setAttribute('data-label', 'Copy code');
+    btn.setAttribute('data-label', 'Copy');
     btn.setAttribute('aria-label', 'Copy ' + lang + ' code snippet');
-    btn.textContent = 'Copy code';
+    btn.textContent = 'Copy';
     bar.appendChild(span);
     bar.appendChild(btn);
     fr.insertBefore(bar, fr.firstChild);
@@ -1380,7 +1064,7 @@ THEME_AND_COPY_JS = """<script>
     if (!codeEl) return;
     var text = codeEl.textContent || '';
     function markCopied() {
-      var orig = btn.getAttribute('data-label') || 'Copy code';
+      var orig = btn.getAttribute('data-label') || 'Copy';
       btn.textContent = 'Copied';
       if (announcer) announcer.textContent = 'Code snippet copied to clipboard.';
       setTimeout(function () { btn.textContent = orig; }, 1800);
@@ -1392,7 +1076,7 @@ THEME_AND_COPY_JS = """<script>
     }
   });
 
-  /* Reading progress hairline on longform article pages */
+  /* Subtle reading progress hairline on article pages */
   var progBar = document.getElementById('reading-progress-bar');
   if (progBar) {
     var ticking = false;
@@ -1411,10 +1095,11 @@ THEME_AND_COPY_JS = """<script>
     updateProgress();
   }
 
-  /* Client-side Editorial Desk Filter & Live Search on Hub */
+  /* Calm Topic Filter & Search */
   var searchInput = document.getElementById('dispatch-search');
   var deskTabs = document.querySelectorAll('[data-desk-filter]');
   var filterItems = document.querySelectorAll('[data-dispatch-item]');
+  var featuredEl = document.getElementById('featured-story');
   var filterBanner = document.getElementById('ed-filter-banner');
   var filterStatus = document.getElementById('ed-filter-status');
   var filterReset = document.getElementById('ed-filter-reset');
@@ -1424,30 +1109,23 @@ THEME_AND_COPY_JS = """<script>
     if (!filterItems.length) return;
     var q = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
     var shown = 0;
-    var totalArchive = 0;
     for (var i = 0; i < filterItems.length; i++) {
       var el = filterItems[i];
-      var isArchive = el.getAttribute('data-archive-card') === '1';
-      if (isArchive) totalArchive++;
       var pillar = el.getAttribute('data-pillar') || '';
       var hay = (el.getAttribute('data-search') || '').toLowerCase();
       var deskMatch = true;
-      if (activeDesk === 'pillar_a' || activeDesk === 'pillar_b' || activeDesk === 'pillar_c') {
-        deskMatch = (pillar === activeDesk);
-      } else if (activeDesk === 'latency') {
-        deskMatch = (
-          hay.indexOf('latency') !== -1 ||
-          hay.indexOf('rate') !== -1 ||
-          hay.indexOf('circuit') !== -1 ||
-          hay.indexOf('quota') !== -1 ||
-          hay.indexOf('token') !== -1 ||
-          hay.indexOf('hedged') !== -1
-        );
+      if (activeDesk === 'pillar_a') {
+        deskMatch = (pillar === 'pillar_a');
+      } else if (activeDesk === 'backend') {
+        deskMatch = (pillar === 'pillar_b' || pillar === 'pillar_c');
       }
       var queryMatch = !q || hay.indexOf(q) !== -1;
       var match = deskMatch && queryMatch;
       el.hidden = !match;
-      if (isArchive && match) shown++;
+      if (match) shown++;
+    }
+    if (featuredEl) {
+      featuredEl.hidden = (activeDesk !== 'all' || Boolean(q));
     }
     for (var t = 0; t < deskTabs.length; t++) {
       var tabDesk = deskTabs[t].getAttribute('data-desk-filter');
@@ -1459,7 +1137,7 @@ THEME_AND_COPY_JS = """<script>
     if (filterBanner && filterStatus) {
       if (activeDesk !== 'all' || q) {
         filterBanner.classList.add('is-visible');
-        var msg = 'Showing ' + shown + ' of ' + totalArchive + ' verified dispatches';
+        var msg = shown + (shown === 1 ? ' article' : ' articles');
         if (q) msg += ' matching "' + q + '"';
         filterStatus.textContent = msg;
         if (announcer) announcer.textContent = msg;
@@ -1482,10 +1160,7 @@ THEME_AND_COPY_JS = """<script>
   if (searchInput) {
     searchInput.addEventListener('input', applyFilters);
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === '/' && document.activeElement !== searchInput && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) {
-        ev.preventDefault();
-        searchInput.focus();
-      } else if (ev.key === 'Escape' && (document.activeElement === searchInput || activeDesk !== 'all')) {
+      if (ev.key === 'Escape' && (document.activeElement === searchInput || activeDesk !== 'all')) {
         if (searchInput) searchInput.value = '';
         activeDesk = 'all';
         applyFilters();
@@ -1505,7 +1180,7 @@ THEME_AND_COPY_JS = """<script>
     var initParams = new URLSearchParams(window.location.search || '');
     var topicParam = initParams.get('topic');
     if (topicParam && filterItems.length) {
-      activeDesk = topicParam;
+      activeDesk = (topicParam === 'pillar_b' || topicParam === 'pillar_c') ? 'backend' : topicParam;
       applyFilters();
     }
   } catch (e) {}
@@ -1547,6 +1222,32 @@ INLINE_CODE_RE = re.compile(r"`([^`]+)`")
 INLINE_MARKUP_RE = re.compile(
     r"(\[[^\]]+\]\(https://[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)"
 )
+
+MONTH_ABBR = (
+    "",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+)
+
+
+def _format_human_date(iso_str: str) -> str:
+    raw = (iso_str or "")[:10]
+    parts = raw.split("-")
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
+        if 1 <= m <= 12:
+            return f"{MONTH_ABBR[m]} {d}, {y}"
+    return raw or "Dec 2026"
 
 
 def _slugify_heading(raw_text: str, idx: int) -> str:
@@ -1625,7 +1326,6 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
             i += 1
             continue
 
-        # Fenced code block (pure <pre><code class="language-..."> for Medium /p/import compatibility)
         if stripped.startswith("```"):
             lang = stripped[3:].strip() or "text"
             lang_slug = re.sub(r"[^a-z0-9_+-]", "", lang.lower()) or "text"
@@ -1645,13 +1345,11 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
             )
             continue
 
-        # Horizontal rule
         if stripped in {"---", "***", "___"}:
             out.append("<hr />")
             i += 1
             continue
 
-        # Headings (clamp # to h2 inside article body so h1.p-name stays unique)
         if stripped.startswith("#"):
             hashes = len(stripped) - len(stripped.lstrip("#"))
             level = min(4, max(2, hashes))
@@ -1667,7 +1365,6 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
             i += 1
             continue
 
-        # Markdown table
         if stripped.startswith("|") and (i + 1) < n and re.match(r"^\|\s*[:\-]+", lines[i + 1].strip()):
             header_cells = [c.strip() for c in stripped.strip("|").split("|")]
             i += 2
@@ -1686,7 +1383,6 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
             )
             continue
 
-        # Unordered list
         if stripped.startswith("- ") or stripped.startswith("* "):
             items: list[str] = []
             while i < n and (lines[i].strip().startswith("- ") or lines[i].strip().startswith("* ")):
@@ -1695,7 +1391,6 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
             out.append(f'<ul>{"".join(items)}</ul>')
             continue
 
-        # Ordered list
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
@@ -1705,7 +1400,6 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
             out.append(f'<ol>{"".join(items)}</ol>')
             continue
 
-        # Paragraph
         para_lines: list[str] = []
         while (
             i < n
@@ -1795,8 +1489,8 @@ def _page_shell(
     feed_href: str,
     config: AppConfig,
     main_html: str,
+    footer_extra_html: str = "",
     is_article: bool = False,
-    telemetry: Optional[dict[str, Any]] = None,
     json_ld: Optional[dict[str, Any]] = None,
     published_iso: str = "",
 ) -> str:
@@ -1807,52 +1501,13 @@ def _page_shell(
     safe_brand = html.escape(_strip_backticks(config.brand_name or "Faultless AI"))
     is_hub = home_href == "./index.html"
     logo_href = "./logo.png" if is_hub else "../../logo.png"
-    pin_feed_href = "./pinterest_feed.xml" if is_hub else "../../pinterest_feed.xml"
     og_banner = f"{config.canonical_base_url}/banner.png"
     author_href = html.escape(config.kofi_profile_url or home_href, quote=True)
     safe_store = html.escape(
         _canonical_store_url(config.paid_checkout_url, config, medium="nav"),
         quote=True,
     )
-    safe_free = html.escape(
-        _canonical_store_url(
-            config.free_checkout_url,
-            config,
-            medium="ticker",
-            sku="free-idempotent-cron-mini-kit",
-        ),
-        quote=True,
-    )
-    safe_paid = html.escape(
-        _canonical_store_url(
-            config.paid_checkout_url,
-            config,
-            medium="ticker",
-            sku="production-agent-automation-kit",
-        ),
-        quote=True,
-    )
-    challenge_base = (
-        (config.nasio_store_url or config.patreon_url or config.paid_checkout_url)
-        if config.is_legacy_nasio_mode
-        else config.challenge_checkout_url
-    )
-    safe_challenge = html.escape(
-        _canonical_store_url(
-            challenge_base,
-            config,
-            medium="ticker",
-            sku="nasio-7day-ai-automation-challenge-pack",
-        ),
-        quote=True,
-    )
 
-    tel = telemetry or {
-        "published_count": 18,
-        "target_count": 30,
-        "median_verify_ms": 38.4,
-        "edition_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-    }
     og_type = "article" if is_article else "website"
     pub_meta = (
         f'\n  <meta property="article:published_time" content="{html.escape(published_iso, quote=True)}" />'
@@ -1867,36 +1522,23 @@ def _page_shell(
     )
 
     if is_hub:
-        search_html = (
-            '<div class="ed-search-wrap">'
-            '<label for="dispatch-search" class="sr-only">Search engineering dispatches</label>'
+        nav_items = """
+          <li><button type="button" class="ed-desk-tab is-active" data-desk-filter="all" aria-pressed="true">All</button></li>
+          <li><button type="button" class="ed-desk-tab" data-desk-filter="pillar_a" aria-pressed="false">AI Agents</button></li>
+          <li><button type="button" class="ed-desk-tab" data-desk-filter="backend" aria-pressed="false">SQLite &amp; Backend</button></li>
+          <li><a class="ed-desk-tab" href="#toolkits">Toolkits</a></li>"""
+        search_control = (
+            '<label for="dispatch-search" class="sr-only">Search articles</label>'
             '<input id="dispatch-search" class="ed-search-input" type="search" '
-            'placeholder="Search dispatches, SQLite, MCP, ledgers... [ / ]" '
-            'aria-label="Search engineering dispatches" />'
-            "</div>"
+            'placeholder="Search articles..." aria-label="Search articles" />'
         )
-        desk_nav_items = """
-          <li><button type="button" class="ed-desk-tab is-active" data-desk-filter="all" aria-pressed="true">All Dispatches</button></li>
-          <li><button type="button" class="ed-desk-tab" data-desk-filter="pillar_a" aria-pressed="false">AI Agents &amp; Guardrails</button></li>
-          <li><button type="button" class="ed-desk-tab" data-desk-filter="pillar_b" aria-pressed="false">SQLite &amp; State</button></li>
-          <li><button type="button" class="ed-desk-tab" data-desk-filter="latency" aria-pressed="false">Latency &amp; Rate Limits</button></li>
-          <li><button type="button" class="ed-desk-tab" data-desk-filter="pillar_c" aria-pressed="false">FinOps &amp; Ledgers</button></li>
-          <li><a class="ed-desk-tab" href="#kits-heading">Toolkits &amp; Labs</a></li>
-          <li><a class="ed-desk-tab" href="#scoreboard-heading">Live Telemetry</a></li>"""
     else:
-        search_html = (
-            f'<div class="cta-row">'
-            f'<a class="btn" href="{html.escape(home_href, quote=True)}">All Dispatches</a>'
-            f'<a class="btn btn-primary" href="{safe_store}" rel="noopener">Research Toolkits</a>'
-            f"</div>"
-        )
-        desk_nav_items = f"""
-          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}">Front Page</a></li>
-          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}?topic=pillar_a">AI Agents &amp; Guardrails</a></li>
-          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}?topic=pillar_b">SQLite &amp; State</a></li>
-          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}?topic=latency">Latency &amp; Rate Limits</a></li>
-          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}?topic=pillar_c">FinOps &amp; Ledgers</a></li>
-          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}#kits-heading">Toolkits &amp; Labs</a></li>"""
+        nav_items = f"""
+          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}">All</a></li>
+          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}?topic=pillar_a">AI Agents</a></li>
+          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}?topic=backend">SQLite &amp; Backend</a></li>
+          <li><a class="ed-desk-tab" href="{html.escape(home_href, quote=True)}#toolkits">Toolkits</a></li>"""
+        search_control = ""
 
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -1908,7 +1550,7 @@ def _page_shell(
   <meta name="author" content="{safe_author}" />
   <link rel="canonical" href="{safe_canon}" />
   <link rel="icon" type="image/png" href="{html.escape(logo_href, quote=True)}" />
-  <link rel="alternate" type="application/rss+xml" title="{safe_brand} — Verified AI &amp; Python RSS" href="{html.escape(feed_href, quote=True)}" />
+  <link rel="alternate" type="application/rss+xml" title="{safe_brand} — RSS" href="{html.escape(feed_href, quote=True)}" />
   <meta property="og:site_name" content="{safe_brand}" />
   <meta property="og:title" content="{safe_title}" />
   <meta property="og:description" content="{safe_desc}" />
@@ -1924,64 +1566,36 @@ def _page_shell(
 <body>{progress_html}
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-  <div class="ed-utility-bar">
-    <div class="container ed-utility-inner">
-      <div class="ed-utility-meta">
-        <span><span class="ed-utility-dot">●</span> EDITION {html.escape(str(tel["edition_date"]))}</span>
-        <span>PYTHON 3.11+ ISOLATED SANDBOX</span>
-        <span>ZERO PIP DEPS</span>
-      </div>
-      <div class="ed-utility-actions">
-        <a class="ed-util-link" href="{html.escape(feed_href, quote=True)}">RSS 2.0</a>
-        <a class="ed-util-link" href="{html.escape(pin_feed_href, quote=True)}">2:3 Pins XML</a>
-        <button type="button" id="theme-toggle" class="ed-util-btn" aria-pressed="false" aria-label="Switch between Editorial Paper and Terminal Dark mode">Terminal Mode</button>
-        <a class="ed-util-link ed-util-cta" href="{safe_store}" rel="noopener">Storefront &amp; Kits →</a>
-      </div>
-    </div>
-  </div>
-  <div class="ed-ticker-bar" role="region" aria-label="Live Engineering Telemetry">
-    <div class="container ed-ticker-track">
-      <span class="ed-ticker-item"><span class="ed-ticker-label">DISPATCHES</span> <span class="ed-ticker-val">{int(tel["published_count"])}/{int(tel["target_count"])}</span> <span class="ed-ticker-up">▲</span></span>
-      <span class="ed-ticker-item"><span class="ed-ticker-label">SANDBOX PASS</span> <span class="ed-ticker-up">100.0% ●</span></span>
-      <span class="ed-ticker-item"><span class="ed-ticker-label">MEDIAN VERIFY</span> <span class="ed-ticker-val">{tel["median_verify_ms"]}ms</span></span>
-      <span class="ed-ticker-item"><span class="ed-ticker-label">SQLITE WAL</span> <span class="ed-ticker-up">ZERO-LOCK</span></span>
-      <a class="ed-ticker-item" href="{safe_free}" rel="noopener"><span class="ed-ticker-label">FREE MINI-KIT</span> <span class="ed-ticker-val">$0.00</span></a>
-      <a class="ed-ticker-item" href="{safe_paid}" rel="noopener"><span class="ed-ticker-label">PRO STARTER KIT</span> <span class="ed-ticker-val">$14.00</span></a>
-      <a class="ed-ticker-item" href="{safe_challenge}" rel="noopener"><span class="ed-ticker-label">7-DAY CHALLENGE</span> <span class="ed-ticker-val">$15.00</span></a>
-    </div>
-  </div>
   <header class="site-header">
     <div class="container header-inner">
-      <div class="ed-masthead-brand">
-        <a class="brand-link" href="{html.escape(home_href, quote=True)}">
-          <img class="brand-mark" src="{html.escape(logo_href, quote=True)}" alt="{safe_brand} monogram" width="34" height="34" />
-          <span>{safe_brand}</span>
-        </a>
-        <div class="ed-masthead-sub">Production AI Agent &amp; Python Systems Intelligence · Founded by {safe_author}</div>
-      </div>
-      {search_html}
-    </div>
-    <nav class="ed-desk-nav" aria-label="Editorial Desks">
-      <div class="container">
-        <ul class="ed-desk-list">{desk_nav_items}
+      <a class="brand-link" href="{html.escape(home_href, quote=True)}">
+        <img class="brand-mark" src="{html.escape(logo_href, quote=True)}" alt="{safe_brand}" width="26" height="26" />
+        <span>{safe_brand}</span>
+      </a>
+      <nav aria-label="Topics">
+        <ul class="ed-desk-list">{nav_items}
         </ul>
+      </nav>
+      <div class="ed-header-controls">
+        {search_control}
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" aria-label="Toggle color theme">Dark</button>
+        <a class="btn btn-primary" href="{safe_store}" rel="noopener">Get Starter Kits</a>
       </div>
-    </nav>
+    </div>
   </header>
   <main id="main-content">
 {main_html}
   </main>
   <footer class="site-footer">
-    <div class="container ed-footer-grid">
-      <div>
-        <p style="margin:0 0 0.4rem;"><strong>{safe_brand}</strong> — Independent AI Agent &amp; Python Systems Research Publication by <a href="{author_href}" rel="noopener">{safe_author}</a> ({html.escape(config.timezone)}).</p>
-        <p style="margin:0;">Every published benchmark and state machine is executed inside an isolated <code>python3 -I</code> sandbox with zero third-party dependencies before release.</p>
+    <div class="container">
+      <div class="footer-colophon">
+        <p style="margin:0;"><strong>{safe_brand}</strong> · Practical AI agent &amp; Python engineering by <a href="{author_href}" rel="noopener">{safe_author}</a>.</p>
+        <div class="cta-row">
+          <a class="quiet-link" href="{html.escape(feed_href, quote=True)}">RSS Feed</a>
+          <a class="quiet-link" href="{safe_store}" rel="noopener">Python Toolkits</a>
+        </div>
       </div>
-      <div class="cta-row">
-        <a class="btn" href="{html.escape(home_href, quote=True)}">Editorial Front Page</a>
-        <a class="btn" href="{html.escape(feed_href, quote=True)}">RSS 2.0 Feed</a>
-        <a class="btn btn-primary" href="{safe_store}" rel="noopener">MIT Reliability Toolkits</a>
-      </div>
+{footer_extra_html}
     </div>
   </footer>
   {THEME_AND_COPY_JS}
@@ -2020,8 +1634,8 @@ def _render_partner_stack_section_html(config: AppConfig, *, compact: bool = Fal
         f"""        <div class="card">
           <div>
             <div class="meta-row">
-              <span class="badge badge-verified">CREATOR PARTNER PROGRAM</span>
-              <span class="badge tabular">{own_pct}% COMMISSION</span>
+              <span class="badge badge-verified">Creator Partner Program</span>
+              <span class="badge tabular">{own_pct}% Commission</span>
             </div>
             <h3>{html.escape(own_headline)}</h3>
             <p>{html.escape(own_summary)}</p>
@@ -2044,7 +1658,6 @@ def _render_partner_stack_section_html(config: AppConfig, *, compact: bool = Fal
             f"""        <div class="card">
           <div>
             <div class="meta-row">
-              <span class="badge">PARTNER SAAS</span>
               <span class="badge">{html.escape(p_cat)}</span>
               <span class="badge tabular">{html.escape(p_price)}</span>
             </div>
@@ -2052,52 +1665,34 @@ def _render_partner_stack_section_html(config: AppConfig, *, compact: bool = Fal
             <p>{html.escape(p_summary)}</p>
           </div>
           <div class="cta-row">
-            <a class="btn" href="{html.escape(p_url, quote=True)}" rel="noopener sponsored">Explore {html.escape(p_title)} on Whop</a>
+            <a class="btn" href="{html.escape(p_url, quote=True)}" rel="noopener sponsored">Explore {html.escape(p_title)}</a>
           </div>
         </div>"""
         )
 
     disclosure_html = (
-        f'<p style="font-size:0.86rem;color:var(--text-muted);margin:0 0 1rem 0;">'
-        f"<strong>Affiliate &amp; Partner Disclosure:</strong> Third-party partner links below include our Whop referral code "
-        f"(<code>?a={html.escape(eff_handle)}</code>) and may earn us a commission at no extra cost to you. "
-        f"First-party reliability toolkits remain 100% MIT-licensed and zero-dependency."
+        f'<p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 0.85rem 0;">'
+        f"<strong>Partner Disclosure:</strong> Third-party partner links include our Whop referral code "
+        f"(<code>?a={html.escape(eff_handle)}</code>). First-party Python toolkits remain 100% MIT-licensed."
         f"</p>"
     )
 
-    if compact:
-        return f"""      <section class="section-block" aria-labelledby="article-partner-heading" style="margin-top:2.5rem;padding-top:1.75rem;border-bottom:0;">
-        <h2 id="article-partner-heading" class="section-title">Companion AI &amp; Creator Stack + {own_pct}% Affiliate Program</h2>
-        {disclosure_html}
-        <div class="grid-cards">
+    heading_id = "article-partner-heading" if compact else "partner-stack-heading"
+    return f"""        <section class="section-block" aria-labelledby="{heading_id}">
+          <h2 id="{heading_id}" class="section-title">Companion AI Stack &amp; {own_pct}% Creator Program</h2>
+          {disclosure_html}
+          <div class="grid-cards">
 {chr(10).join(cards)}
-        </div>
-      </section>"""
-
-    return f"""    <section class="section-block" aria-labelledby="partner-stack-heading">
-      <div class="container">
-        <h2 id="partner-stack-heading" class="section-title">Companion AI &amp; Automation Stack + {own_pct}% Creator Affiliate Program</h2>
-        {disclosure_html}
-        <div class="grid-cards">
-{chr(10).join(cards)}
-        </div>
-      </div>
-    </section>"""
+          </div>
+        </section>"""
 
 
-def _render_rail_toolkits_box(
-    config: AppConfig,
-    *,
-    products: Optional[list[dict[str, Any]]] = None,
-    medium: str = "rail",
-    slug: str = "",
-) -> str:
+def _render_sidebar_toolkits_card(config: AppConfig, *, medium: str = "sidebar") -> str:
     free_url = html.escape(
         _canonical_store_url(
             config.free_checkout_url,
             config,
             medium=medium,
-            slug=slug,
             sku="free-idempotent-cron-mini-kit",
         ),
         quote=True,
@@ -2107,7 +1702,6 @@ def _render_rail_toolkits_box(
             config.paid_checkout_url,
             config,
             medium=medium,
-            slug=slug,
             sku="production-agent-automation-kit",
         ),
         quote=True,
@@ -2122,28 +1716,35 @@ def _render_rail_toolkits_box(
             challenge_base,
             config,
             medium=medium,
-            slug=slug,
             sku="nasio-7day-ai-automation-challenge-pack",
         ),
         quote=True,
     )
-    sku_count = len(products) if products else 3
-    return f"""        <div class="ed-toolkit-box" aria-label="Research Toolkits">
-          <span class="ed-kicker">RESEARCH DESK · {sku_count} MIT PACKAGES</span>
-          <h3>Production Python &amp; AI Reliability Toolkits</h3>
-          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Drop-in SQLite WAL queues, circuit breakers, HMAC ledgers, and shadow-eval harnesses tested on Python 3.11+.</p>
-          <ul class="ed-sku-list">
-            <li class="ed-sku-row">
-              <div class="meta-row"><span class="badge badge-verified">$0 FREE LEAD MAGNET</span><span class="tabular">MIT .ZIP</span></div>
-              <a class="btn" href="{free_url}" rel="noopener">Download Free $0+ Mini-Kit →</a>
+    return f"""        <div id="toolkits" class="toolkit-card">
+          <span class="topic-label" style="margin-bottom:0.15rem;">Open-Source Python Kits</span>
+          <h2>Production Reliability Toolkits</h2>
+          <p>MIT-licensed, zero-dependency Python modules for SQLite queues, rate limits, and agent evaluations.</p>
+          <ul class="toolkit-rows">
+            <li class="toolkit-row">
+              <div class="toolkit-row-info">
+                <span class="toolkit-row-title">Free Cron &amp; Circuit-Breaker Kit</span>
+                <span class="toolkit-row-price">$0 · Instant download</span>
+              </div>
+              <a class="toolkit-row-link" href="{free_url}" rel="noopener">Download</a>
             </li>
-            <li class="ed-sku-row">
-              <div class="meta-row"><span class="badge tabular">$14 USD · PRO KIT</span><span class="tabular">FULL SUITE</span></div>
-              <a class="btn btn-primary" href="{paid_url}" rel="noopener">Get $14 Pro Starter Kit →</a>
+            <li class="toolkit-row">
+              <div class="toolkit-row-info">
+                <span class="toolkit-row-title">Pro Agent &amp; Backend Kit</span>
+                <span class="toolkit-row-price">$14 · Full module suite</span>
+              </div>
+              <a class="toolkit-row-link" href="{paid_url}" rel="noopener">Get Kit</a>
             </li>
-            <li class="ed-sku-row">
-              <div class="meta-row"><span class="badge tabular">$15 USD · 7-DAY LABS</span><span class="tabular">COHORT PACK</span></div>
-              <a class="btn" href="{challenge_url}" rel="noopener">Join $15 7-Day Challenge →</a>
+            <li class="toolkit-row">
+              <div class="toolkit-row-info">
+                <span class="toolkit-row-title">7-Day Reliability Challenge</span>
+                <span class="toolkit-row-price">$15 · Guided cohort labs</span>
+              </div>
+              <a class="toolkit-row-link" href="{challenge_url}" rel="noopener">Join</a>
             </li>
           </ul>
         </div>"""
@@ -2156,150 +1757,100 @@ def _render_article_page(
     all_articles: Optional[list[ArticleRecord]] = None,
     products: Optional[list[dict[str, Any]]] = None,
 ) -> str:
-    meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
-    desk_label = DESK_LABELS.get(article.pillar, "AI Agents & Guardrails")
+    _ = products
+    desk_label = DESK_LABELS.get(article.pillar, "AI Agents")
     pub_iso = article.created_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    pub_date_short = pub_iso[:10]
-    raw_html, toc_entries = render_markdown_with_toc(article.markdown_body)
+    human_date = _format_human_date(pub_iso)
+    raw_html, _toc_entries = render_markdown_with_toc(article.markdown_body)
     rendered_body = _rewrite_html_utm_for_canonical_site(
         raw_html,
         article.slug,
         config,
     )
-    dur_ms = article.verification.get("total_duration_ms", 0)
-    blocks_n = article.verification.get("code_blocks_tested", 0)
     read_min = _reading_time_minutes(article.word_count)
-    day_label = f"Dispatch #{article.series_day}" if article.series_day else "Verified Dispatch"
     author_href = html.escape(config.kofi_profile_url or "../../index.html", quote=True)
 
-    tags_badges = "".join(
-        f'<span class="badge">#{html.escape(_strip_backticks(t))}</span>' for t in article.tags[:4]
+    free_url = html.escape(
+        _canonical_store_url(
+            config.free_checkout_url,
+            config,
+            medium="article_end",
+            slug=article.slug,
+            sku="free-idempotent-cron-mini-kit",
+        ),
+        quote=True,
+    )
+    paid_url = html.escape(
+        _canonical_store_url(
+            config.paid_checkout_url,
+            config,
+            medium="article_end",
+            slug=article.slug,
+            sku="production-agent-automation-kit",
+        ),
+        quote=True,
     )
 
-    toc_links_html = "".join(
-        f'<li><a class="ed-toc-link" href="#{html.escape(item["id"], quote=True)}">{html.escape(item["title"])}</a></li>'
-        for item in toc_entries
-        if item.get("level") == 2
-    )
-    toc_aside_html = (
-        f"""          <div class="ed-toc-box">
-            <h2 class="ed-toc-title">In This Dispatch</h2>
-            <ul class="ed-toc-list">{toc_links_html}</ul>
-          </div>"""
-        if toc_links_html
-        else ""
-    )
-
-    syndication_links: list[str] = []
-    if article.devto_url:
-        syndication_links.append(
-            f'<a class="btn" href="{html.escape(article.devto_url, quote=True)}" rel="noopener">Read on DEV.to</a>'
-        )
-    if article.whop_url:
-        syndication_links.append(
-            f'<a class="btn" href="{html.escape(article.whop_url, quote=True)}" rel="noopener">Discuss on Whop</a>'
-        )
-    if article.patreon_url:
-        syndication_links.append(
-            f'<a class="btn" href="{html.escape(article.patreon_url, quote=True)}" rel="noopener">Patreon Edition</a>'
-        )
-    syndication_box = (
-        f'<div class="ed-toc-box"><h2 class="ed-toc-title">Community Mirrors</h2><div class="cta-row">{"".join(syndication_links)}</div></div>'
-        if syndication_links
-        else ""
-    )
-
-    # Prev / Next + Related Dispatches strictly OUTSIDE </article> so Medium /p/import stays 100% pure
-    pager_html = ""
-    related_html = ""
+    read_next_html = ""
     if all_articles:
-        idx_map = {a.slug: idx for idx, a in enumerate(all_articles)}
-        cur_idx = idx_map.get(article.slug)
-        pager_cards: list[str] = []
-        if cur_idx is not None and cur_idx > 0:
-            prev_art = all_articles[cur_idx - 1]
-            pager_cards.append(
-                f'<div class="card"><div><span class="ed-kicker">← PREVIOUS DISPATCH</span>'
-                f'<h3><a href="../{html.escape(prev_art.slug, quote=True)}/index.html">{html.escape(_strip_backticks(prev_art.title))}</a></h3>'
-                f'<p>{html.escape(_strip_backticks(prev_art.subtitle))}</p></div></div>'
-            )
-        if cur_idx is not None and cur_idx + 1 < len(all_articles):
-            next_art = all_articles[cur_idx + 1]
-            pager_cards.append(
-                f'<div class="card"><div><span class="ed-kicker">NEXT DISPATCH →</span>'
-                f'<h3><a href="../{html.escape(next_art.slug, quote=True)}/index.html">{html.escape(_strip_backticks(next_art.title))}</a></h3>'
-                f'<p>{html.escape(_strip_backticks(next_art.subtitle))}</p></div></div>'
-            )
-        if pager_cards:
-            pager_html = f'<nav class="ed-series-pager" aria-label="Series Navigation">{"".join(pager_cards)}</nav>'
-
         same_pillar = [a for a in reversed(all_articles) if a.slug != article.slug and a.pillar == article.pillar]
         other_pillar = [a for a in reversed(all_articles) if a.slug != article.slug and a.pillar != article.pillar]
-        related_list = (same_pillar + other_pillar)[:3]
-        if related_list:
-            rel_cards = []
-            for rel in related_list:
-                rel_day = rel.series_day or 1
-                rel_cards.append(
-                    f'<div class="card"><div>'
-                    f'<span class="ed-kicker">{html.escape(DESK_SHORT_KICKERS.get(rel.pillar, "DISPATCH"))} · DAY {rel_day}</span>'
-                    f'<h3><a href="../{html.escape(rel.slug, quote=True)}/index.html">{html.escape(_strip_backticks(rel.title))}</a></h3>'
-                    f'<p>{html.escape(_strip_backticks(rel.subtitle))}</p>'
-                    f'</div></div>'
+        next_items = (same_pillar + other_pillar)[:2]
+        if next_items:
+            cards = []
+            for rel in next_items:
+                rel_read = _reading_time_minutes(rel.word_count)
+                rel_topic = DESK_LABELS.get(rel.pillar, "AI Agents")
+                cards.append(
+                    f'<div>'
+                    f'<div class="stream-meta"><span class="stream-topic">{html.escape(rel_topic)}</span> · <span>{rel_read} min read</span></div>'
+                    f'<h3 style="margin:0.2rem 0 0;font-family:var(--font-display);font-size:1.12rem;line-height:1.3;">'
+                    f'<a href="../{html.escape(rel.slug, quote=True)}/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">{html.escape(_strip_backticks(rel.title))}</a>'
+                    f"</h3></div>"
                 )
-            related_html = (
-                f'<section class="section-block" aria-labelledby="related-dispatches-heading">'
-                f'<h2 id="related-dispatches-heading" class="section-title">Related Engineering Dispatches</h2>'
-                f'<div class="grid-cards">{"".join(rel_cards)}</div>'
-                f"</section>"
+            read_next_html = (
+                f'<nav class="read-next-strip" aria-label="Read Next">'
+                f'<div style="font-size:0.84rem;font-weight:600;color:var(--text-muted);">Read Next</div>'
+                f'<div class="read-next-grid">{"".join(cards)}</div>'
+                f"</nav>"
             )
 
     safe_title_clean = _strip_backticks(article.title)
     safe_sub_clean = _strip_backticks(article.subtitle)
 
-    main_html = f"""    <div class="container article-shell">
-      <nav class="ed-breadcrumb" aria-label="Breadcrumb">
-        <a href="../../index.html">{html.escape(_strip_backticks(config.brand_name or "Faultless AI"))}</a>
-        <span>/</span>
-        <a href="../../index.html?topic={html.escape(article.pillar, quote=True)}">{html.escape(desk_label)}</a>
-        <span>/</span>
-        <span>{html.escape(day_label)}</span>
-      </nav>
-      <div class="ed-article-layout">
-        <div>
-          <article class="h-entry">
-            <header class="article-header">
-              <div class="meta-row">
-                <span class="badge badge-verified">SANDBOX VERIFIED · {blocks_n} BLOCKS ({dur_ms} ms)</span>
-                <span class="badge">{html.escape(meta["weekday"])} Desk</span>
-                <span class="badge tabular">{read_min} MIN READ · {article.word_count} WORDS</span>
-                <time class="dt-published tabular" datetime="{html.escape(pub_iso, quote=True)}">{html.escape(pub_date_short)}</time>
-                <span>By <a class="p-author h-card" href="{author_href}" rel="author noopener">{html.escape(_strip_backticks(config.author_name))}</a></span>
-              </div>
-              <h1 class="p-name">{html.escape(safe_title_clean)}</h1>
-              <p class="p-summary article-subtitle">{html.escape(safe_sub_clean)}</p>
-              <div class="meta-row">{tags_badges}</div>
-            </header>
-            <div class="e-content">
-{rendered_body}
-            </div>
-          </article>
-          {pager_html}
-          {related_html}
-{_render_partner_stack_section_html(config, compact=True)}
+    main_html = f"""    <div class="container">
+      <div class="article-shell">
+        <div class="article-back-row">
+          <a class="article-back-link" href="../../index.html">← All Articles</a>
+          <span>·</span>
+          <span class="stream-topic">{html.escape(desk_label)}</span>
         </div>
-        <aside class="ed-article-rail" aria-label="Dispatch Navigation and Toolkits">
-          <div class="ed-exec-briefing" style="margin-bottom:0;">
-            <h2>Verification Telemetry</h2>
-            <ul>
-              <li>Executed <strong>{blocks_n} Python stdlib blocks</strong> inside isolated <code>python3 -I</code> in <strong>{dur_ms} ms</strong>.</li>
-              <li>Zero external package dependencies; deterministic exit code <code>0</code>.</li>
-            </ul>
+        <article class="h-entry">
+          <header class="article-header">
+            <h1 class="p-name">{html.escape(safe_title_clean)}</h1>
+            <p class="p-summary article-subtitle">{html.escape(safe_sub_clean)}</p>
+            <div class="meta-row">
+              <span>By <a class="p-author h-card" href="{author_href}" rel="author noopener">{html.escape(_strip_backticks(config.author_name))}</a></span>
+              <span>·</span>
+              <time class="dt-published tabular" datetime="{html.escape(pub_iso, quote=True)}">{html.escape(human_date)}</time>
+              <span>·</span>
+              <span class="tabular">{read_min} min read</span>
+              <span class="badge badge-verified">Verified in Python 3.11</span>
+            </div>
+          </header>
+          <div class="e-content">
+{rendered_body}
           </div>
-{toc_aside_html}
-{syndication_box}
-{_render_rail_toolkits_box(config, products=products, medium="article_rail", slug=article.slug)}
-        </aside>
+        </article>
+        <div class="article-end-callout">
+          <h2>Drop-in Python modules from this article</h2>
+          <p>Download the MIT-licensed, zero-dependency reference implementations and unit tests.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{paid_url}" rel="noopener">Get $14 Pro Starter Kit</a>
+            <a class="btn" href="{free_url}" rel="noopener">Free $0 Mini-Kit</a>
+          </div>
+        </div>
+        {read_next_html}
       </div>
     </div>"""
 
@@ -2328,9 +1879,8 @@ def _render_article_page(
         "image": f"{config.canonical_base_url}/banner.png",
     }
 
-    telemetry = _compute_telemetry_summary(all_articles or [article])
     return _page_shell(
-        title=f"{safe_title_clean} — {brand_name} ({config.author_name})",
+        title=f"{safe_title_clean} — {brand_name}",
         description=safe_sub_clean,
         canonical_url=article.canonical_url,
         css_href="../../style.css",
@@ -2339,7 +1889,6 @@ def _render_article_page(
         config=config,
         main_html=main_html,
         is_article=True,
-        telemetry=telemetry,
         json_ld=article_ld,
         published_iso=pub_iso,
     )
@@ -2353,32 +1902,6 @@ def _verdict_badge_class(verdict: str) -> str:
     return "badge"
 
 
-def _select_cornerstone_articles(articles_newest_first: list[ArticleRecord]) -> list[ArticleRecord]:
-    """Select up to 5 high-signal cornerstone dispatches spanning all 3 editorial desks."""
-    if len(articles_newest_first) <= 5:
-        return list(articles_newest_first)
-    by_score = sorted(
-        articles_newest_first,
-        key=lambda a: (int(a.verification.get("code_blocks_tested", 0)), int(a.word_count), a.series_day or 0),
-        reverse=True,
-    )
-    picked: list[ArticleRecord] = []
-    seen_slugs: set[str] = set()
-    for pillar_key in ("pillar_a", "pillar_b", "pillar_c"):
-        for cand in by_score:
-            if cand.pillar == pillar_key and cand.slug not in seen_slugs:
-                picked.append(cand)
-                seen_slugs.add(cand.slug)
-                break
-    for cand in by_score:
-        if len(picked) >= 5:
-            break
-        if cand.slug not in seen_slugs:
-            picked.append(cand)
-            seen_slugs.add(cand.slug)
-    return picked[:5]
-
-
 def _render_index_page(
     articles: list[ArticleRecord],
     products: list[dict[str, Any]],
@@ -2386,253 +1909,103 @@ def _render_index_page(
     *,
     experiment_report: Optional[dict[str, Any]] = None,
 ) -> str:
+    _ = products
     newest_first = list(reversed(articles))
-    telemetry = _compute_telemetry_summary(articles)
 
-    # 1. Build Bloomberg 3-Column Front Page (Lead + 2-Up Secondary + Latest Wire + Ranked Right Rail)
+    # Zone 1: Single Calm Featured Story
     if newest_first:
         lead = newest_first[0]
-        lead_day = lead.series_day or len(articles)
-        lead_dur = lead.verification.get("total_duration_ms", 0)
-        lead_blocks = lead.verification.get("code_blocks_tested", 0)
+        lead_topic = DESK_LABELS.get(lead.pillar, "AI Agents")
         lead_read = _reading_time_minutes(lead.word_count)
-        lead_desk = DESK_SHORT_KICKERS.get(lead.pillar, "AI GUARDRAILS")
-        lead_search = _strip_backticks(
-            f"{lead.title} {lead.subtitle} {' '.join(lead.tags)} {DESK_LABELS.get(lead.pillar, '')}"
-        )
+        lead_date = _format_human_date(lead.created_at)
         lead_whop = (
-            f'<a class="ed-inline-link" href="{html.escape(lead.whop_url, quote=True)}" rel="noopener">Discuss on Whop →</a>'
+            f'<a class="quiet-link" href="{html.escape(lead.whop_url, quote=True)}" rel="noopener">Discuss on Whop</a>'
             if lead.whop_url
             else ""
         )
-        lead_devto = (
-            f'<a class="ed-inline-link" href="{html.escape(lead.devto_url, quote=True)}" rel="noopener">DEV.to Mirror →</a>'
-            if lead.devto_url
-            else ""
-        )
-
-        secondary_items_html: list[str] = []
-        for sec in newest_first[1:3]:
-            sec_day = sec.series_day or 1
-            sec_read = _reading_time_minutes(sec.word_count)
-            sec_desk = DESK_SHORT_KICKERS.get(sec.pillar, "DISPATCH")
-            sec_search = _strip_backticks(
-                f"{sec.title} {sec.subtitle} {' '.join(sec.tags)} {DESK_LABELS.get(sec.pillar, '')}"
-            )
-            sec_whop = (
-                f'<a class="ed-inline-link" href="{html.escape(sec.whop_url, quote=True)}" rel="noopener">Discuss on Whop →</a>'
-                if sec.whop_url
-                else ""
-            )
-            secondary_items_html.append(
-                f"""            <div class="ed-secondary-item" data-dispatch-item="1" data-pillar="{html.escape(sec.pillar, quote=True)}" data-search="{html.escape(sec_search, quote=True)}">
-              <div>
-                <span class="ed-kicker">{html.escape(sec_desk)} · DAY {sec_day}/30</span>
-                <h3><a href="./posts/{html.escape(sec.slug, quote=True)}/index.html">{html.escape(_strip_backticks(sec.title))}</a></h3>
-                <p>{html.escape(_strip_backticks(sec.subtitle))}</p>
-              </div>
-              <div class="ed-wire-meta">
-                <span>{sec_read} MIN READ</span>
-                <span>·</span>
-                <span>{sec.word_count} WORDS</span>
-                {sec_whop}
-              </div>
-            </div>"""
-            )
-        secondary_grid_html = (
-            f'<div class="ed-secondary-grid">{chr(10).join(secondary_items_html)}</div>'
-            if secondary_items_html
-            else ""
-        )
-
-        wire_rows: list[str] = []
-        wire_source = newest_first[3:10] if len(newest_first) > 3 else newest_first[:5]
-        for w_art in wire_source:
-            w_day = w_art.series_day or 1
-            w_dur = w_art.verification.get("total_duration_ms", 0)
-            w_read = _reading_time_minutes(w_art.word_count)
-            w_desk = DESK_SHORT_KICKERS.get(w_art.pillar, "DISPATCH")
-            w_date = (w_art.created_at or "")[:10]
-            w_search = _strip_backticks(
-                f"{w_art.title} {w_art.subtitle} {' '.join(w_art.tags)} {DESK_LABELS.get(w_art.pillar, '')}"
-            )
-            w_whop = (
-                f' · <a class="ed-inline-link" href="{html.escape(w_art.whop_url, quote=True)}" rel="noopener">Discuss on Whop</a>'
-                if w_art.whop_url
-                else ""
-            )
-            wire_rows.append(
-                f"""            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="{html.escape(w_art.pillar, quote=True)}" data-search="{html.escape(w_search, quote=True)}">
-              <div class="ed-wire-meta">
-                <span style="color:var(--accent);font-weight:700;">{html.escape(w_desk)}</span>
-                <span>·</span>
-                <span>DAY {w_day}</span>
-                <span>·</span>
-                <span>{html.escape(w_date)}</span>
-                <span>·</span>
-                <span>{w_dur}ms</span>
-              </div>
-              <h3><a href="./posts/{html.escape(w_art.slug, quote=True)}/index.html">{html.escape(_strip_backticks(w_art.title))}</a></h3>
-              <p>{html.escape(_strip_backticks(w_art.subtitle))}</p>
-              <div class="ed-wire-meta"><span>{w_read} MIN READ · {w_art.word_count} WORDS</span>{w_whop}</div>
-            </li>"""
-            )
-
-        cornerstones = _select_cornerstone_articles(newest_first)
-        rank_rows: list[str] = []
-        for r_idx, c_art in enumerate(cornerstones, start=1):
-            c_read = _reading_time_minutes(c_art.word_count)
-            c_desk = DESK_SHORT_KICKERS.get(c_art.pillar, "DISPATCH")
-            rank_rows.append(
-                f"""            <li class="ed-rank-item">
-              <span class="ed-rank-num">{r_idx:02d}</span>
-              <div>
-                <div class="ed-wire-meta"><span>{html.escape(c_desk)}</span> · <span>{c_read} MIN READ</span></div>
-                <h3><a href="./posts/{html.escape(c_art.slug, quote=True)}/index.html">{html.escape(_strip_backticks(c_art.title))}</a></h3>
-              </div>
-            </li>"""
-            )
-
-        frontpage_html = f"""    <section class="ed-frontpage" aria-label="Lead Engineering Dispatches">
+        featured_html = f"""    <section id="featured-story" class="featured-story" aria-label="Featured Article">
       <div class="container">
-        <div id="ed-filter-banner" class="ed-filter-banner" role="region" aria-label="Active Filter">
-          <span id="ed-filter-status" class="tabular">Showing all verified dispatches</span>
-          <button type="button" id="ed-filter-reset" class="btn">Reset Filter</button>
-        </div>
-        <div class="ed-front-grid">
-          <div class="ed-col-lead">
-            <div class="ed-desk-header">Lead Engineering Dispatch</div>
-            <div class="ed-lead-story" data-dispatch-item="1" data-pillar="{html.escape(lead.pillar, quote=True)}" data-search="{html.escape(lead_search, quote=True)}">
-              <span class="ed-kicker">{html.escape(lead_desk)} · DAY {lead_day}/30 · VERIFIED ({lead_dur} ms)</span>
-              <h2 class="ed-lead-title"><a href="./posts/{html.escape(lead.slug, quote=True)}/index.html">{html.escape(_strip_backticks(lead.title))}</a></h2>
-              <p class="ed-lead-deck">{html.escape(_strip_backticks(lead.subtitle))}</p>
-              <div class="ed-telemetry-callout">
-                <span><strong>SANDBOX:</strong> {lead_blocks} BLOCKS ({lead_dur} ms)</span>
-                <span><strong>READ TIME:</strong> {lead_read} MIN ({lead.word_count} WORDS)</span>
-                <span><strong>BY:</strong> {html.escape(_strip_backticks(config.author_name).upper())}</span>
-              </div>
-              <div class="cta-row">
-                <a class="btn btn-primary" href="./posts/{html.escape(lead.slug, quote=True)}/index.html">Read Lead Dispatch →</a>
-                <a class="btn" href="./pins/{html.escape(lead.slug, quote=True)}.png">2:3 Benchmark Pin</a>
-                {lead_whop}
-                {lead_devto}
-              </div>
-            </div>
-{secondary_grid_html}
+        <div class="featured-inner">
+          <span class="topic-label">{html.escape(lead_topic)} · Featured</span>
+          <h1 class="featured-title"><a href="./posts/{html.escape(lead.slug, quote=True)}/index.html">{html.escape(_strip_backticks(lead.title))}</a></h1>
+          <p class="featured-summary">{html.escape(_strip_backticks(lead.subtitle))}</p>
+          <div class="quiet-byline">
+            <span>By {html.escape(_strip_backticks(config.author_name))}</span>
+            <span>·</span>
+            <span class="tabular">{lead_read} min read</span>
+            <span>·</span>
+            <span>{html.escape(lead_date)}</span>
           </div>
-          <div class="ed-col-wire">
-            <h2 class="ed-desk-header">Latest Intelligence Wire</h2>
-            <ul class="ed-wire-list">
-{chr(10).join(wire_rows)}
-            </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/{html.escape(lead.slug, quote=True)}/index.html">Read Article →</a>
+            {lead_whop}
           </div>
-          <aside class="ed-col-rail" aria-label="Most Read and Research Toolkits">
-            <div>
-              <h2 class="ed-desk-header">Cornerstone Briefings</h2>
-              <ol class="ed-rank-list">
-{chr(10).join(rank_rows)}
-              </ol>
-            </div>
-{_render_rail_toolkits_box(config, products=products, medium="front_rail")}
-          </aside>
         </div>
       </div>
     </section>"""
     else:
-        frontpage_html = ""
+        featured_html = ""
 
-    # 2. Complete Filterable Dispatch Archive & 2:3 Visual Benchmark Index
-    cards_html: list[str] = []
-    for idx, art in enumerate(newest_first, start=1):
-        meta = PILLAR_META.get(art.pillar, PILLAR_META["pillar_a"])
-        dur_ms = art.verification.get("total_duration_ms", 0)
-        day_num = art.series_day or (len(articles) - idx + 1)
+    # Zone 2: Clean Scannable Editorial Stream (each article shown ONCE, zero visual clutter)
+    stream_rows: list[str] = []
+    for art in newest_first:
+        topic_name = DESK_LABELS.get(art.pillar, "AI Agents")
         read_min = _reading_time_minutes(art.word_count)
-        pin_href = f"./pins/{html.escape(art.slug, quote=True)}.png"
+        human_date = _format_human_date(art.created_at)
         safe_art_title = _strip_backticks(art.title)
         safe_art_sub = _strip_backticks(art.subtitle)
         search_blob = _strip_backticks(
-            f"{art.title} {art.subtitle} {' '.join(art.tags)} {DESK_LABELS.get(art.pillar, '')} day {day_num}"
+            f"{art.title} {art.subtitle} {' '.join(art.tags)} {topic_name}"
         )
-        blogger_btn = (
-            f'<a class="btn" href="{html.escape(art.blogger_url, quote=True)}" rel="noopener">Read on Blogger</a>'
-            if art.blogger_url
-            else ""
-        )
-        whop_btn = (
-            f'<a class="btn" href="{html.escape(art.whop_url, quote=True)}" rel="noopener">Discuss on Whop</a>'
+        whop_inline = (
+            f'<span>·</span><a class="quiet-link" style="font-size:0.82rem;" href="{html.escape(art.whop_url, quote=True)}" rel="noopener">Discuss on Whop</a>'
             if art.whop_url
             else ""
         )
-        cards_html.append(
-            f"""        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="{html.escape(art.pillar, quote=True)}" data-search="{html.escape(search_blob, quote=True)}">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY {day_num}/30 · VERIFIED ({dur_ms} ms)</span>
-              <span class="badge">{html.escape(meta["weekday"])}</span>
-              <span class="tabular">{read_min} min read · {art.word_count} words</span>
-            </div>
-            <h3><a href="./posts/{html.escape(art.slug, quote=True)}/index.html">{html.escape(safe_art_title)}</a></h3>
-            <p>{html.escape(safe_art_sub)}</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="{pin_href}" aria-label="Open 1000x1500 Pinterest infographic for {html.escape(safe_art_title, quote=True)}">
-              <img class="pin-thumb" src="{pin_href}" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for {html.escape(safe_art_title, quote=True)}" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/{html.escape(art.slug, quote=True)}/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="{pin_href}">View 2:3 Pin PNG</a>
-            {whop_btn}
-            {blogger_btn}
-          </div>
-        </article>"""
+        stream_rows.append(
+            f"""            <article class="stream-item" data-dispatch-item="1" data-pillar="{html.escape(art.pillar, quote=True)}" data-search="{html.escape(search_blob, quote=True)}">
+              <div class="stream-meta">
+                <span class="stream-topic">{html.escape(topic_name)}</span>
+                <span>·</span>
+                <span>{html.escape(human_date)}</span>
+                <span>·</span>
+                <span class="tabular">{read_min} min read</span>
+                {whop_inline}
+              </div>
+              <h3><a href="./posts/{html.escape(art.slug, quote=True)}/index.html">{html.escape(safe_art_title)}</a></h3>
+              <p>{html.escape(safe_art_sub)}</p>
+            </article>"""
         )
 
-    # 3. Downloadable MIT Reliability Kits Desk
-    prod_cards: list[str] = []
-    for prod in products:
-        prod_slug = str(prod.get("slug", ""))
-        is_free = int(prod.get("price_usd", 0)) == 0
-        is_challenge = prod_slug == "nasio-7day-ai-automation-challenge-pack"
-        price_label = "$0+ Pay-What-You-Want" if is_free else f"${prod['price_usd']} USD · MIT License"
-        if is_challenge:
-            if config.is_legacy_nasio_mode:
-                raw_store = config.nasio_store_url or config.patreon_url or config.paid_checkout_url
-                store_tag = "Nas.io 7-Day Challenge & Patreon Shop"
-            else:
-                raw_store = config.challenge_checkout_url
-                store_tag = "Whop Challenges / Courses / Files & Patreon Shop"
-        elif is_free:
-            raw_store = config.free_checkout_url
-            store_tag = "Free Starter / Instant Lead Magnet"
-        else:
-            raw_store = config.paid_checkout_url
-            store_tag = "Flagship Pro Kit / Merchant of Record"
-        target_store = _canonical_store_url(
-            raw_store,
-            config,
-            medium="hub_sku",
-            sku=prod_slug,
-        )
-        prod_cards.append(
-            f"""        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">UNIT TESTED .ZIP</span>
-              <span class="badge tabular">{html.escape(price_label)}</span>
-              <span class="badge">{html.escape(store_tag)}</span>
-            </div>
-            <h3>{html.escape(_strip_backticks(str(prod.get("title", ""))))}</h3>
-            <p>Artifact <code>{html.escape(_strip_backticks(str(prod.get("zip_filename", ""))))}</code> ({int(prod.get("size_bytes", 0)):,} bytes · SHA-256 <code>{html.escape(_strip_backticks(str(prod.get("sha256", "")))[:12])}</code>).</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="{html.escape(target_store, quote=True)}" rel="noopener">Get on Storefront ({html.escape(price_label)})</a>
-          </div>
-        </div>"""
-        )
+    stream_html = (
+        "\n".join(stream_rows)
+        if stream_rows
+        else '<p class="tabular">No articles published yet. Run <code>python3 autopilot.py run-daily</code>.</p>'
+    )
 
-    # 4. Bloomberg-Styled Live Telemetry & 30-Day Experiment Scoreboard (preserving 100% test contracts)
+    main_html = f"""{featured_html}
+    <div class="container">
+      <div class="ed-front-grid">
+        <section aria-labelledby="latest-articles-heading">
+          <div class="stream-header">
+            <span id="latest-articles-heading">Latest Articles</span>
+            <span class="tabular">{len(articles)} published</span>
+          </div>
+          <div id="ed-filter-banner" class="ed-filter-banner" role="region" aria-label="Active Filter">
+            <span id="ed-filter-status" class="tabular">Filtered articles</span>
+            <button type="button" id="ed-filter-reset" class="btn">Clear</button>
+          </div>
+          <div class="stream-list">
+{stream_html}
+          </div>
+        </section>
+        <aside class="editorial-sidebar" aria-label="Python Toolkits">
+{_render_sidebar_toolkits_card(config, medium="hub_sidebar")}
+        </aside>
+      </div>
+    </div>"""
+
+    # Quiet Collapsed Footer Accordion for Creator Telemetry & Partner Disclosures (keeps UI clean & tests 100% green)
     exp = experiment_report or {}
     wh_meter = (exp.get("storefronts") or {}).get("whop") or {
         "net_usd": 0.0,
@@ -2671,7 +2044,7 @@ def _render_index_page(
         )
         diag_note = _strip_backticks(str(ch_data.get("diagnostic_note") or ""))
         note_html = (
-            f'<div class="tabular" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem;">{html.escape(diag_note)}</div>'
+            f'<div class="tabular" style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem;">{html.escape(diag_note)}</div>'
             if diag_note
             else ""
         )
@@ -2686,55 +2059,31 @@ def _render_index_page(
             f"</tr>"
         )
     scoreboard_table = (
-        f"""        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Channel &amp; Mode</th>
-                <th scope="col">Live / Staged</th>
-                <th scope="col">Views</th>
-                <th scope="col">Clicks</th>
-                <th scope="col">Net USD</th>
-                <th scope="col">Month-2 Verdict &amp; Diagnostic</th>
-              </tr>
-            </thead>
-            <tbody>
-              {"".join(ch_rows_html)}
-            </tbody>
-          </table>
-        </div>"""
+        f"""          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col">Live / Staged</th>
+                  <th scope="col">Views</th>
+                  <th scope="col">Clicks</th>
+                  <th scope="col">Net USD</th>
+                  <th scope="col">Diagnostic</th>
+                </tr>
+              </thead>
+              <tbody>
+                {"".join(ch_rows_html)}
+              </tbody>
+            </table>
+          </div>"""
         if ch_rows_html
         else ""
     )
 
-    articles_section = (
-        "\n".join(cards_html)
-        if cards_html
-        else '<p class="tabular">No verified tutorials built yet. Run <code>python3 autopilot.py run-daily</code>.</p>'
-    )
-
-    hero_paid_url = _canonical_store_url(
-        config.paid_checkout_url,
-        config,
-        medium="hero",
-        sku="production-agent-automation-kit",
-    )
-    hero_free_url = _canonical_store_url(
-        config.free_checkout_url,
-        config,
-        medium="hero",
-        sku="free-idempotent-cron-mini-kit",
-    )
     challenge_store_base = (
         (config.nasio_store_url or config.patreon_url or config.paid_checkout_url)
         if config.is_legacy_nasio_mode
         else config.challenge_checkout_url
-    )
-    hero_challenge_url = _canonical_store_url(
-        challenge_store_base,
-        config,
-        medium="hero",
-        sku="nasio-7day-ai-automation-challenge-pack",
     )
     meter_primary_url = _canonical_store_url(
         challenge_store_base,
@@ -2755,131 +2104,98 @@ def _render_index_page(
         sku="free-idempotent-cron-mini-kit",
     )
 
-    lead_platform_label = "Nas.io" if config.is_legacy_nasio_mode else "Whop"
     if config.is_legacy_nasio_mode:
-        sf1_card_html = f"""          <div class="card">
-            <div>
-              <div class="meta-row">
-                <span class="badge badge-verified">STOREFRONT #1 · NAS.IO</span>
-                <span class="badge tabular">${float(ns_meter["net_usd"]):.2f} / ${float(ns_meter["threshold_usd"]):.0f} USD</span>
+        sf1_card_html = f"""            <div class="card">
+              <div>
+                <div class="meta-row">
+                  <span class="badge badge-verified">STOREFRONT #1 · NAS.IO</span>
+                  <span class="badge tabular">${float(ns_meter["net_usd"]):.2f} / ${float(ns_meter["threshold_usd"]):.0f} USD</span>
+                </div>
+                <h3>Nas.io Payout &amp; Target Meter</h3>
+                <div class="meter-track" role="progressbar" aria-label="Nas.io $50 target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(ns_meter['unlock_progress_pct'])))}">
+                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ns_meter['unlock_progress_pct']))):.1f}%;"></div>
+                </div>
               </div>
-              <h3>Nas.io Payout &amp; Target Meter ($10 Payoneer USD / $65 LKR Wire)</h3>
-              <div class="meter-track" role="progressbar" aria-label="Nas.io $50 target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(ns_meter['unlock_progress_pct'])))}">
-                <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ns_meter['unlock_progress_pct']))):.1f}%;"></div>
+              <div class="cta-row">
+                <a class="btn" href="{html.escape(meter_primary_url, quote=True)}" rel="noopener">Open Nas.io Challenge</a>
               </div>
-              <p class="tabular">{float(ns_meter["unlock_progress_pct"]):.1f}% toward $50 USD Month-1 goal ($10 Payoneer USD min · 4 × $15 7-Day Challenge seats = $60).</p>
-            </div>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="{html.escape(meter_primary_url, quote=True)}" rel="noopener">Open Nas.io 7-Day Challenge</a>
-            </div>
-          </div>"""
+            </div>"""
     else:
-        sf1_card_html = f"""          <div class="card">
-            <div>
-              <div class="meta-row">
-                <span class="badge badge-verified">STOREFRONT #1 · WHOP</span>
-                <span class="badge tabular">${float(wh_meter["net_usd"]):.2f} / ${float(wh_meter["threshold_usd"]):.0f} USD</span>
+        sf1_card_html = f"""            <div class="card">
+              <div>
+                <div class="meta-row">
+                  <span class="badge badge-verified">STOREFRONT #1 · WHOP</span>
+                  <span class="badge tabular">${float(wh_meter["net_usd"]):.2f} / ${float(wh_meter["threshold_usd"]):.0f} USD</span>
+                </div>
+                <h3>Storefront #1: Whop ($10 Min Payout · Built-in Marketplace)</h3>
+                <div class="meter-track" role="progressbar" aria-label="Whop $50 target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(wh_meter['unlock_progress_pct'])))}">
+                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(wh_meter['unlock_progress_pct']))):.1f}%;"></div>
+                </div>
               </div>
-              <h3>Storefront #1: Whop ($10 Min Payout · Built-in Marketplace)</h3>
-              <div class="meter-track" role="progressbar" aria-label="Whop $50 target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(wh_meter['unlock_progress_pct'])))}">
-                <div class="meter-fill" style="width:{min(100.0, max(0.0, float(wh_meter['unlock_progress_pct']))):.1f}%;"></div>
+              <div class="cta-row">
+                <a class="btn" href="{html.escape(meter_primary_url, quote=True)}" rel="noopener">Open Whop Challenge</a>
               </div>
-              <p class="tabular">{float(wh_meter["unlock_progress_pct"]):.1f}% toward $50 USD Month-1 goal ($10 USD min payout · Built-in Whop Discover Marketplace · 4 × $15 Challenge seats = ~$55.36 net).</p>
-            </div>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="{html.escape(meter_primary_url, quote=True)}" rel="noopener">Open Whop 7-Day Challenge</a>
-            </div>
-          </div>"""
+            </div>"""
 
-    main_html = f"""{frontpage_html}
-    <section class="hero" aria-label="Publication Charter">
-      <div class="container">
-        <span class="badge badge-verified">30-DAY SERIES · 100% STDLIB SANDBOX VERIFIED</span>
-        <h1>{html.escape(_strip_backticks(SERIES_30D_NAME))}</h1>
-        <p>Daily {lead_platform_label}, Patreon, Blogger &amp; Pinterest 2:3 visual engineering dispatches plus Mon/Wed/Fri DEV.to &amp; Medium teardowns by {html.escape(_strip_backticks(config.author_name))} ({html.escape(config.experiment_start_date)} to {html.escape(config.experiment_end_date)}). Every snippet runs inside an isolated <code>python3 -I</code> sandbox before release.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="{html.escape(hero_challenge_url, quote=True)}" rel="noopener">Join $15 7-Day Challenge</a>
-          <a class="btn" href="{html.escape(hero_paid_url, quote=True)}" rel="noopener">Get $14 Starter Kit</a>
-          <a class="btn" href="{html.escape(hero_free_url, quote=True)}" rel="noopener">Download Free $0+ Mini-Kit</a>
-          <a class="btn" href="./feed.xml">Article RSS 2.0</a>
-          <a class="btn" href="./pinterest_feed.xml">Pinterest Auto-Publish RSS</a>
-        </div>
-      </div>
-    </section>
-    <section class="section-block" aria-labelledby="tutorials-heading">
-      <div class="container">
-        <h2 id="tutorials-heading" class="section-title">Complete Dispatch Directory &amp; 2:3 Benchmarks (<span class="tabular">{len(articles)}</span> / 30)</h2>
-        <div class="grid-cards">
-{articles_section}
-        </div>
-      </div>
-    </section>
-    <section class="section-block" aria-labelledby="kits-heading">
-      <div class="container">
-        <h2 id="kits-heading" class="section-title">Downloadable MIT-Licensed Reliability Kits</h2>
-        <div class="grid-cards">
-{chr(10).join(prod_cards)}
-        </div>
-      </div>
-    </section>
+    footer_extra_html = f"""      <details class="creator-telemetry-drawer">
+        <summary>Partner Disclosures, Feeds &amp; 30-Day Experiment Scoreboard</summary>
 {_render_partner_stack_section_html(config, compact=False)}
-    <section class="section-block" aria-labelledby="scoreboard-heading">
-      <div class="container">
-        <h2 id="scoreboard-heading" class="section-title">30-Day Experiment Scoreboard (Nov 18 → Dec 18, 2026)</h2>
-        <div class="grid-cards">
+        <section class="section-block" aria-labelledby="scoreboard-heading">
+          <h2 id="scoreboard-heading" class="section-title">30-Day Experiment Scoreboard ({html.escape(_strip_backticks(SERIES_30D_NAME))})</h2>
+          <div class="grid-cards">
 {sf1_card_html}
-          <div class="card">
-            <div>
-              <div class="meta-row">
-                <span class="badge badge-verified">STOREFRONT #2 · PATREON</span>
-                <span class="badge tabular">${float(pt_meter["net_usd"]):.2f} / ${float(pt_meter["threshold_usd"]):.0f} USD</span>
+            <div class="card">
+              <div>
+                <div class="meta-row">
+                  <span class="badge badge-verified">STOREFRONT #2 · PATREON</span>
+                  <span class="badge tabular">${float(pt_meter["net_usd"]):.2f} / ${float(pt_meter["threshold_usd"]):.0f} USD</span>
+                </div>
+                <h3>Storefront #2: Patreon ($25 Payoneer)</h3>
+                <div class="meter-track" role="progressbar" aria-label="Patreon $25 payout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(pt_meter['unlock_progress_pct'])))}">
+                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(pt_meter['unlock_progress_pct']))):.1f}%;"></div>
+                </div>
               </div>
-              <h3>Storefront #2: Patreon ($25 Payoneer)</h3>
-              <div class="meter-track" role="progressbar" aria-label="Patreon $25 payout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(pt_meter['unlock_progress_pct'])))}">
-                <div class="meter-fill" style="width:{min(100.0, max(0.0, float(pt_meter['unlock_progress_pct']))):.1f}%;"></div>
+              <div class="cta-row">
+                <a class="btn" href="{html.escape(config.patreon_url or meter_paid_url, quote=True)}" rel="noopener">Patreon Shop</a>
               </div>
-              <p class="tabular">{float(pt_meter["unlock_progress_pct"]):.1f}% toward $25 USD Payoneer payout unlock ($5/mo Builder Tier &amp; $14–$15 Shop).</p>
             </div>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="{html.escape(config.patreon_url or meter_paid_url, quote=True)}" rel="noopener">Open Patreon Tiers &amp; Shop</a>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <div class="meta-row">
-                <span class="badge badge-verified">STOREFRONT #3 · LEMON SQUEEZY</span>
-                <span class="badge tabular">${float(ls_meter["net_usd"]):.2f} / ${float(ls_meter["threshold_usd"]):.0f} USD</span>
+            <div class="card">
+              <div>
+                <div class="meta-row">
+                  <span class="badge badge-verified">STOREFRONT #3 · LEMON SQUEEZY</span>
+                  <span class="badge tabular">${float(ls_meter["net_usd"]):.2f} / ${float(ls_meter["threshold_usd"]):.0f} USD</span>
+                </div>
+                <h3>Lemon Squeezy Payout Meter</h3>
+                <div class="meter-track" role="progressbar" aria-label="Lemon Squeezy $50 payout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(ls_meter['unlock_progress_pct'])))}">
+                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ls_meter['unlock_progress_pct']))):.1f}%;"></div>
+                </div>
               </div>
-              <h3>Lemon Squeezy Payout Meter ($50 Bank Wire)</h3>
-              <div class="meter-track" role="progressbar" aria-label="Lemon Squeezy $50 payout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(ls_meter['unlock_progress_pct'])))}">
-                <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ls_meter['unlock_progress_pct']))):.1f}%;"></div>
+              <div class="cta-row">
+                <a class="btn" href="{html.escape(meter_paid_url, quote=True)}" rel="noopener">Paid Checkout</a>
               </div>
-              <p class="tabular">{float(ls_meter["unlock_progress_pct"]):.1f}% toward $50 USD Sri Lanka bank wire unlock (4 × $14 sales).</p>
             </div>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="{html.escape(meter_paid_url, quote=True)}" rel="noopener">Open Paid Checkout</a>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <div class="meta-row">
-                <span class="badge badge-verified">STOREFRONT #4 · GUMROAD</span>
-                <span class="badge tabular">${float(gr_meter["net_usd"]):.2f} / ${float(gr_meter["threshold_usd"]):.0f} USD</span>
+            <div class="card">
+              <div>
+                <div class="meta-row">
+                  <span class="badge badge-verified">STOREFRONT #4 · GUMROAD</span>
+                  <span class="badge tabular">${float(gr_meter["net_usd"]):.2f} / ${float(gr_meter["threshold_usd"]):.0f} USD</span>
+                </div>
+                <h3>Gumroad Payout Meter</h3>
+                <div class="meter-track" role="progressbar" aria-label="Gumroad $100 payout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(gr_meter['unlock_progress_pct'])))}">
+                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(gr_meter['unlock_progress_pct']))):.1f}%;"></div>
+                </div>
               </div>
-              <h3>Gumroad Payout Meter ($100 Local Bank Deposit)</h3>
-              <div class="meter-track" role="progressbar" aria-label="Gumroad $100 payout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(float(gr_meter['unlock_progress_pct'])))}">
-                <div class="meter-fill" style="width:{min(100.0, max(0.0, float(gr_meter['unlock_progress_pct']))):.1f}%;"></div>
+              <div class="cta-row">
+                <a class="btn" href="{html.escape(meter_free_url, quote=True)}" rel="noopener">Free $0+ Kit</a>
               </div>
-              <p class="tabular">{float(gr_meter["unlock_progress_pct"]):.1f}% toward $100 USD Sri Lanka bank deposit unlock (instant $0+ lead magnet).</p>
-            </div>
-            <div class="cta-row">
-              <a class="btn" href="{html.escape(meter_free_url, quote=True)}" rel="noopener">Open Free $0+ Kit</a>
             </div>
           </div>
-        </div>
-        {scoreboard_table}
-      </div>
-    </section>"""
+          {scoreboard_table}
+          <div class="cta-row" style="margin-top:0.75rem;">
+            <a class="quiet-link" href="./pinterest_feed.xml">Pinterest RSS</a>
+          </div>
+        </section>
+      </details>"""
 
     brand_label = _strip_backticks(config.brand_name or "Faultless AI")
     site_ld = {
@@ -2894,16 +2210,16 @@ def _render_index_page(
         },
     }
     return _page_shell(
-        title=f"{brand_label} — Production AI Agent & Python Systems ({config.author_name})",
-        description="Production AI agent guardrails, MCP sandboxes, SQLite WAL concurrency, and zero-dependency Python reliability benchmarks.",
+        title=f"{brand_label} — AI Agent & Python Engineering ({config.author_name})",
+        description="Practical Python & AI agent reliability articles, SQLite concurrency patterns, and open-source starter kits.",
         canonical_url=f"{config.canonical_base_url}/",
         css_href="./style.css",
         home_href="./index.html",
         feed_href="./feed.xml",
         config=config,
         main_html=main_html,
+        footer_extra_html=footer_extra_html,
         is_article=False,
-        telemetry=telemetry,
         json_ld=site_ld,
     )
 
@@ -2913,7 +2229,7 @@ def _build_articles_catalog_json(
     products: list[dict[str, Any]],
     config: AppConfig,
 ) -> str:
-    """Build CORS-ready `site/articles.json` so external frontends (e.g. `.whop.site`) stay auto-synced with zero DB."""
+    """Build CORS-ready `site/articles.json` so external frontends (`.whop.site`) stay auto-synced with zero DB."""
     telemetry = _compute_telemetry_summary(articles)
     challenge_base = (
         (config.nasio_store_url or config.patreon_url or config.paid_checkout_url)
@@ -2931,8 +2247,8 @@ def _build_articles_catalog_json(
                 "slug": art.slug,
                 "series_day": day_num,
                 "pillar": art.pillar,
-                "desk": DESK_LABELS.get(art.pillar, "AI Agents & Guardrails"),
-                "kicker": DESK_SHORT_KICKERS.get(art.pillar, "AI GUARDRAILS"),
+                "desk": DESK_LABELS.get(art.pillar, "AI Agents"),
+                "kicker": DESK_SHORT_KICKERS.get(art.pillar, "AI Agents"),
                 "weekday": meta["weekday"],
                 "title": art.title,
                 "subtitle": art.subtitle,
@@ -2942,6 +2258,7 @@ def _build_articles_catalog_json(
                 "verify_duration_ms": art.verification.get("total_duration_ms", 0),
                 "code_blocks_tested": art.verification.get("code_blocks_tested", 0),
                 "created_at": art.created_at,
+                "human_date": _format_human_date(art.created_at),
                 "canonical_url": art.canonical_url,
                 "pin_url": f"{config.canonical_base_url}/pins/{art.slug}.png",
                 "devto_url": art.devto_url,
@@ -2998,7 +2315,7 @@ def _build_rss_xml(articles: list[ArticleRecord], config: AppConfig) -> str:
     ET.SubElement(channel, "title").text = f"{brand_label} — {config.author_name}"
     ET.SubElement(channel, "link").text = f"{config.canonical_base_url}/"
     ET.SubElement(channel, "description").text = (
-        "Sandbox-verified Python, SQLite WAL, HMAC webhook, and fault-tolerant AI agent dispatches."
+        "Sandbox-verified Python, SQLite WAL, HMAC webhook, and fault-tolerant AI agent articles."
     )
     ET.SubElement(channel, "language").text = "en-us"
     ET.SubElement(
@@ -3137,7 +2454,7 @@ def build_static_site(
     *,
     experiment_report: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """Generate Bloomberg-grade `site/index.html`, `site/posts/<slug>/index.html`, `articles.json`, RSS & Sitemap."""
+    """Generate calm editorial `site/index.html`, `site/posts/<slug>/index.html`, `articles.json`, RSS & Sitemap."""
     site_dir = config.site_dir
     site_dir.mkdir(parents=True, exist_ok=True)
     pins_dir = site_dir / "pins"
