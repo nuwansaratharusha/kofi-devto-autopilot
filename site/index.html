@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,44 +9,819 @@
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — Verified AI &amp; Python RSS" href="./feed.xml" />
+  <meta property="og:site_name" content="Faultless AI" />
   <meta property="og:title" content="Faultless AI — Production AI Agent &amp; Python Systems (Tharusha Nuwansara)" />
   <meta property="og:description" content="Production AI agent guardrails, MCP sandboxes, SQLite WAL concurrency, and zero-dependency Python reliability benchmarks." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Faultless AI — Production AI Agent &amp; Python Systems (Tharusha Nuwansara)" />
+  <meta name="twitter:description" content="Production AI agent guardrails, MCP sandboxes, SQLite WAL concurrency, and zero-dependency Python reliability benchmarks." />
+  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
   <link rel="stylesheet" href="./style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Faultless AI", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="ed-utility-bar">
+    <div class="container ed-utility-inner">
+      <div class="ed-utility-meta">
+        <span><span class="ed-utility-dot">●</span> EDITION 2026-12-04</span>
+        <span>PYTHON 3.11+ ISOLATED SANDBOX</span>
+        <span>ZERO PIP DEPS</span>
+      </div>
+      <div class="ed-utility-actions">
+        <a class="ed-util-link" href="./feed.xml">RSS 2.0</a>
+        <a class="ed-util-link" href="./pinterest_feed.xml">2:3 Pins XML</a>
+        <button type="button" id="theme-toggle" class="ed-util-btn" aria-pressed="false" aria-label="Switch between Editorial Paper and Terminal Dark mode">Terminal Mode</button>
+        <a class="ed-util-link ed-util-cta" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">Storefront &amp; Kits →</a>
+      </div>
+    </div>
+  </div>
+  <div class="ed-ticker-bar" role="region" aria-label="Live Engineering Telemetry">
+    <div class="container ed-ticker-track">
+      <span class="ed-ticker-item"><span class="ed-ticker-label">DISPATCHES</span> <span class="ed-ticker-val">18/30</span> <span class="ed-ticker-up">▲</span></span>
+      <span class="ed-ticker-item"><span class="ed-ticker-label">SANDBOX PASS</span> <span class="ed-ticker-up">100.0% ●</span></span>
+      <span class="ed-ticker-item"><span class="ed-ticker-label">MEDIAN VERIFY</span> <span class="ed-ticker-val">100.8ms</span></span>
+      <span class="ed-ticker-item"><span class="ed-ticker-label">SQLITE WAL</span> <span class="ed-ticker-up">ZERO-LOCK</span></span>
+      <a class="ed-ticker-item" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=ticker&amp;utm_campaign=30d_exp_2026_11&amp;sku=free-idempotent-cron-mini-kit" rel="noopener"><span class="ed-ticker-label">FREE MINI-KIT</span> <span class="ed-ticker-val">$0.00</span></a>
+      <a class="ed-ticker-item" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=ticker&amp;utm_campaign=30d_exp_2026_11&amp;sku=production-agent-automation-kit" rel="noopener"><span class="ed-ticker-label">PRO STARTER KIT</span> <span class="ed-ticker-val">$14.00</span></a>
+      <a class="ed-ticker-item" href="https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=canonical_site&amp;utm_medium=ticker&amp;utm_campaign=30d_exp_2026_11&amp;sku=nasio-7day-ai-automation-challenge-pack" rel="noopener"><span class="ed-ticker-label">7-DAY CHALLENGE</span> <span class="ed-ticker-val">$15.00</span></a>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="./index.html" style="display:inline-flex;align-items:center;gap:0.6rem;">
-        <img src="./logo.png" alt="Faultless AI logo" width="28" height="28" style="border-radius:6px;display:block;" />
-        <span>Faultless AI</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="./index.html">Tutorials</a></li>
-          <li><a class="nav-link" href="./feed.xml">RSS Feed</a></li>
-          <li><a class="nav-link btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">Starter Kits &amp; Storefronts</a></li>
-          <li><button type="button" id="theme-toggle" class="btn" aria-pressed="false" aria-label="Switch color theme">Dark Theme</button></li>
-        </ul>
-      </nav>
+      <div class="ed-masthead-brand">
+        <a class="brand-link" href="./index.html">
+          <img class="brand-mark" src="./logo.png" alt="Faultless AI monogram" width="34" height="34" />
+          <span>Faultless AI</span>
+        </a>
+        <div class="ed-masthead-sub">Production AI Agent &amp; Python Systems Intelligence · Founded by Tharusha Nuwansara</div>
+      </div>
+      <div class="ed-search-wrap"><label for="dispatch-search" class="sr-only">Search engineering dispatches</label><input id="dispatch-search" class="ed-search-input" type="search" placeholder="Search dispatches, SQLite, MCP, ledgers... [ / ]" aria-label="Search engineering dispatches" /></div>
     </div>
+    <nav class="ed-desk-nav" aria-label="Editorial Desks">
+      <div class="container">
+        <ul class="ed-desk-list">
+          <li><button type="button" class="ed-desk-tab is-active" data-desk-filter="all" aria-pressed="true">All Dispatches</button></li>
+          <li><button type="button" class="ed-desk-tab" data-desk-filter="pillar_a" aria-pressed="false">AI Agents &amp; Guardrails</button></li>
+          <li><button type="button" class="ed-desk-tab" data-desk-filter="pillar_b" aria-pressed="false">SQLite &amp; State</button></li>
+          <li><button type="button" class="ed-desk-tab" data-desk-filter="latency" aria-pressed="false">Latency &amp; Rate Limits</button></li>
+          <li><button type="button" class="ed-desk-tab" data-desk-filter="pillar_c" aria-pressed="false">FinOps &amp; Ledgers</button></li>
+          <li><a class="ed-desk-tab" href="#kits-heading">Toolkits &amp; Labs</a></li>
+          <li><a class="ed-desk-tab" href="#scoreboard-heading">Live Telemetry</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
   <main id="main-content">
-    <section class="hero">
+    <section class="ed-frontpage" aria-label="Lead Engineering Dispatches">
+      <div class="container">
+        <div id="ed-filter-banner" class="ed-filter-banner" role="region" aria-label="Active Filter">
+          <span id="ed-filter-status" class="tabular">Showing all verified dispatches</span>
+          <button type="button" id="ed-filter-reset" class="btn">Reset Filter</button>
+        </div>
+        <div class="ed-front-grid">
+          <div class="ed-col-lead">
+            <div class="ed-desk-header">Lead Engineering Dispatch</div>
+            <div class="ed-lead-story" data-dispatch-item="1" data-pillar="pillar_a" data-search="Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic. ai python programming testing AI Agents &amp; Guardrails">
+              <span class="ed-kicker">AI GUARDRAILS · DAY 18/30 · VERIFIED (41.95 ms)</span>
+              <h2 class="ed-lead-title"><a href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html">Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python</a></h2>
+              <p class="ed-lead-deck">Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.</p>
+              <div class="ed-telemetry-callout">
+                <span><strong>SANDBOX:</strong> 2 BLOCKS (41.95 ms)</span>
+                <span><strong>READ TIME:</strong> 5 MIN (810 WORDS)</span>
+                <span><strong>BY:</strong> THARUSHA NUWANSARA</span>
+              </div>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html">Read Lead Dispatch →</a>
+                <a class="btn" href="./pins/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304.png">2:3 Benchmark Pin</a>
+                <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop →</a>
+                
+              </div>
+            </div>
+<div class="ed-secondary-grid">            <div class="ed-secondary-item" data-dispatch-item="1" data-pillar="pillar_c" data-search="What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails) How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers. ai python security webdev FinOps &amp; Ledgers">
+              <div>
+                <span class="ed-kicker">FINOPS &amp; LEDGERS · DAY 17/30</span>
+                <h3><a href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3>
+                <p>How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.</p>
+              </div>
+              <div class="ed-wire-meta">
+                <span>5 MIN READ</span>
+                <span>·</span>
+                <span>859 WORDS</span>
+                <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop →</a>
+              </div>
+            </div>
+            <div class="ed-secondary-item" data-dispatch-item="1" data-pillar="pillar_a" data-search="Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer. python architecture backend security AI Agents &amp; Guardrails">
+              <div>
+                <span class="ed-kicker">AI GUARDRAILS · DAY 16/30</span>
+                <h3><a href="./posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/index.html">Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools</a></h3>
+                <p>Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.</p>
+              </div>
+              <div class="ed-wire-meta">
+                <span>5 MIN READ</span>
+                <span>·</span>
+                <span>806 WORDS</span>
+                <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop →</a>
+              </div>
+            </div></div>
+          </div>
+          <div class="ed-col-wire">
+            <h2 class="ed-desk-header">Latest Intelligence Wire</h2>
+            <ul class="ed-wire-list">
+            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="pillar_c" data-search="Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts. sql python fintech backend FinOps &amp; Ledgers">
+              <div class="ed-wire-meta">
+                <span style="color:var(--accent);font-weight:700;">FINOPS &amp; LEDGERS</span>
+                <span>·</span>
+                <span>DAY 15</span>
+                <span>·</span>
+                <span>2026-12-02</span>
+                <span>·</span>
+                <span>50.34ms</span>
+              </div>
+              <h3><a href="./posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL</a></h3>
+              <p>Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.</p>
+              <div class="ed-wire-meta"><span>5 MIN READ · 766 WORDS</span> · <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div>
+            </li>
+            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="pillar_b" data-search="Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction. python sqlite architecture backend SQLite &amp; State">
+              <div class="ed-wire-meta">
+                <span style="color:var(--accent);font-weight:700;">SQLITE &amp; STATE</span>
+                <span>·</span>
+                <span>DAY 14</span>
+                <span>·</span>
+                <span>2026-12-01</span>
+                <span>·</span>
+                <span>77.45ms</span>
+              </div>
+              <h3><a href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay</a></h3>
+              <p>Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.</p>
+              <div class="ed-wire-meta"><span>5 MIN READ · 825 WORDS</span> · <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div>
+            </li>
+            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="pillar_a" data-search="Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%. python performance ai architecture AI Agents &amp; Guardrails">
+              <div class="ed-wire-meta">
+                <span style="color:var(--accent);font-weight:700;">AI GUARDRAILS</span>
+                <span>·</span>
+                <span>DAY 13</span>
+                <span>·</span>
+                <span>2026-11-29</span>
+                <span>·</span>
+                <span>41.94ms</span>
+              </div>
+              <h3><a href="./posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps</a></h3>
+              <p>Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.</p>
+              <div class="ed-wire-meta"><span>5 MIN READ · 841 WORDS</span> · <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div>
+            </li>
+            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="pillar_c" data-search="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time. security python api backend FinOps &amp; Ledgers">
+              <div class="ed-wire-meta">
+                <span style="color:var(--accent);font-weight:700;">FINOPS &amp; LEDGERS</span>
+                <span>·</span>
+                <span>DAY 12</span>
+                <span>·</span>
+                <span>2026-11-28</span>
+                <span>·</span>
+                <span>48.0ms</span>
+              </div>
+              <h3><a href="./posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</a></h3>
+              <p>Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.</p>
+              <div class="ed-wire-meta"><span>5 MIN READ · 808 WORDS</span> · <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div>
+            </li>
+            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="pillar_b" data-search="Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis. python sqlite backend api SQLite &amp; State">
+              <div class="ed-wire-meta">
+                <span style="color:var(--accent);font-weight:700;">SQLITE &amp; STATE</span>
+                <span>·</span>
+                <span>DAY 11</span>
+                <span>·</span>
+                <span>2026-11-27</span>
+                <span>·</span>
+                <span>106.47ms</span>
+              </div>
+              <h3><a href="./posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts</a></h3>
+              <p>Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.</p>
+              <div class="ed-wire-meta"><span>5 MIN READ · 801 WORDS</span> · <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div>
+            </li>
+            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="pillar_a" data-search="Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly. python ai reliability backend AI Agents &amp; Guardrails">
+              <div class="ed-wire-meta">
+                <span style="color:var(--accent);font-weight:700;">AI GUARDRAILS</span>
+                <span>·</span>
+                <span>DAY 10</span>
+                <span>·</span>
+                <span>2026-11-26</span>
+                <span>·</span>
+                <span>92.67ms</span>
+              </div>
+              <h3><a href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a></h3>
+              <p>Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.</p>
+              <div class="ed-wire-meta"><span>5 MIN READ · 877 WORDS</span> · <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div>
+            </li>
+            <li class="ed-wire-item" data-dispatch-item="1" data-pillar="pillar_c" data-search="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views. sql python fintech architecture FinOps &amp; Ledgers">
+              <div class="ed-wire-meta">
+                <span style="color:var(--accent);font-weight:700;">FINOPS &amp; LEDGERS</span>
+                <span>·</span>
+                <span>DAY 9</span>
+                <span>·</span>
+                <span>2026-11-25</span>
+                <span>·</span>
+                <span>135.55ms</span>
+              </div>
+              <h3><a href="./posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</a></h3>
+              <p>Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.</p>
+              <div class="ed-wire-meta"><span>5 MIN READ · 835 WORDS</span> · <a class="ed-inline-link" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a></div>
+            </li>
+            </ul>
+          </div>
+          <aside class="ed-col-rail" aria-label="Most Read and Research Toolkits">
+            <div>
+              <h2 class="ed-desk-header">Cornerstone Briefings</h2>
+              <ol class="ed-rank-list">
+            <li class="ed-rank-item">
+              <span class="ed-rank-num">01</span>
+              <div>
+                <div class="ed-wire-meta"><span>AI GUARDRAILS</span> · <span>5 MIN READ</span></div>
+                <h3><a href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a></h3>
+              </div>
+            </li>
+            <li class="ed-rank-item">
+              <span class="ed-rank-num">02</span>
+              <div>
+                <div class="ed-wire-meta"><span>SQLITE &amp; STATE</span> · <span>5 MIN READ</span></div>
+                <h3><a href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay</a></h3>
+              </div>
+            </li>
+            <li class="ed-rank-item">
+              <span class="ed-rank-num">03</span>
+              <div>
+                <div class="ed-wire-meta"><span>FINOPS &amp; LEDGERS</span> · <span>5 MIN READ</span></div>
+                <h3><a href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3>
+              </div>
+            </li>
+            <li class="ed-rank-item">
+              <span class="ed-rank-num">04</span>
+              <div>
+                <div class="ed-wire-meta"><span>AI GUARDRAILS</span> · <span>5 MIN READ</span></div>
+                <h3><a href="./posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</a></h3>
+              </div>
+            </li>
+            <li class="ed-rank-item">
+              <span class="ed-rank-num">05</span>
+              <div>
+                <div class="ed-wire-meta"><span>FINOPS &amp; LEDGERS</span> · <span>5 MIN READ</span></div>
+                <h3><a href="./posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python</a></h3>
+              </div>
+            </li>
+              </ol>
+            </div>
+        <div class="ed-toolkit-box" aria-label="Research Toolkits">
+          <span class="ed-kicker">RESEARCH DESK · 3 MIT PACKAGES</span>
+          <h3>Production Python &amp; AI Reliability Toolkits</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Drop-in SQLite WAL queues, circuit breakers, HMAC ledgers, and shadow-eval harnesses tested on Python 3.11+.</p>
+          <ul class="ed-sku-list">
+            <li class="ed-sku-row">
+              <div class="meta-row"><span class="badge badge-verified">$0 FREE LEAD MAGNET</span><span class="tabular">MIT .ZIP</span></div>
+              <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=front_rail&amp;utm_campaign=30d_exp_2026_11&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Download Free $0+ Mini-Kit →</a>
+            </li>
+            <li class="ed-sku-row">
+              <div class="meta-row"><span class="badge tabular">$14 USD · PRO KIT</span><span class="tabular">FULL SUITE</span></div>
+              <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=front_rail&amp;utm_campaign=30d_exp_2026_11&amp;sku=production-agent-automation-kit" rel="noopener">Get $14 Pro Starter Kit →</a>
+            </li>
+            <li class="ed-sku-row">
+              <div class="meta-row"><span class="badge tabular">$15 USD · 7-DAY LABS</span><span class="tabular">COHORT PACK</span></div>
+              <a class="btn" href="https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=canonical_site&amp;utm_medium=front_rail&amp;utm_campaign=30d_exp_2026_11&amp;sku=nasio-7day-ai-automation-challenge-pack" rel="noopener">Join $15 7-Day Challenge →</a>
+            </li>
+          </ul>
+        </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="hero" aria-label="Publication Charter">
       <div class="container">
         <span class="badge badge-verified">30-DAY SERIES · 100% STDLIB SANDBOX VERIFIED</span>
         <h1>30 Days of Zero-Cost Production Python &amp; AI Reliability</h1>
-        <p>Daily Whop, Patreon, Blogger &amp; Pinterest 2:3 visual engineering series plus Mon/Wed/Fri DEV.to teardowns by Tharusha Nuwansara (2026-11-18 to 2026-12-18). Every snippet runs inside an isolated <code>python3 -I</code> sandbox before release.</p>
+        <p>Daily Whop, Patreon, Blogger &amp; Pinterest 2:3 visual engineering dispatches plus Mon/Wed/Fri DEV.to &amp; Medium teardowns by Tharusha Nuwansara (2026-11-18 to 2026-12-18). Every snippet runs inside an isolated <code>python3 -I</code> sandbox before release.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=canonical_site&amp;utm_medium=hero&amp;utm_campaign=30d_exp_2026_11&amp;sku=nasio-7day-ai-automation-challenge-pack" rel="noopener">Join $15 7-Day Challenge</a>
           <a class="btn" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=hero&amp;utm_campaign=30d_exp_2026_11&amp;sku=production-agent-automation-kit" rel="noopener">Get $14 Starter Kit</a>
           <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=hero&amp;utm_campaign=30d_exp_2026_11&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Download Free $0+ Mini-Kit</a>
           <a class="btn" href="./feed.xml">Article RSS 2.0</a>
           <a class="btn" href="./pinterest_feed.xml">Pinterest Auto-Publish RSS</a>
+        </div>
+      </div>
+    </section>
+    <section class="section-block" aria-labelledby="tutorials-heading">
+      <div class="container">
+        <h2 id="tutorials-heading" class="section-title">Complete Dispatch Directory &amp; 2:3 Benchmarks (<span class="tabular">18</span> / 30)</h2>
+        <div class="grid-cards">
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_a" data-search="Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic. ai python programming testing AI Agents &amp; Guardrails day 18">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 18/30 · VERIFIED (41.95 ms)</span>
+              <span class="badge">Monday</span>
+              <span class="tabular">5 min read · 810 words</span>
+            </div>
+            <h3><a href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html">Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python</a></h3>
+            <p>Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304.png" aria-label="Open 1000x1500 Pinterest infographic for Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python">
+              <img class="pin-thumb" src="./pins/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_c" data-search="What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails) How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers. ai python security webdev FinOps &amp; Ledgers day 17">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 17/30 · VERIFIED (169.46 ms)</span>
+              <span class="badge">Friday</span>
+              <span class="tabular">5 min read · 859 words</span>
+            </div>
+            <h3><a href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3>
+            <p>How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png" aria-label="Open 1000x1500 Pinterest infographic for What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)">
+              <img class="pin-thumb" src="./pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_a" data-search="Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer. python architecture backend security AI Agents &amp; Guardrails day 16">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 16/30 · VERIFIED (110.67 ms)</span>
+              <span class="badge">Monday</span>
+              <span class="tabular">5 min read · 806 words</span>
+            </div>
+            <h3><a href="./posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/index.html">Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools</a></h3>
+            <p>Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png" aria-label="Open 1000x1500 Pinterest infographic for Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools">
+              <img class="pin-thumb" src="./pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_c" data-search="Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts. sql python fintech backend FinOps &amp; Ledgers day 15">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 15/30 · VERIFIED (50.34 ms)</span>
+              <span class="badge">Friday</span>
+              <span class="tabular">5 min read · 766 words</span>
+            </div>
+            <h3><a href="./posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL</a></h3>
+            <p>Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9.png" aria-label="Open 1000x1500 Pinterest infographic for Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL">
+              <img class="pin-thumb" src="./pins/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_b" data-search="Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction. python sqlite architecture backend SQLite &amp; State day 14">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 14/30 · VERIFIED (77.45 ms)</span>
+              <span class="badge">Wednesday</span>
+              <span class="tabular">5 min read · 825 words</span>
+            </div>
+            <h3><a href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay</a></h3>
+            <p>Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png" aria-label="Open 1000x1500 Pinterest infographic for Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay">
+              <img class="pin-thumb" src="./pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_a" data-search="Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%. python performance ai architecture AI Agents &amp; Guardrails day 13">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 13/30 · VERIFIED (41.94 ms)</span>
+              <span class="badge">Monday</span>
+              <span class="tabular">5 min read · 841 words</span>
+            </div>
+            <h3><a href="./posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps</a></h3>
+            <p>Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png" aria-label="Open 1000x1500 Pinterest infographic for Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps">
+              <img class="pin-thumb" src="./pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_c" data-search="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time. security python api backend FinOps &amp; Ledgers day 12">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 12/30 · VERIFIED (48.0 ms)</span>
+              <span class="badge">Friday</span>
+              <span class="tabular">5 min read · 808 words</span>
+            </div>
+            <h3><a href="./posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</a></h3>
+            <p>Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png" aria-label="Open 1000x1500 Pinterest infographic for Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification">
+              <img class="pin-thumb" src="./pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_b" data-search="Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis. python sqlite backend api SQLite &amp; State day 11">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 11/30 · VERIFIED (106.47 ms)</span>
+              <span class="badge">Wednesday</span>
+              <span class="tabular">5 min read · 801 words</span>
+            </div>
+            <h3><a href="./posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts</a></h3>
+            <p>Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea.png" aria-label="Open 1000x1500 Pinterest infographic for Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts">
+              <img class="pin-thumb" src="./pins/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_a" data-search="Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly. python ai reliability backend AI Agents &amp; Guardrails day 10">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 10/30 · VERIFIED (92.67 ms)</span>
+              <span class="badge">Monday</span>
+              <span class="tabular">5 min read · 877 words</span>
+            </div>
+            <h3><a href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a></h3>
+            <p>Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07.png" aria-label="Open 1000x1500 Pinterest infographic for Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python">
+              <img class="pin-thumb" src="./pins/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_c" data-search="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views. sql python fintech architecture FinOps &amp; Ledgers day 9">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 9/30 · VERIFIED (135.55 ms)</span>
+              <span class="badge">Friday</span>
+              <span class="tabular">5 min read · 835 words</span>
+            </div>
+            <h3><a href="./posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</a></h3>
+            <p>Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3.png" aria-label="Open 1000x1500 Pinterest infographic for Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings">
+              <img class="pin-thumb" src="./pins/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_b" data-search="Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix. python sqlite architecture devops SQLite &amp; State day 8">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 8/30 · VERIFIED (166.06 ms)</span>
+              <span class="badge">Wednesday</span>
+              <span class="tabular">5 min read · 804 words</span>
+            </div>
+            <h3><a href="./posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a></h3>
+            <p>How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47.png" aria-label="Open 1000x1500 Pinterest infographic for Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite">
+              <img class="pin-thumb" src="./pins/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_a" data-search="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover. python ai security programming AI Agents &amp; Guardrails day 7">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 7/30 · VERIFIED (106.84 ms)</span>
+              <span class="badge">Monday</span>
+              <span class="tabular">5 min read · 831 words</span>
+            </div>
+            <h3><a href="./posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html">Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</a></h3>
+            <p>Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec.png" aria-label="Open 1000x1500 Pinterest infographic for Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops">
+              <img class="pin-thumb" src="./pins/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_c" data-search="Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables. security python api database FinOps &amp; Ledgers day 6">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 6/30 · VERIFIED (164.85 ms)</span>
+              <span class="badge">Friday</span>
+              <span class="tabular">5 min read · 837 words</span>
+            </div>
+            <h3><a href="./posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html">Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)</a></h3>
+            <p>Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a.png" aria-label="Open 1000x1500 Pinterest infographic for Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)">
+              <img class="pin-thumb" src="./pins/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_b" data-search="Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery. python devops sqlite automation SQLite &amp; State day 5">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 5/30 · VERIFIED (104.36 ms)</span>
+              <span class="badge">Wednesday</span>
+              <span class="tabular">5 min read · 795 words</span>
+            </div>
+            <h3><a href="./posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover</a></h3>
+            <p>Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4.png" aria-label="Open 1000x1500 Pinterest infographic for Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover">
+              <img class="pin-thumb" src="./pins/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_a" data-search="Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python. python api reliability webdev AI Agents &amp; Guardrails day 4">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 4/30 · VERIFIED (97.21 ms)</span>
+              <span class="badge">Monday</span>
+              <span class="tabular">5 min read · 799 words</span>
+            </div>
+            <h3><a href="./posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</a></h3>
+            <p>Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e.png" aria-label="Open 1000x1500 Pinterest infographic for Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)">
+              <img class="pin-thumb" src="./pins/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_c" data-search="Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings. python security sql backend FinOps &amp; Ledgers day 3">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 3/30 · VERIFIED (91.08 ms)</span>
+              <span class="badge">Friday</span>
+              <span class="tabular">5 min read · 856 words</span>
+            </div>
+            <h3><a href="./posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python</a></h3>
+            <p>How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f.png" aria-label="Open 1000x1500 Pinterest infographic for Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python">
+              <img class="pin-thumb" src="./pins/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_b" data-search="Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file. python sqlite database backend SQLite &amp; State day 2">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 2/30 · VERIFIED (152.91 ms)</span>
+              <span class="badge">Wednesday</span>
+              <span class="tabular">5 min read · 818 words</span>
+            </div>
+            <h3><a href="./posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</a></h3>
+            <p>Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679.png" aria-label="Open 1000x1500 Pinterest infographic for Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI">
+              <img class="pin-thumb" src="./pins/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        <article class="card" data-dispatch-item="1" data-archive-card="1" data-pillar="pillar_a" data-search="Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code. python ai architecture backend AI Agents &amp; Guardrails day 1">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">DAY 1/30 · VERIFIED (92.92 ms)</span>
+              <span class="badge">Monday</span>
+              <span class="tabular">5 min read · 875 words</span>
+            </div>
+            <h3><a href="./posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</a></h3>
+            <p>How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.</p>
+          </div>
+          <div>
+            <a class="pin-thumb-link" href="./pins/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6.png" aria-label="Open 1000x1500 Pinterest infographic for Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs">
+              <img class="pin-thumb" src="./pins/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs" />
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">Read Verified Benchmark</a>
+            <a class="btn" href="./pins/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6.png">View 2:3 Pin PNG</a>
+            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
+            
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section class="section-block" aria-labelledby="kits-heading">
+      <div class="container">
+        <h2 id="kits-heading" class="section-title">Downloadable MIT-Licensed Reliability Kits</h2>
+        <div class="grid-cards">
+        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">UNIT TESTED .ZIP</span>
+              <span class="badge tabular">$0+ Pay-What-You-Want</span>
+              <span class="badge">Free Starter / Instant Lead Magnet</span>
+            </div>
+            <h3>Free Idempotent Cron &amp; API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)</h3>
+            <p>Artifact <code>free-idempotent-cron-mini-kit.zip</code> (10,920 bytes · SHA-256 <code>e402cdeeb97f</code>).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=hub_sku&amp;utm_campaign=30d_exp_2026_11&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Get on Storefront ($0+ Pay-What-You-Want)</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">UNIT TESTED .ZIP</span>
+              <span class="badge tabular">$14 USD · MIT License</span>
+              <span class="badge">Flagship Pro Kit / Merchant of Record</span>
+            </div>
+            <h3>Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)</h3>
+            <p>Artifact <code>production-agent-automation-kit.zip</code> (22,167 bytes · SHA-256 <code>e6ffc3528e1f</code>).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=hub_sku&amp;utm_campaign=30d_exp_2026_11&amp;sku=production-agent-automation-kit" rel="noopener">Get on Storefront ($14 USD · MIT License)</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">UNIT TESTED .ZIP</span>
+              <span class="badge tabular">$15 USD · MIT License</span>
+              <span class="badge">Whop Challenges / Courses / Files &amp; Patreon Shop</span>
+            </div>
+            <h3>7-Day Fault-Tolerant Python &amp; AI Agent Reliability Challenge Pack (7 Daily Labs + Workbook)</h3>
+            <p>Artifact <code>nasio-7day-ai-automation-challenge-pack.zip</code> (24,759 bytes · SHA-256 <code>8cdf32bcd209</code>).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=canonical_site&amp;utm_medium=hub_sku&amp;utm_campaign=30d_exp_2026_11&amp;sku=nasio-7day-ai-automation-challenge-pack" rel="noopener">Get on Storefront ($15 USD · MIT License)</a>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="section-block" aria-labelledby="partner-stack-heading">
+      <div class="container">
+        <h2 id="partner-stack-heading" class="section-title">Companion AI &amp; Automation Stack + 50% Creator Affiliate Program</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin:0 0 1rem 0;"><strong>Affiliate &amp; Partner Disclosure:</strong> Third-party partner links below include our Whop referral code (<code>?a=widerrung53</code>) and may earn us a commission at no extra cost to you. First-party reliability toolkits remain 100% MIT-licensed and zero-dependency.</p>
+        <div class="grid-cards">
+        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge badge-verified">CREATOR PARTNER PROGRAM</span>
+              <span class="badge tabular">50% COMMISSION</span>
+            </div>
+            <h3>Earn 50% Commission Promoting Our Python &amp; AI Kits</h3>
+            <p>Newsletter writers, developers, and AI creators earn an automatic 50% Whop affiliate commission ($7.00-$7.50 per sale) promoting our MIT-licensed reliability toolkits.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/" rel="noopener">Get 50% Whop Affiliate Link</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge">PARTNER SAAS</span>
+              <span class="badge">AI Video Workflow SaaS</span>
+              <span class="badge tabular">$49.99/mo</span>
+            </div>
+            <h3>AIshot Automate</h3>
+            <p>Automated faceless AI video creation and multi-channel publishing workflow platform for technical and educational creators.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="https://whop.com/aishot/aishot-automate/?a=widerrung53" rel="noopener sponsored">Explore AIshot Automate on Whop</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge">PARTNER SAAS</span>
+              <span class="badge">AI Media &amp; Ad Analytics SaaS</span>
+              <span class="badge tabular">$25.00/mo</span>
+            </div>
+            <h3>Luxury AI Studio</h3>
+            <p>All-in-one AI media workspace for ad diagnostics, consistent visual asset generation, and product demo creatives.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="https://whop.com/luxuryai/luxury-ai/?a=widerrung53" rel="noopener sponsored">Explore Luxury AI Studio on Whop</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="meta-row">
+              <span class="badge">PARTNER SAAS</span>
+              <span class="badge">Local-Privacy Desktop AI App</span>
+              <span class="badge tabular">$19.00/mo (3-Day Trial)</span>
+            </div>
+            <h3>ClapClip Local AI Studio</h3>
+            <p>100% local-privacy desktop AI video processing app featuring real-time preview and batch export.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="https://whop.com/clapclip-ai/facefusion/?a=widerrung53" rel="noopener sponsored">Explore ClapClip Local AI Studio on Whop</a>
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -138,525 +913,18 @@
         </div>
       </div>
     </section>
-    <section class="section-block" aria-labelledby="kits-heading">
-      <div class="container">
-        <h2 id="kits-heading" class="section-title">Downloadable MIT-Licensed Reliability Kits</h2>
-        <div class="grid-cards">
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">UNIT TESTED .ZIP</span>
-              <span class="badge tabular">$0+ Pay-What-You-Want</span>
-              <span class="badge">Free Starter / Instant Lead Magnet</span>
-            </div>
-            <h3>Free Idempotent Cron &amp; API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)</h3>
-            <p>Artifact <code>free-idempotent-cron-mini-kit.zip</code> (10,920 bytes · SHA-256 <code>e402cdeeb97f</code>).</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=hub_sku&amp;utm_campaign=30d_exp_2026_11&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Get on Storefront ($0+ Pay-What-You-Want)</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">UNIT TESTED .ZIP</span>
-              <span class="badge tabular">$14 USD · MIT License</span>
-              <span class="badge">Flagship Pro Kit / Merchant of Record</span>
-            </div>
-            <h3>Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)</h3>
-            <p>Artifact <code>production-agent-automation-kit.zip</code> (22,167 bytes · SHA-256 <code>e6ffc3528e1f</code>).</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=hub_sku&amp;utm_campaign=30d_exp_2026_11&amp;sku=production-agent-automation-kit" rel="noopener">Get on Storefront ($14 USD · MIT License)</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">UNIT TESTED .ZIP</span>
-              <span class="badge tabular">$15 USD · MIT License</span>
-              <span class="badge">Whop Challenges / Courses / Files &amp; Patreon Shop</span>
-            </div>
-            <h3>7-Day Fault-Tolerant Python &amp; AI Agent Reliability Challenge Pack (7 Daily Labs + Workbook)</h3>
-            <p>Artifact <code>nasio-7day-ai-automation-challenge-pack.zip</code> (24,759 bytes · SHA-256 <code>8cdf32bcd209</code>).</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/?utm_source=canonical_site&amp;utm_medium=hub_sku&amp;utm_campaign=30d_exp_2026_11&amp;sku=nasio-7day-ai-automation-challenge-pack" rel="noopener">Get on Storefront ($15 USD · MIT License)</a>
-          </div>
-        </div>
-        </div>
-      </div>
-    </section>
-    <section class="section-block" aria-labelledby="partner-stack-heading">
-      <div class="container">
-        <h2 id="partner-stack-heading" class="section-title">Companion AI &amp; Automation Stack + 50% Creator Affiliate Program</h2>
-        <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 1rem 0;"><strong>Affiliate &amp; Partner Disclosure:</strong> Third-party partner links below include our Whop referral code (<code>?a=widerrung53</code>) and may earn us a commission at no extra cost to you. First-party reliability toolkits remain 100% MIT-licensed and zero-dependency.</p>
-        <div class="grid-cards">
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">CREATOR PARTNER PROGRAM</span>
-              <span class="badge tabular">50% COMMISSION</span>
-            </div>
-            <h3>Earn 50% Commission Promoting Our Python &amp; AI Kits</h3>
-            <p>Newsletter writers, developers, and AI creators earn an automatic 50% Whop affiliate commission ($7.00-$7.50 per sale) promoting our MIT-licensed reliability toolkits.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/" rel="noopener">Get 50% Whop Affiliate Link</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge">PARTNER SAAS</span>
-              <span class="badge">AI Video Workflow SaaS</span>
-              <span class="badge tabular">$49.99/mo</span>
-            </div>
-            <h3>AIshot Automate</h3>
-            <p>Automated faceless AI video creation and multi-channel publishing workflow platform for technical and educational creators.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn" href="https://whop.com/aishot/aishot-automate/?a=widerrung53" rel="noopener sponsored">Explore AIshot Automate on Whop</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge">PARTNER SAAS</span>
-              <span class="badge">AI Media &amp; Ad Analytics SaaS</span>
-              <span class="badge tabular">$25.00/mo</span>
-            </div>
-            <h3>Luxury AI Studio</h3>
-            <p>All-in-one AI media workspace for ad diagnostics, consistent visual asset generation, and product demo creatives.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn" href="https://whop.com/luxuryai/luxury-ai/?a=widerrung53" rel="noopener sponsored">Explore Luxury AI Studio on Whop</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge">PARTNER SAAS</span>
-              <span class="badge">Local-Privacy Desktop AI App</span>
-              <span class="badge tabular">$19.00/mo (3-Day Trial)</span>
-            </div>
-            <h3>ClapClip Local AI Studio</h3>
-            <p>100% local-privacy desktop AI video processing app featuring real-time preview and batch export.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn" href="https://whop.com/clapclip-ai/facefusion/?a=widerrung53" rel="noopener sponsored">Explore ClapClip Local AI Studio on Whop</a>
-          </div>
-        </div>
-        </div>
-      </div>
-    </section>
-    <section class="section-block" aria-labelledby="tutorials-heading">
-      <div class="container">
-        <h2 id="tutorials-heading" class="section-title">Verified Engineering Teardowns &amp; 2:3 Pins (<span class="tabular">18</span> / 30)</h2>
-        <div class="grid-cards">
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 18/30 · VERIFIED (41.95 ms)</span>
-              <span class="badge">Monday</span>
-              <span class="tabular">810 words</span>
-            </div>
-            <h3><a href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html" style="color:var(--text);text-decoration:none;">Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python</a></h3>
-            <p>Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304.png" aria-label="Open 1000x1500 Pinterest infographic for Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python">
-              <img class="pin-thumb" src="./pins/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 17/30 · VERIFIED (169.46 ms)</span>
-              <span class="badge">Friday</span>
-              <span class="tabular">859 words</span>
-            </div>
-            <h3><a href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html" style="color:var(--text);text-decoration:none;">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3>
-            <p>How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png" aria-label="Open 1000x1500 Pinterest infographic for What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)">
-              <img class="pin-thumb" src="./pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 16/30 · VERIFIED (110.67 ms)</span>
-              <span class="badge">Monday</span>
-              <span class="tabular">806 words</span>
-            </div>
-            <h3><a href="./posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/index.html" style="color:var(--text);text-decoration:none;">Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools</a></h3>
-            <p>Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png" aria-label="Open 1000x1500 Pinterest infographic for Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools">
-              <img class="pin-thumb" src="./pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 15/30 · VERIFIED (50.34 ms)</span>
-              <span class="badge">Friday</span>
-              <span class="tabular">766 words</span>
-            </div>
-            <h3><a href="./posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html" style="color:var(--text);text-decoration:none;">Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL</a></h3>
-            <p>Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9.png" aria-label="Open 1000x1500 Pinterest infographic for Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL">
-              <img class="pin-thumb" src="./pins/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 14/30 · VERIFIED (77.45 ms)</span>
-              <span class="badge">Wednesday</span>
-              <span class="tabular">825 words</span>
-            </div>
-            <h3><a href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html" style="color:var(--text);text-decoration:none;">Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay</a></h3>
-            <p>Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png" aria-label="Open 1000x1500 Pinterest infographic for Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay">
-              <img class="pin-thumb" src="./pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 13/30 · VERIFIED (41.94 ms)</span>
-              <span class="badge">Monday</span>
-              <span class="tabular">841 words</span>
-            </div>
-            <h3><a href="./posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html" style="color:var(--text);text-decoration:none;">Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps</a></h3>
-            <p>Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png" aria-label="Open 1000x1500 Pinterest infographic for Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps">
-              <img class="pin-thumb" src="./pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 12/30 · VERIFIED (48.0 ms)</span>
-              <span class="badge">Friday</span>
-              <span class="tabular">808 words</span>
-            </div>
-            <h3><a href="./posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html" style="color:var(--text);text-decoration:none;">Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</a></h3>
-            <p>Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png" aria-label="Open 1000x1500 Pinterest infographic for Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification">
-              <img class="pin-thumb" src="./pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 11/30 · VERIFIED (106.47 ms)</span>
-              <span class="badge">Wednesday</span>
-              <span class="tabular">801 words</span>
-            </div>
-            <h3><a href="./posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html" style="color:var(--text);text-decoration:none;">Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts</a></h3>
-            <p>Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea.png" aria-label="Open 1000x1500 Pinterest infographic for Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts">
-              <img class="pin-thumb" src="./pins/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 10/30 · VERIFIED (92.67 ms)</span>
-              <span class="badge">Monday</span>
-              <span class="tabular">877 words</span>
-            </div>
-            <h3><a href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html" style="color:var(--text);text-decoration:none;">Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a></h3>
-            <p>Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07.png" aria-label="Open 1000x1500 Pinterest infographic for Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python">
-              <img class="pin-thumb" src="./pins/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 9/30 · VERIFIED (135.55 ms)</span>
-              <span class="badge">Friday</span>
-              <span class="tabular">835 words</span>
-            </div>
-            <h3><a href="./posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html" style="color:var(--text);text-decoration:none;">Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</a></h3>
-            <p>Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3.png" aria-label="Open 1000x1500 Pinterest infographic for Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings">
-              <img class="pin-thumb" src="./pins/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 8/30 · VERIFIED (166.06 ms)</span>
-              <span class="badge">Wednesday</span>
-              <span class="tabular">804 words</span>
-            </div>
-            <h3><a href="./posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html" style="color:var(--text);text-decoration:none;">Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a></h3>
-            <p>How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47.png" aria-label="Open 1000x1500 Pinterest infographic for Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite">
-              <img class="pin-thumb" src="./pins/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 7/30 · VERIFIED (106.84 ms)</span>
-              <span class="badge">Monday</span>
-              <span class="tabular">831 words</span>
-            </div>
-            <h3><a href="./posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html" style="color:var(--text);text-decoration:none;">Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</a></h3>
-            <p>Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec.png" aria-label="Open 1000x1500 Pinterest infographic for Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops">
-              <img class="pin-thumb" src="./pins/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 6/30 · VERIFIED (164.85 ms)</span>
-              <span class="badge">Friday</span>
-              <span class="tabular">837 words</span>
-            </div>
-            <h3><a href="./posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html" style="color:var(--text);text-decoration:none;">Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)</a></h3>
-            <p>Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a.png" aria-label="Open 1000x1500 Pinterest infographic for Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)">
-              <img class="pin-thumb" src="./pins/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 5/30 · VERIFIED (104.36 ms)</span>
-              <span class="badge">Wednesday</span>
-              <span class="tabular">795 words</span>
-            </div>
-            <h3><a href="./posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html" style="color:var(--text);text-decoration:none;">Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover</a></h3>
-            <p>Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4.png" aria-label="Open 1000x1500 Pinterest infographic for Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover">
-              <img class="pin-thumb" src="./pins/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 4/30 · VERIFIED (97.21 ms)</span>
-              <span class="badge">Monday</span>
-              <span class="tabular">799 words</span>
-            </div>
-            <h3><a href="./posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html" style="color:var(--text);text-decoration:none;">Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</a></h3>
-            <p>Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e.png" aria-label="Open 1000x1500 Pinterest infographic for Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)">
-              <img class="pin-thumb" src="./pins/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 3/30 · VERIFIED (91.08 ms)</span>
-              <span class="badge">Friday</span>
-              <span class="tabular">856 words</span>
-            </div>
-            <h3><a href="./posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html" style="color:var(--text);text-decoration:none;">Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python</a></h3>
-            <p>How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f.png" aria-label="Open 1000x1500 Pinterest infographic for Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python">
-              <img class="pin-thumb" src="./pins/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 2/30 · VERIFIED (152.91 ms)</span>
-              <span class="badge">Wednesday</span>
-              <span class="tabular">818 words</span>
-            </div>
-            <h3><a href="./posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html" style="color:var(--text);text-decoration:none;">Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</a></h3>
-            <p>Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679.png" aria-label="Open 1000x1500 Pinterest infographic for Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI">
-              <img class="pin-thumb" src="./pins/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="meta-row">
-              <span class="badge badge-verified">DAY 1/30 · VERIFIED (92.92 ms)</span>
-              <span class="badge">Monday</span>
-              <span class="tabular">875 words</span>
-            </div>
-            <h3><a href="./posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html" style="color:var(--text);text-decoration:none;">Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</a></h3>
-            <p>How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.</p>
-          </div>
-          <div>
-            <a class="pin-thumb-link" href="./pins/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6.png" aria-label="Open 1000x1500 Pinterest infographic for Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs">
-              <img class="pin-thumb" src="./pins/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6.png" width="200" height="300" loading="lazy" alt="1000x1500 benchmark infographic for Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs" />
-            </a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">Read Verified Benchmark</a>
-            <a class="btn" href="./pins/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6.png">View 2:3 Pin PNG</a>
-            <a class="btn" href="https://whop.com/tharusha-nuwansara" rel="noopener">Discuss on Whop</a>
-            
-          </div>
-        </article>
-        </div>
-      </div>
-    </section>
   </main>
   <footer class="site-footer">
-    <div class="container">
-      <p><strong>Faultless AI</strong> — Founded by <a href="https://www.patreon.com/NuwansaraT" rel="noopener" style="color:var(--accent);font-weight:600;">Tharusha Nuwansara</a> (Asia/Colombo). Every published Python &amp; AI agent benchmark is verified inside an isolated <code>python3 -I</code> sandbox before release.</p>
+    <div class="container ed-footer-grid">
+      <div>
+        <p style="margin:0 0 0.4rem;"><strong>Faultless AI</strong> — Independent AI Agent &amp; Python Systems Research Publication by <a href="https://www.patreon.com/NuwansaraT" rel="noopener">Tharusha Nuwansara</a> (Asia/Colombo).</p>
+        <p style="margin:0;">Every published benchmark and state machine is executed inside an isolated <code>python3 -I</code> sandbox with zero third-party dependencies before release.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="./index.html">Editorial Front Page</a>
+        <a class="btn" href="./feed.xml">RSS 2.0 Feed</a>
+        <a class="btn btn-primary" href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=nav&amp;utm_campaign=30d_exp_2026_11" rel="noopener">MIT Reliability Toolkits</a>
+      </div>
     </div>
   </footer>
   <script>
@@ -666,27 +934,50 @@
   try { saved = localStorage.getItem('autopilot_theme'); } catch (e) {}
   if (saved === 'dark' || saved === 'light') {
     root.setAttribute('data-theme', saved);
+  } else {
+    root.setAttribute('data-theme', 'light');
   }
   var toggle = document.getElementById('theme-toggle');
+  var announcer = document.getElementById('live-announcer');
   function syncPressed() {
     if (!toggle) return;
-    var isDark = root.getAttribute('data-theme') === 'dark' ||
-      (!root.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var isDark = root.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    toggle.textContent = isDark ? 'Light Theme' : 'Dark Theme';
+    toggle.textContent = isDark ? 'Paper Edition' : 'Terminal Mode';
   }
   syncPressed();
   if (toggle) {
     toggle.addEventListener('click', function () {
-      var current = root.getAttribute('data-theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var next = current ? (current === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      var next = isDark ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('autopilot_theme', next); } catch (e) {}
       syncPressed();
+      if (announcer) announcer.textContent = next === 'dark' ? 'Terminal dark mode enabled.' : 'Editorial paper edition enabled.';
     });
   }
-  var announcer = document.getElementById('live-announcer');
+
+  /* Progressive-enhanced code toolbars so static h-entry HTML stays 100% pure for Medium /p/import */
+  var frames = document.querySelectorAll('.code-frame');
+  for (var f = 0; f < frames.length; f++) {
+    var fr = frames[f];
+    if (fr.querySelector('.code-toolbar')) continue;
+    var lang = fr.getAttribute('data-lang') || 'PYTHON';
+    var bar = document.createElement('div');
+    bar.className = 'code-toolbar';
+    var span = document.createElement('span');
+    span.textContent = lang + ' · STDLIB SANDBOX';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-code-btn';
+    btn.setAttribute('data-label', 'Copy code');
+    btn.setAttribute('aria-label', 'Copy ' + lang + ' code snippet');
+    btn.textContent = 'Copy code';
+    bar.appendChild(span);
+    bar.appendChild(btn);
+    fr.insertBefore(bar, fr.firstChild);
+  }
+
   document.addEventListener('click', function (ev) {
     var btn = ev.target.closest('.copy-code-btn');
     if (!btn) return;
@@ -696,7 +987,7 @@
     var text = codeEl.textContent || '';
     function markCopied() {
       var orig = btn.getAttribute('data-label') || 'Copy code';
-      btn.textContent = 'Copied!';
+      btn.textContent = 'Copied';
       if (announcer) announcer.textContent = 'Code snippet copied to clipboard.';
       setTimeout(function () { btn.textContent = orig; }, 1800);
     }
@@ -706,6 +997,126 @@
       markCopied();
     }
   });
+
+  /* Reading progress hairline on longform article pages */
+  var progBar = document.getElementById('reading-progress-bar');
+  if (progBar) {
+    var ticking = false;
+    function updateProgress() {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+      progBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        window.requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateProgress();
+  }
+
+  /* Client-side Editorial Desk Filter & Live Search on Hub */
+  var searchInput = document.getElementById('dispatch-search');
+  var deskTabs = document.querySelectorAll('[data-desk-filter]');
+  var filterItems = document.querySelectorAll('[data-dispatch-item]');
+  var filterBanner = document.getElementById('ed-filter-banner');
+  var filterStatus = document.getElementById('ed-filter-status');
+  var filterReset = document.getElementById('ed-filter-reset');
+  var activeDesk = 'all';
+
+  function applyFilters() {
+    if (!filterItems.length) return;
+    var q = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
+    var shown = 0;
+    var totalArchive = 0;
+    for (var i = 0; i < filterItems.length; i++) {
+      var el = filterItems[i];
+      var isArchive = el.getAttribute('data-archive-card') === '1';
+      if (isArchive) totalArchive++;
+      var pillar = el.getAttribute('data-pillar') || '';
+      var hay = (el.getAttribute('data-search') || '').toLowerCase();
+      var deskMatch = true;
+      if (activeDesk === 'pillar_a' || activeDesk === 'pillar_b' || activeDesk === 'pillar_c') {
+        deskMatch = (pillar === activeDesk);
+      } else if (activeDesk === 'latency') {
+        deskMatch = (
+          hay.indexOf('latency') !== -1 ||
+          hay.indexOf('rate') !== -1 ||
+          hay.indexOf('circuit') !== -1 ||
+          hay.indexOf('quota') !== -1 ||
+          hay.indexOf('token') !== -1 ||
+          hay.indexOf('hedged') !== -1
+        );
+      }
+      var queryMatch = !q || hay.indexOf(q) !== -1;
+      var match = deskMatch && queryMatch;
+      el.hidden = !match;
+      if (isArchive && match) shown++;
+    }
+    for (var t = 0; t < deskTabs.length; t++) {
+      var tabDesk = deskTabs[t].getAttribute('data-desk-filter');
+      var isAct = tabDesk === activeDesk;
+      deskTabs[t].setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      if (isAct) deskTabs[t].classList.add('is-active');
+      else deskTabs[t].classList.remove('is-active');
+    }
+    if (filterBanner && filterStatus) {
+      if (activeDesk !== 'all' || q) {
+        filterBanner.classList.add('is-visible');
+        var msg = 'Showing ' + shown + ' of ' + totalArchive + ' verified dispatches';
+        if (q) msg += ' matching "' + q + '"';
+        filterStatus.textContent = msg;
+        if (announcer) announcer.textContent = msg;
+      } else {
+        filterBanner.classList.remove('is-visible');
+      }
+    }
+  }
+
+  for (var d = 0; d < deskTabs.length; d++) {
+    deskTabs[d].addEventListener('click', function (ev) {
+      var targetDesk = ev.currentTarget.getAttribute('data-desk-filter');
+      if (!targetDesk) return;
+      ev.preventDefault();
+      activeDesk = targetDesk;
+      applyFilters();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === '/' && document.activeElement !== searchInput && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) {
+        ev.preventDefault();
+        searchInput.focus();
+      } else if (ev.key === 'Escape' && (document.activeElement === searchInput || activeDesk !== 'all')) {
+        if (searchInput) searchInput.value = '';
+        activeDesk = 'all';
+        applyFilters();
+      }
+    });
+  }
+
+  if (filterReset) {
+    filterReset.addEventListener('click', function () {
+      if (searchInput) searchInput.value = '';
+      activeDesk = 'all';
+      applyFilters();
+    });
+  }
+
+  try {
+    var initParams = new URLSearchParams(window.location.search || '');
+    var topicParam = initParams.get('topic');
+    if (topicParam && filterItems.length) {
+      activeDesk = topicParam;
+      applyFilters();
+    }
+  } catch (e) {}
+
+  /* Inbound UTM attribution preservation */
   try {
     var inbound = new URLSearchParams(window.location.search || '');
     var inSrc = inbound.get('utm_source');

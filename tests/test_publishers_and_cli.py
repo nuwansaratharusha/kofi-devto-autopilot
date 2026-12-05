@@ -132,12 +132,24 @@ class TestPublishersAndCli(unittest.TestCase):
             sitemap_tree = ET.parse(cfg.site_dir / "sitemap.xml")
             self.assertGreaterEqual(len(sitemap_tree.getroot()), 3)
 
-            # Validate Microformats2 h-entry & canonical link for Medium Import
+            # Validate Microformats2 h-entry, Medium-clean <article> isolation, Bloomberg layout & JSON catalog
             slug = summary["articles_processed"][0]["slug"]
             post_html = (cfg.site_dir / "posts" / slug / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="h-entry"', post_html)
+            self.assertEqual(post_html.count("<article"), 1)
+            self.assertIn('class="language-python"', post_html)
+            self.assertIn('"@type": "TechArticle"', post_html)
             self.assertIn('rel="canonical"', post_html)
             self.assertIn("https://polar.sh/tharushanuwansara", post_html)
+
+            hub_html = (cfg.site_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn('class="ed-front-grid"', hub_html)
+            self.assertIn('class="ed-ticker-bar"', hub_html)
+            self.assertIn('id="dispatch-search"', hub_html)
+            self.assertTrue((cfg.site_dir / ".nojekyll").is_file())
+            catalog = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(catalog["articles"]), 2)
+            self.assertIn("html_body", catalog["articles"][0])
 
             # Boot localhost review server on ephemeral port and verify HTTP endpoints + traversal block
             server = ThreadingHTTPServer(("127.0.0.1", 0), create_dashboard_handler(cfg))
