@@ -2017,11 +2017,11 @@ def _render_article_page(
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="{lead_img_src}" width="1200" height="675" alt="{html.escape(safe_title_clean, quote=True)}" />
-            <figcaption>{lead_caption}</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="{lead_img_src}" width="1200" height="675" alt="{html.escape(safe_title_clean, quote=True)}" />
+              <figcaption>{lead_caption}</figcaption>
+            </figure>
 {rendered_body}
           </div>
         </article>

@@ -89,28 +89,68 @@ def export_article_bundle(
     devto_path.write_text(json.dumps(devto_payload, indent=2) + "\n", encoding="utf-8")
 
     # 2. Medium Import Guide + Clean Markdown (`https://medium.com/p/import`)
+    day_prefix_re = re.compile(r"^\s*\[Day\s+\d+\s*/\s*\d+\]\s*", re.IGNORECASE)
+    clean_medium_title = day_prefix_re.sub("", article.title.strip())
+    medium_heading = (
+        f"[Day {int(article.series_day):02d}/30] {clean_medium_title}"
+        if article.series_day and int(article.series_day) > 0
+        else clean_medium_title
+    )
     medium_body = _rewrite_markdown_store_utm(
         article.markdown_body,
         source="medium",
         slug=article.slug,
         configured_ls_url=config.lemonsqueezy_store_url,
     )
+    impulse_raw = (config.whop_impulse_checkout_url or config.impulse_checkout_url or "").strip()
+    if impulse_raw:
+        med_impulse = _utm(
+            impulse_raw,
+            source="medium",
+            slug=article.slug,
+            sku="complete-18day-python-reliability-code-pack",
+            configured_ls_url=config.lemonsqueezy_store_url,
+        )
+        # Keep commercial links strictly <= 2 per Medium story by swapping the $14 kit link to the $6 18-day pack
+        medium_body = re.sub(
+            r"\[([^\]]*Starter Kit[^\]]*)\]\(https://[^)]+sku=production-agent-automation-kit[^)]*\)",
+            f"[Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)]({med_impulse})",
+            medium_body,
+            count=1,
+        )
+
+    medium_curriculum_block = ""
+    if series_articles:
+        ordered_med = sorted(
+            [a for a in series_articles if a.series_day is not None],
+            key=lambda a: (int(a.series_day or 0), a.slug),
+        )
+        if ordered_med:
+            max_med_day = int(ordered_med[-1].series_day or len(ordered_med))
+            cur_day = int(article.series_day or 1)
+            medium_curriculum_block = (
+                f"> **Ordered Python & AI Reliability Curriculum (Lesson {cur_day:02d} of {max_med_day:02d}):** "
+                f"Follow the sequential [Medium Reading List (Days 01 → {max_med_day:02d})]"
+                f"(https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) "
+                f"or browse the complete interactive archive at [{config.canonical_base_url}/]({config.canonical_base_url}/).\n\n"
+            )
+
     medium_md = f"""<!--
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `{article.canonical_url}` is live).
 2. Open https://medium.com/p/import and paste `{article.canonical_url}`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `{medium_heading}`, confirm preview image (`{art_meta["thumb_url"]}`), and keep FREE / un-paywalled.
 -->
 
-# {article.title}
+# {medium_heading}
 
 *{article.subtitle}*
 
 ![{art_meta["plate_caption"]}]({art_meta["thumb_url"]})
 *{art_meta["plate_caption"]}*
 
-{medium_body}
+{medium_curriculum_block}{medium_body}
 
 ---
 
