@@ -1,32 +1,38 @@
 # Faultless AI — Zero-Ban Developer Community & Medium Publication Kit
 
-## 1. Live Syndicated Links Already Published Today (`2026-12-04`)
+## 1. Live Syndicated Links & Publication Submissions (`2026-12-05`)
 
-- **DEV.to (`Faultless AI` Org `#16720`):**
-  https://dev.to/faultlessai/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-python-guardrails-3l4p
-- **Patreon Public Post (`NuwansaraT` — emailed to all 29 followers):**
-  https://www.patreon.com/NuwansaraT/posts/what-happens-ai-177201825
-- **Medium Story #1 (`@nuwansarat` — Free / Un-Paywalled + Submitted to `The Repo` Publication):**
+- **Medium Day 18 Submission (`Stackademic` — `88K` followers, `Pending review`):**
+  - Editor Draft: https://medium.com/p/3ec6c55d7310/edit
+  - Shareable Draft Link: https://medium.com/@nuwansarat/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-python-3ec6c55d7310
+  - Canonical Source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/
+- **Medium Story #1 (`@nuwansarat` — Approved & Live in `The Repo`, `27` claps):**
   https://medium.com/@nuwansarat/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-python-guardrails-7d76912ee351
 - **Medium Story #2 (`@nuwansarat` — SQLite WAL Job Queue Cornerstone):**
   https://medium.com/@nuwansarat/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-job-broker-dead-letter-cli-ead2051ba51e
-- **Canonical Hub (`Faultless AI`):**
-  https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/
+- **DEV.to (`Faultless AI` Org `#16720`):**
+  https://dev.to/faultlessai/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-python-guardrails-3l4p
+- **DEV.to Comment Engagement (`#5149751` reply to `@novarouter`):**
+  https://dev.to/tharushanuwansara/comment/3nnbp
+- **Patreon Public Post (`NuwansaraT` — emailed to all 29 followers):**
+  https://www.patreon.com/NuwansaraT/posts/what-happens-ai-177201825
 
 ---
 
-## 2. Unlocking the Big 3 Medium AI & Python Publications (`100K–200K+` Readers Each)
+## 2. Medium Publication Status for `@nuwansarat` (`$0` Free / Un-Paywalled Funnel)
 
-Your Medium profile (`https://medium.com/@nuwansarat`) now has 2 deep, runnable Python/AI engineering teardowns live and **Story #1 is already submitted to `The Repo` (`https://medium.com/the-repo`)**. To get added as a permanent writer to the 3 largest AI/Python publications on Medium (1-time 60-second external forms):
+### Unlocked & Ready Inside Medium's `Submit to a publication -> Following` Menu
+1. **Stackademic (`88K+` followers):** Followed & unlocked. Day 18 (*Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python*) is currently **Pending review**.
+2. **CodeX (`medium.com/codex`):** Followed & unlocked for direct draft submission inside Medium (`Following -> Accepting submissions`). Optional backup email route: `codexsubmission@gmail.com` (`Subject: Article Submission`).
+3. **The Repo (`medium.com/the-repo`):** Approved! Story #1 is already live inside `The Repo` (`16` presentations, `5` views, `27` claps).
 
-1. **Python in Plain English (`150K+` readers):**
-   - Open `https://plainenglish.io/write-for-us` and submit your Medium handle `@nuwansarat` + sample link `https://medium.com/@nuwansarat/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-job-broker-dead-letter-cli-ead2051ba51e`.
-2. **Towards AI (`120K+` AI engineers):**
-   - Open `https://contribute.towardsai.net` and submit `@nuwansarat` + `https://medium.com/@nuwansarat/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-python-guardrails-7d76912ee351`.
-3. **Level Up Coding / gitconnected (`200K+` developers):**
-   - Email `submit@gitconnected.com` with subject `Writer Request — @nuwansarat (Faultless AI)` and link to your Medium profile `https://medium.com/@nuwansarat`.
-
-Once approved as a writer on any of those 3, they appear directly inside your Medium editor's **`...` -> Add to publication** menu forever!
+### Optional 60-Second Manual Forms (Require Your Own Google/OAuth Login)
+1. **Dev Genius (`blog.devgenius.io`):** Followed on Medium; external writer Google Form (`https://forms.gle/HXRRVFc7PDYiSbjr9`) requires Google sign-in (`accounts.google.com`):
+   - Name: `Tharusha Nuwansara` | Handle: `@nuwansarat` | Email: `nuwansarat@gmail.com`
+   - Profile: `https://medium.com/@nuwansarat`
+   - Sample / Draft Link: `https://medium.com/@nuwansarat/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-python-3ec6c55d7310`
+2. **Towards AI (`120K+` AI engineers):** `https://contribute.towardsai.net`
+3. **Level Up Coding / gitconnected (`200K+` developers):** Email `submit@gitconnected.com` (`Subject: Writer Request — @nuwansarat (Faultless AI)`).
 
 ---
 
