@@ -446,20 +446,22 @@ def cmd_run_daily(
                 "reason": f"{effective_date} is outside Mon/Wed/Fri DEV.to cadence (pass --force-devto to override).",
             }
 
-    # Auto-drain up to 1 additional unpublished verified DEV.to backlog tutorial on live runs
+    # Maximize safe daily DEV.to velocity: drain up to 2 additional verified backlog tutorials/day (total 3/day)
     if not offline and config.devto_api_key:
         backlog_candidates = [
             a
             for a in reversed(db.list_articles(verified_only=True))
             if a.devto_article_id is None and (saved is None or a.slug != saved.slug)
         ]
-        if backlog_candidates:
+        for b_idx, catchup_art in enumerate(backlog_candidates[:2]):
             try:
-                catchup_art = backlog_candidates[0]
+                if b_idx > 0 or (saved is not None and devto_res.get("operation") == "created"):
+                    import time as _time
+                    _time.sleep(35.0)
                 DevtoClient(config).stage_or_publish(catchup_art)
                 db.save_article(catchup_art)
             except DevtoPublishError:
-                pass
+                break
 
     if offline:
         store_sync_res = {

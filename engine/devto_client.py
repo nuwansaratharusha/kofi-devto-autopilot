@@ -27,6 +27,12 @@ TAG_SYNONYMS = {
     "dev.to": "devto",
 }
 
+PILLAR_COMMUNITY_TAGS: dict[str, list[str]] = {
+    "pillar_a": ["python", "ai", "programming", "opensource"],
+    "pillar_b": ["python", "webdev", "database", "devops"],
+    "pillar_c": ["python", "webdev", "security", "programming"],
+}
+
 
 class DevtoPublishError(RuntimeError):
     """Raised when an article fails verification gate or unrecoverable Forem API error."""
@@ -68,11 +74,13 @@ def build_devto_payload(
     """Construct the exact Forem v1 JSON payload."""
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
     published_bool = publish_mode.strip().lower() == "live"
+    community_seed = PILLAR_COMMUNITY_TAGS.get(article.pillar, [])
+    merged_tags = sanitize_devto_tags(list(community_seed) + list(article.tags))
     article_obj: dict[str, Any] = {
         "title": article.title,
         "published": published_bool,
         "body_markdown": article.markdown_body,
-        "tags": sanitize_devto_tags(article.tags),
+        "tags": merged_tags,
         "series": meta["series"],
         "canonical_url": article.canonical_url,
         "description": article.subtitle[:240],
