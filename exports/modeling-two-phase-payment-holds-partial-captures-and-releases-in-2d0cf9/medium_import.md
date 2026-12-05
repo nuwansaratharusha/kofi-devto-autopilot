@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL
+# [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL
 
 *Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.*
 
 ![Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg)
 *Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 15 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Boolean `is_captured` Columns Break on Partial Captures and Voids
 
@@ -193,7 +195,7 @@ When integrating this pattern into a larger service, keep failure boundaries exp
 
 ## Ship the Complete Zero-Cost Reliability Stack
 
-Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=production-agent-automation-kit) bundles the transactional SQLite WAL job queue + dead-letter CLI (`wal_queue.py`), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.
+Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=complete-18day-python-reliability-code-pack) bundles the transactional SQLite WAL job queue + dead-letter CLI (`wal_queue.py`), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.
 
 ---
 

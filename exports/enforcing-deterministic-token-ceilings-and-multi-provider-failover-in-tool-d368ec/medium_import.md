@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops
+# [Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops
 
 *Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.*
 
 ![Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg)
 *Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 07 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight
 
@@ -194,7 +196,7 @@ To keep visibility sharp without pulling in heavy observability agents, log a si
 
 ## Get the Full Python + Node/TypeScript Guardrail Kit
 
-Want production-ready Python (`llm_circuit_breaker.py`) and Node/TypeScript (`agent_guardrails.mjs` + `.d.ts`) routers paired with a transactional SQLite WAL job queue, constant-time HMAC webhook guards, double-entry SQL ledgers, and 4 GitHub Actions workflows? Pick up the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=production-agent-automation-kit).
+Want production-ready Python (`llm_circuit_breaker.py`) and Node/TypeScript (`agent_guardrails.mjs` + `.d.ts`) routers paired with a transactional SQLite WAL job queue, constant-time HMAC webhook guards, double-entry SQL ledgers, and 4 GitHub Actions workflows? Pick up the [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=complete-18day-python-reliability-code-pack).
 
 ---
 

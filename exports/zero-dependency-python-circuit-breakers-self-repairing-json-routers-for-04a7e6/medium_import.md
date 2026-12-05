@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
+# [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
 
 *How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.*
 
 ![Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg)
 *Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 01 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## The Production Failure Mode Nobody Catches in Local Demos
 
@@ -201,7 +203,7 @@ When you deploy this pattern in front of LLM tool loops or webhook dispatchers, 
 
 ## Shipping the Full Reliability Stack on $0 Infrastructure
 
-If you are building autonomous workflows, scheduled scrapers, or SaaS backends without paying monthly Redis/broker bills, the complete [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=production-agent-automation-kit) packages this multi-provider router together with a transactional SQLite WAL job queue + dead-letter CLI, Node/TypeScript guardrails (`agent_guardrails.mjs` + `.d.ts`), constant-time HMAC webhook verification, double-entry SQL ledgers, and 4 production GitHub Actions workflows.
+If you are building autonomous workflows, scheduled scrapers, or SaaS backends without paying monthly Redis/broker bills, the complete [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=complete-18day-python-reliability-code-pack) packages this multi-provider router together with a transactional SQLite WAL job queue + dead-letter CLI, Node/TypeScript guardrails (`agent_guardrails.mjs` + `.d.ts`), constant-time HMAC webhook verification, double-entry SQL ledgers, and 4 production GitHub Actions workflows.
 
 ---
 

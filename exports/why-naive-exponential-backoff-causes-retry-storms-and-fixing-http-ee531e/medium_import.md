@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
+# [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
 
 *Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.*
 
 ![Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg)
 *Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 04 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## How Deterministic `2^n` Backoff Turns Brief Rate Limits Into Multi-Minute Outages
 
@@ -187,7 +189,7 @@ When combining jittered retries with a circuit breaker, remember one critical ru
 
 ## Ship the Complete Multi-Language Guardrail Stack
 
-Building production scrapers, webhook dispatchers, or AI tool pipelines on `$0` infrastructure? The [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=production-agent-automation-kit) bundles Python and Node/TypeScript circuit breakers, strict JSON schema validators, a transactional SQLite WAL job queue + dead-letter CLI, constant-time HMAC webhook guards, and 4 GitHub Actions workflows.
+Building production scrapers, webhook dispatchers, or AI tool pipelines on `$0` infrastructure? The [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack) bundles Python and Node/TypeScript circuit breakers, strict JSON schema validators, a transactional SQLite WAL job queue + dead-letter CLI, constant-time HMAC webhook guards, and 4 GitHub Actions workflows.
 
 ---
 

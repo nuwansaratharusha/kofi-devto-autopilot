@@ -225,7 +225,7 @@ The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, 
 ---
 
 ### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 18)
-1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://faultlessai.whop.site/article/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6)
+1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
 4. **Day 04/30:** [Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)](https://faultlessai.whop.site/article/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e)
@@ -239,7 +239,7 @@ The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, 
 12. **Day 12/30:** [Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification](https://faultlessai.whop.site/article/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91)
 13. **Day 13/30:** [Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps](https://faultlessai.whop.site/article/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42)
 14. **Day 14/30:** [Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay](https://faultlessai.whop.site/article/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42)
-15. **Day 15/30:** [Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL](https://www.patreon.com/NuwansaraT/posts/modeling-two-and-177354192)
+15. **Day 15/30:** [Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL](https://www.patreon.com/NuwansaraT/posts/day-15-30-two-in-177354192)
 16. **Day 16/30:** [Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools](https://faultlessai.whop.site/article/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3)
 17. **Day 17/30:** [What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)](https://www.patreon.com/NuwansaraT/posts/what-happens-ai-177201825)
-18. **Day 18/30:** [Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python](https://www.patreon.com/NuwansaraT/posts/zero-repeat-ai-177336067)
+18. **Day 18/30:** [Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python](https://www.patreon.com/NuwansaraT/posts/day-18-30-zero-177336067)

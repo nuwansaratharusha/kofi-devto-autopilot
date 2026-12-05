@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)
+# [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)
 
 *Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.*
 
 ![Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg)
 *Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 06 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Valid HMAC Signatures + 300-Second Timestamp Checks Still Allow Double-Fulfillment
 
@@ -187,7 +189,7 @@ During live webhook secret rotation, gateways such as Stripe and Polar temporari
 
 ## Get Both Python & Node.js Hardened HMAC Guards ($14 Kit)
 
-Skip subtle crypto and concurrency pitfalls: the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=production-agent-automation-kit) includes hardened Python (`webhook_hmac.py`) and Node/TypeScript (`agent_guardrails.mjs`) HMAC replay guards, portable SQLite/PostgreSQL double-entry ledgers, a transactional SQLite WAL job queue + CLI, and 4 GitHub Actions blueprints.
+Skip subtle crypto and concurrency pitfalls: the [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack) includes hardened Python (`webhook_hmac.py`) and Node/TypeScript (`agent_guardrails.mjs`) HMAC replay guards, portable SQLite/PostgreSQL double-entry ledgers, a transactional SQLite WAL job queue + CLI, and 4 GitHub Actions blueprints.
 
 ---
 

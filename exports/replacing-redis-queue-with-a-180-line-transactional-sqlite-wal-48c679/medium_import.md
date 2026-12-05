@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI
+# [Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI
 
 *Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.*
 
 ![Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg)
 *Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 02 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Most Small-to-Midsize Backends Do Not Need Redis Just to Queue Jobs
 
@@ -226,7 +228,7 @@ Engineering honesty matters: SQLite WAL requires a single host filesystem (attac
 
 ## Grab the Complete CLI, Dead-Letter Replayer & CI Workflows
 
-If you want the full CLI wrapper (`enqueue`, `stats`, `requeue-dlq`), exponential NACK backoff, Python + Node/TypeScript LLM circuit breakers, HMAC webhook replay guards, and 4 GitHub Actions YAML workflows ready to ship, pick up the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=replacing-redis-queue-with-a-180-line-transactio&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=production-agent-automation-kit).
+If you want the full CLI wrapper (`enqueue`, `stats`, `requeue-dlq`), exponential NACK backoff, Python + Node/TypeScript LLM circuit breakers, HMAC webhook replay guards, and 4 GitHub Actions YAML workflows ready to ship, pick up the [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=replacing-redis-queue-with-a-180-line-transactio&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=complete-18day-python-reliability-code-pack).
 
 ---
 

@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover
+# [Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover
 
 *Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.*
 
 ![Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg)
 *Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 05 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Plain `flock` Files and Naive Cron Flags Fail Under Crash & Overlap Scenarios
 
@@ -186,7 +188,7 @@ When running this pattern on a single Linux VM or container host, place `cron_le
 
 ## Upgrade to Full Queues, Dead-Letter Replay & CI Blueprints
 
-When your workload outgrows single-window cron locks and needs priority queues, exponential NACK backoff, dead-letter replay CLIs, HMAC webhook verification, and polyglot AI circuit breakers, grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=production-agent-automation-kit).
+When your workload outgrows single-window cron locks and needs priority queues, exponential NACK backoff, dead-letter replay CLIs, HMAC webhook verification, and polyglot AI circuit breakers, grab the [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack).
 
 ---
 

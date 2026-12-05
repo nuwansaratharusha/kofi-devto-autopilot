@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python
+# [Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python
 
 *How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.*
 
 ![Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg)
 *Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 03 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Three Subtle Bugs Hiding in Typical Payment Webhook Handlers
 
@@ -230,7 +232,7 @@ When you later add a refund or dispute webhook handler (`charge.refunded`), neve
 
 ## Get the Full SQL Schema, Python/Node Guards & Queue Kit
 
-To skip wiring boilerplate from scratch, grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=production-agent-automation-kit)—it includes the portable SQLite/PostgreSQL `sql/idempotent_ledger.sql` schema with account-balance views, `webhook_hmac.py`, Node/TypeScript `verifyWebhookSignature` (`agent_guardrails.mjs`), the transactional SQLite WAL queue + dead-letter CLI, and 4 GitHub Actions blueprints.
+To skip wiring boilerplate from scratch, grab the [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=complete-18day-python-reliability-code-pack)—it includes the portable SQLite/PostgreSQL `sql/idempotent_ledger.sql` schema with account-balance views, `webhook_hmac.py`, Node/TypeScript `verifyWebhookSignature` (`agent_guardrails.mjs`), the transactional SQLite WAL queue + dead-letter CLI, and 4 GitHub Actions blueprints.
 
 ---
 

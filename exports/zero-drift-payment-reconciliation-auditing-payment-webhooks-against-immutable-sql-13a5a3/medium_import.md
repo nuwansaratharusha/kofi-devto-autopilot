@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day09.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
+# [Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
 
 *Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.*
 
 ![Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day09.jpg)
 *Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 09 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Webhooks Are Best-Effort Notifications—Not Your Sole Source of Financial Truth
 
@@ -210,7 +212,7 @@ If you sell digital toolkits across USD storefronts (`Patreon`, `Gumroad`, `Lemo
 
 ## Ship the Portable SQLite/PostgreSQL Ledger & Automation Kit
 
-Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite WAL job queues, and polyglot AI circuit breakers straight into your repo? Grab the [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=production-agent-automation-kit) for the complete `sql/idempotent_ledger.sql` schema, Python + Node/TS modules, unit test suites, and 4 GitHub Actions workflows.
+Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite WAL job queues, and polyglot AI circuit breakers straight into your repo? Grab the [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack) for the complete `sql/idempotent_ledger.sql` schema, Python + Node/TS modules, unit test suites, and 4 GitHub Actions workflows.
 
 ---
 

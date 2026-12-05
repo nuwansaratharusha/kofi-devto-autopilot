@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
+# [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
 
 *How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.*
 
 ![Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg)
 *Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 08 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Head-of-Line Blocking: How 2 Bad Payloads Paralyze Naive Background Workers
 
@@ -209,7 +211,7 @@ Before running an unfiltered `UPDATE` across thousands of dead-letter rows in pr
 
 ## Download the Complete SQLite WAL Queue CLI & Starter Kit
 
-The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=production-agent-automation-kit) ships `wal_queue.py` (with `enqueue`, `stats`, and `requeue-dlq` CLI subcommands), Python + Node/TypeScript LLM circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 GitHub Actions workflows including an automated dead-letter canary audit.
+The full [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=complete-18day-python-reliability-code-pack) ships `wal_queue.py` (with `enqueue`, `stats`, and `requeue-dlq` CLI subcommands), Python + Node/TypeScript LLM circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 GitHub Actions workflows including an automated dead-letter canary audit.
 
 ---
 

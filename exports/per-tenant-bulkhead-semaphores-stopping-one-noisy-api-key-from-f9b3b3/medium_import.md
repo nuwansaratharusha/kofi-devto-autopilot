@@ -3,15 +3,17 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/`.
    Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
+3. Set display title to `[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg`), and keep FREE / un-paywalled.
 -->
 
-# Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools
+# [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools
 
 *Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.*
 
 ![Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg)
 *Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum (Lesson 16 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## How One Noisy Customer Takes Down Shared Worker Fleets
 
@@ -163,7 +165,7 @@ When integrating this pattern into a larger service, keep failure boundaries exp
 
 ## Ship the Complete Zero-Cost Reliability Stack
 
-Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, MIT License)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=medium&utm_medium=syndication&utm_campaign=per-tenant-bulkhead-semaphores-stopping-one-nois&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&sku=production-agent-automation-kit) bundles the transactional SQLite WAL job queue + dead-letter CLI (`wal_queue.py`), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.
+Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete [Complete 18-Day Python & SQLite Reliability Code Pack ($6, MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=per-tenant-bulkhead-semaphores-stopping-one-nois&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&sku=complete-18day-python-reliability-code-pack) bundles the transactional SQLite WAL job queue + dead-letter CLI (`wal_queue.py`), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.
 
 ---
 
