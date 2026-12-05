@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.*
 
-![Plate V — Artisan Loom Threads · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_b2.jpg)
-*Plate V — Artisan Loom Threads · Colored Pencil on Cotton Rag · Faultless AI Collection*
+![Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg)
+*Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection*
 
 ## The Dual-Write Trap Between Your Database and External APIs
 

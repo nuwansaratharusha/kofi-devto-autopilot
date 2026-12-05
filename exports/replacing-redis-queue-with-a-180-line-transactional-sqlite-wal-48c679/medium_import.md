@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.*
 
-![Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_b1.jpg)
-*Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection*
+![Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg)
+*Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection*
 
 ## Why Most Small-to-Midsize Backends Do Not Need Redis Just to Queue Jobs
 

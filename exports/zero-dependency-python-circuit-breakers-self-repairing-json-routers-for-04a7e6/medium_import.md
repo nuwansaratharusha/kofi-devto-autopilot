@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.*
 
-![Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a1.jpg)
-*Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection*
+![Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg)
+*Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection*
 
 ## The Production Failure Mode Nobody Catches in Local Demos
 

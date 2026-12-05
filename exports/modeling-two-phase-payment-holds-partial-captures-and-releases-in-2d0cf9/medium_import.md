@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.*
 
-![Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_c2.jpg)
-*Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection*
+![Plate XV — Sunlit Canal Bridge-Keepers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg)
+*Plate XV — Sunlit Canal Bridge-Keepers · Plein-Air Oil · Faultless AI Collection*
 
 ## Why Boolean `is_captured` Columns Break on Partial Captures and Voids
 

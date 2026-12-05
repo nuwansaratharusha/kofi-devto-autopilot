@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.*
 
-![Plate IX — Wax-Sealed Linen Ledger · Studio Chiaroscuro · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_c3.jpg)
-*Plate IX — Wax-Sealed Linen Ledger · Studio Chiaroscuro · Faultless AI Collection*
+![Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day17.jpg)
+*Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection*
 
 ## What Happens When Automated Scripts Farm Free-Tier AI Accounts Against Your API
 

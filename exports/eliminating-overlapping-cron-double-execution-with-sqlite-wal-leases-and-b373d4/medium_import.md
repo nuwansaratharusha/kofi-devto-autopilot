@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.*
 
-![Plate V — Artisan Loom Threads · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_b2.jpg)
-*Plate V — Artisan Loom Threads · Colored Pencil on Cotton Rag · Faultless AI Collection*
+![Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg)
+*Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection*
 
 ## Why Plain `flock` Files and Naive Cron Flags Fail Under Crash & Overlap Scenarios
 

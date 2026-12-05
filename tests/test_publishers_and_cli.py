@@ -101,7 +101,7 @@ class TestPublishersAndCli(unittest.TestCase):
             self.assertFalse(recorded_requests[0][2]["article"]["published"])
             self.assertIn("ai_disclosure_level", recorded_requests[0][2]["article"])
             self.assertIn("main_image", recorded_requests[0][2]["article"])
-            self.assertIn("/art_plates/cover_a", recorded_requests[0][2]["article"]["main_image"])
+            self.assertIn("/art_plates/day", recorded_requests[0][2]["article"]["main_image"])
             self.assertNotIn("ai_disclosure_level", recorded_requests[1][2]["article"])
 
             # Second push must perform idempotent PUT update rather than creating duplicate draft
@@ -156,6 +156,10 @@ class TestPublishersAndCli(unittest.TestCase):
             self.assertIn("html_body", catalog["articles"][0])
             self.assertIn("thumb_url", catalog["articles"][0])
             self.assertIn("cover_url", catalog["articles"][0])
+            self.assertEqual(
+                len({a["thumb_url"] for a in catalog["articles"]}),
+                len(catalog["articles"]),
+            )
 
             # Boot localhost review server on ephemeral port and verify HTTP endpoints + traversal block
             server = ThreadingHTTPServer(("127.0.0.1", 0), create_dashboard_handler(cfg))

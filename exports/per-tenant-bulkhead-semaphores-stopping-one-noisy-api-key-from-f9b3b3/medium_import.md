@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.*
 
-![Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a3.jpg)
-*Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection*
+![Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg)
+*Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection*
 
 ## How One Noisy Customer Takes Down Shared Worker Fleets
 

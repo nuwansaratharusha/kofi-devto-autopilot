@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.*
 
-![Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a3.jpg)
-*Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection*
+![Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day18.jpg)
+*Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection*
 
 ## Why Offline Toy Evals Miss Real Production Prompt Regressions
 

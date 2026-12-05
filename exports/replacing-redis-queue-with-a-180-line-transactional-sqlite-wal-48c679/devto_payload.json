@@ -12,7 +12,7 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/",
     "description": "Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.",
-    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b1.jpg",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg",
     "ai_disclosure_level": "some_ai"
   }
 }

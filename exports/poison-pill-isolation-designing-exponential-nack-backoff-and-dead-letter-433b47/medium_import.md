@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.*
 
-![Plate VI — Terraced Stone Aqueduct · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_b3.jpg)
-*Plate VI — Terraced Stone Aqueduct · Colored Pencil & Gouache · Faultless AI Collection*
+![Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg)
+*Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection*
 
 ## Head-of-Line Blocking: How 2 Bad Payloads Paralyze Naive Background Workers
 

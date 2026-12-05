@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.*
 
-![Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_c1.jpg)
-*Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection*
+![Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg)
+*Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection*
 
 ## Three Subtle Bugs Hiding in Typical Payment Webhook Handlers
 

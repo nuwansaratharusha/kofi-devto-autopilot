@@ -12,7 +12,7 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/",
     "description": "Simulating 60 synchronized API workers hitting HTTP 429 at once\u2014and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.",
-    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a2.jpg",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg",
     "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }

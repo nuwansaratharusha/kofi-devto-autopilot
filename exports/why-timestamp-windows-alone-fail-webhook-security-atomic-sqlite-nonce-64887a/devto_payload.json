@@ -12,7 +12,7 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/",
     "description": "Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends\u2014and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.",
-    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c2.jpg",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg",
     "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }

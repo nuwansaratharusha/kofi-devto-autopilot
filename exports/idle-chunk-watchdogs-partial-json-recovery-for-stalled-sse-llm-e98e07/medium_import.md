@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.*
 
-![Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a1.jpg)
-*Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection*
+![Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day10.jpg)
+*Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection*
 
 ## Why Total Request Timeouts Fail on Half-Dead SSE Token Streams
 

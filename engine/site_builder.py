@@ -33,54 +33,55 @@ DESK_SHORT_KICKERS: dict[str, str] = {
     "pillar_c": "Webhooks & Ledgers",
 }
 
-SITE_STYLESHEET = """/* Faultless AI — Calm Editorial Design System (Warm Paper & Quiet Ink) */
+SITE_STYLESHEET = """/* Faultless AI — World Labs × Fine-Art Spatial Editorial System */
 :root {
   color-scheme: light dark;
-  --font-display: Charter, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Gilda Display", Georgia, "Times New Roman", serif;
+  --font-editorial-italic: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  /* Warm, glare-free editorial paper */
-  --bg: #fcfcfa;
+  /* Cool alabaster gallery paper & charcoal-slate ink (inspired by worldlabs.ai, WCAG AA >= 4.8:1) */
+  --bg: #f9f9fb;
   --surface: #ffffff;
-  --surface-subtle: #f4f3ef;
-  --border: #e6e5e0;
-  --text: #141413;
-  --text-muted: #575653;
-  --text-caption: #6b6a66;
-  --accent: #0f52ba;
-  --accent-strong: #0a3d8f;
+  --surface-subtle: #f1f1f6;
+  --border: #e3e3ec;
+  --text: #2e2e38;
+  --text-muted: #58586e;
+  --text-caption: #62627a;
+  --accent: #364fc7;
+  --accent-strong: #2b40a8;
   --accent-contrast: #ffffff;
-  --accent-soft: #eef4ff;
+  --accent-soft: #edf2ff;
   --badge-ok-bg: #ecfdf5;
   --badge-ok-fg: #065f46;
   --badge-warn-bg: #fffbeb;
   --badge-warn-fg: #92400e;
-  --code-bg: #0f1117;
+  --code-bg: #11131a;
   --code-fg: #f1f5f9;
-  --focus-ring: #0f52ba;
+  --focus-ring: #364fc7;
   --max-prose: 68ch;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f1012;
-  --surface: #16181c;
-  --surface-subtle: #1c1e24;
-  --border: #282b33;
-  --text: #ededec;
-  --text-muted: #a1a2aa;
-  --text-caption: #8b8d96;
-  --accent: #5eb0ef;
-  --accent-strong: #7cc2f8;
-  --accent-contrast: #08121e;
-  --accent-soft: #13273a;
+  --bg: #0e0f14;
+  --surface: #151720;
+  --surface-subtle: #1c1f2b;
+  --border: #2a2e3d;
+  --text: #f1f1f5;
+  --text-muted: #a6a8b8;
+  --text-caption: #9396a8;
+  --accent: #748ffc;
+  --accent-strong: #91a7ff;
+  --accent-contrast: #0b0d14;
+  --accent-soft: #1a223d;
   --badge-ok-bg: #052e16;
   --badge-ok-fg: #86efac;
   --badge-warn-bg: #451a03;
   --badge-warn-fg: #fde68a;
-  --code-bg: #090a0d;
+  --code-bg: #090a0f;
   --code-fg: #e4e4e7;
-  --focus-ring: #5eb0ef;
+  --focus-ring: #748ffc;
 }
 
 *, *::before, *::after {
@@ -183,7 +184,7 @@ p, li {
 
 .container {
   width: 100%;
-  max-width: 1060px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -216,12 +217,13 @@ p, li {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   min-height: 44px;
   min-width: 44px;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.28rem;
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: -0.035em;
   color: var(--text);
   text-decoration: none;
 }
@@ -353,7 +355,9 @@ p, li {
   background: var(--text);
   color: var(--bg);
   border-color: var(--text);
-  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 500;
 }
 
 .btn-primary:hover {
@@ -424,6 +428,10 @@ p, li {
   display: block;
   min-height: 44px;
   text-decoration: none;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(46, 46, 56, 0.08);
 }
 
 .featured-art-img {
@@ -432,21 +440,31 @@ p, li {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .featured-art-img, .stream-thumb {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .featured-art-link:hover .featured-art-img,
+  .stream-thumb-link:hover .stream-thumb {
+    transform: scale(1.022);
+  }
 }
 
 .art-plate-caption {
-  margin: 0.5rem 0 0;
-  font-size: 0.78rem;
+  margin: 0.55rem 0 0;
+  font-family: var(--font-editorial-italic);
+  font-size: 0.84rem;
   color: var(--text-caption);
   font-style: italic;
 }
 
 .topic-label {
   display: inline-block;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--accent);
   margin-bottom: 0.6rem;
 }
@@ -454,9 +472,10 @@ p, li {
 .featured-title {
   margin: 0 0 0.9rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 2.85rem);
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.09;
 }
 
 .featured-title a {
@@ -504,16 +523,16 @@ p, li {
   color: var(--text);
 }
 
-/* Zone 2: Calm 2-Column Editorial Stream + Single Sticky Toolkit Card */
+/* Zone 2: World Labs 2-Column Spatial Gallery Grid + Single Sticky Toolkit Card */
 .ed-front-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.92fr);
-  gap: 3.75rem;
+  grid-template-columns: minmax(0, 2.25fr) minmax(260px, 0.85fr);
+  gap: 3.25rem;
   padding: 2.75rem 0 4rem;
   align-items: start;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .ed-front-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
@@ -544,7 +563,7 @@ p, li {
   padding: 0.6rem 0.9rem;
   margin: 0.75rem 0;
   background: var(--surface-subtle);
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.88rem;
   color: var(--text-muted);
 }
@@ -554,32 +573,32 @@ p, li {
 }
 
 .stream-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.75rem;
+  padding-top: 1.25rem;
+}
+
+@media (max-width: 680px) {
+  .stream-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.85rem;
+  }
 }
 
 .stream-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
-  gap: 1.75rem;
-  align-items: center;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-@media (max-width: 600px) {
-  .stream-item {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }
 
 .stream-thumb-link {
   display: block;
   min-height: 44px;
-  border-radius: 6px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
+  background: var(--surface-subtle);
 }
 
 .stream-thumb {
@@ -599,9 +618,9 @@ p, li {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--text-caption);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .stream-topic {
@@ -610,11 +629,12 @@ p, li {
 }
 
 .stream-item h3 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
   font-family: var(--font-display);
-  font-size: 1.32rem;
-  font-weight: 700;
-  line-height: 1.28;
+  font-size: 1.38rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .stream-item h3 a {
@@ -652,8 +672,10 @@ p, li {
 .toolkit-card h2 {
   margin: 0.25rem 0 0.45rem;
   font-family: var(--font-display);
-  font-size: 1.18rem;
-  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  font-size: 1.32rem;
+  line-height: 1.2;
 }
 
 .toolkit-card p {
@@ -755,15 +777,16 @@ p, li {
 .article-header h1 {
   margin: 0 0 0.85rem;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.6vw, 2.65rem);
-  line-height: 1.16;
-  font-weight: 700;
+  font-size: clamp(2.1rem, 3.8vw, 2.85rem);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.04em;
 }
 
 .article-subtitle {
   margin: 0 0 1.25rem;
-  font-size: 1.16rem;
-  line-height: 1.55;
+  font-size: 1.15rem;
+  line-height: 1.58;
   color: var(--text-muted);
 }
 
@@ -777,13 +800,15 @@ p, li {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(46, 46, 56, 0.07);
 }
 
 .article-lead-art figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.8rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-editorial-italic);
+  font-size: 0.85rem;
   color: var(--text-caption);
   font-style: italic;
 }
@@ -812,8 +837,10 @@ p, li {
 .e-content h2 {
   margin: 2.4rem 0 0.8rem;
   font-family: var(--font-display);
-  font-size: clamp(1.38rem, 2.2vw, 1.65rem);
-  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.5rem, 2.4vw, 1.8rem);
+  line-height: 1.2;
   scroll-margin-top: 5rem;
 }
 
@@ -1209,8 +1236,13 @@ THEME_AND_COPY_JS = """<script>
       }
       var queryMatch = !q || hay.indexOf(q) !== -1;
       var match = deskMatch && queryMatch;
-      el.hidden = !match;
-      if (match) shown++;
+      var isFeaturedDup = el.getAttribute('data-is-featured') === '1';
+      if (activeDesk === 'all' && !q && isFeaturedDup) {
+        el.hidden = true;
+      } else {
+        el.hidden = !match;
+        if (match) shown++;
+      }
     }
     if (featuredEl) {
       featuredEl.hidden = (activeDesk !== 'all' || Boolean(q));
@@ -1650,6 +1682,9 @@ def _page_shell(
   <meta name="twitter:title" content="{safe_title}" />
   <meta name="twitter:description" content="{safe_desc}" />
   <meta name="twitter:image" content="{html.escape(og_banner, quote=True)}" />{pub_meta}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{html.escape(css_href, quote=True)}" />{ld_html}
 </head>
 <body>{progress_html}
@@ -1893,7 +1928,7 @@ def _render_article_page(
                 cards.append(
                     f'<div>'
                     f'<div class="stream-meta"><span class="stream-topic">{html.escape(rel_topic)}</span> · <span>{rel_read} min read</span></div>'
-                    f'<h3 style="margin:0.2rem 0 0;font-family:var(--font-display);font-size:1.12rem;line-height:1.3;">'
+                    f'<h3 style="margin:0.2rem 0 0;font-family:var(--font-display);font-weight:400;letter-spacing:-0.025em;font-size:1.18rem;line-height:1.25;">'
                     f'<a href="../{html.escape(rel.slug, quote=True)}/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">{html.escape(_strip_backticks(rel.title))}</a>'
                     f"</h3></div>"
                 )
@@ -1904,9 +1939,16 @@ def _render_article_page(
                 f"</nav>"
             )
 
+    fallback_day_num: Optional[int] = None
+    if all_articles:
+        for idx_pos, candidate in enumerate(all_articles, start=1):
+            if candidate.slug == article.slug:
+                fallback_day_num = idx_pos
+                break
+
     safe_title_clean = _strip_backticks(article.title)
     safe_sub_clean = _strip_backticks(article.subtitle)
-    art_meta = get_article_art_metadata(article, config)
+    art_meta = get_article_art_metadata(article, config, fallback_day=fallback_day_num)
     lead_img_src = html.escape(str(art_meta["thumb_rel_post"]), quote=True)
     lead_caption = html.escape(_strip_backticks(str(art_meta["plate_caption"])))
     cover_og_url = str(art_meta["cover_url"])
@@ -2016,7 +2058,7 @@ def _render_index_page(
         lead_topic = DESK_LABELS.get(lead.pillar, "AI Agents")
         lead_read = _reading_time_minutes(lead.word_count)
         lead_date = _format_human_date(lead.created_at)
-        lead_art_meta = get_article_art_metadata(lead, config)
+        lead_art_meta = get_article_art_metadata(lead, config, fallback_day=len(newest_first))
         lead_thumb = html.escape(str(lead_art_meta["thumb_rel_root"]), quote=True)
         lead_cap = html.escape(_strip_backticks(str(lead_art_meta["plate_caption"])))
         lead_whop = (
@@ -2055,26 +2097,32 @@ def _render_index_page(
     else:
         featured_html = ""
 
-    # Zone 2: Clean Scannable Editorial Stream with 16:9 Fine-Art Thumbnails
+    # Zone 2: World Labs 2-Column Spatial Gallery Cards with Unique 16:9 Human Fine-Art Covers
     stream_rows: list[str] = []
-    for art in newest_first:
+    for idx, art in enumerate(newest_first):
         topic_name = DESK_LABELS.get(art.pillar, "AI Agents")
         read_min = _reading_time_minutes(art.word_count)
         human_date = _format_human_date(art.created_at)
         safe_art_title = _strip_backticks(art.title)
         safe_art_sub = _strip_backticks(art.subtitle)
-        art_meta = get_article_art_metadata(art, config)
+        fallback_day = len(newest_first) - idx
+        art_meta = get_article_art_metadata(art, config, fallback_day=fallback_day)
         row_thumb = html.escape(str(art_meta["thumb_rel_root"]), quote=True)
         search_blob = _strip_backticks(
             f"{art.title} {art.subtitle} {' '.join(art.tags)} {topic_name}"
         )
+        is_feat_dup = idx == 0 and len(newest_first) > 1
+        feat_attrs = ' data-is-featured="1" hidden' if is_feat_dup else ""
         whop_inline = (
             f'<span>·</span><a class="quiet-link" style="font-size:0.82rem;" href="{html.escape(art.whop_url, quote=True)}" rel="noopener">Discuss on Whop</a>'
             if art.whop_url
             else ""
         )
         stream_rows.append(
-            f"""            <article class="stream-item" data-dispatch-item="1" data-pillar="{html.escape(art.pillar, quote=True)}" data-search="{html.escape(search_blob, quote=True)}">
+            f"""            <article class="stream-item" data-dispatch-item="1" data-pillar="{html.escape(art.pillar, quote=True)}" data-search="{html.escape(search_blob, quote=True)}"{feat_attrs}>
+              <a class="stream-thumb-link" href="./posts/{html.escape(art.slug, quote=True)}/index.html" aria-label="Read {html.escape(safe_art_title, quote=True)}">
+                <img class="stream-thumb" src="{row_thumb}" width="640" height="360" loading="lazy" alt="{html.escape(safe_art_title, quote=True)}" />
+              </a>
               <div>
                 <div class="stream-meta">
                   <span class="stream-topic">{html.escape(topic_name)}</span>
@@ -2087,9 +2135,6 @@ def _render_index_page(
                 <h3><a href="./posts/{html.escape(art.slug, quote=True)}/index.html">{html.escape(safe_art_title)}</a></h3>
                 <p>{html.escape(safe_art_sub)}</p>
               </div>
-              <a class="stream-thumb-link" href="./posts/{html.escape(art.slug, quote=True)}/index.html" aria-label="Read {html.escape(safe_art_title, quote=True)}">
-                <img class="stream-thumb" src="{row_thumb}" width="420" height="236" loading="lazy" alt="{html.escape(safe_art_title, quote=True)}" />
-              </a>
             </article>"""
         )
 
@@ -2358,7 +2403,7 @@ def _build_articles_catalog_json(
         raw_html, toc_entries = render_markdown_with_toc(art.markdown_body)
         clean_html = _rewrite_html_utm_for_canonical_site(raw_html, art.slug, config)
         day_num = art.series_day or (len(articles) - idx + 1)
-        art_meta = get_article_art_metadata(art, config)
+        art_meta = get_article_art_metadata(art, config, fallback_day=day_num)
         items.append(
             {
                 "slug": art.slug,

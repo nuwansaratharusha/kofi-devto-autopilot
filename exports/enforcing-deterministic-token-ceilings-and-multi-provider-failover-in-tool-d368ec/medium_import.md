@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.*
 
-![Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a3.jpg)
-*Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection*
+![Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg)
+*Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection*
 
 ## Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight
 

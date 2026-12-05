@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.*
 
-![Plate II — Coastal Beacon & Golden Swells · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a2.jpg)
-*Plate II — Coastal Beacon & Golden Swells · Impasto Oil · Faultless AI Collection*
+![Plate XIII — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day13.jpg)
+*Plate XIII — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection*
 
 ## The P99 Tail Latency Tax in Chained Tool Workflows
 

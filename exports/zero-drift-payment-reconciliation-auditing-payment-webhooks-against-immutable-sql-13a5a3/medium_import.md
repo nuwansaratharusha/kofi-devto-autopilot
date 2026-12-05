@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.*
 
-![Plate IX — Wax-Sealed Linen Ledger · Studio Chiaroscuro · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_c3.jpg)
-*Plate IX — Wax-Sealed Linen Ledger · Studio Chiaroscuro · Faultless AI Collection*
+![Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day09.jpg)
+*Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection*
 
 ## Webhooks Are Best-Effort Notifications—Not Your Sole Source of Financial Truth
 

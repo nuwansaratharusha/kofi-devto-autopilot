@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.*
 
-![Plate II — Coastal Beacon & Golden Swells · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a2.jpg)
-*Plate II — Coastal Beacon & Golden Swells · Impasto Oil · Faultless AI Collection*
+![Plate IV — Coastal Ridge Kite-Fliers · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg)
+*Plate IV — Coastal Ridge Kite-Fliers · Impasto Oil · Faultless AI Collection*
 
 ## How Deterministic `2^n` Backoff Turns Brief Rate Limits Into Multi-Minute Outages
 

@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.*
 
-![Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_c2.jpg)
-*Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection*
+![Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg)
+*Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection*
 
 ## Why Valid HMAC Signatures + 300-Second Timestamp Checks Still Allow Double-Fulfillment
 

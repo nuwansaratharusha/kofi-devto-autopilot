@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.*
 
-![Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_c1.jpg)
-*Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection*
+![Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg)
+*Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection*
 
 ## Why Single-String `WEBHOOK_SECRET` Configs Drop Orders During Key Rotation
 

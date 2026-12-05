@@ -10,8 +10,8 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 
 *Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.*
 
-![Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_b1.jpg)
-*Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection*
+![Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg)
+*Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection*
 
 ## Why Per-Process Memory Rate Limiters Break Under Multi-Worker Servers
 
