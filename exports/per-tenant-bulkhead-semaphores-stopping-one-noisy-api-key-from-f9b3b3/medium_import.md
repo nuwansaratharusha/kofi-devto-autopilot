@@ -2,13 +2,16 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/`.
-   Medium automatically sets `<link rel="canonical">` and preserves code blocks cleanly!
+   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
 3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
 -->
 
 # Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools
 
 *Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.*
+
+![Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a3.jpg)
+*Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection*
 
 ## How One Noisy Customer Takes Down Shared Worker Fleets
 

@@ -2,13 +2,16 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/`.
-   Medium automatically sets `<link rel="canonical">` and preserves code blocks cleanly!
+   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
 3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
 -->
 
 # Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python
 
 *Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.*
+
+![Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a1.jpg)
+*Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection*
 
 ## Why Total Request Timeouts Fail on Half-Dead SSE Token Streams
 

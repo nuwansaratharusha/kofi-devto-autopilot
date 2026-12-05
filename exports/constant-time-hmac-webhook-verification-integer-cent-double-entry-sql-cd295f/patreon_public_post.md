@@ -2,6 +2,9 @@
 
 **How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.**
 
+![Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c1.jpg)
+*Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection*
+
 Welcome to **Day 3 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Idempotent Webhooks & Double-Entry Ledger Teardowns). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `91.08 ms` with `returncode == 0`).
 
 ---

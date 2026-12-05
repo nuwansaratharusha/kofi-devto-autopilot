@@ -2,6 +2,9 @@
 
 **Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.**
 
+![Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c2.jpg)
+*Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection*
+
 Welcome to **Day 6 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Idempotent Webhooks & Double-Entry Ledger Teardowns). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `164.85 ms` with `returncode == 0`).
 
 ---

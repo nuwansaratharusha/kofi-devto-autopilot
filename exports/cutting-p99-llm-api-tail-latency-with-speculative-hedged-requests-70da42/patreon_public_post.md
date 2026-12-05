@@ -2,6 +2,9 @@
 
 **Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.**
 
+![Plate II — Coastal Beacon & Golden Swells · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a2.jpg)
+*Plate II — Coastal Beacon & Golden Swells · Impasto Oil · Faultless AI Collection*
+
 Welcome to **Day 13 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Fault-Tolerant AI & API Guardrails). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `41.94 ms` with `returncode == 0`).
 
 ---

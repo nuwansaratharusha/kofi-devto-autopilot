@@ -12,6 +12,8 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/",
     "description": "Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a3.jpg",
+    "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }
 }

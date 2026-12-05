@@ -2,13 +2,16 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/`.
-   Medium automatically sets `<link rel="canonical">` and preserves code blocks cleanly!
+   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
 3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
 -->
 
 # Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
 
 *How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.*
+
+![Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_a1.jpg)
+*Plate I — Silk Kites in Cumulus Wind · Oil & Gouache · Faultless AI Collection*
 
 ## The Production Failure Mode Nobody Catches in Local Demos
 

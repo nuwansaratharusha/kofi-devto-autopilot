@@ -2,13 +2,16 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/`.
-   Medium automatically sets `<link rel="canonical">` and preserves code blocks cleanly!
+   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
 3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
 -->
 
 # Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts
 
 *Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.*
+
+![Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_b1.jpg)
+*Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection*
 
 ## Why Per-Process Memory Rate Limiters Break Under Multi-Worker Servers
 

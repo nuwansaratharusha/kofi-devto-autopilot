@@ -2,13 +2,16 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/`.
-   Medium automatically sets `<link rel="canonical">` and preserves code blocks cleanly!
+   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
 3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
 -->
 
 # Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification
 
 *Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.*
+
+![Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/plate_c1.jpg)
+*Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection*
 
 ## Why Single-String `WEBHOOK_SECRET` Configs Drop Orders During Key Rotation
 

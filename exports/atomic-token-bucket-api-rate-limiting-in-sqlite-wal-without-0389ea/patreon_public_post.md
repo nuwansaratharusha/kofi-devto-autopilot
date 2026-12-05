@@ -2,6 +2,9 @@
 
 **Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.**
 
+![Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b1.jpg)
+*Plate IV — Parallel Limestone Canals · Colored Pencil & Gouache · Faultless AI Collection*
+
 Welcome to **Day 11 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Zero-Cost Backend, SQLite WAL Queues & Cron Automation). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `106.47 ms` with `returncode == 0`).
 
 ---

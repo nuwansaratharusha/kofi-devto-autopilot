@@ -12,6 +12,8 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/",
     "description": "How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs\u2014and replay quarantined dead-letter payloads cleanly after deploying a hotfix.",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b3.jpg",
+    "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }
 }

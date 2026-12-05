@@ -12,6 +12,8 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/",
     "description": "Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b2.jpg",
+    "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }
 }

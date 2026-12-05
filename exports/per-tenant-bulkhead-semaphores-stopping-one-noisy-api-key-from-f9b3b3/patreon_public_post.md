@@ -2,6 +2,9 @@
 
 **Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.**
 
+![Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a3.jpg)
+*Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection*
+
 Welcome to **Day 16 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Fault-Tolerant AI & API Guardrails). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `110.67 ms` with `returncode == 0`).
 
 ---

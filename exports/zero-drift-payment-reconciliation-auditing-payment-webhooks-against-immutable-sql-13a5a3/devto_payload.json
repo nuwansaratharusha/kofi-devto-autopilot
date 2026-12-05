@@ -12,6 +12,8 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/",
     "description": "Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c3.jpg",
+    "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }
 }

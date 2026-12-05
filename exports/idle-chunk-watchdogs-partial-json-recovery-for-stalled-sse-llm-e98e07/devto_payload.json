@@ -12,6 +12,8 @@
     "series": "Zero-Cost Production Reliability",
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/",
     "description": "Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes\u2014and recovering valid partial payloads cleanly.",
+    "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a1.jpg",
+    "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }
 }

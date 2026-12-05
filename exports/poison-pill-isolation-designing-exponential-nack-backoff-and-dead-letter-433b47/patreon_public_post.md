@@ -2,6 +2,9 @@
 
 **How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.**
 
+![Plate VI — Terraced Stone Aqueduct · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b3.jpg)
+*Plate VI — Terraced Stone Aqueduct · Colored Pencil & Gouache · Faultless AI Collection*
+
 Welcome to **Day 8 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Zero-Cost Backend, SQLite WAL Queues & Cron Automation). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `166.06 ms` with `returncode == 0`).
 
 ---

@@ -2,6 +2,9 @@
 
 **Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.**
 
+![Plate IX — Wax-Sealed Linen Ledger · Studio Chiaroscuro · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c3.jpg)
+*Plate IX — Wax-Sealed Linen Ledger · Studio Chiaroscuro · Faultless AI Collection*
+
 Welcome to **Day 9 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Idempotent Webhooks & Double-Entry Ledger Teardowns). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `135.55 ms` with `returncode == 0`).
 
 ---

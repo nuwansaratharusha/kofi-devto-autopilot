@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from typing import Any, Optional
 
+from engine.art_catalog import get_article_art_metadata
 from engine.blogger_client import BloggerClient
 from engine.config import AppConfig
 from engine.devto_client import build_devto_payload
@@ -73,11 +74,13 @@ def export_article_bundle(
     bundle_dir.mkdir(parents=True, exist_ok=True)
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
 
-    # 1. DEV.to Forem v1 JSON payload
+    # 1. DEV.to Forem v1 JSON payload (with deterministic fine-art cover)
+    art_meta = get_article_art_metadata(article, config)
     devto_payload = build_devto_payload(
         article,
         publish_mode=config.publish_mode,
         organization_id=config.devto_organization_id if article.devto_article_id is None else None,
+        main_image=str(art_meta["cover_url"]),
     )
     devto_path = bundle_dir / "devto_payload.json"
     devto_path.write_text(json.dumps(devto_payload, indent=2) + "\n", encoding="utf-8")
@@ -93,13 +96,16 @@ def export_article_bundle(
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `{article.canonical_url}` is live).
 2. Open https://medium.com/p/import and paste `{article.canonical_url}`.
-   Medium automatically sets `<link rel="canonical">` and preserves code blocks cleanly!
+   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
 3. Fallback if pasting manually: copy everything below into a new Medium draft (keep FREE / un-paywalled).
 -->
 
 # {article.title}
 
 *{article.subtitle}*
+
+![{art_meta["plate_caption"]}]({art_meta["thumb_url"]})
+*{art_meta["plate_caption"]}*
 
 {medium_body}
 

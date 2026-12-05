@@ -2,6 +2,9 @@
 
 **Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.**
 
+![Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c2.jpg)
+*Plate VIII — Chronometer Escapement · Studio Chiaroscuro · Faultless AI Collection*
+
 Welcome to **Day 15 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Idempotent Webhooks & Double-Entry Ledger Teardowns). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `50.34 ms` with `returncode == 0`).
 
 ---

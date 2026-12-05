@@ -2,6 +2,9 @@
 
 **Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.**
 
+![Plate V — Artisan Loom Threads · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b2.jpg)
+*Plate V — Artisan Loom Threads · Colored Pencil on Cotton Rag · Faultless AI Collection*
+
 Welcome to **Day 14 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Zero-Cost Backend, SQLite WAL Queues & Cron Automation). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `77.45 ms` with `returncode == 0`).
 
 ---

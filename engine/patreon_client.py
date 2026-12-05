@@ -19,6 +19,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Callable, Mapping, Optional
 
+from engine.art_catalog import get_article_art_metadata
 from engine.config import AppConfig
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.devto_client import HttpResult, _urllib_sender
@@ -171,10 +172,14 @@ def export_patreon_bundle(
             )
             recent_links = f"\n### Recent {SERIES_30D_NAME} Drops\n{items}\n"
 
+    art_meta = get_article_art_metadata(article, config)
     public_title = f"[Day {day_num}/30] {article.title}"
     public_md = f"""# {public_title}
 
 **{article.subtitle}**
+
+![{art_meta["plate_caption"]}]({art_meta["cover_url"]})
+*{art_meta["plate_caption"]}*
 
 Welcome to **Day {day_num} of 30** in *{SERIES_30D_NAME}* ({meta["label"]}). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`{blocks_n}` blocks verified in `{dur_ms} ms` with `returncode == 0`).
 
@@ -230,6 +235,9 @@ Thank you for backing **{SERIES_30D_NAME}**! Attached to this post is the latest
         "utm_paid_checkout_url": paid_url,
         "public_markdown_path": str(public_path),
         "paid_markdown_path": str(paid_path),
+        "cover_image_url": art_meta["cover_url"],
+        "thumb_image_url": art_meta["thumb_url"],
+        "plate_caption": art_meta["plate_caption"],
     }
     json_path.write_text(json.dumps(pack_meta, indent=2) + "\n", encoding="utf-8")
 

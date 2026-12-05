@@ -2,6 +2,9 @@
 
 **Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.**
 
+![Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c1.jpg)
+*Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection*
+
 Welcome to **Day 12 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Idempotent Webhooks & Double-Entry Ledger Teardowns). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `48.0 ms` with `returncode == 0`).
 
 ---

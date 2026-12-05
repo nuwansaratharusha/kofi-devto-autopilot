@@ -2,6 +2,9 @@
 
 **Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.**
 
+![Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a3.jpg)
+*Plate III — High-Altitude Brass Astrolabe · Oil & Gouache · Faultless AI Collection*
+
 Welcome to **Day 7 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Fault-Tolerant AI & API Guardrails). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `106.84 ms` with `returncode == 0`).
 
 ---
