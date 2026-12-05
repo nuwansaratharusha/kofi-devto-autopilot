@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day03.jpg" width="1200" height="675" alt="Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python" />
-            <figcaption>Plate III — Glass-Domed Loggia Balance · Oil &amp; Gouache · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day03.jpg" width="1200" height="675" alt="Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python" />
+              <figcaption>Plate III — Glass-Domed Loggia Balance · Oil &amp; Gouache · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-three-subtle-bugs-hiding-in-typical-paymen">Three Subtle Bugs Hiding in Typical Payment Webhook Handlers</h2>
 <p>Handling incoming <code>order.paid</code> or subscription webhooks from Stripe, Patreon, Gumroad, or Lemon Squeezy looks deceptively simple until real network retries and adversarial traffic hit your endpoint. Across dozens of production codebases, the same three vulnerabilities show up repeatedly:</p>
 <ol><li><strong>Verifying Re-Serialized JSON Instead of Raw Bytes:</strong> Parsing the HTTP request body into a Python <code>dict</code> and calling <code>json.dumps(body)</code> before computing <code>HMAC-SHA256</code> alters whitespace and key ordering, breaking legitimate signatures—while comparing hex strings with <code>==</code> instead of <code>hmac.compare_digest</code> leaks timing side-channels.</li><li><strong>Relying Exclusively on a 5-Minute Timestamp Tolerance:</strong> Checking <code>abs(now - timestamp) &lt;= 300</code> stops yesterday&#x27;s captured curl payload, but does <em>nothing</em> to stop an attacker—or an aggressive upstream retry proxy—from replaying the exact same valid signed request six times within that 300-second window.</li><li><strong>Storing Currency in <code>FLOAT</code> Columns With Mutable Balance Counters:</strong> Updating <code>SET balance = balance + 13.29</code> in IEEE-754 floating point accumulates binary rounding drift (<code>13.29 * 3 = 39.870000000000005</code>) and leaves zero audit trail when a refund or processor fee adjustment arrives out of order.</li></ol>

@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day04.jpg" width="1200" height="675" alt="Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)" />
-            <figcaption>Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day04.jpg" width="1200" height="675" alt="Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)" />
+              <figcaption>Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-how-deterministic-2-n-backoff-turns-brief-">How Deterministic <code>2^n</code> Backoff Turns Brief Rate Limits Into Multi-Minute Outages</h2>
 <p>Whenever a batch scheduler, webhook fan-out worker, or LLM tool pipeline fires dozens of concurrent requests into an upstream <code>HTTP 429 Too Many Requests</code> ceiling, textbook exponential backoff (<code>sleep(0.5 * 2 ** attempt)</code>) fails in a remarkably predictable way. Because every throttled worker computes the exact same deterministic sleep duration (<code>0.5s</code>, <code>1.0s</code>, <code>2.0s</code>, <code>4.0s</code>), all 60 workers wake up in lockstep at the exact same 100-millisecond boundary and collide on the rate limiter all over again.</p>
 <p>Three concrete operational bugs drive these retry storms in production Python services:</p>

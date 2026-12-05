@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day14.jpg" width="1200" height="675" alt="Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay" />
-            <figcaption>Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day14.jpg" width="1200" height="675" alt="Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay" />
+              <figcaption>Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-the-dual-write-trap-between-your-database-">The Dual-Write Trap Between Your Database and External APIs</h2>
 <p>Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps creates split-brain state: reversing the order risks sending a notification for a transaction that later rolls back, whereas committing first loses the outbound event forever if the process restarts.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>

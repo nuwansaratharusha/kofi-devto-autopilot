@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day12.jpg" width="1200" height="675" alt="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification" />
-            <figcaption>Plate XII — Hilltop Rotunda Duet · Oil &amp; Gouache · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day12.jpg" width="1200" height="675" alt="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification" />
+              <figcaption>Plate XII — Hilltop Rotunda Duet · Oil &amp; Gouache · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-why-single-string-webhook-secret-configs-d">Why Single-String <code>WEBHOOK_SECRET</code> Configs Drop Orders During Key Rotation</h2>
 <p>Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single <code>WEBHOOK_SECRET</code> env var, rolling the secret in Lemon Squeezy, Gumroad, or Stripe creates an unavoidable race window where in-flight retries signed with the retiring key fail with <code>HTTP 401</code>, dropping real customer fulfillments.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>

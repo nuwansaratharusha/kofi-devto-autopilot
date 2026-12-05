@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day06.jpg" width="1200" height="675" alt="Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)" />
-            <figcaption>Plate VI — Sunlit Botanical Conservatory · Gouache &amp; Oil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day06.jpg" width="1200" height="675" alt="Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)" />
+              <figcaption>Plate VI — Sunlit Botanical Conservatory · Gouache &amp; Oil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-why-valid-hmac-signatures-300-second-times">Why Valid HMAC Signatures + 300-Second Timestamp Checks Still Allow Double-Fulfillment</h2>
 <p>Many webhook tutorials stop right after verifying <code>hmac.compare_digest(expected, v1)</code> and checking <code>abs(now - timestamp) &lt;= 300</code>. While those two checks block forged payloads and stale recordings from yesterday, they leave a glaring 5-minute replay window wide open against two very real scenarios:</p>
 <ol><li><strong>Aggressive Gateway &amp; Proxy Retries:</strong> If your HTTP ingress times out at the load balancer just as your app finishes processing a webhook—or if an upstream webhook sender retries on transient TCP resets—two identical, cryptographically valid signed requests hit your worker pool seconds (or microseconds) apart.</li><li><strong>Parallel Race Conditions on <code>SELECT</code> Before <code>INSERT</code>:</strong> Checking <code>if nonce not in db</code> in application memory or inside a deferred SQLite transaction allows 8 Gunicorn/Uvicorn threads receiving the same captured <code>curl</code> replay simultaneously to <em>all</em> read <code>None</code> before the first <code>INSERT</code> commits—granting 8 license keys or 8 account credits for a single payment.</li><li><strong>Unbounded Nonce Table Growth:</strong> Teams that do add a <code>seen_nonces</code> table often forget TTL pruning, letting millions of historical nonces bloat indexes even though any request older than <code>300s</code> is already rejected at the timestamp gate before touching disk.</li></ol>

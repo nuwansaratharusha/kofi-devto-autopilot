@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day02.jpg" width="1200" height="675" alt="Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI" />
-            <figcaption>Plate II — Parallel Canal Artisans · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day02.jpg" width="1200" height="675" alt="Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI" />
+              <figcaption>Plate II — Parallel Canal Artisans · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-why-most-small-to-midsize-backends-do-not-">Why Most Small-to-Midsize Backends Do Not Need Redis Just to Queue Jobs</h2>
 <p>Spinning up an external Redis instance, Celery worker fleet, and broker health monitor before your service handles thousands of concurrent writes per second introduces three immediate operational taxes: extra monthly hosting bills, cross-network serialization timeouts, and split-brain state where a database row commits while the broker publish silently drops.</p>
 <p>Modern SQLite running in <strong>Write-Ahead Logging (<code>WAL</code>)</strong> mode on local NVMe/APFS/ext4 storage easily sustains thousands of atomic transactions per second—<em>provided</em> you configure locking, visibility leases, and poison-pill quarantine correctly. When teams complain about <code>sqlite3.OperationalError: database is locked</code>, the root cause is almost always one of three mistakes:</p>

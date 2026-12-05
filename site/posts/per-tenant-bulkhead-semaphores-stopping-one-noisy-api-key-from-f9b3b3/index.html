@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day16.jpg" width="1200" height="675" alt="Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools" />
-            <figcaption>Plate XVI — Glass Pavilion Architects · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day16.jpg" width="1200" height="675" alt="Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools" />
+              <figcaption>Plate XVI — Glass Pavilion Architects · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-how-one-noisy-customer-takes-down-shared-w">How One Noisy Customer Takes Down Shared Worker Fleets</h2>
 <p>Global concurrency pools (<code>ThreadPoolExecutor(max_workers=32)</code>) treat all incoming work equally until one tenant launches a 500-request batch import against a slow upstream endpoint. Within two seconds all 32 worker slots are occupied by that single tenant, causing lightweight single-request calls from 20 other healthy customers to queue up and time out.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>

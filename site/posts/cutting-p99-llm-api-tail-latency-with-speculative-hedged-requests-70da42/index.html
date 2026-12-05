@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day13.jpg" width="1200" height="675" alt="Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps" />
-            <figcaption>Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day13.jpg" width="1200" height="675" alt="Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps" />
+              <figcaption>Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-the-p99-tail-latency-tax-in-chained-tool-w">The P99 Tail Latency Tax in Chained Tool Workflows</h2>
 <p>When an API route chains four sequential upstream calls, even a respectable 95% fast-response rate degrades rapidly: the probability that all four steps avoid a P95 tail stall drops to <code>0.95^4 = 81.4%</code>, meaning nearly one in five user requests suffers a multi-second freeze. Blindly duplicating every request doubles your API bill, whereas waiting for a full 10-second timeout fails interactive SLAs.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>

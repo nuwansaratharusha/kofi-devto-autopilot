@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day09.jpg" width="1200" height="675" alt="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings" />
-            <figcaption>Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day09.jpg" width="1200" height="675" alt="Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings" />
+              <figcaption>Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-webhooks-are-best-effort-notifications-not">Webhooks Are Best-Effort Notifications—Not Your Sole Source of Financial Truth</h2>
 <p>Even when your webhook endpoint verifies HMAC signatures and deduplicates nonces flawlessly, external networks still drop packets, DNS records misroute during deploys, and payment gateways eventually give up delivering an <code>order.paid</code> event after their retry schedule expires. If your application only grants access or updates revenue numbers on live webhook arrival—and mutates rows in place with <code>UPDATE orders SET refunded = 1</code>—two painful accounting failures surface at month-end:</p>
 <ol><li><strong>Silent Dropped-Webhook Revenue Gaps:</strong> A customer completes checkout on Stripe, Patreon, Gumroad, or Lemon Squeezy during a 20-minute DNS outage; their card is charged, the payout lands in your settlement CSV, and your database has zero record of the order.</li><li><strong>Destructive Refund Overwrites:</strong> Mutating or deleting original sale amounts when a refund arrives destroys point-in-time auditability, making it impossible to reconcile gross sales, processor fee reversals, and net cash across month boundaries.</li><li><strong>Unbalanced Partial Adjustments:</strong> Ad-hoc <code>balance -= amount</code> math silently drifts whenever a payment processor retains its processing fee on a refund (<code>fee_returned == 0</code>) versus returning the fee (<code>fee_returned == 71</code>).</li></ol>

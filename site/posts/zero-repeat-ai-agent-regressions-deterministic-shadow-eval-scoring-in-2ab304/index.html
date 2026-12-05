@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day18.jpg" width="1200" height="675" alt="Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python" />
-            <figcaption>Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day18.jpg" width="1200" height="675" alt="Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python" />
+              <figcaption>Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-why-offline-toy-evals-miss-real-production">Why Offline Toy Evals Miss Real Production Prompt Regressions</h2>
 <p>Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live traffic when unicode punctuation, empty optional fields, or multi-paragraph inputs arrive. Shadow scoring runs the candidate model asynchronously alongside the trusted baseline on real inputs, logging deterministic parity scores without affecting user responses.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>

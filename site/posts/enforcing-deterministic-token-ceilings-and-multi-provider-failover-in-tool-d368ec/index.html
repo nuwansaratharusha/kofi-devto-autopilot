@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day07.jpg" width="1200" height="675" alt="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
-            <figcaption>Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day07.jpg" width="1200" height="675" alt="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
+              <figcaption>Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-why-unbounded-tool-calling-loops-quietly-b">Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight</h2>
 <p>Autonomous tool-calling scripts rarely fail with a clean crash during development; they fail at 03:00 UTC when an upstream schema change or cyclic prompt triggers a silent retry loop that runs until your API credit card hits its monthly hard limit. Even small scheduled workflows suffer three recurring reliability hazards when calling external LLM or JSON endpoints:</p>
 <ol><li><strong>Missing Cumulative Token &amp; Cost Ceilings:</strong> Per-request <code>max_tokens</code> parameters only cap a single HTTP call—they do nothing to stop a malfunctioning <code>while</code> loop from issuing 400 sequential 300-token tool calls in ten minutes.</li><li><strong>Python&#x27;s <code>isinstance(True, int)</code> Trap:</strong> When validating structured tool arguments in Python, <code>bool</code> is a subclass of <code>int</code>. A hallucinated JSON payload <code>{&quot;limit&quot;: true}</code> passes <code>isinstance(val, int)</code> unless booleans are explicitly rejected before arithmetic or SQL binding.</li><li><strong>Treating Validation Errors and <code>502</code> Outages Identically:</strong> Retrying a <code>502 Bad Gateway</code> against the same broken primary model wastes latency, whereas failing over to a secondary model on a minor JSON syntax typo throws away context that a 1-turn <code>REPAIR_JSON</code> hint fixes locally.</li></ol>

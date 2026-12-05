@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day08.jpg" width="1200" height="675" alt="Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite" />
-            <figcaption>Plate VIII — Greenhouse Water Conduits · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day08.jpg" width="1200" height="675" alt="Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite" />
+              <figcaption>Plate VIII — Greenhouse Water Conduits · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-head-of-line-blocking-how-2-bad-payloads-p">Head-of-Line Blocking: How 2 Bad Payloads Paralyze Naive Background Workers</h2>
 <p>Priority queues harbor a classic production trap. Suppose VIP webhook events carry <code>priority = 1</code> while standard background tasks carry <code>priority = 10</code> or <code>50</code>. If an upstream partner ships an unexpected payload shape on two <code>priority = 1</code> events and your worker releases failed tasks back to <code>&#x27;queued&#x27;</code> with <code>available_at = now</code>, your worker pool enters a tight crash loop—re-claiming those exact two <code>priority = 1</code> poison pills thousands of times per minute while 150 healthy customer jobs sit completely starved behind them.</p>
 <p>Eliminating head-of-line poison-pill starvation in SQLite requires three coordinated mechanisms:</p>

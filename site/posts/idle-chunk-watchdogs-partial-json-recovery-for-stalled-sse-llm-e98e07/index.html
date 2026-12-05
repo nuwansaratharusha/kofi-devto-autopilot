@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day10.jpg" width="1200" height="675" alt="Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python" />
-            <figcaption>Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day10.jpg" width="1200" height="675" alt="Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python" />
+              <figcaption>Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-why-total-request-timeouts-fail-on-half-de">Why Total Request Timeouts Fail on Half-Dead SSE Token Streams</h2>
 <p>Streaming Server-Sent Events (<code>text/event-stream</code>) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns <code>HTTP 200 OK</code> and flushes the first four token chunks in 180 milliseconds, satisfying your connection timeout, only to stall silently mid-generation behind a congested proxy while holding your worker thread hostage for the entire 120-second read ceiling.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>

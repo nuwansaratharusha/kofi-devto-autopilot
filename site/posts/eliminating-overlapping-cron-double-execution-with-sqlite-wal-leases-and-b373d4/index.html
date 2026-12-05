@@ -71,11 +71,11 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
-          <figure class="article-lead-art">
-            <img src="../../art_plates/day05.jpg" width="1200" height="675" alt="Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover" />
-            <figcaption>Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection</figcaption>
-          </figure>
           <div class="e-content">
+            <figure class="article-lead-art">
+              <img src="../../art_plates/day05.jpg" width="1200" height="675" alt="Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover" />
+              <figcaption>Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection</figcaption>
+            </figure>
 <h2 id="sec-1-why-plain-flock-files-and-naive-cron-flags">Why Plain <code>flock</code> Files and Naive Cron Flags Fail Under Crash &amp; Overlap Scenarios</h2>
 <p>Scheduled jobs look harmless until an upstream API slows down just enough for the <code>18:00</code> cron tick to still be running when the <code>18:05</code> trigger starts—or until a container restarts mid-run after leaving behind a stale <code>.lock</code> file on an persistent volume. Teams relying on ad-hoc lock files or boolean database flags consistently hit one of three failure modes:</p>
 <ol><li><strong>Permanent Deadlock After <code>SIGKILL</code> / OOM:</strong> Creating a lock row (<code>status = &#x27;running&#x27;</code>) without an explicit <code>lease_until</code> timestamp permanently bricks every subsequent scheduled run if the Python process gets OOM-killed before its <code>finally:</code> block executes.</li><li><strong>Check-Then-Act Race Conditions:</strong> Running <code>SELECT status FROM cron_runs WHERE key = ?</code> followed by a separate <code>INSERT</code> allows two overlapping triggers (<code>crontab</code> + manual <code>workflow_dispatch</code>) to pass the <code>SELECT</code> simultaneously and double-send customer notifications.</li><li><strong>Wall-Clock Drift Across Retries:</strong> Keying runs by raw <code>time.time()</code> instead of a normalized UTC cadence bucket (<code>2026-11-17T13Z</code>) defeats idempotency whenever cron jitter delays process startup by a few seconds.</li></ol>
