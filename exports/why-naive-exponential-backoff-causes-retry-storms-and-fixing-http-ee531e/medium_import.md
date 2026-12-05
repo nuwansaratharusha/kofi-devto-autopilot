@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg)
 *Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 04 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 04 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## How Deterministic `2^n` Backoff Turns Brief Rate Limits Into Multi-Minute Outages
 
@@ -35,7 +35,7 @@ In this empirical teardown—focused on *Empirical simulation comparing synchron
 | **Equal Jitter** | `ceiling/2 + uniform(0, ceiling/2)` | Halves collision density but still clusters wakeups in the upper half of every window | Partial unless combined with header floor |
 | **Retry-After + Full Jitter** | `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` | Spreads retries across continuous time slots while respecting upstream penalty windows | Full — honors server floor plus anti-herd spread |
 
-If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit).
+If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack).
 
 ## Runnable 60-Worker HTTP 429 Contention Benchmark
 

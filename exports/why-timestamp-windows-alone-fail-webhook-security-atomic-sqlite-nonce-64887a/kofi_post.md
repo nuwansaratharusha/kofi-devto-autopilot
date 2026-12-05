@@ -3,7 +3,7 @@
 Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.
 
 **Sandbox Verification Summary:**
-- Prose Length: `837` words
+- Prose Length: `840` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `164.85 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/)
 

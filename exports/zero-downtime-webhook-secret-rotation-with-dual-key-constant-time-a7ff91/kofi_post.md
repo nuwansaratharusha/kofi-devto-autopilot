@@ -3,7 +3,7 @@
 Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
 
 **Sandbox Verification Summary:**
-- Prose Length: `808` words
+- Prose Length: `811` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `48.0 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/)
 

@@ -101,20 +101,20 @@
     },
     {
       "slug": "complete-18day-python-reliability-code-pack",
-      "title": "Complete 18-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
+      "title": "Complete 21-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
       "tier": "impulse_paid",
       "price_usd": 6,
       "suggested_price_usd": 6,
       "license": "MIT",
       "source_dir": "products/toolkits/complete_18day_code_pack",
       "zip_filename": "complete-18day-python-reliability-code-pack.zip",
-      "tagline": "All 18 days of sandbox-verified Python 3.11+ & SQLite WAL reliability primitives in one zero-dependency .py pack.",
-      "summary": "Instant developer code pack bundling the unified Python 3.11+ reliability module (`faultless_18day_pack.py`), full `unittest` verification suite (`test_18day_code_pack.py`), and the ordered Days 01-18 architecture cheat sheet (`CURRICULUM_INDEX_01_18.md`) under a commercial MIT license.",
+      "tagline": "All 21 days of sandbox-verified Python 3.11+, SQLite WAL, AIMD 429 & MCP security primitives in one zero-dependency .py pack.",
+      "summary": "Instant developer code pack bundling the unified Python 3.11+ reliability module (`faultless_18day_pack.py` — covering multi-agent SQLite CAS, AIMD 429 concurrency control, MCP path-traversal sandboxing, quota abuse guards, double-entry escrow, and dual-key HMAC), full `unittest` verification suite (`test_18day_code_pack.py`), and the architecture cheat sheet (`CURRICULUM_INDEX_01_18.md`) under a commercial MIT license.",
       "highlights": [
-        "Unified zero-dependency Python 3.11+ library covering LLM JSON repair, Retry-After full jitter, SQLite WAL leases, queue visibility timeouts, constant-time dual-key HMAC guards, and integer-cent ledgers",
-        "Ordered Days 01 -> 18 Curriculum Reference & Architecture Cheat Sheet (`CURRICULUM_INDEX_01_18.md`) mapping every production failure mode to its stdlib fix",
-        "100% deterministic `python3 -I -m unittest` test suite (`test_18day_code_pack.py`) + interactive `--demo` benchmark harness",
-        "MIT Commercial & Personal License — drop directly into FastAPI, Django, CLI agents, cron workers, or GitHub Actions"
+        "Unified zero-dependency Python 3.11+ library covering Multi-Agent SQLite WAL CAS, AIMD HTTP 429 limiters, MCP tool path-traversal sandboxes, subnet quota guards, dual-key HMAC, and two-phase SQL escrow",
+        "Ordered Curriculum Reference & Architecture Cheat Sheet (`CURRICULUM_INDEX_01_18.md`) mapping every production failure mode to its stdlib fix",
+        "100% deterministic `python3 -I -m unittest` test suite (`test_18day_code_pack.py`) — zero pip packages required",
+        "MIT Commercial & Personal License — drop directly into FastAPI, Django, MCP servers, CLI agents, cron workers, or GitHub Actions"
       ],
       "required_files": [
         "faultless_18day_pack.py",

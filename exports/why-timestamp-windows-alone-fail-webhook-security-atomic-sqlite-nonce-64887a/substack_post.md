@@ -25,7 +25,7 @@ In this Friday security teardown—*Blocking captured-payload replay attacks ins
 | **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** | Concurrent thread races & intra-window replays | Table growth over months unless paired with TTL pruning |
 | **4. Opportunistic `expires_at <= now` Prune** | Unbounded index growth on disk | Bounded to `2 * window_sec` (10 minutes of active rows) |
 
-Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=free-idempotent-cron-mini-kit).
+Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack).
 
 ## Runnable 16-Thread Parallel Webhook Replay Race Benchmark
 

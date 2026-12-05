@@ -4,13 +4,13 @@
   "pinterest_url": null,
   "title": "[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification",
   "description": "Day 12/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 48.0 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #security #python #api #backend",
-  "alt_text": "1000x1500 technical infographic for Day 12 of 30 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification \u2014 verified in Python 3.11+ stdlib sandbox (808 words).",
+  "alt_text": "1000x1500 technical infographic for Day 12 of 30 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification \u2014 verified in Python 3.11+ stdlib sandbox (811 words).",
   "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91",
   "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png",
   "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91.png",
   "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/pinterest_pin.svg",
-  "png_size_bytes": 11386,
-  "png_sha256": "06030554a4ecb4b0a595ef16fca927d92e62227ae1ca6acdc1c73561d6686a9d",
+  "png_size_bytes": 11374,
+  "png_sha256": "c74f9fb08f6f8e3b7fc1fbe38604f9ccc6a8a11d3a105e357c47dc60232be116",
   "dimensions": {
     "width": 1000,
     "height": 1500
@@ -18,6 +18,6 @@
   "media_source": {
     "source_type": "image_base64",
     "content_type": "image/png",
-    "base64_length": 15184
+    "base64_length": 15168
   }
 }

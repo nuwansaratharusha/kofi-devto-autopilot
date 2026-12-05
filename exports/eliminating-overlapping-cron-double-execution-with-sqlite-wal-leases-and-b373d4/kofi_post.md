@@ -3,7 +3,7 @@
 Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.
 
 **Sandbox Verification Summary:**
-- Prose Length: `795` words
+- Prose Length: `798` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `104.36 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/)
 

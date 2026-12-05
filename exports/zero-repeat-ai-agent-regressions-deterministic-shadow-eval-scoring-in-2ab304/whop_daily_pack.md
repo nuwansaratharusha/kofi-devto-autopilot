@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 18/30
 
-- **Article:** `Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python` (`810` words · `2` blocks verified in `41.95 ms`)
+- **Article:** `Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python` (`813` words · `2` blocks verified in `41.95 ms`)
 - **Pillar Track:** Fault-Tolerant AI & API Guardrails (Monday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

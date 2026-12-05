@@ -30,7 +30,7 @@ Before writing implementation code, compare how naive shortcuts behave under fai
 | **Immediate Duplicate Fan-Out** | 100% extra call cost on every request | Unacceptable 2x spend |
 | **P95-Delayed Speculative Hedge** | `~5%` extra calls; slashes P99 by `> 70%` | Cap hedges with a 10% sliding-window token bucket |
 
-If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
+If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
 ## Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark
 

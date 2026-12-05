@@ -34,7 +34,7 @@ Before writing implementation code, compare how naive shortcuts behave under fai
 | **Heavy Third-Party Validation Frameworks** | Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons | Slow cold-start on ephemeral local tool invocations |
 | **Stdlib `McpToolFirewall` (`resolve` + Budgets)** | Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets | Sub-millisecond enforcement with zero pip packages |
 
-If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
+If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
 ## Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark
 

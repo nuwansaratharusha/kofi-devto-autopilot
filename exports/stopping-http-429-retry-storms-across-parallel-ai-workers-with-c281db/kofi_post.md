@@ -3,7 +3,7 @@
 Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.
 
 **Sandbox Verification Summary:**
-- Prose Length: `800` words
+- Prose Length: `803` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `55.43 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/)
 

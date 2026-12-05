@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 13/30
 
-- **Article:** `Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps` (`841` words · `2` blocks verified in `41.94 ms`)
+- **Article:** `Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps` (`844` words · `2` blocks verified in `41.94 ms`)
 - **Pillar Track:** Fault-Tolerant AI & API Guardrails (Monday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

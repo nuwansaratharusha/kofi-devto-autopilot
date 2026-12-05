@@ -3,7 +3,7 @@
 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 **Sandbox Verification Summary:**
-- Prose Length: `863` words
+- Prose Length: `866` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `62.73 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/)
 

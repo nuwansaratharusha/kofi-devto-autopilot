@@ -22,7 +22,7 @@
   <text x="90" y="502" fill="#cbd5e1" font-family="monospace" font-size="22">01  TICKS = &quot;\x60&quot; * 3</text><text x="90" y="540" fill="#cbd5e1" font-family="monospace" font-size="22">02  FENCE_RE = re.compile(TICKS + r&quot;(?:json)?\s*..</text><text x="90" y="578" fill="#cbd5e1" font-family="monospace" font-size="22">03  class CircuitOpenError(RuntimeError):</text><text x="90" y="616" fill="#cbd5e1" font-family="monospace" font-size="22">04    pass</text><text x="90" y="654" fill="#cbd5e1" font-family="monospace" font-size="22">05  class SchemaRepairError(ValueError):</text><text x="90" y="692" fill="#cbd5e1" font-family="monospace" font-size="22">06    pass</text><text x="90" y="730" fill="#cbd5e1" font-family="monospace" font-size="22">07  @dataclass</text><text x="90" y="768" fill="#cbd5e1" font-family="monospace" font-size="22">08  class EndpointBreaker:</text><text x="90" y="806" fill="#cbd5e1" font-family="monospace" font-size="22">09    name: str</text><text x="90" y="844" fill="#cbd5e1" font-family="monospace" font-size="22">10    failure_threshold: int = 2</text>
 
   <rect x="64" y="990" width="276" height="180" rx="12" fill="#111827" stroke="#334155" stroke-width="2" />
-  <text x="88" y="1075" fill="#2dd4bf" font-family="sans-serif" font-size="46" font-weight="800">875</text>
+  <text x="88" y="1075" fill="#2dd4bf" font-family="sans-serif" font-size="46" font-weight="800">878</text>
   <text x="88" y="1125" fill="#cbd5e1" font-family="sans-serif" font-size="20" font-weight="700">VERIFIED WORDS</text>
 
   <rect x="362" y="990" width="276" height="180" rx="12" fill="#111827" stroke="#334155" stroke-width="2" />

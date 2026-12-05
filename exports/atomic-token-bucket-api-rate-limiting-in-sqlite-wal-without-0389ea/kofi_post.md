@@ -3,7 +3,7 @@
 Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.
 
 **Sandbox Verification Summary:**
-- Prose Length: `801` words
+- Prose Length: `804` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `106.47 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/)
 

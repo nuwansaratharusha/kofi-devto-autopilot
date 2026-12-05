@@ -25,7 +25,7 @@ In this Friday financial-systems teardown—*Detecting missing webhooks and unba
 | **Dropped Webhook Detection** | Discovered only when an angry buyer emails support | Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s |
 | **Balance Integrity Audit** | Manual spreadsheet spot-checks | SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id` |
 
-To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit).
+To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack).
 
 ## Runnable SQL Reconciliation, Compensating Refund & Backfill Benchmark
 

@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg)
 *Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 03 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 03 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Three Subtle Bugs Hiding in Typical Payment Webhook Handlers
 
@@ -34,7 +34,7 @@ In this Friday reliability teardown—*Defending payment webhooks against timing
 | **Floating-Point Drift** | `REAL` / `FLOAT` dollar columns | Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`) |
 | **Unbalanced Mutations** | `UPDATE accounts SET balance = ...` | Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)` |
 
-Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=free-idempotent-cron-mini-kit) to get started at zero cost.
+Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=complete-18day-python-reliability-code-pack) to get started at zero cost.
 
 ## Runnable Constant-Time HMAC & Double-Entry Ledger Verification
 

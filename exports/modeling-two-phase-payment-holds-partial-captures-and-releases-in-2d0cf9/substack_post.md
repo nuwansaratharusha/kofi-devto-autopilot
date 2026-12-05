@@ -28,7 +28,7 @@ Before writing implementation code, compare how naive shortcuts behave under fai
 | **Ad-Hoc Balance Counters** | Drifts on retries and partial voids | Fails audit reconciliation |
 | **Double-Entry Hold -> Capture/Release** | Asserts `remaining_hold >= capture_cents` inside `BEGIN IMMEDIATE` | Zero over-capture, exact conservation |
 
-If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
+If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
 ## Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark
 

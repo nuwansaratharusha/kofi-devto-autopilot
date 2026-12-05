@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 12/30
 
-- **Article:** `Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification` (`808` words · `2` blocks verified in `48.0 ms`)
+- **Article:** `Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification` (`811` words · `2` blocks verified in `48.0 ms`)
 - **Pillar Track:** Idempotent Webhooks & Double-Entry Ledger Teardowns (Friday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

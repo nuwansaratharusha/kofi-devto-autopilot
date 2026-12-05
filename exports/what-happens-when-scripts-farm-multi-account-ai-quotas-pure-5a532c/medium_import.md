@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day17.jpg)
 *Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 17 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 17 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## What Happens When Automated Scripts Farm Free-Tier AI Accounts Against Your API
 
@@ -37,7 +37,7 @@ Before writing implementation code, compare how naive shortcuts behave under fai
 | **Managed Enterprise Bot Firewalls** | $200+/mo fixed SaaS contracts before your first paying user | Breaks $0-overhead indie unit economics |
 | **Atomic SQLite Sybil + Spend Ledger** | Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction | Zero negative balances & instant Sybil containment |
 
-If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
+If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
 ## Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark
 

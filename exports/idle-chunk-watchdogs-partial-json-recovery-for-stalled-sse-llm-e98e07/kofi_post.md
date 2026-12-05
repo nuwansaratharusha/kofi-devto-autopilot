@@ -3,7 +3,7 @@
 Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
 
 **Sandbox Verification Summary:**
-- Prose Length: `877` words
+- Prose Length: `880` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `92.67 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/)
 

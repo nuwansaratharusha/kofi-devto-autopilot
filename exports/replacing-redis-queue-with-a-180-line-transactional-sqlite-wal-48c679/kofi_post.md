@@ -3,7 +3,7 @@
 Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.
 
 **Sandbox Verification Summary:**
-- Prose Length: `818` words
+- Prose Length: `821` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `152.91 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/)
 

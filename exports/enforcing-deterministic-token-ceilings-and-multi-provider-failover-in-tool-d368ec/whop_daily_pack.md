@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 7/30
 
-- **Article:** `Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops` (`831` words · `2` blocks verified in `106.84 ms`)
+- **Article:** `Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops` (`834` words · `2` blocks verified in `106.84 ms`)
 - **Pillar Track:** Fault-Tolerant AI & API Guardrails (Monday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

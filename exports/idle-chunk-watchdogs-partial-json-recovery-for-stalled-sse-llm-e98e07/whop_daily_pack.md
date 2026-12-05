@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 10/30
 
-- **Article:** `Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python` (`877` words · `2` blocks verified in `92.67 ms`)
+- **Article:** `Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python` (`880` words · `2` blocks verified in `92.67 ms`)
 - **Pillar Track:** Fault-Tolerant AI & API Guardrails (Monday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

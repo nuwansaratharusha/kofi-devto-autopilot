@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 20/30
 
-- **Article:** `Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control` (`800` words · `2` blocks verified in `55.43 ms`)
+- **Article:** `Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control` (`803` words · `2` blocks verified in `55.43 ms`)
 - **Pillar Track:** Fault-Tolerant AI & API Guardrails (Monday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

@@ -30,7 +30,7 @@ Before writing implementation code, compare how naive shortcuts behave under fai
 | **External Redis + Celery Broker** | Eliminates local lock contention at cost of 2 extra daemons + RAM | Overkill operational overhead on 1-node hosts |
 | **SQLite `WAL` + `BEGIN IMMEDIATE` Leases** | Serializes write acquisition cleanly via `busy_timeout` with parallel reads | Zero lost writes & zero duplicate claims across 10 agents |
 
-If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=what-sqlite-actually-does-when-10-ai-agents-writ&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
+If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=what-sqlite-actually-does-when-10-ai-agents-writ&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
 ## Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark
 

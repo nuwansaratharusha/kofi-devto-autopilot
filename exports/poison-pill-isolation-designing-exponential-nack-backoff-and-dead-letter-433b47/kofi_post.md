@@ -3,7 +3,7 @@
 How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.
 
 **Sandbox Verification Summary:**
-- Prose Length: `804` words
+- Prose Length: `807` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `166.06 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/)
 

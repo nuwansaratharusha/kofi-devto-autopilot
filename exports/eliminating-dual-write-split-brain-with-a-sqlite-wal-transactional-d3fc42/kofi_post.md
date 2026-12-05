@@ -3,7 +3,7 @@
 Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.
 
 **Sandbox Verification Summary:**
-- Prose Length: `825` words
+- Prose Length: `828` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `77.45 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/)
 

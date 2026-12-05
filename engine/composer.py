@@ -1923,10 +1923,21 @@ def compose_article(
     slug = slugify(signal.title, signal.fingerprint)
     meta = PILLAR_META.get(signal.pillar, PILLAR_META["pillar_a"])
 
+    use_impulse_mid_cta = bool(config.whop_impulse_checkout_url.strip())
+    mid_sku = (
+        "complete-18day-python-reliability-code-pack"
+        if use_impulse_mid_cta
+        else "free-idempotent-cron-mini-kit"
+    )
+    mid_base = (
+        config.whop_impulse_checkout_url.strip()
+        if use_impulse_mid_cta
+        else config.free_checkout_url
+    )
     free_url = _build_utm_store_url(
-        config.free_checkout_url,
+        mid_base,
         slug=slug,
-        sku="free-idempotent-cron-mini-kit",
+        sku=mid_sku,
         configured_ls_url=config.lemonsqueezy_store_url,
     )
     paid_url = _build_utm_store_url(
@@ -1942,6 +1953,12 @@ def compose_article(
         paid_url=paid_url,
         author_name=config.author_name,
     )
+    if use_impulse_mid_cta:
+        markdown_body = re.sub(
+            r"\[([^\]]*(?:Free Idempotent Cron|Mini-Kit)[^\]]*)\]\((https://[^)]+sku=complete-18day-python-reliability-code-pack[^)]*)\)",
+            r"[Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](\2)",
+            markdown_body,
+        )
     canonical_url = f"{config.canonical_base_url}/posts/{slug}/"
 
     return ArticleRecord(
@@ -1973,6 +1990,8 @@ def refresh_article_storefront_links(article: ArticleRecord, config: AppConfig) 
         "nasio-7day-ai-automation-challenge-pack": config.challenge_checkout_url,
     }
 
+    promote_mid_to_impulse = bool(config.whop_impulse_checkout_url.strip())
+
     def _rewrite_link(match: re.Match[str]) -> str:
         label = match.group(1)
         target = match.group(2).strip()
@@ -1981,6 +2000,9 @@ def refresh_article_storefront_links(article: ArticleRecord, config: AppConfig) 
         parsed = urllib.parse.urlparse(target)
         qs = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
         sku = qs.get("sku", "").strip()
+        if promote_mid_to_impulse and sku == "free-idempotent-cron-mini-kit":
+            sku = "complete-18day-python-reliability-code-pack"
+            label = "Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)"
         new_base = sku_targets.get(sku, "").strip()
         if not sku or not new_base:
             return match.group(0)

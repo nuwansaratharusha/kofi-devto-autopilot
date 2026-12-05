@@ -3,7 +3,7 @@
 Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.
 
 **Sandbox Verification Summary:**
-- Prose Length: `810` words
+- Prose Length: `813` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `41.95 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/)
 

@@ -25,7 +25,7 @@ In this Friday reliability teardown—*Defending payment webhooks against timing
 | **Floating-Point Drift** | `REAL` / `FLOAT` dollar columns | Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`) |
 | **Unbalanced Mutations** | `UPDATE accounts SET balance = ...` | Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)` |
 
-Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=free-idempotent-cron-mini-kit) to get started at zero cost.
+Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=complete-18day-python-reliability-code-pack) to get started at zero cost.
 
 ## Runnable Constant-Time HMAC & Double-Entry Ledger Verification
 

@@ -3,7 +3,7 @@
 How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.
 
 **Sandbox Verification Summary:**
-- Prose Length: `859` words
+- Prose Length: `862` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `169.46 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/)
 

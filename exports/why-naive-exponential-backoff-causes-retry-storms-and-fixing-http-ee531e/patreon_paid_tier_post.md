@@ -28,7 +28,7 @@ In this empirical teardown—focused on *Empirical simulation comparing synchron
 | **Equal Jitter** | `ceiling/2 + uniform(0, ceiling/2)` | Halves collision density but still clusters wakeups in the upper half of every window | Partial unless combined with header floor |
 | **Retry-After + Full Jitter** | `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` | Spreads retries across continuous time slots while respecting upstream penalty windows | Full — honors server floor plus anti-herd spread |
 
-If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit).
+If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack).
 
 ## Runnable 60-Worker HTTP 429 Contention Benchmark
 

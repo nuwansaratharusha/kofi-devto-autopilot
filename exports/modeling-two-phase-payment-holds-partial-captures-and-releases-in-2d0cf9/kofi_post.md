@@ -3,7 +3,7 @@
 Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.
 
 **Sandbox Verification Summary:**
-- Prose Length: `766` words
+- Prose Length: `769` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `50.34 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/)
 

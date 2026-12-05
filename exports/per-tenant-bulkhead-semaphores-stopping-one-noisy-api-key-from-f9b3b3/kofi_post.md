@@ -3,7 +3,7 @@
 Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.
 
 **Sandbox Verification Summary:**
-- Prose Length: `806` words
+- Prose Length: `809` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `110.67 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/)
 

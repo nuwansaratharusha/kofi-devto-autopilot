@@ -3,7 +3,7 @@
 How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.
 
 **Sandbox Verification Summary:**
-- Prose Length: `856` words
+- Prose Length: `859` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `91.08 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/)
 

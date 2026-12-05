@@ -4,13 +4,13 @@
   "pinterest_url": null,
   "title": "[Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once",
   "description": "Day 19/30 of 30 Days of Zero-Cost Production Python & AI Reliability: What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating `OperationalError: database is locked` with `WAL` + `BEGIN IMMEDIATE`. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 178.2 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #ai #python #sqlite #agents",
-  "alt_text": "1000x1500 technical infographic for Day 19 of 30 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): What SQLite Actually Does When 10 AI Agents Write Shared State at Once \u2014 verified in Python 3.11+ stdlib sandbox (870 words).",
+  "alt_text": "1000x1500 technical infographic for Day 19 of 30 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): What SQLite Actually Does When 10 AI Agents Write Shared State at Once \u2014 verified in Python 3.11+ stdlib sandbox (873 words).",
   "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f",
   "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f.png",
   "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f.png",
   "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/pinterest_pin.svg",
-  "png_size_bytes": 10738,
-  "png_sha256": "04aca64b56d372d4b55cd6498b20cbf803f3b152c6f1339a5083c0678937cf40",
+  "png_size_bytes": 10739,
+  "png_sha256": "138e4cf8b14ed05a32eab0d154078d25a2c3af064b3a2a93fe6710ff421a2749",
   "dimensions": {
     "width": 1000,
     "height": 1500

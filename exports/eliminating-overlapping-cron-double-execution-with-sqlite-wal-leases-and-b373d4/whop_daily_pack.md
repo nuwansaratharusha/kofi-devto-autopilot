@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 5/30
 
-- **Article:** `Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover` (`795` words · `2` blocks verified in `104.36 ms`)
+- **Article:** `Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover` (`798` words · `2` blocks verified in `104.36 ms`)
 - **Pillar Track:** Zero-Cost Backend, SQLite WAL Queues & Cron Automation (Wednesday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

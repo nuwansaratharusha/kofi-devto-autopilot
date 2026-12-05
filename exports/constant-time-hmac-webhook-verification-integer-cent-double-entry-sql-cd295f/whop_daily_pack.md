@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 3/30
 
-- **Article:** `Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python` (`856` words · `2` blocks verified in `91.08 ms`)
+- **Article:** `Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python` (`859` words · `2` blocks verified in `91.08 ms`)
 - **Pillar Track:** Idempotent Webhooks & Double-Entry Ledger Teardowns (Friday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

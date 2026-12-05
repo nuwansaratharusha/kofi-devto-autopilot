@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg)
 *Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 05 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 05 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Plain `flock` Files and Naive Cron Flags Fail Under Crash & Overlap Scenarios
 
@@ -34,7 +34,7 @@ In this Wednesday reliability teardown—*How to stop overlapping GitHub Actions
 | **Post-OOM Recovery Trigger** | `status='running'` and `lease_until <= now` | `UPDATE` owner, `attempts + 1`, extend `lease_until` | Safe crash takeover (`recovered_stale_lease`) |
 | **Late Retry / Re-Trigger** | `status='completed'` | Immediate `COMMIT` & exit | Permanent window idempotency (`skipped_completed`) |
 
-Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=free-idempotent-cron-mini-kit).
+Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack).
 
 ## Self-Contained SQLite WAL Cron Lease & OOM Takeover Simulation
 

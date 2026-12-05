@@ -106,7 +106,10 @@ def format_ordered_curriculum_navigator(
     )
     lines.append("</details>")
 
-    if impulse_checkout_url.strip():
+    if (
+        impulse_checkout_url.strip()
+        and "sku=complete-18day-python-reliability-code-pack" not in article.markdown_body
+    ):
         from engine.storefronts import append_storefront_utm
 
         imp_utm = append_storefront_utm(
@@ -120,8 +123,8 @@ def format_ordered_curriculum_navigator(
         )
         lines.append("")
         lines.append(
-            f"> ⚡ **Want all 18 verified `.py` modules + unit tests in one download?** "
-            f"Grab the [**Complete 18-Day Python & SQLite Reliability Code Pack ($6 · MIT License)**]({imp_utm})."
+            f"> ⚡ **Want all verified `.py` modules + unit tests in one download?** "
+            f"Grab the [**Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)**]({imp_utm})."
         )
 
     lines.append("")

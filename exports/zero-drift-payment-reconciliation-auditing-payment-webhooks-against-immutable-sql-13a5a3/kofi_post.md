@@ -3,7 +3,7 @@
 Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.
 
 **Sandbox Verification Summary:**
-- Prose Length: `835` words
+- Prose Length: `838` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `135.55 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/)
 

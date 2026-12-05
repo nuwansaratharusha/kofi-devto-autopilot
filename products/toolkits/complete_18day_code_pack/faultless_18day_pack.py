@@ -5,10 +5,11 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import math
 import sqlite3
 import time
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
 
@@ -171,3 +172,80 @@ def verify_dual_key_hmac(payload: bytes, signature_hex: str, *, active_secret: s
         if hmac.compare_digest(clean_sig, expected):
             return True
     return False
+
+
+class AIMDConcurrencyLimiter:
+    """TCP-style Additive-Increase Multiplicative-Decrease concurrency controller for HTTP 429 avoidance (Day 20)."""
+
+    def __init__(self, initial: int = 4, *, min_limit: int = 1, max_limit: int = 32, backoff_ratio: float = 0.6) -> None:
+        self.limit = float(initial)
+        self.min_limit = max(1, int(min_limit))
+        self.max_limit = max(self.min_limit, int(max_limit))
+        self.backoff_ratio = float(backoff_ratio)
+
+    @property
+    def current_slots(self) -> int:
+        return max(self.min_limit, min(self.max_limit, int(math.floor(self.limit))))
+
+    def record_round(self, *, throttled_429: bool) -> int:
+        if throttled_429:
+            self.limit = max(float(self.min_limit), self.limit * self.backoff_ratio)
+        else:
+            self.limit = min(float(self.max_limit), self.limit + 1.0)
+        return self.current_slots
+
+
+def validate_mcp_tool_args(raw_args: dict[str, Any], *, workspace_root: Path, max_calls_remaining: int) -> Path:
+    """Strict MCP tool argument validator blocking path traversal, bool-as-int coercion & runaway loops (Day 21)."""
+    if max_calls_remaining <= 0:
+        raise PermissionError("call_ceiling_enforced")
+    max_lines = raw_args.get("max_lines", 100)
+    if isinstance(max_lines, bool) or not isinstance(max_lines, int) or max_lines <= 0 or max_lines > 2000:
+        raise ValueError("invalid_max_lines")
+    rel_raw = str(raw_args.get("path") or "").strip()
+    if not rel_raw or ".." in PurePosixPath(rel_raw).parts or rel_raw.startswith(("/", "\\")):
+        raise PermissionError("dotdot_traversal")
+    root_resolved = workspace_root.resolve()
+    target = (root_resolved / rel_raw).resolve()
+    if target != root_resolved and root_resolved not in target.parents:
+        raise PermissionError("sandbox_escape")
+    return target
+
+
+class MultiAgentSQLiteStateStore:
+    """Atomic SQLite WAL shared state store with optimistic version CAS for parallel AI agents (Day 19)."""
+
+    def __init__(self, db_path: str | Path = ":memory:") -> None:
+        self.conn = sqlite3.connect(str(db_path), timeout=5.0, isolation_level=None)
+        self.conn.execute("PRAGMA journal_mode=WAL;")
+        self.conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS agent_state (
+                key TEXT PRIMARY KEY,
+                value_json TEXT NOT NULL,
+                version INTEGER NOT NULL
+            )
+            """
+        )
+
+    def cas_write(self, key: str, value: dict[str, Any], *, expected_version: int) -> int:
+        payload = json.dumps(value, sort_keys=True)
+        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            row = self.conn.execute("SELECT version FROM agent_state WHERE key = ?", (key,)).fetchone()
+            cur_ver = int(row[0]) if row else 0
+            if cur_ver != expected_version:
+                self.conn.execute("ROLLBACK")
+                raise RuntimeError(f"version_conflict: expected {expected_version}, got {cur_ver}")
+            next_ver = cur_ver + 1
+            self.conn.execute(
+                "INSERT INTO agent_state(key, value_json, version) VALUES (?, ?, ?) "
+                "ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, version = excluded.version",
+                (key, payload, next_ver),
+            )
+            self.conn.execute("COMMIT")
+            return next_ver
+        except Exception:
+            if self.conn.in_transaction:
+                self.conn.execute("ROLLBACK")
+            raise

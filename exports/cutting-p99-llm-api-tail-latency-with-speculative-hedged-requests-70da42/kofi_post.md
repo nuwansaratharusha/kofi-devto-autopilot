@@ -3,7 +3,7 @@
 Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.
 
 **Sandbox Verification Summary:**
-- Prose Length: `841` words
+- Prose Length: `844` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `41.94 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/)
 

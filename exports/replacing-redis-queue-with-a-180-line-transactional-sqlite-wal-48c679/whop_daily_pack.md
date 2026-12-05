@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 2/30
 
-- **Article:** `Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI` (`818` words · `2` blocks verified in `152.91 ms`)
+- **Article:** `Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI` (`821` words · `2` blocks verified in `152.91 ms`)
 - **Pillar Track:** Zero-Cost Backend, SQLite WAL Queues & Cron Automation (Wednesday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)

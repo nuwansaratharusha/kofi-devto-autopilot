@@ -7,7 +7,7 @@
 
 Welcome to **Day 09 of 30** in *30 Days of Zero-Cost Production Python & AI Reliability* (Idempotent Webhooks & Double-Entry Ledger Teardowns). Every code snippet in today's tutorial was executed inside an isolated `python3 -I` sandbox (`2` blocks verified in `135.55 ms` with `returncode == 0`).
 
-- **Interactive Ordered Reader (`Days 01 → 18`):** [faultlessai.whop.site/article/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3](https://faultlessai.whop.site/article/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3)
+- **Interactive Ordered Reader (`Days 01 → 30`):** [faultlessai.whop.site/article/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3](https://faultlessai.whop.site/article/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3)
 - **Canonical Reference:** [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/)
 
 ---
@@ -31,7 +31,7 @@ In this Friday financial-systems teardown—*Detecting missing webhooks and unba
 | **Dropped Webhook Detection** | Discovered only when an angry buyer emails support | Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s |
 | **Balance Integrity Audit** | Manual spreadsheet spot-checks | SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id` |
 
-To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit).
+To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack).
 
 ## Runnable SQL Reconciliation, Compensating Refund & Backfill Benchmark
 
@@ -225,7 +225,7 @@ Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite W
 
 ---
 
-### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 18)
+### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 21)
 1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
@@ -244,3 +244,6 @@ Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite W
 16. **Day 16/30:** [Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools](https://faultlessai.whop.site/article/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3)
 17. **Day 17/30:** [What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)](https://www.patreon.com/NuwansaraT/posts/what-happens-ai-177201825)
 18. **Day 18/30:** [Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python](https://www.patreon.com/NuwansaraT/posts/day-18-30-zero-177336067)
+19. **Day 19/30:** [What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f)
+20. **Day 20/30:** [Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db)
+21. **Day 21/30:** [How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce)

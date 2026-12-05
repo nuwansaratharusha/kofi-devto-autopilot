@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg)
 *Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 08 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 08 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Head-of-Line Blocking: How 2 Bad Payloads Paralyze Naive Background Workers
 
@@ -36,7 +36,7 @@ In this teardown exploring *Isolating malformed background payloads so 1 failing
 | **Attempt 3 Reaches `max_attempts`** | Retries forever or drops row on `DELETE` | Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'` |
 | **Operator Deploys Fix** | Lost payload must be reconstructed from raw HTTP logs | Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly |
 
-Need a lightweight idempotent cron lock and HTTP retry guard first? Grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=free-idempotent-cron-mini-kit) to protect scheduled scripts in 30 seconds.
+Need a lightweight idempotent cron lock and HTTP retry guard first? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=complete-18day-python-reliability-code-pack) to protect scheduled scripts in 30 seconds.
 
 ## Runnable Priority Backoff, Quarantine & Hotfix Replay Benchmark
 

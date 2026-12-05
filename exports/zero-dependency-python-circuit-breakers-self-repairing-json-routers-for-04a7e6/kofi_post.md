@@ -3,7 +3,7 @@
 How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.
 
 **Sandbox Verification Summary:**
-- Prose Length: `875` words
+- Prose Length: `878` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `92.92 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/)
 

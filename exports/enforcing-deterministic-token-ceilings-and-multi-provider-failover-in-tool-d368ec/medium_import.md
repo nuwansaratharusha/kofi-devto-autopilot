@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg)
 *Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 07 of 18):** Follow the sequential [Medium Reading List (Days 01 → 18)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 07 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight
 
@@ -34,7 +34,7 @@ In this teardown covering *Preventing runaway overnight API bills with strict sc
 | **Malformed JSON Output** | Crashing the entire job on the first invalid field | Append a concise `REPAIR_JSON` hint for at most 1 local retry before escalating |
 | **Primary Gateway `502`/`503`** | Sleeping on the broken primary provider | Break out of the primary retry loop immediately on transport errors and route to `lean-secondary` |
 
-For a standalone HTTP `Retry-After` client and SQLite cron guard you can drop into any Python script at zero cost, grab the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=free-idempotent-cron-mini-kit).
+For a standalone HTTP `Retry-After` client and SQLite cron guard you can drop into any Python script at zero cost, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=complete-18day-python-reliability-code-pack).
 
 ## Runnable Token-Ceiling & Multi-Provider Failover Benchmark
 

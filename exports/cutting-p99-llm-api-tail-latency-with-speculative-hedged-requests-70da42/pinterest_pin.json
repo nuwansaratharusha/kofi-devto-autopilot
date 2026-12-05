@@ -4,13 +4,13 @@
   "pinterest_url": null,
   "title": "[Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
   "description": "Day 13/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold\u2014keeping extra call overhead under 6%. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 41.94 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #performance #ai #architecture",
-  "alt_text": "1000x1500 technical infographic for Day 13 of 30 (Fault-Tolerant AI & API Guardrails): Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps \u2014 verified in Python 3.11+ stdlib sandbox (841 words).",
+  "alt_text": "1000x1500 technical infographic for Day 13 of 30 (Fault-Tolerant AI & API Guardrails): Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps \u2014 verified in Python 3.11+ stdlib sandbox (844 words).",
   "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42",
   "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png",
   "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42.png",
   "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/pinterest_pin.svg",
-  "png_size_bytes": 11224,
-  "png_sha256": "f93266b93ceeaf1ffe9a999902bc1aad29f5d005e2b7877230fa7da7d07af348",
+  "png_size_bytes": 11230,
+  "png_sha256": "41681291e6cff2fb3664065a946256833cdc22a622fc4c06a3c38cb8a5dc043e",
   "dimensions": {
     "width": 1000,
     "height": 1500
@@ -18,6 +18,6 @@
   "media_source": {
     "source_type": "image_base64",
     "content_type": "image/png",
-    "base64_length": 14968
+    "base64_length": 14976
   }
 }

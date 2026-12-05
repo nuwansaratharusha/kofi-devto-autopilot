@@ -30,7 +30,7 @@ Before writing implementation code, compare how naive shortcuts behave under fai
 | **Immediate 50/50 Split Test** | Exposes 50% of live users to unverified candidate bugs | Customer-visible failures |
 | **Isolated Shadow Harness + Parity Gate** | 0% user impact; promotes only if parity `>= 98%` | Deterministic promotion criteria |
 
-If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Free Idempotent Cron & Circuit-Breaker Mini-Kit ($0+ PWYW)](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit) and run its unit tests locally alongside this lesson.
+If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
 ## Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark
 

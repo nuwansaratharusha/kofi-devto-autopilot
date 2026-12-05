@@ -22,7 +22,7 @@
   <text x="90" y="502" fill="#cbd5e1" font-family="monospace" font-size="22">01  def fixed_exponential_delay(attempt: int, ba..</text><text x="90" y="540" fill="#cbd5e1" font-family="monospace" font-size="22">02    return min(cap, base * (2 ** max(0, attemp..</text><text x="90" y="578" fill="#cbd5e1" font-family="monospace" font-size="22">03  def full_jitter_delay(</text><text x="90" y="616" fill="#cbd5e1" font-family="monospace" font-size="22">04    attempt: int,</text><text x="90" y="654" fill="#cbd5e1" font-family="monospace" font-size="22">05    *,</text><text x="90" y="692" fill="#cbd5e1" font-family="monospace" font-size="22">06    rng: random.Random,</text><text x="90" y="730" fill="#cbd5e1" font-family="monospace" font-size="22">07    retry_after: str | None = None,</text><text x="90" y="768" fill="#cbd5e1" font-family="monospace" font-size="22">08    base: float = 0.5,</text><text x="90" y="806" fill="#cbd5e1" font-family="monospace" font-size="22">09    cap: float = 8.0,</text><text x="90" y="844" fill="#cbd5e1" font-family="monospace" font-size="22">10  ) -&gt; float:</text>
 
   <rect x="64" y="990" width="276" height="180" rx="12" fill="#111827" stroke="#334155" stroke-width="2" />
-  <text x="88" y="1075" fill="#2dd4bf" font-family="sans-serif" font-size="46" font-weight="800">799</text>
+  <text x="88" y="1075" fill="#2dd4bf" font-family="sans-serif" font-size="46" font-weight="800">802</text>
   <text x="88" y="1125" fill="#cbd5e1" font-family="sans-serif" font-size="20" font-weight="700">VERIFIED WORDS</text>
 
   <rect x="362" y="990" width="276" height="180" rx="12" fill="#111827" stroke="#334155" stroke-width="2" />

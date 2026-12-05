@@ -3,7 +3,7 @@
 What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating `OperationalError: database is locked` with `WAL` + `BEGIN IMMEDIATE`.
 
 **Sandbox Verification Summary:**
-- Prose Length: `870` words
+- Prose Length: `873` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `178.2 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/)
 

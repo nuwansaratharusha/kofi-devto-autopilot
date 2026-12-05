@@ -3,7 +3,7 @@
 Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.
 
 **Sandbox Verification Summary:**
-- Prose Length: `799` words
+- Prose Length: `802` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `97.21 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/)
 

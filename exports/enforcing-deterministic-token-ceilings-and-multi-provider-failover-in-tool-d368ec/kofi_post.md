@@ -3,7 +3,7 @@
 Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.
 
 **Sandbox Verification Summary:**
-- Prose Length: `831` words
+- Prose Length: `834` words
 - Runnable Blocks Verified (`python3 -I`): `2` passed (`returncode == 0` in `106.84 ms`)
 - Full Free Tutorial + Benchmarks: [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/)
 
