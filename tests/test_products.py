@@ -30,7 +30,12 @@ class TestDigitalProductBuilder(unittest.TestCase):
                 primary_store_url="https://ko-fi.com/tharushanuwansara/shop",
                 mirror_store_url="https://polar.sh/tharushanuwansara",
             )
-            self.assertEqual(len(first["products"]), 3)
+            self.assertEqual(len(first["products"]), 4)
+            impulse_prod = next(
+                p for p in first["products"] if p["slug"] == "complete-18day-python-reliability-code-pack"
+            )
+            self.assertEqual(impulse_prod["price_usd"], 6)
+            self.assertTrue(impulse_prod["python_tests_passed"])
 
             second = build_all_products(
                 workspace,

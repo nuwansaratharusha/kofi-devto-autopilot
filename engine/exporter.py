@@ -74,13 +74,16 @@ def export_article_bundle(
     bundle_dir.mkdir(parents=True, exist_ok=True)
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
 
-    # 1. DEV.to Forem v1 JSON payload (with deterministic fine-art cover)
+    # 1. DEV.to Forem v1 JSON payload (with deterministic fine-art cover & ordered curriculum nav)
     art_meta = get_article_art_metadata(article, config)
     devto_payload = build_devto_payload(
         article,
         publish_mode=config.publish_mode,
         organization_id=config.devto_organization_id,
         main_image=str(art_meta["cover_url"]),
+        series_articles=series_articles,
+        impulse_checkout_url=config.whop_impulse_checkout_url or config.impulse_checkout_url,
+        configured_ls_url=config.lemonsqueezy_store_url,
     )
     devto_path = bundle_dir / "devto_payload.json"
     devto_path.write_text(json.dumps(devto_payload, indent=2) + "\n", encoding="utf-8")

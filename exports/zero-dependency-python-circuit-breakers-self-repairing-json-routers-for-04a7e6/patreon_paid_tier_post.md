@@ -1,4 +1,4 @@
-# [Members & Shop · Day 1/30] Runnable Kit + Full Benchmark: Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
+# [Members & Shop · Day 01/30] Runnable Kit + Full Benchmark: Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
 
 Thank you for backing **30 Days of Zero-Cost Production Python & AI Reliability**! Attached to this post is the latest unit-tested `.zip` release (`production-agent-automation-kit.zip` — MIT Commercial License) covering today's **Fault-Tolerant AI & API Guardrails** teardown.
 

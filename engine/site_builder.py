@@ -1839,6 +1839,15 @@ def _render_sidebar_toolkits_card(config: AppConfig, *, medium: str = "sidebar")
         ),
         quote=True,
     )
+    impulse_url = html.escape(
+        _canonical_store_url(
+            config.impulse_checkout_url,
+            config,
+            medium=medium,
+            sku="complete-18day-python-reliability-code-pack",
+        ),
+        quote=True,
+    )
     paid_url = html.escape(
         _canonical_store_url(
             config.paid_checkout_url,
@@ -1873,6 +1882,13 @@ def _render_sidebar_toolkits_card(config: AppConfig, *, medium: str = "sidebar")
                 <span class="toolkit-row-price">$0 · Instant download</span>
               </div>
               <a class="toolkit-row-link" href="{free_url}" rel="noopener">Download</a>
+            </li>
+            <li class="toolkit-row">
+              <div class="toolkit-row-info">
+                <span class="toolkit-row-title">18-Day Complete .py Code Pack</span>
+                <span class="toolkit-row-price">$6 · All 18 verified primitives</span>
+              </div>
+              <a class="toolkit-row-link" href="{impulse_url}" rel="noopener">Get $6 Pack</a>
             </li>
             <li class="toolkit-row">
               <div class="toolkit-row-info">
@@ -1919,6 +1935,16 @@ def _render_article_page(
             medium="article_end",
             slug=article.slug,
             sku="free-idempotent-cron-mini-kit",
+        ),
+        quote=True,
+    )
+    impulse_url = html.escape(
+        _canonical_store_url(
+            config.impulse_checkout_url,
+            config,
+            medium="article_end",
+            slug=article.slug,
+            sku="complete-18day-python-reliability-code-pack",
         ),
         quote=True,
     )
@@ -2003,7 +2029,8 @@ def _render_article_page(
           <h2>Drop-in Python modules from this article</h2>
           <p>Download the MIT-licensed, zero-dependency reference implementations and unit tests.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="{paid_url}" rel="noopener">Get $14 Pro Starter Kit</a>
+            <a class="btn btn-primary" href="{impulse_url}" rel="noopener">Get $6 Complete 18-Day .py Pack</a>
+            <a class="btn" href="{paid_url}" rel="noopener">$14 Pro Starter Kit</a>
             <a class="btn" href="{free_url}" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
@@ -2420,6 +2447,21 @@ def _build_articles_catalog_json(
         meta = PILLAR_META.get(art.pillar, PILLAR_META["pillar_a"])
         raw_html, toc_entries = render_markdown_with_toc(art.markdown_body)
         clean_html = _rewrite_html_utm_for_canonical_site(raw_html, art.slug, config)
+        imp_json_url = html.escape(
+            _canonical_store_url(
+                config.impulse_checkout_url,
+                config,
+                medium="whop_site_article",
+                slug=art.slug,
+                sku="complete-18day-python-reliability-code-pack",
+            ),
+            quote=True,
+        )
+        clean_html = (
+            clean_html
+            + f'\n<hr /><p><strong>⚡ Complete 18-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License):</strong> '
+            f'<a href="{imp_json_url}" rel="noopener">Download all 18 verified <code>.py</code> modules, unit tests &amp; curriculum cheat sheet →</a></p>'
+        )
         day_num = art.series_day or (len(articles) - idx + 1)
         art_meta = get_article_art_metadata(art, config, fallback_day=day_num)
         items.append(
@@ -2464,6 +2506,7 @@ def _build_articles_catalog_json(
         "telemetry": telemetry,
         "storefronts": {
             "free_checkout_url": config.free_checkout_url,
+            "impulse_checkout_url": config.impulse_checkout_url,
             "paid_checkout_url": config.paid_checkout_url,
             "challenge_checkout_url": challenge_base,
             "whop_store_url": config.whop_store_url,
@@ -2647,6 +2690,12 @@ def build_static_site(
 
     nojekyll_path = site_dir / ".nojekyll"
     nojekyll_path.write_text("", encoding="utf-8")
+
+    impulse_src = config.dist_dir / "complete-18day-python-reliability-code-pack.zip"
+    if impulse_src.is_file():
+        dl_dir = site_dir / "downloads" / "pack-5ba1b48f49b1137b"
+        dl_dir.mkdir(parents=True, exist_ok=True)
+        (dl_dir / impulse_src.name).write_bytes(impulse_src.read_bytes())
 
     css_path = site_dir / "style.css"
     css_path.write_text(SITE_STYLESHEET, encoding="utf-8")

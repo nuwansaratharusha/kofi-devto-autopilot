@@ -49,7 +49,9 @@ def _is_pinned_showcase_post(post: Mapping[str, Any]) -> bool:
     title_low = str(post.get("title") or "").strip().lower()
     return (
         title_low.startswith("start here:")
+        or title_low.startswith("📌 start here")
         or title_low.startswith("[start here]")
+        or title_low.startswith("[curriculum index]")
         or title_low.startswith("partner stack:")
         or title_low.startswith("[partner stack]")
     )
@@ -444,6 +446,8 @@ def _extract_product_and_sku(
     if not raw_sku and allow_defaults:
         if gross_cents == 0:
             raw_sku = "free-idempotent-cron-mini-kit"
+        elif gross_cents in {500, 599, 600}:
+            raw_sku = "complete-18day-python-reliability-code-pack"
         elif gross_cents == 1400:
             raw_sku = "production-agent-automation-kit"
         else:
@@ -463,6 +467,8 @@ def _extract_product_and_sku(
     if not raw_name and allow_defaults:
         if gross_cents == 0:
             raw_name = "Whop Free Member · Idempotent Cron Mini-Kit" if is_membership else "Free Idempotent Cron Mini-Kit"
+        elif raw_sku == "complete-18day-python-reliability-code-pack":
+            raw_name = "Complete 18-Day Python & SQLite Reliability Code Pack"
         elif raw_sku in CHALLENGE_SKU_ALIASES:
             raw_name = "Whop 7-Day Python & AI Reliability Challenge"
         elif raw_sku == "production-agent-automation-kit":
@@ -1641,16 +1647,18 @@ class WhopClient:
         price_str = f"{max(0, int(price_usd)):.2f}"
         body: dict[str, Any] = {
             "product_id": product_id,
+            "billing_type": plan_type,
             "plan_type": plan_type,
-            "initial_price": 0 if target_cents == 0 else price_str,
+            "release_method": "buy_now",
+            "initial_price": 0 if target_cents == 0 else float(price_str),
             "currency": currency.lower(),
             "visibility": "visible",
             "metadata": {"sku": sku.strip()},
         }
-        if title.strip():
+        if 0 < len(title.strip()) <= 30:
             body["title"] = title.strip()
 
-        ikey = f"whop-plan-{self.company_id or 'default'}-{sku.strip()[:36]}-{price_usd}"
+        ikey = f"whop-plan-v2-{self.company_id or 'default'}-{sku.strip()[:32]}-{price_usd}-{plan_type}"
         created = self._write_json_with_account_negotiation(
             "POST",
             "/plans",
@@ -1860,8 +1868,10 @@ class WhopClient:
         self,
         *,
         provisioned_catalog: Optional[Mapping[str, Any]] = None,
+        series_articles: Optional[list[ArticleRecord]] = None,
+        force_update: bool = False,
     ) -> dict[str, Any]:
-        """Idempotently ensure a single pinned 'Start Here' product directory post on the primary Whop Home Forum."""
+        """Idempotently ensure a single pinned 'Start Here' ordered curriculum + toolkit directory on Whop Forum."""
         if not self.has_live_credentials():
             return {
                 "status": "dry_run",
@@ -1881,21 +1891,27 @@ class WhopClient:
             }
 
         existing_posts = self.list_forum_posts(experience_id=primary_exp)
+        matched_existing: Optional[dict[str, Any]] = None
         for post in existing_posts:
-            if _is_pinned_showcase_post(post):
-                matched_id = str(post.get("id") or "").strip()
-                matched_url = str(
-                    post.get("url")
-                    or (self.config.whop_store_url if self.config else "")
-                    or (self.config.whop_dashboard_url if self.config else "")
-                ).strip()
-                return {
-                    "status": "published_live",
-                    "operation": "reused",
-                    "whop_post_id": matched_id or None,
-                    "whop_url": matched_url or None,
-                    "experience_id": primary_exp,
-                }
+            t_low = str(post.get("title") or "").strip().lower()
+            if t_low.startswith("start here:") or t_low.startswith("📌 start here") or t_low.startswith("[start here]"):
+                matched_existing = post
+                break
+
+        if matched_existing is not None and not force_update:
+            matched_id = str(matched_existing.get("id") or "").strip()
+            matched_url = str(
+                matched_existing.get("url")
+                or (self.config.whop_store_url if self.config else "")
+                or (self.config.whop_dashboard_url if self.config else "")
+            ).strip()
+            return {
+                "status": "published_live",
+                "operation": "reused",
+                "whop_post_id": matched_id or None,
+                "whop_url": matched_url or None,
+                "experience_id": primary_exp,
+            }
 
         sku_urls: dict[str, str] = {}
         if isinstance(provisioned_catalog, Mapping):
@@ -1905,64 +1921,80 @@ class WhopClient:
                 sku = str(item.get("sku") or "").strip()
                 c_url = str(item.get("checkout_url") or "").strip()
                 p_url = str(item.get("product_url") or "").strip()
-                if sku == "free-idempotent-cron-mini-kit":
+                if sku in {"free-idempotent-cron-mini-kit", "complete-18day-python-reliability-code-pack"}:
                     sku_urls[sku] = c_url or p_url
                 else:
                     sku_urls[sku] = p_url or c_url
 
-        free_base = (
-            sku_urls.get("free-idempotent-cron-mini-kit")
-            or (self.config.free_checkout_url if self.config else "")
-            or "https://whop.com/tharusha-nuwansara"
-        )
-        paid_base = (
-            sku_urls.get("production-agent-automation-kit")
-            or (self.config.paid_checkout_url if self.config else "")
-            or "https://whop.com/tharusha-nuwansara"
-        )
-        challenge_base = (
-            sku_urls.get("nasio-7day-ai-automation-challenge-pack")
-            or (self.config.challenge_checkout_url if self.config else "")
+        impulse_base = (
+            sku_urls.get("complete-18day-python-reliability-code-pack")
+            or (self.config.impulse_checkout_url if self.config else "")
             or "https://whop.com/tharusha-nuwansara"
         )
         ls_cfg = self.config.lemonsqueezy_store_url if self.config else ""
-
-        free_link = append_storefront_utm(
-            free_base,
+        impulse_link = append_storefront_utm(
+            impulse_base,
             source="whop",
             medium="pinned_home",
             campaign="start_here",
-            sku="free-idempotent-cron-mini-kit",
-            configured_ls_url=ls_cfg,
-        )
-        paid_link = append_storefront_utm(
-            paid_base,
-            source="whop",
-            medium="pinned_home",
-            campaign="start_here",
-            sku="production-agent-automation-kit",
-            configured_ls_url=ls_cfg,
-        )
-        challenge_link = append_storefront_utm(
-            challenge_base,
-            source="whop",
-            medium="pinned_home",
-            campaign="start_here",
-            sku="nasio-7day-ai-automation-challenge-pack",
+            sku="complete-18day-python-reliability-code-pack",
             configured_ls_url=ls_cfg,
         )
 
-        showcase_title = "Start Here: Free Python 3.11 Reliability Kit ($0) + Full Production Toolkits"
+        ordered_lines: list[str] = []
+        if series_articles:
+            ordered_arts = sorted(
+                [a for a in series_articles if a.series_day is not None],
+                key=lambda a: (int(a.series_day or 0), a.slug),
+            )
+            for art in ordered_arts:
+                d_num = int(art.series_day or 1)
+                ordered_lines.append(f"- **Day {d_num:02d}/30** — {art.title}")
+
+        curriculum_block = (
+            "\n\n**📚 Ordered Python & AI Reliability Curriculum (Days 01 → 18):**\n"
+            + "\n".join(ordered_lines)
+            if ordered_lines
+            else ""
+        )
+
+        showcase_title = "Start Here: Ordered 18-Day Python & AI Curriculum + $6 Complete Code Pack"[:80]
+        # Strictly <= 2 https:// links to satisfy Whop Forum anti-spam & test assertions
         showcase_body = (
-            "**Welcome — Pick Your Zero-Dependency Python & AI Reliability Toolkit (MIT Licensed, Unit-Tested `.zip` Downloads)**\n\n"
-            "Every module in this catalog runs on **Python 3.11+ stdlib (`0` pip bloat)** and is verified inside an isolated `python3 -I` test suite before release:\n\n"
-            f"1. **Free `$0` Mini-Kit (1-Click Instant Download)** — Atomic SQLite WAL idempotent cron lock (`idempotent_cron.py`) + HTTP 429/503 circuit breaker (`api_guard.py`) + `unittest` suite:\n"
-            f"   {free_link}\n\n"
-            f"2. **`$14` Production AI Agent & Backend Starter Kit (Python + Node/TS + SQL + 4 GitHub Actions)** — Transactional SQLite WAL job queue & dead-letter CLI, self-repairing LLM JSON circuit breakers, constant-time HMAC webhook guard, and integer-cent double-entry SQL ledger:\n"
-            f"   {paid_link}\n\n"
-            f"3. **`$15` 7-Day Fault-Tolerant Python & AI Reliability Challenge Pack** — 7 runnable failure-injection daily labs (`--demo` telemetry) + 45-min/day `CHALLENGE_WORKBOOK.md`:\n"
-            f"   {challenge_link}\n"
+            "**Welcome to Faultless AI — Zero-Dependency Python 3.11+ & SQLite Reliability Lab (MIT Licensed)**\n\n"
+            "Every lesson below is executed and verified inside an isolated `python3 -I` sandbox with `0` third-party pip packages:\n\n"
+            "1. **Read All 18 Tutorials in Exact Order (`Day 01 → Day 18`) Free:**\n"
+            "   https://faultlessai.whop.site/\n\n"
+            f"2. **Grab the Complete 18-Day Python & SQLite Reliability Code Pack (`$6` · Instant `.py` Suite + Unit Tests + Cheat Sheet):**\n"
+            f"   {impulse_link}"
+            f"{curriculum_block}\n"
         )
+
+        if matched_existing is not None and force_update:
+            matched_id = str(matched_existing.get("id") or "").strip()
+            if matched_id:
+                updated = self._write_json_with_account_negotiation(
+                    "PATCH",
+                    f"/forum_posts/{matched_id}",
+                    body={
+                        "title": showcase_title,
+                        "content": showcase_body,
+                    },
+                    idempotency_key=f"whop-forum-showcase-patch-v2-{matched_id}-{len(ordered_lines)}",
+                )
+                up_obj = (
+                    dict(updated.get("data"))
+                    if isinstance(updated, Mapping) and isinstance(updated.get("data"), Mapping)
+                    else (dict(updated) if isinstance(updated, Mapping) else {})
+                )
+                return {
+                    "status": "published_live",
+                    "operation": "updated",
+                    "whop_post_id": matched_id,
+                    "whop_url": str(up_obj.get("url") or matched_existing.get("url") or "").strip() or None,
+                    "experience_id": primary_exp,
+                    "pinned": True,
+                }
         body_payload: dict[str, Any] = {
             "experience_id": primary_exp,
             "title": showcase_title,
@@ -2146,30 +2178,45 @@ class WhopClient:
         pack_paths = export_whop_daily_pack(article, self.config, series_articles=series_articles)
         guide_path = write_whop_setup_guide(self.config)
 
-        day_num = article.series_day or 1
+        day_num = int(article.series_day or 1)
         dur_ms = article.verification.get("total_duration_ms", 0)
         blocks_n = article.verification.get("code_blocks_tested", 2)
-        whop_base = self.config.challenge_checkout_url
-        challenge_url = append_storefront_utm(
+        meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
+        whop_base = self.config.whop_impulse_checkout_url or self.config.impulse_checkout_url or self.config.challenge_checkout_url
+        active_sku = (
+            "complete-18day-python-reliability-code-pack"
+            if self.config.whop_impulse_checkout_url
+            else "nasio-7day-ai-automation-challenge-pack"
+        )
+        offer_label = (
+            "Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD · MIT License)"
+            if self.config.whop_impulse_checkout_url
+            else "7-Day Hands-On Python & AI Reliability Challenge ($15 USD · MIT License)"
+        )
+        kit_url = append_storefront_utm(
             whop_base,
             source="whop",
             medium="forum_post",
             campaign=f"30d_day{day_num:02d}",
             slug=article.slug,
-            sku="nasio-7day-ai-automation-challenge-pack",
+            sku=active_sku,
             configured_ls_url=self.config.lemonsqueezy_store_url,
         )
 
-        raw_post_title = f"[Day {day_num}/30] {article.title}"
+        reader_url = (
+            f"https://faultlessai.whop.site/article/{article.slug}"
+            if self.config.whop_store_url
+            else article.canonical_url
+        )
+        raw_post_title = f"[Day {day_num:02d}/30] {article.title}"
         post_title = raw_post_title if len(raw_post_title) <= 80 else (raw_post_title[:77].rstrip() + "...")
-        # Strictly <= 2 outbound links (1 canonical tutorial + 1 internal UTM-tagged Challenge link)
+        # Strictly <= 2 outbound links (1 ordered editorial reader + 1 internal UTM-tagged toolkit link)
         post_content = (
-            f"**{raw_post_title}**\n\n"
+            f"**{raw_post_title}**\n"
+            f"*Track: {meta['label']} · {article.word_count} words · {blocks_n} Python 3.11+ blocks verified in {dur_ms} ms*\n\n"
             f"{article.subtitle}\n\n"
-            f"Verified inside an isolated `python3 -I` sandbox ({dur_ms} ms across {blocks_n} executable blocks, "
-            f"100% Python 3.11+ standard library):\n"
-            f"- Full runnable benchmark & code teardown: {article.canonical_url}\n"
-            f"- 7-Day Hands-On Python & AI Reliability Challenge ($15 USD · MIT License): {challenge_url}\n"
+            f"- **Read Full Ordered Tutorial (`Day {day_num:02d}/30`):** {reader_url}\n"
+            f"- **Download {offer_label}:** {kit_url}\n"
         )
         configured_raw = self.config.whop_forum_experience_id.strip()
         configured_list = [e.strip() for e in configured_raw.split(",") if e.strip()]
@@ -2202,6 +2249,7 @@ class WhopClient:
         def _ensure_secondary_experiences(extra_exps: list[str]) -> list[str]:
             mirrored: list[str] = []
             day_tag_l = f"[day {day_num}/30]"
+            day_tag_pad_l = f"[day {day_num:02d}/30]"
             norm_t_l = article.title.strip().lower()
             for sec_exp in extra_exps:
                 sec_posts = self.list_forum_posts(experience_id=sec_exp)
@@ -2209,6 +2257,7 @@ class WhopClient:
                     not _is_pinned_showcase_post(p)
                     and (
                         day_tag_l in str(p.get("title") or "").strip().lower()
+                        or day_tag_pad_l in str(p.get("title") or "").strip().lower()
                         or (norm_t_l and norm_t_l in str(p.get("title") or "").strip().lower())
                         or article.slug.lower() in str(p.get("content") or "").strip().lower()
                     )
@@ -2258,6 +2307,7 @@ class WhopClient:
         # Layer 2: Reconcile against existing remote forum posts on Whop
         existing_posts = self.list_forum_posts(experience_id=forum_exp_id)
         day_tag_low = f"[day {day_num}/30]"
+        day_tag_pad_low = f"[day {day_num:02d}/30]"
         norm_title_low = article.title.strip().lower()
         for post in existing_posts:
             if _is_pinned_showcase_post(post):
@@ -2266,6 +2316,7 @@ class WhopClient:
             r_body = str(post.get("content") or "").strip().lower()
             if (
                 day_tag_low in r_title
+                or day_tag_pad_low in r_title
                 or (norm_title_low and norm_title_low in r_title)
                 or article.slug.lower() in r_body
             ):
@@ -2361,6 +2412,123 @@ class WhopClient:
             **pack_paths,
         }
 
+    def sync_ordered_forum_curriculum(
+        self,
+        articles: list[ArticleRecord],
+        *,
+        db: Optional[PipelineDatabase] = None,
+    ) -> dict[str, Any]:
+        """Standardize all published Whop Forum posts in ascending `Day 01 -> Day N` order via PATCH/POST."""
+        if not self.has_live_credentials() or self.config is None:
+            return {"status": "dry_run", "updated": 0, "created": 0}
+
+        cfg_raw = self.config.whop_forum_experience_id.strip()
+        cfg_exps = [e.strip() for e in cfg_raw.split(",") if e.strip()]
+        primary_exp = cfg_exps[0] if cfg_exps else self.discover_forum_and_chat_experiences()[0]
+        if not primary_exp:
+            return {"status": "skipped", "reason": "no_forum_experience", "updated": 0, "created": 0}
+
+        ordered = sorted(
+            [a for a in articles if a.series_day is not None],
+            key=lambda a: (int(a.series_day or 0), a.slug),
+        )
+        remote_posts = self.list_forum_posts(experience_id=primary_exp)
+        by_id = {str(p.get("id") or "").strip(): p for p in remote_posts if str(p.get("id") or "").strip()}
+
+        updated_count = 0
+        created_count = 0
+        whop_base = (
+            self.config.whop_impulse_checkout_url
+            or self.config.impulse_checkout_url
+            or self.config.challenge_checkout_url
+        )
+        active_sku = (
+            "complete-18day-python-reliability-code-pack"
+            if self.config.whop_impulse_checkout_url
+            else "nasio-7day-ai-automation-challenge-pack"
+        )
+        offer_label = (
+            "Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD · MIT License)"
+            if self.config.whop_impulse_checkout_url
+            else "7-Day Hands-On Python & AI Reliability Challenge ($15 USD · MIT License)"
+        )
+
+        for art in ordered:
+            day_num = int(art.series_day or 1)
+            dur_ms = art.verification.get("total_duration_ms", 0)
+            blocks_n = art.verification.get("code_blocks_tested", 2)
+            meta = PILLAR_META.get(art.pillar, PILLAR_META["pillar_a"])
+            kit_url = append_storefront_utm(
+                whop_base,
+                source="whop",
+                medium="forum_post",
+                campaign=f"30d_day{day_num:02d}",
+                slug=art.slug,
+                sku=active_sku,
+                configured_ls_url=self.config.lemonsqueezy_store_url,
+            )
+            reader_url = (
+                f"https://faultlessai.whop.site/article/{art.slug}"
+                if self.config.whop_store_url
+                else art.canonical_url
+            )
+            raw_post_title = f"[Day {day_num:02d}/30] {art.title}"
+            post_title = raw_post_title if len(raw_post_title) <= 80 else (raw_post_title[:77].rstrip() + "...")
+            post_content = (
+                f"**{raw_post_title}**\n"
+                f"*Track: {meta['label']} · {art.word_count} words · {blocks_n} Python 3.11+ blocks verified in {dur_ms} ms*\n\n"
+                f"{art.subtitle}\n\n"
+                f"- **Read Full Ordered Tutorial (`Day {day_num:02d}/30`):** {reader_url}\n"
+                f"- **Download {offer_label}:** {kit_url}\n"
+            )
+
+            matched_id = ""
+            if art.whop_post_id and art.whop_post_id in by_id:
+                matched_id = art.whop_post_id
+            else:
+                day_tag = f"[day {day_num}/30]"
+                day_tag_pad = f"[day {day_num:02d}/30]"
+                norm_t = art.title.strip().lower()
+                for post in remote_posts:
+                    if _is_pinned_showcase_post(post):
+                        continue
+                    r_t = str(post.get("title") or "").strip().lower()
+                    r_b = str(post.get("content") or "").strip().lower()
+                    if day_tag in r_t or day_tag_pad in r_t or (norm_t and norm_t in r_t) or art.slug.lower() in r_b:
+                        matched_id = str(post.get("id") or "").strip()
+                        break
+
+            if matched_id:
+                try:
+                    self._write_json_with_account_negotiation(
+                        "PATCH",
+                        f"/forum_posts/{matched_id}",
+                        body={
+                            "title": post_title,
+                            "content": post_content,
+                        },
+                        idempotency_key=f"whop-forum-patch-{matched_id}-day{day_num:02d}-v3",
+                    )
+                    updated_count += 1
+                    if art.whop_post_id != matched_id:
+                        art.whop_post_id = matched_id
+                        if db is not None:
+                            db.save_article(art)
+                except WhopApiError:
+                    pass
+            else:
+                res = self.publish_daily_post(art, db=db, series_articles=ordered)
+                if res.get("operation") == "created":
+                    created_count += 1
+
+        return {
+            "status": "synced",
+            "experience_id": primary_exp,
+            "updated": updated_count,
+            "created": created_count,
+            "total_ordered": len(ordered),
+        }
+
     def sync_forum_metrics(self, db: PipelineDatabase) -> dict[str, Any]:
         """Pull `view_count`, `like_count`, and `comment_count` from Whop Forum posts into `channel_metrics`."""
         if not self.has_live_credentials():
@@ -2396,6 +2564,7 @@ class WhopClient:
 
         for art in articles:
             day_tag = f"[day {art.series_day}/30]" if art.series_day else ""
+            day_tag_pad = f"[day {int(art.series_day):02d}/30]" if art.series_day else ""
             norm_title = art.title.strip().lower()
             matching_posts: list[dict[str, Any]] = []
             for post in posts:
@@ -2407,6 +2576,7 @@ class WhopClient:
                 if (
                     (art.whop_post_id and pid_cand == art.whop_post_id)
                     or (day_tag and day_tag in r_title)
+                    or (day_tag_pad and day_tag_pad in r_title)
                     or (norm_title and norm_title in r_title)
                     or art.slug.lower() in r_body
                 ):

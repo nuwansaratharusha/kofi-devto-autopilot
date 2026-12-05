@@ -110,6 +110,49 @@ class TestPublishersAndCli(unittest.TestCase):
             self.assertEqual(recorded_requests[2][0], "PUT")
             self.assertTrue(recorded_requests[2][1].endswith("/445566"))
 
+            # Ordered curriculum articles must zero-pad `[Day NN/30]`, clear scrambled `series`, and embed ordered nav
+            from engine.devto_client import build_devto_payload
+
+            art_day1 = ArticleRecord(
+                slug="day-01-breaker",
+                signal_fingerprint="fp1",
+                pillar="pillar_a",
+                scheduled_slot="Mon",
+                title="Circuit Breakers",
+                subtitle="Sub 1",
+                tags=["python"],
+                canonical_url="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/day-01-breaker/",
+                markdown_body="Body 1",
+                status="published_live",
+                published_mode="live",
+                devto_url="https://dev.to/tharushanuwansara/day-01-breaker",
+                series_day=1,
+            )
+            art_day2 = ArticleRecord(
+                slug="day-02-sqlite",
+                signal_fingerprint="fp2",
+                pillar="pillar_b",
+                scheduled_slot="Wed",
+                title="SQLite WAL Leases",
+                subtitle="Sub 2",
+                tags=["python", "sqlite"],
+                canonical_url="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/day-02-sqlite/",
+                markdown_body="Body 2",
+                status="code_verified",
+                series_day=2,
+            )
+            ordered_payload = build_devto_payload(
+                art_day2,
+                publish_mode="live",
+                series_articles=[art_day2, art_day1],
+                impulse_checkout_url="https://whop.com/checkout/plan_impulse6/",
+            )
+            self.assertEqual(ordered_payload["article"]["title"], "[Day 02/30] SQLite WAL Leases")
+            self.assertIsNone(ordered_payload["article"]["series"])
+            body_out = ordered_payload["article"]["body_markdown"]
+            self.assertLess(body_out.index("Day 01 — Circuit Breakers"), body_out.index("Day 02 — SQLite WAL Leases"))
+            self.assertIn("plan_impulse6", body_out)
+
     def test_end_to_end_pipeline_site_rss_exports_and_localhost_dashboard_routes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             workspace = Path(tmp) / "ws"

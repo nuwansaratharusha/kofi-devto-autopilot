@@ -87,6 +87,7 @@ class AppConfig:
     whop_company_id: str = ""
     whop_store_url: str = ""
     whop_free_checkout_url: str = ""
+    whop_impulse_checkout_url: str = ""
     whop_paid_checkout_url: str = ""
     whop_challenge_checkout_url: str = ""
     whop_affiliate_handle: str = ""
@@ -134,6 +135,15 @@ class AppConfig:
             or self.primary_store_url
             or self.mirror_store_url
             or self.kofi_profile_url
+        )
+
+    @property
+    def impulse_checkout_url(self) -> str:
+        return (
+            self.whop_impulse_checkout_url
+            or self.whop_paid_checkout_url
+            or self.whop_store_url
+            or self.paid_checkout_url
         )
 
     @property
@@ -205,9 +215,10 @@ class AppConfig:
         else:
             whop_store = raw_whop_store
         whop_free_url = _clean_public_whop_url(env_map.get("WHOP_FREE_CHECKOUT_URL", ""))
+        whop_impulse_url = _clean_public_whop_url(env_map.get("WHOP_IMPULSE_CHECKOUT_URL", ""))
         whop_paid_url = _clean_public_whop_url(env_map.get("WHOP_PAID_CHECKOUT_URL", ""))
         whop_challenge_url = _clean_public_whop_url(env_map.get("WHOP_CHALLENGE_CHECKOUT_URL", ""))
-        if whop_store and not (whop_free_url and whop_paid_url and whop_challenge_url):
+        if whop_store and not (whop_free_url and whop_impulse_url and whop_paid_url and whop_challenge_url):
             prov_manifest = root / "exports" / "storefront" / "whop_provisioned_catalog.json"
             if prov_manifest.is_file():
                 try:
@@ -225,6 +236,8 @@ class AppConfig:
                             p_url = _clean_public_whop_url(str(item.get("product_url") or ""))
                             if sku == "free-idempotent-cron-mini-kit" and not whop_free_url:
                                 whop_free_url = c_url or p_url
+                            elif sku == "complete-18day-python-reliability-code-pack" and not whop_impulse_url:
+                                whop_impulse_url = c_url or p_url
                             elif sku == "production-agent-automation-kit" and not whop_paid_url:
                                 whop_paid_url = p_url or c_url
                             elif sku == "nasio-7day-ai-automation-challenge-pack" and not whop_challenge_url:
@@ -303,6 +316,7 @@ class AppConfig:
             whop_company_id=raw_whop_cid,
             whop_store_url=whop_store,
             whop_free_checkout_url=whop_free_url,
+            whop_impulse_checkout_url=whop_impulse_url,
             whop_paid_checkout_url=whop_paid_url,
             whop_challenge_checkout_url=whop_challenge_url,
             whop_affiliate_handle=raw_aff_handle,

@@ -95,7 +95,7 @@ class TestNasioAndPatreonBatch(unittest.TestCase):
                 },
             )
             res = cmd_build_products(cfg, as_json=False)
-            self.assertEqual(len(res["products"]), 3)
+            self.assertEqual(len(res["products"]), 4)
 
             chal = next(
                 p for p in res["products"] if p["slug"] == "nasio-7day-ai-automation-challenge-pack"
@@ -167,7 +167,7 @@ class TestNasioAndPatreonBatch(unittest.TestCase):
             self.assertEqual(len(b1["items"]), 7)
             self.assertTrue(all(it["composed_fresh"] for it in b1["items"]))
             self.assertEqual([it["series_day"] for it in b1["items"]], [1, 2, 3, 4, 5, 6, 7])
-            self.assertEqual(len(b1["attachments"]), 3)
+            self.assertEqual(len(b1["attachments"]), 4)
 
             batch_dir = Path(b1["batch_dir"])
             self.assertTrue((batch_dir / "manifest.json").is_file())

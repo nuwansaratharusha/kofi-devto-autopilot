@@ -1,4 +1,4 @@
-# [Members & Shop · Day 4/30] Runnable Kit + Full Benchmark: Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
+# [Members & Shop · Day 04/30] Runnable Kit + Full Benchmark: Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
 
 Thank you for backing **30 Days of Zero-Cost Production Python & AI Reliability**! Attached to this post is the latest unit-tested `.zip` release (`production-agent-automation-kit.zip` — MIT Commercial License) covering today's **Fault-Tolerant AI & API Guardrails** teardown.
 

@@ -148,6 +148,15 @@ def export_patreon_bundle(
         sku="free-idempotent-cron-mini-kit",
         configured_ls_url=config.lemonsqueezy_store_url,
     )
+    impulse_url = append_storefront_utm(
+        config.impulse_checkout_url,
+        source="patreon",
+        medium="public_post",
+        campaign=f"30d_day{day_num:02d}",
+        slug=article.slug,
+        sku="complete-18day-python-reliability-code-pack",
+        configured_ls_url=config.lemonsqueezy_store_url,
+    )
     paid_url = append_storefront_utm(
         config.paid_checkout_url,
         source="patreon",
@@ -162,18 +171,22 @@ def export_patreon_bundle(
     recent_links = ""
     if series_articles:
         ordered = sorted(
-            [a for a in series_articles if (a.series_day or 0) <= day_num],
-            key=lambda x: x.series_day or 0,
-        )[-5:]
+            [a for a in series_articles if a.series_day is not None],
+            key=lambda x: (int(x.series_day or 0), x.slug),
+        )
         if len(ordered) > 1:
             items = "\n".join(
-                f"- Day {a.series_day}/30: [{a.title}]({a.patreon_url or a.canonical_url})"
+                f"{int(a.series_day or 1)}. **Day {int(a.series_day or 1):02d}/30:** "
+                f"[{a.title}]({a.patreon_url or f'https://faultlessai.whop.site/article/{a.slug}'})"
                 for a in ordered
             )
-            recent_links = f"\n### Recent {SERIES_30D_NAME} Drops\n{items}\n"
+            recent_links = (
+                f"\n---\n\n### 📚 Ordered {SERIES_30D_NAME} Index (Days 01 → {int(ordered[-1].series_day or len(ordered)):02d})\n"
+                f"{items}\n"
+            )
 
     art_meta = get_article_art_metadata(article, config)
-    public_title = f"[Day {day_num}/30] {article.title}"
+    public_title = f"[Day {day_num:02d}/30] {article.title}"
     public_md = f"""# {public_title}
 
 **{article.subtitle}**
@@ -181,24 +194,25 @@ def export_patreon_bundle(
 ![{art_meta["plate_caption"]}]({art_meta["cover_url"]})
 *{art_meta["plate_caption"]}*
 
-Welcome to **Day {day_num} of 30** in *{SERIES_30D_NAME}* ({meta["label"]}). Every code snippet in today's drop was executed inside an isolated `python3 -I` sandbox (`{blocks_n}` blocks verified in `{dur_ms} ms` with `returncode == 0`).
+Welcome to **Day {day_num:02d} of 30** in *{SERIES_30D_NAME}* ({meta["label"]}). Every code snippet in today's tutorial was executed inside an isolated `python3 -I` sandbox (`{blocks_n}` blocks verified in `{dur_ms} ms` with `returncode == 0`).
+
+- **Interactive Ordered Reader (`Days 01 → 18`):** [faultlessai.whop.site/article/{article.slug}](https://faultlessai.whop.site/article/{article.slug})
+- **Canonical Reference:** [{article.canonical_url}]({article.canonical_url})
 
 ---
 
-## Why This Matters in Production
-- **Track:** {meta["label"]} ({meta["weekday"]} Pillar)
-- **Empirical Verification:** `{blocks_n}` runnable blocks (`{article.word_count}` words total)
-- **Full Benchmark & Runnable Code:** [{article.canonical_url}]({article.canonical_url})
+{article.markdown_body}
 
 ---
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit]({free_url})
-2. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit]({paid_url})
+2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet]({impulse_url})
+3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit]({paid_url})
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [{patreon_home}]({patreon_home})!)*
 {recent_links}"""
 
-    paid_title = f"[Members & Shop · Day {day_num}/30] Runnable Kit + Full Benchmark: {article.title}"
+    paid_title = f"[Members & Shop · Day {day_num:02d}/30] Runnable Kit + Full Benchmark: {article.title}"
     paid_md = f"""# {paid_title}
 
 Thank you for backing **{SERIES_30D_NAME}**! Attached to this post is the latest unit-tested `.zip` release (`production-agent-automation-kit.zip` — MIT Commercial License) covering today's **{meta["label"]}** teardown.
@@ -229,9 +243,11 @@ Thank you for backing **{SERIES_30D_NAME}**! Attached to this post is the latest
         "published_post_url": article.patreon_url,
         "tags": list(article.tags[:5]),
         "free_kit_zip": str(config.dist_dir / "free-idempotent-cron-mini-kit.zip"),
+        "impulse_kit_zip": str(config.dist_dir / "complete-18day-python-reliability-code-pack.zip"),
         "paid_kit_zip": str(config.dist_dir / "production-agent-automation-kit.zip"),
         "challenge_kit_zip": str(config.dist_dir / "nasio-7day-ai-automation-challenge-pack.zip"),
         "utm_free_checkout_url": free_url,
+        "utm_impulse_checkout_url": impulse_url,
         "utm_paid_checkout_url": paid_url,
         "public_markdown_path": str(public_path),
         "paid_markdown_path": str(paid_path),
@@ -578,16 +594,20 @@ def _match_remote_patreon_post(
     series_day: Optional[int],
     title: str,
 ) -> Optional[dict[str, Any]]:
-    """Match a published Patreon post by `[Day N/30]` / `Day N/30]` or title, preferring public posts."""
+    """Match a published Patreon post by `[Day N/30]` / `[Day NN/30]` or title, preferring public posts."""
     day_exact = f"[day {series_day}/30]" if series_day else ""
+    day_exact_pad = f"[day {int(series_day):02d}/30]" if series_day else ""
     day_suffix = f"day {series_day}/30]" if series_day else ""
+    day_suffix_pad = f"day {int(series_day):02d}/30]" if series_day else ""
     norm_title = title.strip().lower()
     candidates: list[dict[str, Any]] = []
     for post in posts:
         low_t = str(post.get("title") or "").lower()
         if (
             (day_exact and day_exact in low_t)
+            or (day_exact_pad and day_exact_pad in low_t)
             or (day_suffix and day_suffix in low_t)
+            or (day_suffix_pad and day_suffix_pad in low_t)
             or (norm_title and norm_title in low_t)
         ):
             candidates.append(post)
@@ -717,8 +737,8 @@ def generate_patreon_weekly_batch(
                 "slug": saved.slug,
                 "composed_fresh": composed_fresh,
                 "word_count": saved.word_count,
-                "public_title": f"[Day {day_num}/30] {saved.title}",
-                "paid_title": f"[Members & Shop · Day {day_num}/30] Runnable Kit + Full Benchmark: {saved.title}",
+                "public_title": f"[Day {day_num:02d}/30] {saved.title}",
+                "paid_title": f"[Members & Shop · Day {day_num:02d}/30] Runnable Kit + Full Benchmark: {saved.title}",
                 "scheduled_at_colombo": sched_colombo,
                 "scheduled_at_utc": sched_utc,
                 "public_markdown_path": str(batch_pub_path),

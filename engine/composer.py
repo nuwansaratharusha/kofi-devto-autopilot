@@ -1968,6 +1968,7 @@ def refresh_article_storefront_links(article: ArticleRecord, config: AppConfig) 
     """Deterministically upgrade prose storefront CTA URLs per SKU without touching code blocks."""
     sku_targets = {
         "free-idempotent-cron-mini-kit": config.free_checkout_url,
+        "complete-18day-python-reliability-code-pack": config.impulse_checkout_url,
         "production-agent-automation-kit": config.paid_checkout_url,
         "nasio-7day-ai-automation-challenge-pack": config.challenge_checkout_url,
     }

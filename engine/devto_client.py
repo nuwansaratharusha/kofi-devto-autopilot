@@ -63,6 +63,73 @@ def sanitize_devto_tags(raw_tags: list[str]) -> list[str]:
     return cleaned
 
 
+_DAY_PREFIX_RE = re.compile(r"^\s*\[Day\s+\d+\s*/\s*\d+\]\s*", re.IGNORECASE)
+
+
+def format_ordered_curriculum_navigator(
+    article: ArticleRecord,
+    series_articles: list[ArticleRecord],
+    *,
+    impulse_checkout_url: str = "",
+    configured_ls_url: str = "",
+) -> str:
+    """Render a collapsible ascending `Day 01 -> Day N` curriculum index for DEV.to articles."""
+    ordered = sorted(
+        [a for a in series_articles if a.series_day is not None],
+        key=lambda a: (int(a.series_day or 0), a.slug),
+    )
+    if not ordered:
+        return ""
+
+    max_day = int(ordered[-1].series_day or len(ordered))
+    lines = [
+        f"<details>",
+        f"<summary><strong>📚 Ordered Python &amp; AI Reliability Curriculum — Days 01 to {max_day:02d} (Click to Expand)</strong></summary>",
+        "",
+    ]
+    for item in ordered:
+        d_num = int(item.series_day or 1)
+        clean_t = _DAY_PREFIX_RE.sub("", item.title.strip())
+        target_url = (
+            item.devto_url.strip()
+            if (item.devto_url and item.published_mode == "live")
+            else f"https://faultlessai.whop.site/article/{item.slug}"
+        )
+        if item.slug == article.slug:
+            lines.append(f"{d_num}. **Day {d_num:02d} — {clean_t} *(You are here)***")
+        else:
+            lines.append(f"{d_num}. [Day {d_num:02d} — {clean_t}]({target_url})")
+
+    lines.append("")
+    lines.append(
+        "Full ordered archive & interactive reader: [faultlessai.whop.site](https://faultlessai.whop.site/)"
+    )
+    lines.append("</details>")
+
+    if impulse_checkout_url.strip():
+        from engine.storefronts import append_storefront_utm
+
+        imp_utm = append_storefront_utm(
+            impulse_checkout_url.strip(),
+            source="devto",
+            medium="curriculum_nav",
+            campaign=article.slug[:48],
+            slug=article.slug,
+            sku="complete-18day-python-reliability-code-pack",
+            configured_ls_url=configured_ls_url,
+        )
+        lines.append("")
+        lines.append(
+            f"> ⚡ **Want all 18 verified `.py` modules + unit tests in one download?** "
+            f"Grab the [**Complete 18-Day Python & SQLite Reliability Code Pack ($6 · MIT License)**]({imp_utm})."
+        )
+
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def build_devto_payload(
     article: ArticleRecord,
     *,
@@ -70,18 +137,41 @@ def build_devto_payload(
     include_ai_disclosure: bool = True,
     organization_id: Optional[int] = None,
     main_image: Optional[str] = None,
+    series_articles: Optional[list[ArticleRecord]] = None,
+    impulse_checkout_url: str = "",
+    configured_ls_url: str = "",
 ) -> dict[str, Any]:
-    """Construct the exact Forem v1 JSON payload."""
+    """Construct the exact Forem v1 JSON payload with zero-padded `[Day NN/30]` ordering."""
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
     published_bool = publish_mode.strip().lower() == "live"
     community_seed = PILLAR_COMMUNITY_TAGS.get(article.pillar, [])
     merged_tags = sanitize_devto_tags(list(community_seed) + list(article.tags))
+
+    clean_base_title = _DAY_PREFIX_RE.sub("", article.title.strip())
+    if article.series_day is not None and int(article.series_day) > 0:
+        effective_title = f"[Day {int(article.series_day):02d}/30] {clean_base_title}"
+        series_value: Optional[str] = None
+    else:
+        effective_title = article.title
+        series_value = meta["series"]
+
+    body_md = article.markdown_body
+    if series_articles:
+        nav_prefix = format_ordered_curriculum_navigator(
+            article,
+            series_articles,
+            impulse_checkout_url=impulse_checkout_url,
+            configured_ls_url=configured_ls_url,
+        )
+        if nav_prefix and "Ordered Python &amp; AI Reliability Curriculum" not in body_md:
+            body_md = nav_prefix + body_md
+
     article_obj: dict[str, Any] = {
-        "title": article.title,
+        "title": effective_title,
         "published": published_bool,
-        "body_markdown": article.markdown_body,
+        "body_markdown": body_md,
         "tags": merged_tags,
-        "series": meta["series"],
+        "series": series_value,
         "canonical_url": article.canonical_url,
         "description": article.subtitle[:240],
     }
@@ -178,6 +268,7 @@ class DevtoClient:
         article: ArticleRecord,
         *,
         mode_override: Optional[str] = None,
+        series_articles: Optional[list[ArticleRecord]] = None,
     ) -> dict[str, Any]:
         """Stage (`published: false`) or publish (`published: true`) a verified article."""
         allowed_statuses = {"code_verified", "staged_draft", "published_live"}
@@ -200,6 +291,9 @@ class DevtoClient:
             include_ai_disclosure=True,
             organization_id=org_id_for_call,
             main_image=cover_image_url,
+            series_articles=series_articles,
+            impulse_checkout_url=self.config.whop_impulse_checkout_url or self.config.impulse_checkout_url,
+            configured_ls_url=self.config.lemonsqueezy_store_url,
         )
         payload_path = self._export_dry_run_payload(article.slug, payload)
 
@@ -228,6 +322,9 @@ class DevtoClient:
                 include_ai_disclosure=False,
                 organization_id=org_id_for_call,
                 main_image=cover_image_url,
+                series_articles=series_articles,
+                impulse_checkout_url=self.config.whop_impulse_checkout_url or self.config.impulse_checkout_url,
+                configured_ls_url=self.config.lemonsqueezy_store_url,
             )
             self._export_dry_run_payload(article.slug, fallback_payload)
             res = self._send_with_rate_limit_retry(method, target_url, fallback_payload)
@@ -349,9 +446,14 @@ class DevtoClient:
             else:
                 norm_title = art.title.strip().lower()
                 day_tag = f"[day {art.series_day}/30]" if art.series_day else ""
+                day_tag_pad = f"[day {int(art.series_day):02d}/30]" if art.series_day else ""
                 for item in remote_articles:
                     r_title = str(item.get("title") or "").strip().lower()
-                    if (norm_title and norm_title == r_title) or (day_tag and day_tag in r_title):
+                    if (
+                        (norm_title and norm_title in r_title)
+                        or (day_tag and day_tag in r_title)
+                        or (day_tag_pad and day_tag_pad in r_title)
+                    ):
                         matched = item
                         break
 

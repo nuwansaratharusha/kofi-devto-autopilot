@@ -428,17 +428,18 @@ def cmd_run_daily(
             pinterest_res = pinterest_client.render_and_publish(saved)
         saved = db.save_article(saved)
 
-        export_article_bundle(saved, config, series_articles=db.list_articles(verified_only=True))
+        all_verified_cur = db.list_articles(verified_only=True)
+        export_article_bundle(saved, config, series_articles=all_verified_cur)
 
         if force_devto or is_mon_wed_fri(effective_date):
             if offline and config.devto_api_key:
                 dry_devto_cfg = AppConfig(**{**config.__dict__, "devto_api_key": ""})
-                devto_res = DevtoClient(dry_devto_cfg).stage_or_publish(saved)
+                devto_res = DevtoClient(dry_devto_cfg).stage_or_publish(saved, series_articles=all_verified_cur)
             else:
-                devto_res = DevtoClient(config).stage_or_publish(saved)
+                devto_res = DevtoClient(config).stage_or_publish(saved, series_articles=all_verified_cur)
             saved = db.save_article(saved)
         elif not offline and config.devto_api_key and saved.devto_article_id is None:
-            devto_res = DevtoClient(config).stage_or_publish(saved)
+            devto_res = DevtoClient(config).stage_or_publish(saved, series_articles=all_verified_cur)
             saved = db.save_article(saved)
         else:
             devto_res = {
@@ -446,11 +447,15 @@ def cmd_run_daily(
                 "reason": f"{effective_date} is outside Mon/Wed/Fri DEV.to cadence (pass --force-devto to override).",
             }
 
-    # Maximize safe daily DEV.to velocity: drain up to 2 additional verified backlog tutorials/day (total 3/day)
+    # Maximize safe daily DEV.to velocity in STRICT ASCENDING `series_day` order (Day 01 -> Day 30)
     if not offline and config.devto_api_key:
+        ordered_verified = sorted(
+            db.list_articles(verified_only=True),
+            key=lambda a: (int(a.series_day or 999), a.slug),
+        )
         backlog_candidates = [
             a
-            for a in reversed(db.list_articles(verified_only=True))
+            for a in ordered_verified
             if a.devto_article_id is None and (saved is None or a.slug != saved.slug)
         ]
         for b_idx, catchup_art in enumerate(backlog_candidates[:2]):
@@ -458,7 +463,7 @@ def cmd_run_daily(
                 if b_idx > 0 or (saved is not None and devto_res.get("operation") == "created"):
                     import time as _time
                     _time.sleep(35.0)
-                DevtoClient(config).stage_or_publish(catchup_art)
+                DevtoClient(config).stage_or_publish(catchup_art, series_articles=ordered_verified)
                 db.save_article(catchup_art)
             except DevtoPublishError:
                 break
@@ -687,6 +692,7 @@ def cmd_setup_whop(
     eff_cfg = config
     if prov_res.get("status") == "provisioned" and config.whop_store_url:
         free_u = config.whop_free_checkout_url
+        imp_u = config.whop_impulse_checkout_url
         paid_u = config.whop_paid_checkout_url
         chal_u = config.whop_challenge_checkout_url
         for item in prov_res.get("products_provisioned") or []:
@@ -695,12 +701,15 @@ def cmd_setup_whop(
             p_url = _clean_public_whop_url(str(item.get("product_url") or ""))
             if sku == "free-idempotent-cron-mini-kit" and not free_u:
                 free_u = c_url or p_url
+            elif sku == "complete-18day-python-reliability-code-pack" and not imp_u:
+                imp_u = c_url or p_url
             elif sku == "production-agent-automation-kit" and not paid_u:
                 paid_u = p_url or c_url
             elif sku == "nasio-7day-ai-automation-challenge-pack" and not chal_u:
                 chal_u = p_url or c_url
-        if (free_u, paid_u, chal_u) != (
+        if (free_u, imp_u, paid_u, chal_u) != (
             config.whop_free_checkout_url,
+            config.whop_impulse_checkout_url,
             config.whop_paid_checkout_url,
             config.whop_challenge_checkout_url,
         ):
@@ -708,17 +717,23 @@ def cmd_setup_whop(
                 **{
                     **config.__dict__,
                     "whop_free_checkout_url": free_u,
+                    "whop_impulse_checkout_url": imp_u,
                     "whop_paid_checkout_url": paid_u,
                     "whop_challenge_checkout_url": chal_u,
                 }
             )
 
+    db = PipelineDatabase(eff_cfg.db_path)
+    all_verified = db.list_articles(verified_only=True)
     pinned_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
     affiliate_post_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
     if whop.has_live_credentials():
         eff_whop = WhopClient(eff_cfg)
         try:
-            pinned_res = eff_whop.ensure_pinned_showcase_post(provisioned_catalog=prov_res)
+            pinned_res = eff_whop.ensure_pinned_showcase_post(
+                provisioned_catalog=prov_res,
+                series_articles=all_verified,
+            )
         except WhopApiError as exc:
             pinned_res = {"status": "error_non_fatal", "error": str(exc)}
         try:
@@ -727,8 +742,6 @@ def cmd_setup_whop(
             affiliate_post_res = {"status": "error_non_fatal", "error": str(exc)}
 
     guide_path = write_whop_setup_guide(eff_cfg)
-    db = PipelineDatabase(eff_cfg.db_path)
-    all_verified = db.list_articles(verified_only=True)
     refreshed_count = 0
     for art in all_verified:
         if refresh_article_storefront_links(art, eff_cfg):
@@ -939,7 +952,12 @@ def cmd_push_devto(
 
     client = DevtoClient(config)
     mode_override = "live" if live else config.publish_mode
-    result = client.stage_or_publish(article, mode_override=mode_override)
+    all_verified_pre = db.list_articles(verified_only=True)
+    result = client.stage_or_publish(
+        article,
+        mode_override=mode_override,
+        series_articles=all_verified_pre,
+    )
     article = db.save_article(article)
 
     all_verified = db.list_articles(verified_only=True)
@@ -996,6 +1014,7 @@ def gather_status(config: AppConfig) -> dict[str, Any]:
         "whop_dashboard_url": config.whop_dashboard_url,
         "whop_store_url": config.whop_store_url,
         "whop_free_checkout_url": config.whop_free_checkout_url,
+        "whop_impulse_checkout_url": config.whop_impulse_checkout_url,
         "whop_paid_checkout_url": config.whop_paid_checkout_url,
         "whop_challenge_checkout_url": config.whop_challenge_checkout_url,
         "whop_affiliate_handle": config.whop_affiliate_handle,
@@ -1008,6 +1027,7 @@ def gather_status(config: AppConfig) -> dict[str, Any]:
         "lemonsqueezy_store_url": config.lemonsqueezy_store_url,
         "gumroad_store_url": config.gumroad_store_url,
         "free_checkout_url": config.free_checkout_url,
+        "impulse_checkout_url": config.impulse_checkout_url,
         "paid_checkout_url": config.paid_checkout_url,
         "challenge_checkout_url": config.challenge_checkout_url,
         "canonical_base_url": config.canonical_base_url,
@@ -1108,6 +1128,8 @@ def render_dashboard_html(config: AppConfig) -> str:
                 if legacy_nasio
                 else f"${p['price_usd']} USD 7-Day Challenge (Whop & Patreon)"
             )
+        elif p_slug == "complete-18day-python-reliability-code-pack":
+            price_str = f"${p['price_usd']} USD Complete 18-Day .py Code Pack (Whop)"
         elif is_free:
             price_str = "$0+ PWYW (Free Lead Magnet)"
         else:

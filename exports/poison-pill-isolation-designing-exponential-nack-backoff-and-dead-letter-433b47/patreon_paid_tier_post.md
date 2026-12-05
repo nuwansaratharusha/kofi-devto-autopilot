@@ -1,4 +1,4 @@
-# [Members & Shop · Day 8/30] Runnable Kit + Full Benchmark: Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
+# [Members & Shop · Day 08/30] Runnable Kit + Full Benchmark: Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
 
 Thank you for backing **30 Days of Zero-Cost Production Python & AI Reliability**! Attached to this post is the latest unit-tested `.zip` release (`production-agent-automation-kit.zip` — MIT Commercial License) covering today's **Zero-Cost Backend, SQLite WAL Queues & Cron Automation** teardown.
 
