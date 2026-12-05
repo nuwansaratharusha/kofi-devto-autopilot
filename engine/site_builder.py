@@ -33,11 +33,12 @@ DESK_SHORT_KICKERS: dict[str, str] = {
     "pillar_c": "Webhooks & Ledgers",
 }
 
-SITE_STYLESHEET = """/* Faultless AI — World Labs × Fine-Art Spatial Editorial System */
+SITE_STYLESHEET = """/* Faultless AI — Cinzel (Main) × Gilda Display (Secondary) Spatial Editorial System */
 :root {
   color-scheme: light dark;
-  --font-display: "Gilda Display", Georgia, "Times New Roman", serif;
-  --font-editorial-italic: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-main: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-secondary: "Gilda Display", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-secondary);
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
@@ -220,10 +221,10 @@ p, li {
   gap: 0.65rem;
   min-height: 44px;
   min-width: 44px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.4rem;
-  letter-spacing: -0.035em;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 1.32rem;
+  letter-spacing: 0.04em;
   color: var(--text);
   text-decoration: none;
 }
@@ -259,9 +260,10 @@ p, li {
   border-radius: 6px;
   background: transparent;
   color: var(--text-muted);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-family: var(--font-main);
+  font-size: 0.84rem;
   font-weight: 500;
+  letter-spacing: 0.04em;
   text-decoration: none;
   cursor: pointer;
 }
@@ -273,7 +275,7 @@ p, li {
 
 .ed-desk-tab[aria-pressed="true"], .ed-desk-tab.is-active {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
   background: var(--surface-subtle);
 }
 
@@ -454,28 +456,29 @@ p, li {
 
 .art-plate-caption {
   margin: 0.55rem 0 0;
-  font-family: var(--font-editorial-italic);
-  font-size: 0.84rem;
+  font-family: var(--font-secondary);
+  font-size: 0.86rem;
   color: var(--text-caption);
-  font-style: italic;
+  font-style: normal;
 }
 
 .topic-label {
   display: inline-block;
-  font-size: 0.82rem;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
   color: var(--accent);
   margin-bottom: 0.6rem;
 }
 
 .featured-title {
   margin: 0 0 0.9rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+  font-family: var(--font-secondary);
+  font-size: clamp(2.15rem, 3.8vw, 3.05rem);
   font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 1.09;
+  letter-spacing: -0.025em;
+  line-height: 1.11;
 }
 
 .featured-title a {
@@ -549,9 +552,11 @@ p, li {
   margin: 0 0 0.5rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border);
-  font-size: 0.86rem;
+  font-family: var(--font-main);
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--text-muted);
+  letter-spacing: 0.035em;
+  color: var(--text);
 }
 
 .ed-filter-banner {
@@ -624,17 +629,20 @@ p, li {
 }
 
 .stream-topic {
+  font-family: var(--font-main);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
   color: var(--accent);
   font-weight: 600;
 }
 
 .stream-item h3 {
   margin: 0 0 0.45rem;
-  font-family: var(--font-display);
+  font-family: var(--font-secondary);
   font-size: 1.38rem;
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
 }
 
 .stream-item h3 a {
@@ -671,11 +679,11 @@ p, li {
 
 .toolkit-card h2 {
   margin: 0.25rem 0 0.45rem;
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  font-size: 1.32rem;
-  line-height: 1.2;
+  font-family: var(--font-main);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: 1.12rem;
+  line-height: 1.28;
 }
 
 .toolkit-card p {
@@ -776,11 +784,11 @@ p, li {
 
 .article-header h1 {
   margin: 0 0 0.85rem;
-  font-family: var(--font-display);
+  font-family: var(--font-secondary);
   font-size: clamp(2.1rem, 3.8vw, 2.85rem);
-  line-height: 1.1;
+  line-height: 1.12;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 
 .article-subtitle {
@@ -807,10 +815,10 @@ p, li {
 
 .article-lead-art figcaption {
   margin-top: 0.55rem;
-  font-family: var(--font-editorial-italic);
-  font-size: 0.85rem;
+  font-family: var(--font-secondary);
+  font-size: 0.86rem;
   color: var(--text-caption);
-  font-style: italic;
+  font-style: normal;
 }
 
 .e-content {
@@ -836,9 +844,9 @@ p, li {
 
 .e-content h2 {
   margin: 2.4rem 0 0.8rem;
-  font-family: var(--font-display);
+  font-family: var(--font-secondary);
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   font-size: clamp(1.5rem, 2.4vw, 1.8rem);
   line-height: 1.2;
   scroll-margin-top: 5rem;
@@ -943,8 +951,10 @@ p, li {
 
 .article-end-callout h2 {
   margin: 0 0 0.4rem;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-family: var(--font-main);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: 1.12rem;
 }
 
 .article-end-callout p {
@@ -985,8 +995,10 @@ p, li {
 
 .section-title {
   margin: 0 0 1rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-family: var(--font-main);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: 1.15rem;
 }
 
 .grid-cards {
@@ -1089,6 +1101,13 @@ hr {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
+}
+
+.footer-colophon strong {
+  font-family: var(--font-main);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text);
 }
 
 .creator-telemetry-drawer {
@@ -1684,7 +1703,7 @@ def _page_shell(
   <meta name="twitter:image" content="{html.escape(og_banner, quote=True)}" />{pub_meta}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{html.escape(css_href, quote=True)}" />{ld_html}
 </head>
 <body>{progress_html}
@@ -1928,13 +1947,13 @@ def _render_article_page(
                 cards.append(
                     f'<div>'
                     f'<div class="stream-meta"><span class="stream-topic">{html.escape(rel_topic)}</span> · <span>{rel_read} min read</span></div>'
-                    f'<h3 style="margin:0.2rem 0 0;font-family:var(--font-display);font-weight:400;letter-spacing:-0.025em;font-size:1.18rem;line-height:1.25;">'
+                    f'<h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;">'
                     f'<a href="../{html.escape(rel.slug, quote=True)}/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">{html.escape(_strip_backticks(rel.title))}</a>'
                     f"</h3></div>"
                 )
             read_next_html = (
                 f'<nav class="read-next-strip" aria-label="Read Next">'
-                f'<div style="font-size:0.84rem;font-weight:600;color:var(--text-muted);">Read Next</div>'
+                f'<div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div>'
                 f'<div class="read-next-grid">{"".join(cards)}</div>'
                 f"</nav>"
             )
