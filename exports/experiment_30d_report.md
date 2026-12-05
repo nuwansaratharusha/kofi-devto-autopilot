@@ -47,7 +47,7 @@
 | `whop` | `LIVE_ACTIVE` | 18 / 18 | None | Low reach & zero conversions (19 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `patreon` | `LIVE_ACTIVE` | 1 / 18 | None | Low reach & zero conversions (0 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `blogger` | `UNCONFIGURED_DRY_RUN` | 0 / 18 | `BLOGGER_BLOG_ID`, `BLOGGER_REFRESH_TOKEN` | Running in dry_run mode (missing BLOGGER_BLOG_ID, BLOGGER_REFRESH_TOKEN). |
-| `devto` | `LIVE_ACTIVE` | 6 / 18 | None | Low reach & zero conversions (54 views, 4 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `devto` | `LIVE_ACTIVE` | 9 / 18 | None | Low reach & zero conversions (54 views, 4 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `canonical_site` | `LIVE_ACTIVE` | 18 / 18 | None | Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to. |
 | `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 18 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
 

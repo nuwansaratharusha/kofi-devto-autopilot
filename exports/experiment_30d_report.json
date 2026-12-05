@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:52:52Z",
+  "generated_at": "2026-12-05T16:37:02Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -177,7 +177,7 @@
     "devto": {
       "channel": "devto",
       "posts_prepared": 18,
-      "posts_remote_id_logged": 6,
+      "posts_remote_id_logged": 9,
       "views": 54,
       "clicks": 4,
       "ctr_pct": 7.41,
@@ -326,7 +326,7 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 18,
-        "posts_remote_id_logged": 6,
+        "posts_remote_id_logged": 9,
         "views": 54,
         "clicks": 4,
         "diagnostic_note": "Low reach & zero conversions (54 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -450,7 +450,7 @@
         "total_clicks": 0,
         "views_per_day": 0.33,
         "engagement_rate_pct": 0.0,
-        "devto_live": false
+        "devto_live": true
       }
     ],
     "top_performing_tags": [

@@ -183,7 +183,7 @@ class DevtoClient:
             effective_mode = "draft"
 
         is_update = article.devto_article_id is not None
-        org_id_for_call = self.config.devto_organization_id if not is_update else None
+        org_id_for_call = self.config.devto_organization_id
         art_meta = get_article_art_metadata(article, self.config)
         cover_image_url = str(art_meta["cover_url"])
         payload = build_devto_payload(

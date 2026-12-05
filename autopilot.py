@@ -437,11 +437,29 @@ def cmd_run_daily(
             else:
                 devto_res = DevtoClient(config).stage_or_publish(saved)
             saved = db.save_article(saved)
+        elif not offline and config.devto_api_key and saved.devto_article_id is None:
+            devto_res = DevtoClient(config).stage_or_publish(saved)
+            saved = db.save_article(saved)
         else:
             devto_res = {
                 "status": "skipped_non_mwf_cadence",
                 "reason": f"{effective_date} is outside Mon/Wed/Fri DEV.to cadence (pass --force-devto to override).",
             }
+
+    # Auto-drain up to 1 additional unpublished verified DEV.to backlog tutorial on live runs
+    if not offline and config.devto_api_key:
+        backlog_candidates = [
+            a
+            for a in reversed(db.list_articles(verified_only=True))
+            if a.devto_article_id is None and (saved is None or a.slug != saved.slug)
+        ]
+        if backlog_candidates:
+            try:
+                catchup_art = backlog_candidates[0]
+                DevtoClient(config).stage_or_publish(catchup_art)
+                db.save_article(catchup_art)
+            except DevtoPublishError:
+                pass
 
     if offline:
         store_sync_res = {

@@ -79,7 +79,7 @@ def export_article_bundle(
     devto_payload = build_devto_payload(
         article,
         publish_mode=config.publish_mode,
-        organization_id=config.devto_organization_id if article.devto_article_id is None else None,
+        organization_id=config.devto_organization_id,
         main_image=str(art_meta["cover_url"]),
     )
     devto_path = bundle_dir / "devto_payload.json"

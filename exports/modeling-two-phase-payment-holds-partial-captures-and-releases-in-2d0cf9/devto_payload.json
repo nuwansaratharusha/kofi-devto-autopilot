@@ -13,6 +13,7 @@
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/",
     "description": "Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.",
     "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg",
+    "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }
 }

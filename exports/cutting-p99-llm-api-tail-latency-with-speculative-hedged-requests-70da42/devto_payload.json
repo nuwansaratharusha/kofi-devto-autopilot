@@ -13,6 +13,7 @@
     "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/",
     "description": "Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold\u2014keeping extra call overhead under 6%.",
     "main_image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day13.jpg",
+    "organization_id": 16720,
     "ai_disclosure_level": "some_ai"
   }
 }
