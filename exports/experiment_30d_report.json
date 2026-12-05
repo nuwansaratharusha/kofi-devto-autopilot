@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:22:09Z",
+  "generated_at": "2026-12-05T19:01:38Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -13,7 +13,7 @@
   },
   "totals": {
     "paid_orders": 0,
-    "free_downloads": 0,
+    "free_downloads": 1,
     "refunded_orders_excluded": 0,
     "unattributed_orders": 0,
     "unattributed_net_usd": 0.0,
@@ -29,7 +29,7 @@
       "label": "Storefront #1: Whop ($10 Min Payout \u00b7 Built-in Marketplace)",
       "store_url": "https://whop.com/tharusha-nuwansara",
       "paid_orders": 0,
-      "free_downloads": 0,
+      "free_downloads": 1,
       "refunded_orders": 0,
       "gross_cents": 0,
       "fee_cents": 0,
@@ -120,25 +120,25 @@
     "whop": {
       "channel": "whop",
       "posts_prepared": 18,
-      "posts_remote_id_logged": 18,
-      "views": 19,
+      "posts_remote_id_logged": 19,
+      "views": 22,
       "clicks": 0,
       "ctr_pct": 0.0,
-      "free_downloads": 0,
+      "free_downloads": 1,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
-      "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (19 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
+      "action_note": "Top-of-funnel reach confirmed (22 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (19 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Top-of-funnel reach confirmed (22 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "patreon": {
       "channel": "patreon",
       "posts_prepared": 18,
-      "posts_remote_id_logged": 1,
+      "posts_remote_id_logged": 4,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -177,20 +177,20 @@
     "devto": {
       "channel": "devto",
       "posts_prepared": 18,
-      "posts_remote_id_logged": 9,
-      "views": 54,
+      "posts_remote_id_logged": 18,
+      "views": 74,
       "clicks": 4,
-      "ctr_pct": 7.41,
+      "ctr_pct": 5.41,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (54 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (74 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (54 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (74 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -237,15 +237,15 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 7,
-      "views": 30,
+      "views": 42,
       "clicks": 4,
-      "ctr_pct": 13.33,
+      "ctr_pct": 9.52,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (30 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (42 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -265,7 +265,7 @@
       "pillar": "pillar_c",
       "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
       "articles_verified": 6,
-      "views": 6,
+      "views": 17,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -273,7 +273,7 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (6 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (17 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "diagnostics": {
@@ -293,17 +293,17 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 18,
-        "posts_remote_id_logged": 18,
-        "views": 19,
+        "posts_remote_id_logged": 19,
+        "views": 22,
         "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (19 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Top-of-funnel reach confirmed (22 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "patreon": {
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 18,
-        "posts_remote_id_logged": 1,
+        "posts_remote_id_logged": 4,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -326,10 +326,10 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 18,
-        "posts_remote_id_logged": 9,
-        "views": 54,
+        "posts_remote_id_logged": 18,
+        "views": 74,
         "clicks": 4,
-        "diagnostic_note": "Low reach & zero conversions (54 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Low reach & zero conversions (74 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "canonical_site": {
         "channel": "canonical_site",
@@ -399,38 +399,38 @@
         "devto_live": true
       },
       {
-        "slug": "replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679",
-        "series_day": 2,
-        "title": "Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI",
-        "pillar": "pillar_b",
+        "slug": "why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a",
+        "series_day": 6,
+        "title": "Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)",
+        "pillar": "pillar_c",
         "tags": [
+          "security",
           "python",
-          "sqlite",
-          "database",
-          "backend"
+          "api",
+          "database"
         ],
-        "age_days": 17,
+        "age_days": 16,
         "total_views": 11,
         "total_clicks": 0,
-        "views_per_day": 0.65,
+        "views_per_day": 0.69,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
       {
-        "slug": "modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9",
-        "series_day": 15,
-        "title": "Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL",
-        "pillar": "pillar_c",
+        "slug": "why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e",
+        "series_day": 4,
+        "title": "Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)",
+        "pillar": "pillar_a",
         "tags": [
-          "sql",
           "python",
-          "fintech",
-          "backend"
+          "api",
+          "reliability",
+          "webdev"
         ],
-        "age_days": 4,
-        "total_views": 2,
+        "age_days": 16,
+        "total_views": 11,
         "total_clicks": 0,
-        "views_per_day": 0.5,
+        "views_per_day": 0.69,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -446,14 +446,26 @@
           "security"
         ],
         "age_days": 3,
-        "total_views": 1,
+        "total_views": 2,
         "total_clicks": 0,
-        "views_per_day": 0.33,
+        "views_per_day": 0.67,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       }
     ],
     "top_performing_tags": [
+      {
+        "tag": "api",
+        "articles": 4,
+        "total_views": 45,
+        "avg_views_per_article": 11.25
+      },
+      {
+        "tag": "database",
+        "articles": 2,
+        "total_views": 22,
+        "avg_views_per_article": 11.0
+      },
       {
         "tag": "sqlite",
         "articles": 5,
@@ -463,61 +475,46 @@
       {
         "tag": "backend",
         "articles": 9,
-        "total_views": 64,
-        "avg_views_per_article": 7.11
+        "total_views": 65,
+        "avg_views_per_article": 7.22
       },
       {
-        "tag": "api",
-        "articles": 4,
-        "total_views": 25,
-        "avg_views_per_article": 6.25
-      },
-      {
-        "tag": "database",
+        "tag": "reliability",
         "articles": 2,
         "total_views": 12,
         "avg_views_per_article": 6.0
       },
       {
-        "tag": "architecture",
-        "articles": 6,
-        "total_views": 30,
-        "avg_views_per_article": 5.0
-      },
-      {
-        "tag": "ai",
-        "articles": 6,
-        "total_views": 28,
-        "avg_views_per_article": 4.67
+        "tag": "webdev",
+        "articles": 2,
+        "total_views": 12,
+        "avg_views_per_article": 6.0
       },
       {
         "tag": "python",
         "articles": 18,
-        "total_views": 73,
-        "avg_views_per_article": 4.06
+        "total_views": 96,
+        "avg_views_per_article": 5.33
       },
       {
-        "tag": "automation",
-        "articles": 1,
-        "total_views": 2,
-        "avg_views_per_article": 2.0
+        "tag": "architecture",
+        "articles": 6,
+        "total_views": 31,
+        "avg_views_per_article": 5.17
       }
     ],
     "underperforming_tags": [
       "devops",
       "fintech",
       "sql",
-      "reliability",
-      "security",
-      "programming",
-      "webdev"
+      "programming"
     ],
     "underperforming_pillars": [
       "pillar_c"
     ],
     "trending_recommendations": [
-      "Double down on highest-velocity tags (#sqlite, #backend, #api) via live DEV.to & HN trend harvesting.",
-      "Auto-demoted low-CTR static tags (#devops, #fintech, #sql, #reliability) below live AI/MCP/SQLite trending signals."
+      "Double down on highest-velocity tags (#api, #database, #sqlite) via live DEV.to & HN trend harvesting.",
+      "Auto-demoted low-CTR static tags (#devops, #fintech, #sql, #programming) below live AI/MCP/SQLite trending signals."
     ]
   }
 }

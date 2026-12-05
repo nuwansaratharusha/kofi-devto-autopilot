@@ -2,7 +2,8 @@ name: Omnichannel 30-Day Content & Storefront Autopilot
 
 on:
   schedule:
-    # Every day at 13:00 UTC (= 18:30 Asia/Colombo): Blogger + Patreon daily, DEV.to Mon/Wed/Fri
+    # Twice daily at 03:30 UTC (09:00 Asia/Colombo) & 13:00 UTC (18:30 Asia/Colombo)
+    - cron: '30 3 * * *'
     - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
@@ -36,12 +37,13 @@ jobs:
       DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
       DEVTO_ORGANIZATION_ID: ${{ vars.DEVTO_ORGANIZATION_ID || secrets.DEVTO_ORGANIZATION_ID || '16720' }}
       BRAND_NAME: ${{ vars.BRAND_NAME || 'Faultless AI' }}
-      PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'draft' }}
+      PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'live' }}
       WHOP_COMPANY_ID: ${{ vars.WHOP_COMPANY_ID || secrets.WHOP_COMPANY_ID || 'biz_Af4z3lgivbct7t' }}
-      WHOP_STORE_URL: ${{ vars.WHOP_STORE_URL || secrets.WHOP_STORE_URL || '' }}
-      WHOP_FREE_CHECKOUT_URL: ${{ vars.WHOP_FREE_CHECKOUT_URL || secrets.WHOP_FREE_CHECKOUT_URL || '' }}
-      WHOP_PAID_CHECKOUT_URL: ${{ vars.WHOP_PAID_CHECKOUT_URL || secrets.WHOP_PAID_CHECKOUT_URL || '' }}
-      WHOP_CHALLENGE_CHECKOUT_URL: ${{ vars.WHOP_CHALLENGE_CHECKOUT_URL || secrets.WHOP_CHALLENGE_CHECKOUT_URL || '' }}
+      WHOP_STORE_URL: ${{ vars.WHOP_STORE_URL || secrets.WHOP_STORE_URL || 'https://whop.com/tharusha-nuwansara' }}
+      WHOP_FREE_CHECKOUT_URL: ${{ vars.WHOP_FREE_CHECKOUT_URL || secrets.WHOP_FREE_CHECKOUT_URL || 'https://whop.com/checkout/plan_rNDWoO6bujfMk/' }}
+      WHOP_IMPULSE_CHECKOUT_URL: ${{ vars.WHOP_IMPULSE_CHECKOUT_URL || secrets.WHOP_IMPULSE_CHECKOUT_URL || 'https://whop.com/checkout/plan_xZHuNiWiiXNuQ/' }}
+      WHOP_PAID_CHECKOUT_URL: ${{ vars.WHOP_PAID_CHECKOUT_URL || secrets.WHOP_PAID_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/' }}
+      WHOP_CHALLENGE_CHECKOUT_URL: ${{ vars.WHOP_CHALLENGE_CHECKOUT_URL || secrets.WHOP_CHALLENGE_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/' }}
       WHOP_AFFILIATE_HANDLE: ${{ vars.WHOP_AFFILIATE_HANDLE || secrets.WHOP_AFFILIATE_HANDLE || 'widerrung53' }}
       WHOP_API_KEY: ${{ secrets.WHOP_API_KEY || '' }}
       WHOP_WEBHOOK_SECRET: ${{ secrets.WHOP_WEBHOOK_SECRET || '' }}

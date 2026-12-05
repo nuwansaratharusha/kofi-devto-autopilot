@@ -1,6 +1,6 @@
 {
   "status": "provisioned",
-  "synced_at": "2026-12-05T18:18:16Z",
+  "synced_at": "2026-12-05T19:01:21Z",
   "company_id": "biz_Af4z3lgivbct7t",
   "forum_experience_id": "exp_PZIkF3VfAuEVXy,exp_vnkaw8jVVwdlhz",
   "chat_experience_id": "exp_9vBHP5tAgRVzDk",
@@ -48,7 +48,7 @@
       "product_id": "prod_KhJL339Xv3lcN",
       "product_operation": "reused",
       "plan_id": "plan_xZHuNiWiiXNuQ",
-      "plan_operation": "created",
+      "plan_operation": "reused",
       "checkout_url": "https://whop.com/checkout/plan_xZHuNiWiiXNuQ/",
       "product_url": "https://whop.com/tharusha-nuwansara/complete-18day-python-reliability-code-pack/",
       "zip_filename": "complete-18day-python-reliability-code-pack.zip"
