@@ -937,6 +937,71 @@ class TestOmnichannelAndExperiment(unittest.TestCase):
             self.assertEqual(r_dec18["article"]["slug"], r_dec17["article"]["slug"])
             self.assertEqual(r_dec18["devto"]["status"], "dry_run")
 
+    def test_maximized_multi_slot_daily_velocity_and_dedup(self) -> None:
+        from engine.models import series_day_denominator
+
+        self.assertEqual(series_day_denominator(1), 30)
+        self.assertEqual(series_day_denominator(30), 30)
+        self.assertEqual(series_day_denominator(31), 60)
+        self.assertEqual(series_day_denominator(60), 60)
+        self.assertEqual(series_day_denominator(61), 90)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp) / "ws_max3"
+            shutil.copytree(PROJECT_ROOT / "products", ws / "products")
+            cfg = AppConfig.load(
+                ws,
+                environ={
+                    "EXPERIMENT_START_DATE": "2026-11-18",
+                    "EXPERIMENT_END_DATE": "2026-12-18",
+                },
+            )
+            # Batch-compose 3 sequential verified articles in a single day
+            wave = cmd_run_daily(
+                cfg,
+                date_str="2026-11-18",
+                offline=True,
+                force_devto=True,
+                advance_series=True,
+                max_new_articles=3,
+                slot_cooldown_minutes=0,
+                as_json=False,
+            )
+            self.assertTrue(wave["composed_fresh"])
+            self.assertEqual(wave["series_day"], 3)
+            self.assertEqual(len(wave["articles_batch"]), 3)
+            self.assertEqual([a["series_day"] for a in wave["articles_batch"]], [1, 2, 3])
+
+            # Immediate single-slot run within 90m cooldown must deduplicate & reuse Day 3
+            dedup = cmd_run_daily(
+                cfg,
+                date_str="2026-11-18",
+                offline=True,
+                force_devto=True,
+                advance_series=True,
+                max_new_articles=1,
+                slot_cooldown_minutes=90,
+                as_json=False,
+            )
+            self.assertFalse(dedup["composed_fresh"])
+            self.assertTrue(dedup["slot_dedup_reused"])
+            self.assertEqual(dedup["series_day"], 3)
+
+            # Next slot with cooldown=0 advances cleanly to Day 4
+            slot4 = cmd_run_daily(
+                cfg,
+                date_str="2026-11-18",
+                offline=True,
+                force_devto=True,
+                advance_series=True,
+                max_new_articles=1,
+                slot_cooldown_minutes=0,
+                as_json=False,
+            )
+            self.assertTrue(slot4["composed_fresh"])
+            self.assertFalse(slot4["slot_dedup_reused"])
+            self.assertEqual(slot4["series_day"], 4)
+
 
 if __name__ == "__main__":
     unittest.main()

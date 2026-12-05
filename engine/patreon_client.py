@@ -23,7 +23,13 @@ from engine.art_catalog import get_article_art_metadata
 from engine.config import AppConfig
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.devto_client import HttpResult, _urllib_sender
-from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, StoreOrderRecord
+from engine.models import (
+    PILLAR_META,
+    SERIES_30D_NAME,
+    ArticleRecord,
+    StoreOrderRecord,
+    series_day_denominator,
+)
 from engine.storefronts import append_storefront_utm
 
 PATREON_API_BASE = "https://www.patreon.com/api/oauth2/v2"
@@ -186,7 +192,8 @@ def export_patreon_bundle(
             )
 
     art_meta = get_article_art_metadata(article, config)
-    public_title = f"[Day {day_num:02d}/30] {article.title}"
+    denom = series_day_denominator(day_num)
+    public_title = f"[Day {day_num:02d}/{denom}] {article.title}"
     public_md = f"""# {public_title}
 
 **{article.subtitle}**
@@ -194,9 +201,9 @@ def export_patreon_bundle(
 ![{art_meta["plate_caption"]}]({art_meta["cover_url"]})
 *{art_meta["plate_caption"]}*
 
-Welcome to **Day {day_num:02d} of 30** in *{SERIES_30D_NAME}* ({meta["label"]}). Every code snippet in today's tutorial was executed inside an isolated `python3 -I` sandbox (`{blocks_n}` blocks verified in `{dur_ms} ms` with `returncode == 0`).
+Welcome to **Day {day_num:02d} of {denom}** in *{SERIES_30D_NAME}* ({meta["label"]}). Every code snippet in today's tutorial was executed inside an isolated `python3 -I` sandbox (`{blocks_n}` blocks verified in `{dur_ms} ms` with `returncode == 0`).
 
-- **Interactive Ordered Reader (`Days 01 → 18`):** [faultlessai.whop.site/article/{article.slug}](https://faultlessai.whop.site/article/{article.slug})
+- **Interactive Ordered Reader (`Days 01 → {denom:02d}`):** [faultlessai.whop.site/article/{article.slug}](https://faultlessai.whop.site/article/{article.slug})
 - **Canonical Reference:** [{article.canonical_url}]({article.canonical_url})
 
 ---
@@ -212,7 +219,7 @@ Welcome to **Day {day_num:02d} of 30** in *{SERIES_30D_NAME}* ({meta["label"]}).
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [{patreon_home}]({patreon_home})!)*
 {recent_links}"""
 
-    paid_title = f"[Members & Shop · Day {day_num:02d}/30] Runnable Kit + Full Benchmark: {article.title}"
+    paid_title = f"[Members & Shop · Day {day_num:02d}/{denom}] Runnable Kit + Full Benchmark: {article.title}"
     paid_md = f"""# {paid_title}
 
 Thank you for backing **{SERIES_30D_NAME}**! Attached to this post is the latest unit-tested `.zip` release (`production-agent-automation-kit.zip` — MIT Commercial License) covering today's **{meta["label"]}** teardown.
@@ -595,10 +602,11 @@ def _match_remote_patreon_post(
     title: str,
 ) -> Optional[dict[str, Any]]:
     """Match a published Patreon post by `[Day N/30]` / `[Day NN/30]` or title, preferring public posts."""
-    day_exact = f"[day {series_day}/30]" if series_day else ""
-    day_exact_pad = f"[day {int(series_day):02d}/30]" if series_day else ""
-    day_suffix = f"day {series_day}/30]" if series_day else ""
-    day_suffix_pad = f"day {int(series_day):02d}/30]" if series_day else ""
+    denom_m = series_day_denominator(int(series_day or 1))
+    day_exact = f"[day {series_day}/{denom_m}]" if series_day else ""
+    day_exact_pad = f"[day {int(series_day):02d}/{denom_m}]" if series_day else ""
+    day_suffix = f"day {series_day}/{denom_m}]" if series_day else ""
+    day_suffix_pad = f"day {int(series_day):02d}/{denom_m}]" if series_day else ""
     norm_title = title.strip().lower()
     candidates: list[dict[str, Any]] = []
     for post in posts:

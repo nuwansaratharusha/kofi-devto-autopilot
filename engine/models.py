@@ -36,6 +36,12 @@ PRIMARY_CHANNELS = ("whop", "patreon", "blogger", "devto", "canonical_site", "pi
 VALID_CHANNELS = ("whop", "patreon", "blogger", "devto", "canonical_site", "pinterest", "nasio")
 
 
+def series_day_denominator(day_num: int) -> int:
+    """Return 30 for Days 1..30, 60 for Days 31..60, 90 for Days 61..90, etc."""
+    d = max(1, int(day_num))
+    return max(30, ((d - 1) // 30 + 1) * 30)
+
+
 def compute_topic_fingerprint(pillar: str, normalized_key: str) -> str:
     cleaned = " ".join(normalized_key.strip().lower().split())
     return hashlib.sha256(f"{pillar}:{cleaned}".encode("utf-8")).hexdigest()[:24]

@@ -2,9 +2,10 @@ name: Omnichannel 30-Day Content & Storefront Autopilot
 
 on:
   schedule:
-    # Twice daily at 03:30 UTC (09:00 Asia/Colombo) & 13:00 UTC (18:30 Asia/Colombo)
-    - cron: '30 3 * * *'
-    - cron: '0 13 * * *'
+    # 3x daily at 03:00, 09:00 & 15:00 UTC (08:30, 14:30 & 20:30 Asia/Colombo — 3 new verified articles/day)
+    - cron: '0 3 * * *'
+    - cron: '0 9 * * *'
+    - cron: '0 15 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -101,9 +102,9 @@ jobs:
         run: |
           python3 autopilot.py setup-whop --json
           if [ -n "${TARGET_DATE}" ]; then
-            python3 autopilot.py run-daily --date "${TARGET_DATE}" --json
+            python3 autopilot.py run-daily --date "${TARGET_DATE}" --advance-series --force-devto --json
           else
-            python3 autopilot.py run-daily --json
+            python3 autopilot.py run-daily --advance-series --force-devto --json
           fi
 
       - name: Persist SQLite ledger, static hub, pins & 30d reports on main

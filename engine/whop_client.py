@@ -29,7 +29,13 @@ from typing import Any, Callable, Mapping, Optional
 from engine.config import AppConfig
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.devto_client import HttpResult, _urllib_sender
-from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, StoreOrderRecord
+from engine.models import (
+    PILLAR_META,
+    SERIES_30D_NAME,
+    ArticleRecord,
+    StoreOrderRecord,
+    series_day_denominator,
+)
 from engine.storefronts import _extract_utm_from_mapping_or_url, append_storefront_utm
 
 WHOP_API_BASE = "https://api.whop.com/api/v1"
@@ -2208,14 +2214,15 @@ class WhopClient:
             if self.config.whop_store_url
             else article.canonical_url
         )
-        raw_post_title = f"[Day {day_num:02d}/30] {article.title}"
+        denom = series_day_denominator(day_num)
+        raw_post_title = f"[Day {day_num:02d}/{denom}] {article.title}"
         post_title = raw_post_title if len(raw_post_title) <= 80 else (raw_post_title[:77].rstrip() + "...")
         # Strictly <= 2 outbound links (1 ordered editorial reader + 1 internal UTM-tagged toolkit link)
         post_content = (
             f"**{raw_post_title}**\n"
             f"*Track: {meta['label']} · {article.word_count} words · {blocks_n} Python 3.11+ blocks verified in {dur_ms} ms*\n\n"
             f"{article.subtitle}\n\n"
-            f"- **Read Full Ordered Tutorial (`Day {day_num:02d}/30`):** {reader_url}\n"
+            f"- **Read Full Ordered Tutorial (`Day {day_num:02d}/{denom}`):** {reader_url}\n"
             f"- **Download {offer_label}:** {kit_url}\n"
         )
         configured_raw = self.config.whop_forum_experience_id.strip()
@@ -2248,8 +2255,8 @@ class WhopClient:
 
         def _ensure_secondary_experiences(extra_exps: list[str]) -> list[str]:
             mirrored: list[str] = []
-            day_tag_l = f"[day {day_num}/30]"
-            day_tag_pad_l = f"[day {day_num:02d}/30]"
+            day_tag_l = f"[day {day_num}/{denom}]"
+            day_tag_pad_l = f"[day {day_num:02d}/{denom}]"
             norm_t_l = article.title.strip().lower()
             for sec_exp in extra_exps:
                 sec_posts = self.list_forum_posts(experience_id=sec_exp)
@@ -2306,8 +2313,8 @@ class WhopClient:
 
         # Layer 2: Reconcile against existing remote forum posts on Whop
         existing_posts = self.list_forum_posts(experience_id=forum_exp_id)
-        day_tag_low = f"[day {day_num}/30]"
-        day_tag_pad_low = f"[day {day_num:02d}/30]"
+        day_tag_low = f"[day {day_num}/{denom}]"
+        day_tag_pad_low = f"[day {day_num:02d}/{denom}]"
         norm_title_low = article.title.strip().lower()
         for post in existing_posts:
             if _is_pinned_showcase_post(post):
@@ -2472,13 +2479,14 @@ class WhopClient:
                 if self.config.whop_store_url
                 else art.canonical_url
             )
-            raw_post_title = f"[Day {day_num:02d}/30] {art.title}"
+            denom_ord = series_day_denominator(day_num)
+            raw_post_title = f"[Day {day_num:02d}/{denom_ord}] {art.title}"
             post_title = raw_post_title if len(raw_post_title) <= 80 else (raw_post_title[:77].rstrip() + "...")
             post_content = (
                 f"**{raw_post_title}**\n"
                 f"*Track: {meta['label']} · {art.word_count} words · {blocks_n} Python 3.11+ blocks verified in {dur_ms} ms*\n\n"
                 f"{art.subtitle}\n\n"
-                f"- **Read Full Ordered Tutorial (`Day {day_num:02d}/30`):** {reader_url}\n"
+                f"- **Read Full Ordered Tutorial (`Day {day_num:02d}/{denom_ord}`):** {reader_url}\n"
                 f"- **Download {offer_label}:** {kit_url}\n"
             )
 
@@ -2486,8 +2494,8 @@ class WhopClient:
             if art.whop_post_id and art.whop_post_id in by_id:
                 matched_id = art.whop_post_id
             else:
-                day_tag = f"[day {day_num}/30]"
-                day_tag_pad = f"[day {day_num:02d}/30]"
+                day_tag = f"[day {day_num}/{denom_ord}]"
+                day_tag_pad = f"[day {day_num:02d}/{denom_ord}]"
                 norm_t = art.title.strip().lower()
                 for post in remote_posts:
                     if _is_pinned_showcase_post(post):
@@ -2563,8 +2571,9 @@ class WhopClient:
         eng_sum = 0
 
         for art in articles:
-            day_tag = f"[day {art.series_day}/30]" if art.series_day else ""
-            day_tag_pad = f"[day {int(art.series_day):02d}/30]" if art.series_day else ""
+            denom_f = series_day_denominator(int(art.series_day or 1))
+            day_tag = f"[day {art.series_day}/{denom_f}]" if art.series_day else ""
+            day_tag_pad = f"[day {int(art.series_day):02d}/{denom_f}]" if art.series_day else ""
             norm_title = art.title.strip().lower()
             matching_posts: list[dict[str, Any]] = []
             for post in posts:

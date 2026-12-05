@@ -22,7 +22,7 @@ Today's lab tackles Replay-testing cheaper candidate models or rewritten prompts
 
 What we verified inside an isolated `python3 -I` sandbox (41.95 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (18/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (21/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/

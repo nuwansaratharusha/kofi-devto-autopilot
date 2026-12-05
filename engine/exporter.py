@@ -11,7 +11,7 @@ from engine.art_catalog import get_article_art_metadata
 from engine.blogger_client import BloggerClient
 from engine.config import AppConfig
 from engine.devto_client import build_devto_payload
-from engine.models import PILLAR_META, ArticleRecord
+from engine.models import PILLAR_META, ArticleRecord, series_day_denominator
 from engine.nasio_client import export_nasio_daily_pack, write_nasio_setup_guide
 from engine.patreon_client import export_patreon_bundle, write_patreon_setup_guide
 from engine.pinterest_client import PinterestClient
@@ -91,8 +91,9 @@ def export_article_bundle(
     # 2. Medium Import Guide + Clean Markdown (`https://medium.com/p/import`)
     day_prefix_re = re.compile(r"^\s*\[Day\s+\d+\s*/\s*\d+\]\s*", re.IGNORECASE)
     clean_medium_title = day_prefix_re.sub("", article.title.strip())
+    medium_denom = series_day_denominator(int(article.series_day or 1))
     medium_heading = (
-        f"[Day {int(article.series_day):02d}/30] {clean_medium_title}"
+        f"[Day {int(article.series_day):02d}/{medium_denom}] {clean_medium_title}"
         if article.series_day and int(article.series_day) > 0
         else clean_medium_title
     )

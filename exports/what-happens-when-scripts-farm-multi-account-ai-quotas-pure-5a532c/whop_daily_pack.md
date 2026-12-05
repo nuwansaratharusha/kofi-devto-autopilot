@@ -22,7 +22,7 @@ Today's lab tackles How to stop multi-account free-tier farming, shared-IP burst
 
 What we verified inside an isolated `python3 -I` sandbox (169.46 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (18/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (21/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/

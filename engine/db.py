@@ -333,10 +333,21 @@ class PipelineDatabase:
         chosen_fps: set[str] = set()
 
         with self._connect() as conn:
+            last_used_row = conn.execute(
+                """
+                SELECT pillar FROM signals
+                 WHERE used_at IS NOT NULL
+                 ORDER BY used_at DESC, id DESC
+                 LIMIT 1
+                """
+            ).fetchone()
+            prev_pillar = str(last_used_row["pillar"]) if last_used_row is not None else ""
+
             if prefer_trending and pillar_filter is None and limit > 0:
                 while len(selected) < limit:
                     placeholders = ",".join("?" for _ in chosen_fps)
                     not_in_clause = f"AND fingerprint NOT IN ({placeholders})" if chosen_fps else ""
+                    avoid_p = selected[-1].pillar if selected else prev_pillar
                     trend_row = conn.execute(
                         f"""
                         SELECT * FROM signals
@@ -347,10 +358,13 @@ class PipelineDatabase:
                                SELECT blueprint_key FROM signals WHERE used_at IS NOT NULL
                            )
                            {not_in_clause}
-                         ORDER BY score DESC, id ASC
+                         ORDER BY
+                           CASE WHEN pillar = ? THEN 1 ELSE 0 END ASC,
+                           score DESC,
+                           id ASC
                          LIMIT 1
                         """,
-                        list(chosen_fps),
+                        [*chosen_fps, avoid_p],
                     ).fetchone()
                     if trend_row is None:
                         break
@@ -363,16 +377,8 @@ class PipelineDatabase:
             if pillar_filter:
                 pillars = [pillar_filter]
             else:
-                last_used_row = conn.execute(
-                    """
-                    SELECT pillar FROM signals
-                     WHERE used_at IS NOT NULL
-                     ORDER BY used_at DESC, id DESC
-                     LIMIT 1
-                    """
-                ).fetchone()
-                if last_used_row is not None and str(last_used_row["pillar"]) in ring:
-                    next_idx = (ring.index(str(last_used_row["pillar"])) + 1) % len(ring)
+                if prev_pillar in ring:
+                    next_idx = (ring.index(prev_pillar) + 1) % len(ring)
                     pillars = ring[next_idx:] + ring[:next_idx]
                 else:
                     pillars = list(ring)

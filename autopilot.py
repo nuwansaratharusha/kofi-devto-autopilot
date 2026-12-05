@@ -10,6 +10,7 @@ import mimetypes
 import sys
 import threading
 import uuid
+from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -33,7 +34,7 @@ from engine.experiment import (
 )
 from engine.exporter import export_article_bundle, load_bundle_texts
 from engine.harvester import harvest_signals
-from engine.models import PILLAR_META, SERIES_30D_NAME, VALID_CHANNELS
+from engine.models import PILLAR_META, SERIES_30D_NAME, VALID_CHANNELS, series_day_denominator
 from engine.nasio_client import (
     NasioWebhookError,
     VALID_ORDER_STOREFRONTS,
@@ -317,19 +318,37 @@ def cmd_run_pipeline(
     return summary
 
 
+def _parse_iso_utc(raw_iso: str) -> Optional[datetime]:
+    val = (raw_iso or "").strip()
+    if not val:
+        return None
+    if val.endswith("Z"):
+        val = val[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(val)
+        return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
 def cmd_run_daily(
     config: AppConfig,
     *,
     date_str: Optional[str] = None,
     offline: bool = False,
     force_devto: bool = False,
+    advance_series: bool = False,
+    max_new_articles: int = 1,
+    slot_cooldown_minutes: int = 90,
     as_json: bool = False,
 ) -> dict[str, Any]:
-    """Execute daily Blogger + Pinterest automation (+ Mon/Wed/Fri DEV.to) for the 30-day experiment."""
+    """Execute daily/multi-slot omnichannel publishing (up to 3 new verified articles/day)."""
     run_id = f"daily_{uuid.uuid4().hex[:12]}"
     started_at = utc_now_iso()
     effective_date = (date_str or colombo_today_iso()).strip()
     day_num = compute_series_day_for_date(effective_date, config.experiment_start_date)
+    clamped_max_new = max(1, min(3, int(max_new_articles)))
+    use_advance = bool(advance_series) or clamped_max_new > 1
 
     db = PipelineDatabase(config.db_path)
     product_info = _load_or_build_products(config, force_rebuild=False)
@@ -341,19 +360,62 @@ def cmd_run_daily(
         low_tags = tuple(vel_pre.get("underperforming_tags") or ("fintech",))
         db.boost_or_upsert_trending_signals(discovered, demote_low_ctr_tags=low_tags)
 
-    saved = db.get_article_by_series_day(day_num)
+    target_articles: list[Any] = []
     composed_fresh = False
-    if saved is None:
-        candidates = db.select_unused_signals(limit=1, prefer_trending=not offline)
-        if candidates:
-            sig = candidates[0]
-            draft_record = compose_article(sig, config, series_day=day_num)
-            verified_record, _ = verify_article(draft_record, config=config)
-            saved = db.save_article(verified_record)
-            db.mark_signal_used(sig.fingerprint)
-            composed_fresh = True
-    elif refresh_article_storefront_links(saved, config):
-        saved = db.save_article(saved)
+    slot_dedup_reused = False
+    first_new_series_day: Optional[int] = None
+
+    if not use_advance:
+        saved_single = db.get_article_by_series_day(day_num)
+        if saved_single is None:
+            candidates = db.select_unused_signals(limit=1, prefer_trending=not offline)
+            if candidates:
+                sig = candidates[0]
+                draft_record = compose_article(sig, config, series_day=day_num)
+                verified_record, _ = verify_article(draft_record, config=config)
+                saved_single = db.save_article(verified_record)
+                db.mark_signal_used(sig.fingerprint)
+                composed_fresh = True
+                first_new_series_day = day_num
+        elif refresh_article_storefront_links(saved_single, config):
+            saved_single = db.save_article(saved_single)
+        if saved_single is not None:
+            target_articles.append(saved_single)
+    else:
+        existing_ordered = sorted(
+            db.list_articles(verified_only=False),
+            key=lambda a: (int(a.series_day or 0), a.slug),
+        )
+        if clamped_max_new == 1 and slot_cooldown_minutes > 0 and existing_ordered:
+            latest_art = existing_ordered[-1]
+            latest_dt = _parse_iso_utc(latest_art.created_at)
+            now_dt = datetime.now(timezone.utc)
+            if latest_dt is not None and (now_dt - latest_dt).total_seconds() < (slot_cooldown_minutes * 60):
+                if refresh_article_storefront_links(latest_art, config):
+                    latest_art = db.save_article(latest_art)
+                target_articles.append(latest_art)
+                day_num = int(latest_art.series_day or day_num)
+                slot_dedup_reused = True
+
+        if not slot_dedup_reused:
+            for _ in range(clamped_max_new):
+                next_day = db.next_series_day()
+                candidates = db.select_unused_signals(limit=1, prefer_trending=not offline)
+                if not candidates:
+                    break
+                sig = candidates[0]
+                draft_record = compose_article(sig, config, series_day=next_day)
+                verified_record, _ = verify_article(draft_record, config=config)
+                saved_item = db.save_article(verified_record)
+                db.mark_signal_used(sig.fingerprint)
+                target_articles.append(saved_item)
+                day_num = next_day
+                if verified_record.status != "verification_failed":
+                    composed_fresh = True
+                    if first_new_series_day is None:
+                        first_new_series_day = next_day
+                else:
+                    break
 
     blogger_res: dict[str, Any] = {"status": "no_article_available"}
     patreon_res: dict[str, Any] = {"status": "no_article_available"}
@@ -361,112 +423,193 @@ def cmd_run_daily(
     nasio_res: dict[str, Any] = {"status": "no_article_available"}
     pinterest_res: dict[str, Any] = {"status": "no_article_available"}
     devto_res: dict[str, Any] = {"status": "no_article_available"}
+    articles_batch: list[dict[str, Any]] = []
+    live_devto_posts_created = 0
+    saved = target_articles[-1] if target_articles else None
 
-    if saved is not None and saved.status in {"code_verified", "staged_draft", "published_live"}:
-        all_verified_pre = db.list_articles(verified_only=True)
-        blogger_client = BloggerClient(config)
-        if offline and blogger_client.has_live_credentials():
-            _, b_html, b_json = blogger_client.export_artifacts(saved, series_articles=all_verified_pre)
-            blogger_res = {"status": "dry_run", "html_path": str(b_html), "payload_path": str(b_json)}
-        else:
-            blogger_res = blogger_client.stage_or_publish(saved, series_articles=all_verified_pre)
-        saved = db.save_article(saved)
+    for t_idx, cur_art in enumerate(target_articles):
+        b_res: dict[str, Any] = {"status": "no_article_available"}
+        pt_res: dict[str, Any] = {"status": "no_article_available"}
+        w_res: dict[str, Any] = {"status": "no_article_available"}
+        n_res: dict[str, Any] = {"status": "no_article_available"}
+        pin_res: dict[str, Any] = {"status": "no_article_available"}
+        d_res: dict[str, Any] = {"status": "no_article_available"}
 
-        patreon_client = PatreonClient(config)
-        if offline:
-            pt_paths = export_patreon_bundle(saved, config, series_articles=all_verified_pre)
-            write_patreon_setup_guide(config)
-            patreon_res = {
-                "status": "pack_ready",
-                "reason": "Offline mode: exported Public & Paid/Shop Markdown packs locally.",
-                **pt_paths,
-            }
-        else:
-            patreon_res = patreon_client.package_and_reconcile(
-                saved,
-                db=db,
-                series_articles=all_verified_pre,
-            )
-        saved = db.save_article(saved)
-
-        whop_client = WhopClient(config)
-        try:
-            whop_res = whop_client.publish_daily_post(
-                saved,
-                db=db,
-                series_articles=all_verified_pre,
-                offline=offline,
-            )
-        except (WhopApiError, OSError) as whop_exc:
-            whop_paths = export_whop_daily_pack(saved, config, series_articles=all_verified_pre)
-            whop_guide = write_whop_setup_guide(config)
-            whop_res = {
-                "status": "pack_ready",
-                "api_sync_mode": "error_fallback",
-                "error": str(whop_exc),
-                "setup_guide": str(whop_guide),
-                **whop_paths,
-            }
-        saved = db.save_article(saved)
-
-        if config.is_legacy_nasio_mode:
-            nasio_paths = export_nasio_daily_pack(saved, config, series_articles=all_verified_pre)
-            nasio_guide = write_nasio_setup_guide(config)
-            nasio_res = {
-                "status": "pack_ready",
-                "setup_guide": str(nasio_guide),
-                **nasio_paths,
-            }
-        else:
-            nasio_res = {"status": "superseded_by_whop"}
-
-        pinterest_client = PinterestClient(config)
-        if offline and pinterest_client.has_live_credentials():
-            dry_pin_cfg = AppConfig(**{**config.__dict__, "pinterest_access_token": ""})
-            pinterest_res = PinterestClient(dry_pin_cfg).render_and_publish(saved)
-        else:
-            pinterest_res = pinterest_client.render_and_publish(saved)
-        saved = db.save_article(saved)
-
-        all_verified_cur = db.list_articles(verified_only=True)
-        export_article_bundle(saved, config, series_articles=all_verified_cur)
-
-        if force_devto or is_mon_wed_fri(effective_date):
-            if offline and config.devto_api_key:
-                dry_devto_cfg = AppConfig(**{**config.__dict__, "devto_api_key": ""})
-                devto_res = DevtoClient(dry_devto_cfg).stage_or_publish(saved, series_articles=all_verified_cur)
+        if cur_art.status in {"code_verified", "staged_draft", "published_live"}:
+            all_verified_pre = db.list_articles(verified_only=True)
+            blogger_client = BloggerClient(config)
+            if offline and blogger_client.has_live_credentials():
+                _, b_html, b_json = blogger_client.export_artifacts(cur_art, series_articles=all_verified_pre)
+                b_res = {"status": "dry_run", "html_path": str(b_html), "payload_path": str(b_json)}
             else:
-                devto_res = DevtoClient(config).stage_or_publish(saved, series_articles=all_verified_cur)
-            saved = db.save_article(saved)
-        elif not offline and config.devto_api_key and saved.devto_article_id is None:
-            devto_res = DevtoClient(config).stage_or_publish(saved, series_articles=all_verified_cur)
-            saved = db.save_article(saved)
-        else:
-            devto_res = {
-                "status": "skipped_non_mwf_cadence",
-                "reason": f"{effective_date} is outside Mon/Wed/Fri DEV.to cadence (pass --force-devto to override).",
-            }
+                b_res = blogger_client.stage_or_publish(cur_art, series_articles=all_verified_pre)
+            cur_art = db.save_article(cur_art)
 
-    # Maximize safe daily DEV.to velocity in STRICT ASCENDING `series_day` order (Day 01 -> Day 30)
-    if not offline and config.devto_api_key:
+            patreon_client = PatreonClient(config)
+            if offline:
+                pt_paths = export_patreon_bundle(cur_art, config, series_articles=all_verified_pre)
+                write_patreon_setup_guide(config)
+                pt_res = {
+                    "status": "pack_ready",
+                    "reason": "Offline mode: exported Public & Paid/Shop Markdown packs locally.",
+                    **pt_paths,
+                }
+            else:
+                pt_res = patreon_client.package_and_reconcile(
+                    cur_art,
+                    db=db,
+                    series_articles=all_verified_pre,
+                )
+            cur_art = db.save_article(cur_art)
+
+            whop_client = WhopClient(config)
+            try:
+                w_res = whop_client.publish_daily_post(
+                    cur_art,
+                    db=db,
+                    series_articles=all_verified_pre,
+                    offline=offline,
+                )
+            except (WhopApiError, OSError) as whop_exc:
+                whop_paths = export_whop_daily_pack(cur_art, config, series_articles=all_verified_pre)
+                whop_guide = write_whop_setup_guide(config)
+                w_res = {
+                    "status": "pack_ready",
+                    "api_sync_mode": "error_fallback",
+                    "error": str(whop_exc),
+                    "setup_guide": str(whop_guide),
+                    **whop_paths,
+                }
+            cur_art = db.save_article(cur_art)
+
+            if config.is_legacy_nasio_mode:
+                nasio_paths = export_nasio_daily_pack(cur_art, config, series_articles=all_verified_pre)
+                nasio_guide = write_nasio_setup_guide(config)
+                n_res = {
+                    "status": "pack_ready",
+                    "setup_guide": str(nasio_guide),
+                    **nasio_paths,
+                }
+            else:
+                n_res = {"status": "superseded_by_whop"}
+
+            pinterest_client = PinterestClient(config)
+            if offline and pinterest_client.has_live_credentials():
+                dry_pin_cfg = AppConfig(**{**config.__dict__, "pinterest_access_token": ""})
+                pin_res = PinterestClient(dry_pin_cfg).render_and_publish(cur_art)
+            else:
+                pin_res = pinterest_client.render_and_publish(cur_art)
+            cur_art = db.save_article(cur_art)
+
+            all_verified_cur = db.list_articles(verified_only=True)
+            export_article_bundle(cur_art, config, series_articles=all_verified_cur)
+
+            if force_devto or is_mon_wed_fri(effective_date):
+                if offline and config.devto_api_key:
+                    dry_devto_cfg = AppConfig(**{**config.__dict__, "devto_api_key": ""})
+                    d_res = DevtoClient(dry_devto_cfg).stage_or_publish(cur_art, series_articles=all_verified_cur)
+                else:
+                    if live_devto_posts_created > 0 and config.devto_api_key and cur_art.devto_article_id is None:
+                        import time as _time
+                        _time.sleep(35.0)
+                    try:
+                        d_res = DevtoClient(config).stage_or_publish(cur_art, series_articles=all_verified_cur)
+                        if d_res.get("operation") == "created":
+                            live_devto_posts_created += 1
+                    except DevtoPublishError as d_exc:
+                        d_res = {"status": "rate_limited_deferred", "error": str(d_exc)}
+                cur_art = db.save_article(cur_art)
+            elif not offline and config.devto_api_key and cur_art.devto_article_id is None:
+                if live_devto_posts_created > 0:
+                    import time as _time
+                    _time.sleep(35.0)
+                try:
+                    d_res = DevtoClient(config).stage_or_publish(cur_art, series_articles=all_verified_cur)
+                    if d_res.get("operation") == "created":
+                        live_devto_posts_created += 1
+                except DevtoPublishError as d_exc:
+                    d_res = {"status": "rate_limited_deferred", "error": str(d_exc)}
+                cur_art = db.save_article(cur_art)
+            else:
+                d_res = {
+                    "status": "skipped_non_mwf_cadence",
+                    "reason": f"{effective_date} is outside Mon/Wed/Fri DEV.to cadence (pass --force-devto to override).",
+                }
+
+        saved = cur_art
+        day_num = int(cur_art.series_day or day_num)
+        blogger_res, patreon_res, whop_res, nasio_res, pinterest_res, devto_res = (
+            b_res,
+            pt_res,
+            w_res,
+            n_res,
+            pin_res,
+            d_res,
+        )
+        articles_batch.append(
+            {
+                "series_day": int(cur_art.series_day or day_num),
+                "slug": cur_art.slug,
+                "title": cur_art.title,
+                "status": cur_art.status,
+                "word_count": cur_art.word_count,
+                "whop_status": w_res.get("status"),
+                "devto_status": d_res.get("status"),
+                "devto_url": cur_art.devto_url,
+            }
+        )
+
+    # Maximize safe daily DEV.to velocity in STRICT ASCENDING `series_day` order (Day 01 -> Day N)
+    if not offline and config.devto_api_key and live_devto_posts_created < 3:
         ordered_verified = sorted(
             db.list_articles(verified_only=True),
             key=lambda a: (int(a.series_day or 999), a.slug),
         )
+        processed_slugs = {a["slug"] for a in articles_batch}
         backlog_candidates = [
             a
             for a in ordered_verified
-            if a.devto_article_id is None and (saved is None or a.slug != saved.slug)
+            if a.devto_article_id is None and a.slug not in processed_slugs
         ]
-        for b_idx, catchup_art in enumerate(backlog_candidates[:2]):
+        remaining_slots = max(0, 3 - live_devto_posts_created)
+        for catchup_art in backlog_candidates[:remaining_slots]:
             try:
-                if b_idx > 0 or (saved is not None and devto_res.get("operation") == "created"):
+                if live_devto_posts_created > 0:
                     import time as _time
                     _time.sleep(35.0)
-                DevtoClient(config).stage_or_publish(catchup_art, series_articles=ordered_verified)
+                c_res = DevtoClient(config).stage_or_publish(catchup_art, series_articles=ordered_verified)
+                if c_res.get("operation") == "created":
+                    live_devto_posts_created += 1
                 db.save_article(catchup_art)
             except DevtoPublishError:
                 break
+
+    # Incrementally refresh ONLY Day 01 (anchor) + immediate predecessor on DEV.to & Pinned Master Index on Whop
+    if not offline and composed_fresh:
+        ordered_after = sorted(
+            db.list_articles(verified_only=True),
+            key=lambda a: (int(a.series_day or 999), a.slug),
+        )
+        if config.devto_api_key and live_devto_posts_created > 0 and first_new_series_day is not None:
+            refresh_days = {1, max(1, first_new_series_day - 1)}
+            for ref_art in ordered_after:
+                if int(ref_art.series_day or 0) in refresh_days and ref_art.devto_article_id is not None:
+                    try:
+                        import time as _time
+                        _time.sleep(4.0)
+                        DevtoClient(config).stage_or_publish(ref_art, series_articles=ordered_after)
+                        db.save_article(ref_art)
+                    except DevtoPublishError:
+                        pass
+        whop_live = WhopClient(config)
+        if whop_live.has_live_credentials():
+            try:
+                whop_live.ensure_pinned_showcase_post(
+                    series_articles=ordered_after,
+                    force_update=True,
+                )
+            except (WhopApiError, OSError):
+                pass
 
     if offline:
         store_sync_res = {
@@ -524,12 +667,13 @@ def cmd_run_daily(
             if r.get("status") in {"staged_draft", "published_live", "staged_pack_synced"}
         )
     )
+    verified_batch_n = sum(1 for a in articles_batch if a.get("status") != "verification_failed")
     db.record_publish_run(
         run_id=run_id,
         started_at=started_at,
         finished_at=finished_at,
         mode=f"daily:{effective_date}",
-        articles_verified=1 if (saved and saved.status != "verification_failed") else 0,
+        articles_verified=verified_batch_n,
         articles_staged=staged_n,
         status="ok" if (saved is None or saved.status != "verification_failed") else "verification_failed",
         details={
@@ -537,14 +681,20 @@ def cmd_run_daily(
             "series_day": day_num,
             "slug": saved.slug if saved else None,
             "composed_fresh": composed_fresh,
+            "slot_dedup_reused": slot_dedup_reused,
+            "articles_batch_count": len(articles_batch),
         },
     )
 
+    denom_out = series_day_denominator(day_num)
     result = {
         "run_id": run_id,
         "date": effective_date,
         "series_day": day_num,
+        "series_denominator": denom_out,
         "composed_fresh": composed_fresh,
+        "slot_dedup_reused": slot_dedup_reused,
+        "articles_batch": articles_batch,
         "article": {
             "slug": saved.slug,
             "title": saved.title,
@@ -569,7 +719,7 @@ def cmd_run_daily(
         print(json.dumps(result, indent=2))
     else:
         slug_lbl = saved.slug if saved else "none"
-        print(f"[{run_id}] Day {day_num}/30 ({effective_date}) -> {slug_lbl}")
+        print(f"[{run_id}] Day {day_num}/{denom_out} ({effective_date}) -> {slug_lbl} (batch={len(articles_batch)})")
         print(f"  - Blogger   : {blogger_res.get('status')}")
         print(f"  - Patreon   : {patreon_res.get('status')}")
         print(f"  - Whop      : {whop_res.get('status')} ({whop_res.get('whop_daily_pack', '')})")
@@ -1777,11 +1927,28 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
     p_daily = sub.add_parser(
         "run-daily",
-        help="Daily automation: Blogger + Patreon + Whop 1-hr pack + Pinterest (+ Mon/Wed/Fri DEV.to) + 30d report",
+        help="Daily/multi-slot automation: up to 3 new verified [Day NN] articles/day across all channels",
     )
     p_daily.add_argument("--date", default=None, help="Override Asia/Colombo date (YYYY-MM-DD)")
     p_daily.add_argument("--offline", action="store_true", help="Use deterministic 30-day seeds only")
     p_daily.add_argument("--force-devto", action="store_true", help="Also stage/publish DEV.to on non-Mon/Wed/Fri dates")
+    p_daily.add_argument(
+        "--advance-series",
+        action="store_true",
+        help="Advance to next_series_day (max_existing + 1) on every scheduled slot instead of 1/calendar-day",
+    )
+    p_daily.add_argument(
+        "--max-new-articles",
+        type=int,
+        default=1,
+        help="Number of new verified articles to compose & syndicate in this run (1..3, default: 1)",
+    )
+    p_daily.add_argument(
+        "--slot-cooldown-minutes",
+        type=int,
+        default=90,
+        help="Dual-runner deduplication window in minutes when --advance-series runs with --max-new-articles=1 (default: 90)",
+    )
     p_daily.add_argument("--json", action="store_true", help="Emit JSON summary")
 
     p_batch_pt = sub.add_parser(
@@ -1886,6 +2053,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                 date_str=args.date,
                 offline=args.offline,
                 force_devto=args.force_devto,
+                advance_series=args.advance_series,
+                max_new_articles=args.max_new_articles,
+                slot_cooldown_minutes=args.slot_cooldown_minutes,
                 as_json=args.json,
             )
             art_info = res_daily.get("article") or {}

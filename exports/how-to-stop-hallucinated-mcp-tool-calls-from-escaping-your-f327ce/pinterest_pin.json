@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox",
+  "description": "Day 21/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 62.73 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #ai #python #agents #programming",
+  "alt_text": "1000x1500 technical infographic for Day 21 of 30 (Fault-Tolerant AI & API Guardrails): How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox \u2014 verified in Python 3.11+ stdlib sandbox (863 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/pinterest_pin.svg",
+  "png_size_bytes": 10833,
+  "png_sha256": "6150ed7cfafdfc73868140e2fcb7443d054a224fa84558fc85577eb5445514d1",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14444
+  }
+}

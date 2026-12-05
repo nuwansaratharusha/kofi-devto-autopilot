@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 
 from engine.art_catalog import get_article_art_metadata
 from engine.config import AppConfig
-from engine.models import PILLAR_META, ArticleRecord
+from engine.models import PILLAR_META, ArticleRecord, series_day_denominator
 
 DEVTO_BASE_URL = "https://dev.to/api/articles"
 USER_AGENT = "KofiDevtoAutopilot/1.0 (+https://ko-fi.com/tharushanuwansara)"
@@ -149,7 +149,9 @@ def build_devto_payload(
 
     clean_base_title = _DAY_PREFIX_RE.sub("", article.title.strip())
     if article.series_day is not None and int(article.series_day) > 0:
-        effective_title = f"[Day {int(article.series_day):02d}/30] {clean_base_title}"
+        d_val = int(article.series_day)
+        denom = series_day_denominator(d_val)
+        effective_title = f"[Day {d_val:02d}/{denom}] {clean_base_title}"
         series_value: Optional[str] = None
     else:
         effective_title = article.title
@@ -445,8 +447,9 @@ class DevtoClient:
                 matched = by_canonical[art.canonical_url.strip().rstrip("/")]
             else:
                 norm_title = art.title.strip().lower()
-                day_tag = f"[day {art.series_day}/30]" if art.series_day else ""
-                day_tag_pad = f"[day {int(art.series_day):02d}/30]" if art.series_day else ""
+                denom_m = series_day_denominator(int(art.series_day or 1))
+                day_tag = f"[day {art.series_day}/{denom_m}]" if art.series_day else ""
+                day_tag_pad = f"[day {int(art.series_day):02d}/{denom_m}]" if art.series_day else ""
                 for item in remote_articles:
                     r_title = str(item.get("title") or "").strip().lower()
                     if (

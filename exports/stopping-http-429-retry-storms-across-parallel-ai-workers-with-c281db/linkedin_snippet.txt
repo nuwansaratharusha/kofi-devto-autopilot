@@ -1,0 +1,14 @@
+Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control
+
+Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.
+
+3 takeaways from running the isolated Python 3.11+ benchmark (55.43 ms verification runtime):
+1. Production reliability bugs almost always hide in retry storms, lock-upgrade deadlocks, or stateless replay windows—not the happy path.
+2. You do not need Redis or heavyweight third-party frameworks for deterministic state machines, SQLite WAL visibility leases, or constant-time HMAC guards.
+3. Every snippet in our Monday teardown runs solely on Python's standard library and passes automated sandbox assertions before staging.
+
+Read the full benchmark + runnable code here:
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/
+
+Free $0+ Mini-Kit & MIT Starter Kit in my shop:
+https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit

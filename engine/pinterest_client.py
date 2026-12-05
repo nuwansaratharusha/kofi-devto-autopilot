@@ -12,7 +12,7 @@ from typing import Any, Callable, Optional
 
 from engine.config import AppConfig
 from engine.devto_client import HttpResult, _urllib_sender
-from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord
+from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, series_day_denominator
 from engine.pin_renderer import generate_pin_assets
 
 PINTEREST_V5_PINS_URL = "https://api.pinterest.com/v5/pins"
@@ -61,16 +61,17 @@ def _truncate_clean(text: str, limit: int) -> str:
 
 def build_pinterest_pin_copy(article: ArticleRecord, config: AppConfig) -> dict[str, str]:
     day_num = max(1, int(article.series_day or 1))
+    denom = series_day_denominator(day_num)
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
     dur_ms = article.verification.get("total_duration_ms", 0)
     blocks_n = article.verification.get("code_blocks_tested", 2)
 
-    raw_title = f"[Day {day_num}/30] {article.title}"
+    raw_title = f"[Day {day_num}/{denom}] {article.title}"
     title = _truncate_clean(raw_title, 100)
 
     hashtags = " ".join(f"#{t.replace('-', '')}" for t in article.tags[:4])
     raw_desc = (
-        f"Day {day_num}/30 of {SERIES_30D_NAME}: {article.subtitle} "
+        f"Day {day_num}/{denom} of {SERIES_30D_NAME}: {article.subtitle} "
         f"Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification "
         f"({blocks_n} blocks, {dur_ms} ms, 0 third-party dependencies). "
         f"Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. {hashtags}"
