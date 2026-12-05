@@ -1712,7 +1712,6 @@ def _page_shell(
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="{html.escape(home_href, quote=True)}">
-        <img class="brand-mark" src="{html.escape(logo_href, quote=True)}" alt="{safe_brand}" width="26" height="26" />
         <span>{safe_brand}</span>
       </a>
       <nav aria-label="Topics">
