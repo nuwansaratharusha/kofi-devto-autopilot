@@ -100,6 +100,8 @@ class TestPublishersAndCli(unittest.TestCase):
             self.assertEqual(verified.devto_article_id, 445566)
             self.assertFalse(recorded_requests[0][2]["article"]["published"])
             self.assertIn("ai_disclosure_level", recorded_requests[0][2]["article"])
+            self.assertIn("main_image", recorded_requests[0][2]["article"])
+            self.assertIn("/art_plates/cover_a", recorded_requests[0][2]["article"]["main_image"])
             self.assertNotIn("ai_disclosure_level", recorded_requests[1][2]["article"])
 
             # Second push must perform idempotent PUT update rather than creating duplicate draft
@@ -147,9 +149,13 @@ class TestPublishersAndCli(unittest.TestCase):
             self.assertIn('class="featured-story"', hub_html)
             self.assertIn('id="dispatch-search"', hub_html)
             self.assertTrue((cfg.site_dir / ".nojekyll").is_file())
+            self.assertIn('class="article-lead-art"', post_html)
+            self.assertIn('class="stream-thumb"', hub_html)
             catalog = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))
             self.assertEqual(len(catalog["articles"]), 2)
             self.assertIn("html_body", catalog["articles"][0])
+            self.assertIn("thumb_url", catalog["articles"][0])
+            self.assertIn("cover_url", catalog["articles"][0])
 
             # Boot localhost review server on ephemeral port and verify HTTP endpoints + traversal block
             server = ThreadingHTTPServer(("127.0.0.1", 0), create_dashboard_handler(cfg))

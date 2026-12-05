@@ -13,15 +13,15 @@
   <meta property="og:title" content="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI" />
   <meta property="og:description" content="Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/" />
-  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c1.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI" />
   <meta name="twitter:description" content="Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time." />
-  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c1.jpg" />
   <meta property="article:published_time" content="2026-11-28T20:45:49Z" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification", "description": "Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.", "datePublished": "2026-11-28T20:45:49Z", "dateModified": "2026-11-30T07:10:46Z", "wordCount": 808, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification", "description": "Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.", "datePublished": "2026-11-28T20:45:49Z", "dateModified": "2026-11-30T07:10:46Z", "wordCount": 808, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_c1.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -69,6 +69,10 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
+          <figure class="article-lead-art">
+            <img src="../../art_plates/plate_c1.jpg" width="1200" height="675" alt="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification" />
+            <figcaption>Plate VII — Studio Brass Balance · 35mm Chiaroscuro Study · Faultless AI Collection</figcaption>
+          </figure>
           <div class="e-content">
 <h2 id="sec-1-why-single-string-webhook-secret-configs-d">Why Single-String <code>WEBHOOK_SECRET</code> Configs Drop Orders During Key Rotation</h2>
 <p>Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single <code>WEBHOOK_SECRET</code> env var, rolling the secret in Lemon Squeezy, Gumroad, or Stripe creates an unavoidable race window where in-flight retries signed with the retiring key fail with <code>HTTP 401</code>, dropping real customer fulfillments.</p>

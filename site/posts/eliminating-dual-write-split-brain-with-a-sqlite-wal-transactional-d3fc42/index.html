@@ -13,15 +13,15 @@
   <meta property="og:title" content="Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay — Faultless AI" />
   <meta property="og:description" content="Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/" />
-  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b2.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay — Faultless AI" />
   <meta name="twitter:description" content="Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction." />
-  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b2.jpg" />
   <meta property="article:published_time" content="2026-12-01T03:36:29Z" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay", "description": "Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.", "datePublished": "2026-12-01T03:36:29Z", "dateModified": "2026-12-01T03:36:30Z", "wordCount": 825, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay", "description": "Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.", "datePublished": "2026-12-01T03:36:29Z", "dateModified": "2026-12-01T03:36:30Z", "wordCount": 825, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b2.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -69,6 +69,10 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
+          <figure class="article-lead-art">
+            <img src="../../art_plates/plate_b2.jpg" width="1200" height="675" alt="Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay" />
+            <figcaption>Plate V — Artisan Loom Threads · Colored Pencil on Cotton Rag · Faultless AI Collection</figcaption>
+          </figure>
           <div class="e-content">
 <h2 id="sec-1-the-dual-write-trap-between-your-database-">The Dual-Write Trap Between Your Database and External APIs</h2>
 <p>Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps creates split-brain state: reversing the order risks sending a notification for a transaction that later rolls back, whereas committing first loses the outbound event forever if the process restarts.</p>

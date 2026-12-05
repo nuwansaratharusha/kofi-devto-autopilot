@@ -13,15 +13,15 @@
   <meta property="og:title" content="Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts — Faultless AI" />
   <meta property="og:description" content="Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/" />
-  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b1.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts — Faultless AI" />
   <meta name="twitter:description" content="Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis." />
-  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b1.jpg" />
   <meta property="article:published_time" content="2026-11-27T21:49:28Z" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts", "description": "Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.", "datePublished": "2026-11-27T21:49:28Z", "dateModified": "2026-12-04T21:22:55Z", "wordCount": 801, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts", "description": "Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.", "datePublished": "2026-11-27T21:49:28Z", "dateModified": "2026-12-04T21:22:55Z", "wordCount": 801, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b1.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -69,6 +69,10 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
+          <figure class="article-lead-art">
+            <img src="../../art_plates/plate_b1.jpg" width="1200" height="675" alt="Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts" />
+            <figcaption>Plate IV — Parallel Limestone Canals · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
+          </figure>
           <div class="e-content">
 <h2 id="sec-1-why-per-process-memory-rate-limiters-break">Why Per-Process Memory Rate Limiters Break Under Multi-Worker Servers</h2>
 <p>Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit by <code>4x</code> or <code>8x</code> in production behind Gunicorn/Uvicorn workers—while fixed minute counters (<code>2026-11-18T13:00</code>) allow double-burst spikes at <code>:59.9</code> and <code>:00.1</code>.</p>

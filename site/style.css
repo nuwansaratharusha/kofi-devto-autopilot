@@ -192,11 +192,13 @@ p, li {
 }
 
 .brand-mark {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   display: block;
   flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
 }
 
 .nav-list, .ed-desk-list {
@@ -353,20 +355,57 @@ p, li {
   border-color: transparent;
 }
 
-/* Zone 1: Breathable Featured Story */
+/* Zone 1: Breathable Featured Story with 16:9 Fine-Art Plate */
 .featured-story {
-  padding: 3.5rem 0 2.75rem;
+  padding: 3.25rem 0 2.75rem;
   border-bottom: 1px solid var(--border);
 }
 
 @media (max-width: 640px) {
   .featured-story {
-    padding: 2.25rem 0 2rem;
+    padding: 2rem 0 2rem;
+  }
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 2.75rem;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
 
 .featured-inner {
-  max-width: 740px;
+  max-width: 640px;
+}
+
+.featured-art-link {
+  display: block;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.featured-art-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.art-plate-caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-caption);
+  font-style: italic;
 }
 
 .topic-label {
@@ -485,8 +524,35 @@ p, li {
 }
 
 .stream-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 1.75rem;
+  align-items: center;
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .stream-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+.stream-thumb-link {
+  display: block;
+  min-height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.stream-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .stream-item[hidden], .featured-story[hidden] {
@@ -664,6 +730,27 @@ p, li {
   font-size: 1.16rem;
   line-height: 1.55;
   color: var(--text-muted);
+}
+
+.article-lead-art {
+  margin: 0 0 2.25rem;
+}
+
+.article-lead-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.article-lead-art figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-caption);
+  font-style: italic;
 }
 
 .e-content {

@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Mapping, Optional
 
+from engine.art_catalog import get_article_art_metadata
 from engine.config import AppConfig
 from engine.models import PILLAR_META, ArticleRecord
 
@@ -62,6 +63,7 @@ def build_devto_payload(
     publish_mode: str = "draft",
     include_ai_disclosure: bool = True,
     organization_id: Optional[int] = None,
+    main_image: Optional[str] = None,
 ) -> dict[str, Any]:
     """Construct the exact Forem v1 JSON payload."""
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
@@ -75,6 +77,8 @@ def build_devto_payload(
         "canonical_url": article.canonical_url,
         "description": article.subtitle[:240],
     }
+    if main_image:
+        article_obj["main_image"] = main_image
     if organization_id is not None and int(organization_id) > 0:
         article_obj["organization_id"] = int(organization_id)
     if include_ai_disclosure:
@@ -180,11 +184,14 @@ class DevtoClient:
 
         is_update = article.devto_article_id is not None
         org_id_for_call = self.config.devto_organization_id if not is_update else None
+        art_meta = get_article_art_metadata(article, self.config)
+        cover_image_url = str(art_meta["cover_url"])
         payload = build_devto_payload(
             article,
             publish_mode=effective_mode,
             include_ai_disclosure=True,
             organization_id=org_id_for_call,
+            main_image=cover_image_url,
         )
         payload_path = self._export_dry_run_payload(article.slug, payload)
 
@@ -212,6 +219,7 @@ class DevtoClient:
                 publish_mode=effective_mode,
                 include_ai_disclosure=False,
                 organization_id=org_id_for_call,
+                main_image=cover_image_url,
             )
             self._export_dry_run_payload(article.slug, fallback_payload)
             res = self._send_with_rate_limit_retry(method, target_url, fallback_payload)

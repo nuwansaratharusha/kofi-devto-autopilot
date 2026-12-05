@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Optional
 import xml.etree.ElementTree as ET
 
+from engine.art_catalog import get_article_art_metadata
 from engine.config import AppConfig
 from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord
 from engine.pin_renderer import PIN_HEIGHT, PIN_WIDTH, generate_pin_assets
@@ -226,11 +227,13 @@ p, li {
 }
 
 .brand-mark {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   display: block;
   flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
 }
 
 .nav-list, .ed-desk-list {
@@ -387,20 +390,57 @@ p, li {
   border-color: transparent;
 }
 
-/* Zone 1: Breathable Featured Story */
+/* Zone 1: Breathable Featured Story with 16:9 Fine-Art Plate */
 .featured-story {
-  padding: 3.5rem 0 2.75rem;
+  padding: 3.25rem 0 2.75rem;
   border-bottom: 1px solid var(--border);
 }
 
 @media (max-width: 640px) {
   .featured-story {
-    padding: 2.25rem 0 2rem;
+    padding: 2rem 0 2rem;
+  }
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 2.75rem;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
 
 .featured-inner {
-  max-width: 740px;
+  max-width: 640px;
+}
+
+.featured-art-link {
+  display: block;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.featured-art-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.art-plate-caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-caption);
+  font-style: italic;
 }
 
 .topic-label {
@@ -519,8 +559,35 @@ p, li {
 }
 
 .stream-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 1.75rem;
+  align-items: center;
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .stream-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+.stream-thumb-link {
+  display: block;
+  min-height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.stream-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .stream-item[hidden], .featured-story[hidden] {
@@ -698,6 +765,27 @@ p, li {
   font-size: 1.16rem;
   line-height: 1.55;
   color: var(--text-muted);
+}
+
+.article-lead-art {
+  margin: 0 0 2.25rem;
+}
+
+.article-lead-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.article-lead-art figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-caption);
+  font-style: italic;
 }
 
 .e-content {
@@ -1493,6 +1581,7 @@ def _page_shell(
     is_article: bool = False,
     json_ld: Optional[dict[str, Any]] = None,
     published_iso: str = "",
+    og_image_url: str = "",
 ) -> str:
     safe_title = html.escape(_strip_backticks(title))
     safe_desc = html.escape(_strip_backticks(description), quote=True)
@@ -1501,7 +1590,7 @@ def _page_shell(
     safe_brand = html.escape(_strip_backticks(config.brand_name or "Faultless AI"))
     is_hub = home_href == "./index.html"
     logo_href = "./logo.png" if is_hub else "../../logo.png"
-    og_banner = f"{config.canonical_base_url}/banner.png"
+    og_banner = og_image_url or f"{config.canonical_base_url}/banner.png"
     author_href = html.escape(config.kofi_profile_url or home_href, quote=True)
     safe_store = html.escape(
         _canonical_store_url(config.paid_checkout_url, config, medium="nav"),
@@ -1817,6 +1906,10 @@ def _render_article_page(
 
     safe_title_clean = _strip_backticks(article.title)
     safe_sub_clean = _strip_backticks(article.subtitle)
+    art_meta = get_article_art_metadata(article, config)
+    lead_img_src = html.escape(str(art_meta["thumb_rel_post"]), quote=True)
+    lead_caption = html.escape(_strip_backticks(str(art_meta["plate_caption"])))
+    cover_og_url = str(art_meta["cover_url"])
 
     main_html = f"""    <div class="container">
       <div class="article-shell">
@@ -1838,6 +1931,10 @@ def _render_article_page(
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
+          <figure class="article-lead-art">
+            <img src="{lead_img_src}" width="1200" height="675" alt="{html.escape(safe_title_clean, quote=True)}" />
+            <figcaption>{lead_caption}</figcaption>
+          </figure>
           <div class="e-content">
 {rendered_body}
           </div>
@@ -1876,7 +1973,7 @@ def _render_article_page(
             },
         },
         "mainEntityOfPage": article.canonical_url,
-        "image": f"{config.canonical_base_url}/banner.png",
+        "image": cover_og_url,
     }
 
     return _page_shell(
@@ -1891,6 +1988,7 @@ def _render_article_page(
         is_article=True,
         json_ld=article_ld,
         published_iso=pub_iso,
+        og_image_url=cover_og_url,
     )
 
 
@@ -1912,12 +2010,15 @@ def _render_index_page(
     _ = products
     newest_first = list(reversed(articles))
 
-    # Zone 1: Single Calm Featured Story
+    # Zone 1: Single Calm Featured Story with Fine-Art Painting
     if newest_first:
         lead = newest_first[0]
         lead_topic = DESK_LABELS.get(lead.pillar, "AI Agents")
         lead_read = _reading_time_minutes(lead.word_count)
         lead_date = _format_human_date(lead.created_at)
+        lead_art_meta = get_article_art_metadata(lead, config)
+        lead_thumb = html.escape(str(lead_art_meta["thumb_rel_root"]), quote=True)
+        lead_cap = html.escape(_strip_backticks(str(lead_art_meta["plate_caption"])))
         lead_whop = (
             f'<a class="quiet-link" href="{html.escape(lead.whop_url, quote=True)}" rel="noopener">Discuss on Whop</a>'
             if lead.whop_url
@@ -1925,20 +2026,28 @@ def _render_index_page(
         )
         featured_html = f"""    <section id="featured-story" class="featured-story" aria-label="Featured Article">
       <div class="container">
-        <div class="featured-inner">
-          <span class="topic-label">{html.escape(lead_topic)} · Featured</span>
-          <h1 class="featured-title"><a href="./posts/{html.escape(lead.slug, quote=True)}/index.html">{html.escape(_strip_backticks(lead.title))}</a></h1>
-          <p class="featured-summary">{html.escape(_strip_backticks(lead.subtitle))}</p>
-          <div class="quiet-byline">
-            <span>By {html.escape(_strip_backticks(config.author_name))}</span>
-            <span>·</span>
-            <span class="tabular">{lead_read} min read</span>
-            <span>·</span>
-            <span>{html.escape(lead_date)}</span>
+        <div class="featured-grid">
+          <div class="featured-inner">
+            <span class="topic-label">{html.escape(lead_topic)} · Featured</span>
+            <h1 class="featured-title"><a href="./posts/{html.escape(lead.slug, quote=True)}/index.html">{html.escape(_strip_backticks(lead.title))}</a></h1>
+            <p class="featured-summary">{html.escape(_strip_backticks(lead.subtitle))}</p>
+            <div class="quiet-byline">
+              <span>By {html.escape(_strip_backticks(config.author_name))}</span>
+              <span>·</span>
+              <span class="tabular">{lead_read} min read</span>
+              <span>·</span>
+              <span>{html.escape(lead_date)}</span>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="./posts/{html.escape(lead.slug, quote=True)}/index.html">Read Article →</a>
+              {lead_whop}
+            </div>
           </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./posts/{html.escape(lead.slug, quote=True)}/index.html">Read Article →</a>
-            {lead_whop}
+          <div>
+            <a class="featured-art-link" href="./posts/{html.escape(lead.slug, quote=True)}/index.html" aria-label="Read {html.escape(_strip_backticks(lead.title), quote=True)}">
+              <img class="featured-art-img" src="{lead_thumb}" width="1200" height="675" alt="{html.escape(_strip_backticks(lead.title), quote=True)}" />
+            </a>
+            <p class="art-plate-caption">{lead_cap}</p>
           </div>
         </div>
       </div>
@@ -1946,7 +2055,7 @@ def _render_index_page(
     else:
         featured_html = ""
 
-    # Zone 2: Clean Scannable Editorial Stream (each article shown ONCE, zero visual clutter)
+    # Zone 2: Clean Scannable Editorial Stream with 16:9 Fine-Art Thumbnails
     stream_rows: list[str] = []
     for art in newest_first:
         topic_name = DESK_LABELS.get(art.pillar, "AI Agents")
@@ -1954,6 +2063,8 @@ def _render_index_page(
         human_date = _format_human_date(art.created_at)
         safe_art_title = _strip_backticks(art.title)
         safe_art_sub = _strip_backticks(art.subtitle)
+        art_meta = get_article_art_metadata(art, config)
+        row_thumb = html.escape(str(art_meta["thumb_rel_root"]), quote=True)
         search_blob = _strip_backticks(
             f"{art.title} {art.subtitle} {' '.join(art.tags)} {topic_name}"
         )
@@ -1964,16 +2075,21 @@ def _render_index_page(
         )
         stream_rows.append(
             f"""            <article class="stream-item" data-dispatch-item="1" data-pillar="{html.escape(art.pillar, quote=True)}" data-search="{html.escape(search_blob, quote=True)}">
-              <div class="stream-meta">
-                <span class="stream-topic">{html.escape(topic_name)}</span>
-                <span>·</span>
-                <span>{html.escape(human_date)}</span>
-                <span>·</span>
-                <span class="tabular">{read_min} min read</span>
-                {whop_inline}
+              <div>
+                <div class="stream-meta">
+                  <span class="stream-topic">{html.escape(topic_name)}</span>
+                  <span>·</span>
+                  <span>{html.escape(human_date)}</span>
+                  <span>·</span>
+                  <span class="tabular">{read_min} min read</span>
+                  {whop_inline}
+                </div>
+                <h3><a href="./posts/{html.escape(art.slug, quote=True)}/index.html">{html.escape(safe_art_title)}</a></h3>
+                <p>{html.escape(safe_art_sub)}</p>
               </div>
-              <h3><a href="./posts/{html.escape(art.slug, quote=True)}/index.html">{html.escape(safe_art_title)}</a></h3>
-              <p>{html.escape(safe_art_sub)}</p>
+              <a class="stream-thumb-link" href="./posts/{html.escape(art.slug, quote=True)}/index.html" aria-label="Read {html.escape(safe_art_title, quote=True)}">
+                <img class="stream-thumb" src="{row_thumb}" width="420" height="236" loading="lazy" alt="{html.escape(safe_art_title, quote=True)}" />
+              </a>
             </article>"""
         )
 
@@ -2242,6 +2358,7 @@ def _build_articles_catalog_json(
         raw_html, toc_entries = render_markdown_with_toc(art.markdown_body)
         clean_html = _rewrite_html_utm_for_canonical_site(raw_html, art.slug, config)
         day_num = art.series_day or (len(articles) - idx + 1)
+        art_meta = get_article_art_metadata(art, config)
         items.append(
             {
                 "slug": art.slug,
@@ -2260,6 +2377,9 @@ def _build_articles_catalog_json(
                 "created_at": art.created_at,
                 "human_date": _format_human_date(art.created_at),
                 "canonical_url": art.canonical_url,
+                "thumb_url": art_meta["thumb_url"],
+                "cover_url": art_meta["cover_url"],
+                "plate_caption": art_meta["plate_caption"],
                 "pin_url": f"{config.canonical_base_url}/pins/{art.slug}.png",
                 "devto_url": art.devto_url,
                 "whop_url": art.whop_url,
@@ -2274,6 +2394,8 @@ def _build_articles_catalog_json(
         "brand_name": config.brand_name or "Faultless AI",
         "author_name": config.author_name,
         "canonical_base_url": config.canonical_base_url,
+        "logo_url": f"{config.canonical_base_url}/logo.png",
+        "banner_url": f"{config.canonical_base_url}/banner.png",
         "series_name": SERIES_30D_NAME,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "telemetry": telemetry,

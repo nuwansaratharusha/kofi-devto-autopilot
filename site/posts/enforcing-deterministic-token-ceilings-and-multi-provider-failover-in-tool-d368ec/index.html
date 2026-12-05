@@ -13,15 +13,15 @@
   <meta property="og:title" content="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
   <meta property="og:description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/" />
-  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a3.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
   <meta name="twitter:description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
-  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a3.jpg" />
   <meta property="article:published_time" content="2026-11-20T00:26:48Z" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops", "description": "Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.", "datePublished": "2026-11-20T00:26:48Z", "dateModified": "2026-11-30T07:10:46Z", "wordCount": 831, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops", "description": "Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.", "datePublished": "2026-11-20T00:26:48Z", "dateModified": "2026-11-30T07:10:46Z", "wordCount": 831, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a3.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -69,6 +69,10 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
+          <figure class="article-lead-art">
+            <img src="../../art_plates/plate_a3.jpg" width="1200" height="675" alt="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
+            <figcaption>Plate III — High-Altitude Brass Astrolabe · Oil &amp; Gouache · Faultless AI Collection</figcaption>
+          </figure>
           <div class="e-content">
 <h2 id="sec-1-why-unbounded-tool-calling-loops-quietly-b">Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight</h2>
 <p>Autonomous tool-calling scripts rarely fail with a clean crash during development; they fail at 03:00 UTC when an upstream schema change or cyclic prompt triggers a silent retry loop that runs until your API credit card hits its monthly hard limit. Even small scheduled workflows suffer three recurring reliability hazards when calling external LLM or JSON endpoints:</p>

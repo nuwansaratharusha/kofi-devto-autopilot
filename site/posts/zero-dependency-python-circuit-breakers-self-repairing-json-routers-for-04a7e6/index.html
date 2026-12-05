@@ -13,15 +13,15 @@
   <meta property="og:title" content="Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI" />
   <meta property="og:description" content="How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/" />
-  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a1.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI" />
   <meta name="twitter:description" content="How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code." />
-  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a1.jpg" />
   <meta property="article:published_time" content="2026-11-19T23:41:45Z" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Zero-Dependency Python Circuit Breakers \u0026 Self-Repairing JSON Routers for Unreliable LLM APIs", "description": "How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.", "datePublished": "2026-11-19T23:41:45Z", "dateModified": "2026-12-04T21:22:55Z", "wordCount": 875, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Zero-Dependency Python Circuit Breakers \u0026 Self-Repairing JSON Routers for Unreliable LLM APIs", "description": "How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.", "datePublished": "2026-11-19T23:41:45Z", "dateModified": "2026-12-04T21:22:55Z", "wordCount": 875, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_a1.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -69,6 +69,10 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
+          <figure class="article-lead-art">
+            <img src="../../art_plates/plate_a1.jpg" width="1200" height="675" alt="Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs" />
+            <figcaption>Plate I — Silk Kites in Cumulus Wind · Oil &amp; Gouache · Faultless AI Collection</figcaption>
+          </figure>
           <div class="e-content">
 <h2 id="sec-1-the-production-failure-mode-nobody-catches">The Production Failure Mode Nobody Catches in Local Demos</h2>
 <p>Most AI workflows and external API integrations pass every local happy-path check and fail violently during their first upstream brownout. When a model endpoint or third-party REST gateway begins returning intermittent <code>HTTP 429</code> or <code>HTTP 503</code> responses—or wraps a JSON object inside unexpected Markdown fences—three compounding failures happen simultaneously in naive client code:</p>

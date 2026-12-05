@@ -13,15 +13,15 @@
   <meta property="og:title" content="Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite — Faultless AI" />
   <meta property="og:description" content="How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/" />
-  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b3.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite — Faultless AI" />
   <meta name="twitter:description" content="How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix." />
-  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png" />
+  <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b3.jpg" />
   <meta property="article:published_time" content="2026-11-24T22:55:43Z" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite", "description": "How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.", "datePublished": "2026-11-24T22:55:43Z", "dateModified": "2026-11-30T07:10:46Z", "wordCount": 804, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite", "description": "How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.", "datePublished": "2026-11-24T22:55:43Z", "dateModified": "2026-11-30T07:10:46Z", "wordCount": 804, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/cover_b3.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -69,6 +69,10 @@
               <span class="badge badge-verified">Verified in Python 3.11</span>
             </div>
           </header>
+          <figure class="article-lead-art">
+            <img src="../../art_plates/plate_b3.jpg" width="1200" height="675" alt="Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite" />
+            <figcaption>Plate VI — Terraced Stone Aqueduct · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
+          </figure>
           <div class="e-content">
 <h2 id="sec-1-head-of-line-blocking-how-2-bad-payloads-p">Head-of-Line Blocking: How 2 Bad Payloads Paralyze Naive Background Workers</h2>
 <p>Priority queues harbor a classic production trap. Suppose VIP webhook events carry <code>priority = 1</code> while standard background tasks carry <code>priority = 10</code> or <code>50</code>. If an upstream partner ships an unexpected payload shape on two <code>priority = 1</code> events and your worker releases failed tasks back to <code>&#x27;queued&#x27;</code> with <code>available_at = now</code>, your worker pool enters a tight crash loop—re-claiming those exact two <code>priority = 1</code> poison pills thousands of times per minute while 150 healthy customer jobs sit completely starved behind them.</p>
