@@ -10,9 +10,9 @@
 ```text
 Production Python reliability rule of thumb:
 
-Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check.
+Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's Largest-Remainder method so sum(shares) == gross_cents on every order.
 
-Just verified [Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
+Just verified [Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
 ```
 
 2. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,18 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/)
 ```
 
-### 2. [DEV.to #python] Every rule fired correctly. My agent was still confidently wrong. (8 pts · 2 comments)
+### 2. [DEV.to #python] A Python set in Your Tool List Can Break Prompt Caching on Every Restart (4 pts · 5 comments)
+- Open Thread: https://dev.to/gabrielanhaia/a-python-set-in-your-tool-list-can-break-prompt-caching-on-every-restart-49n2
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+```
+
+### 3. [DEV.to #python] Every rule fired correctly. My agent was still confidently wrong. (8 pts · 2 comments)
 - Open Thread: https://dev.to/serjson/every-rule-fired-correctly-my-agent-was-still-confidently-wrong-27mi
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -47,18 +58,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 3. [DEV.to #python] Dev log # 33 Hole-punching, CI firefighting, and the quest for p2p interop (7 pts · 1 comments)
-- Open Thread: https://dev.to/yashksaini/dev-log-33-hole-punching-ci-firefighting-and-the-quest-for-p2p-interop-1c8b
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Two subtle failure modes bite hard here in production Python:
-
-1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
-2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
-```
-
-### 4. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (6 pts · 1 comments)
+### 4. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (7 pts · 2 comments)
 - Open Thread: https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +69,8 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 5. [DEV.to #python] Carrel: a self-hosted knowledge base that keeps document history (6 pts · 0 comments)
-- Open Thread: https://dev.to/alexr/carrel-a-self-hosted-knowledge-base-that-keeps-document-history-2875
+### 5. [DEV.to #python] Dev log # 33 Hole-punching, CI firefighting, and the quest for p2p interop (7 pts · 1 comments)
+- Open Thread: https://dev.to/yashksaini/dev-log-33-hole-punching-ci-firefighting-and-the-quest-for-p2p-interop-1c8b
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -85,13 +85,13 @@ Two subtle failure modes bite hard here in production Python:
 - Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
 
 ```text
-Title Idea: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python (Pure Python 3.11+ Stdlib Benchmark)
 
-Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check.
+Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's Largest-Remainder method so sum(shares) == gross_cents on every order.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-06
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-06
 ```

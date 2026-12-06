@@ -1,6 +1,6 @@
 {
   "status": "provisioned",
-  "synced_at": "2026-12-06T09:02:30Z",
+  "synced_at": "2026-12-06T11:40:33Z",
   "company_id": "biz_Af4z3lgivbct7t",
   "forum_experience_id": "exp_PZIkF3VfAuEVXy,exp_vnkaw8jVVwdlhz",
   "chat_experience_id": "exp_9vBHP5tAgRVzDk",
@@ -54,7 +54,7 @@
       "zip_filename": "complete-18day-python-reliability-code-pack.zip"
     }
   ],
-  "manifest_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/storefront/whop_provisioned_catalog.json",
+  "manifest_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/storefront/whop_provisioned_catalog.json",
   "supporter_tip_plan": {
     "sku": "daily-dispatch-supporter-tip",
     "title": "Fuel Daily Dispatch ($2 Tip)",
@@ -62,7 +62,7 @@
     "est_net_usd": 1.59,
     "product_id": "prod_fEsWrzt3p4GWs",
     "plan_id": "plan_CAcJaGu00Zr9N",
-    "plan_operation": "created",
+    "plan_operation": "reused",
     "checkout_url": "https://whop.com/checkout/plan_CAcJaGu00Zr9N/"
   }
 }
