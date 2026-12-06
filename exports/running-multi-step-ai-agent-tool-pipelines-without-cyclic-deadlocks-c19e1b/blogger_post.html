@@ -38,7 +38,7 @@ def execute_tool_dag(nodes: dict[str, set[str]], handlers: dict[str, callable]) 
     for step, deps in nodes.items():
         missing = deps - set(nodes.keys())
         if missing:
-            raise KeyError(f&quot;unknown_dependencies:{step}:{sorted(missing)}&quot;)
+            raise KeyError(f"unknown_dependencies:{step}:{sorted(missing)}")
 
     sorter = graphlib.TopologicalSorter(nodes)
     sorter.prepare()  # Raises graphlib.CycleError before any tool runs!
@@ -55,12 +55,12 @@ def execute_tool_dag(nodes: dict[str, set[str]], handlers: dict[str, callable]) 
             for step, fut in futs.items():
                 context[step] = fut.result()
                 sorter.done(step)
-    return {&quot;waves&quot;: waves, &quot;outputs&quot;: context}
+    return {"waves": waves, "outputs": context}
 
 
 def run_dag_verification() -&gt; None:
     t0 = time.perf_counter()
-    cyclic_plan = {&quot;step_a&quot;: {&quot;step_b&quot;}, &quot;step_b&quot;: {&quot;step_a&quot;}}
+    cyclic_plan = {"step_a": {"step_b"}, "step_b": {"step_a"}}
     cycle_blocked = False
     try:
         execute_tool_dag(cyclic_plan, {})
@@ -68,62 +68,62 @@ def run_dag_verification() -&gt; None:
         cycle_blocked = True
 
     valid_dag = {
-        &quot;fetch_gumroad&quot;: set(),
-        &quot;fetch_lemonsqueezy&quot;: set(),
-        &quot;fetch_metrics&quot;: set(),
-        &quot;join_attribution&quot;: {&quot;fetch_gumroad&quot;, &quot;fetch_lemonsqueezy&quot;, &quot;fetch_metrics&quot;},
-        &quot;emit_verdict&quot;: {&quot;join_attribution&quot;},
+        "fetch_gumroad": set(),
+        "fetch_lemonsqueezy": set(),
+        "fetch_metrics": set(),
+        "join_attribution": {"fetch_gumroad", "fetch_lemonsqueezy", "fetch_metrics"},
+        "emit_verdict": {"join_attribution"},
     }
     handlers = {
-        &quot;fetch_gumroad&quot;: lambda _c: 2800,
-        &quot;fetch_lemonsqueezy&quot;: lambda _c: 5600,
-        &quot;fetch_metrics&quot;: lambda _c: {&quot;clicks&quot;: 42},
-        &quot;join_attribution&quot;: lambda c: c[&quot;fetch_gumroad&quot;] + c[&quot;fetch_lemonsqueezy&quot;],
-        &quot;emit_verdict&quot;: lambda c: f&quot;SCALE:{c[&#x27;join_attribution&#x27;]}&quot;,
+        "fetch_gumroad": lambda _c: 2800,
+        "fetch_lemonsqueezy": lambda _c: 5600,
+        "fetch_metrics": lambda _c: {"clicks": 42},
+        "join_attribution": lambda c: c["fetch_gumroad"] + c["fetch_lemonsqueezy"],
+        "emit_verdict": lambda c: f"SCALE:{c['join_attribution']}",
     }
     res = execute_tool_dag(valid_dag, handlers)
     report = {
-        &quot;cycle_blocked_preflight&quot;: cycle_blocked,
-        &quot;parallel_waves&quot;: res[&quot;waves&quot;],
-        &quot;wave_count&quot;: len(res[&quot;waves&quot;]),
-        &quot;final_verdict&quot;: res[&quot;outputs&quot;][&quot;emit_verdict&quot;],
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "cycle_blocked_preflight": cycle_blocked,
+        "parallel_waves": res["waves"],
+        "wave_count": len(res["waves"]),
+        "final_verdict": res["outputs"]["emit_verdict"],
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;dag_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("dag_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_dag_verification()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;dag_report.json&quot;))
-assert r[&quot;cycle_blocked_preflight&quot;] is True and r[&quot;wave_count&quot;] == 3
-assert len(r[&quot;parallel_waves&quot;][0]) == 3 and r[&quot;final_verdict&quot;] == &quot;SCALE:8400&quot;
-print(f&quot;Verified stdlib DAG orchestrator: preflight cycle blocked, 5 tools executed in {r[&quot;wave_count&quot;]} waves -&gt; {r[&quot;final_verdict&quot;]}.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("dag_report.json"))
+assert r["cycle_blocked_preflight"] is True and r["wave_count"] == 3
+assert len(r["parallel_waves"][0]) == 3 and r["final_verdict"] == "SCALE:8400"
+print(f"Verified stdlib DAG orchestrator: preflight cycle blocked, 5 tools executed in {r["wave_count"]} waves -&gt; {r["final_verdict"]}.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 67.4 ms)
 {
-  &quot;cycle_blocked_preflight&quot;: true,
-  &quot;parallel_waves&quot;: [
+  "cycle_blocked_preflight": true,
+  "parallel_waves": [
     [
-      &quot;fetch_gumroad&quot;,
-      &quot;fetch_lemonsqueezy&quot;,
-      &quot;fetch_metrics&quot;
+      "fetch_gumroad",
+      "fetch_lemonsqueezy",
+      "fetch_metrics"
     ],
     [
-      &quot;join_attribution&quot;
+      "join_attribution"
     ],
     [
-      &quot;emit_verdict&quot;
+      "emit_verdict"
     ]
   ],
-  &quot;wave_count&quot;: 3,
-  &quot;final_verdict&quot;: &quot;SCALE:8400&quot;,
-  &quot;elapsed_ms&quot;: 2.43
+  "wave_count": 3,
+  "final_verdict": "SCALE:8400",
+  "elapsed_ms": 2.43
 }
 
 # Block 2 (bash, exit=0, 28.3 ms)
@@ -177,6 +177,7 @@ Verified stdlib DAG orchestrator: preflight cycle blocked, 5 tools executed in 3
 <li><strong>Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python (Current Lesson)</strong></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

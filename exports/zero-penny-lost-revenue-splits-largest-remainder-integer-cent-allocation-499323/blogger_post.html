@@ -15,7 +15,7 @@
   </p>
 
   <h2 id="sec-1-where-missing-pennies-go-when-round-splits">Where Missing Pennies Go When <code>round()</code> Splits <code>$14.00</code> Three Ways</h2>
-<p>Suppose a <code>$14.00</code> (<code>1400</code> cent) sale splits <code>5.1%</code> processor fee, <code>15%</code> affiliate commission, and <code>79.9%</code> creator net—or three co-authors split <code>$10.00</code> (<code>1000</code> cents) <code>33.33%</code> each. Calling <code>round(cents * pct)</code> on each party independently yields <code>333 + 333 + 333 = 999</code> cents (losing 1 cent) or <code>334 + 334 + 334 = 1002</code> cents (inventing 2 cents), immediately tripping your double-entry SQL ledger&#x27;s <code>DEBIT == CREDIT</code> invariant!</p>
+<p>Suppose a <code>$14.00</code> (<code>1400</code> cent) sale splits <code>5.1%</code> processor fee, <code>15%</code> affiliate commission, and <code>79.9%</code> creator net—or three co-authors split <code>$10.00</code> (<code>1000</code> cents) <code>33.33%</code> each. Calling <code>round(cents * pct)</code> on each party independently yields <code>333 + 333 + 333 = 999</code> cents (losing 1 cent) or <code>334 + 334 + 334 = 1002</code> cents (inventing 2 cents), immediately tripping your double-entry SQL ledger's <code>DEBIT == CREDIT</code> invariant!</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
 <ol><li><strong>Independent <code>round()</code> Drift:</strong> Rounding each share separately breaks <code>sum(allocations) == total_cents</code> on indivisible remainders.</li><li><strong>Binary Float Representation Bugs:</strong> <code>0.1 + 0.2 != 0.3</code> in IEEE-754 floats flips tie-breakers unpredictably.</li><li><strong>Non-Deterministic Tie Breaking:</strong> Equal fractional remainders assign extra pennies randomly unless ordered by deterministic party priority.</li></ol>
 <p>In this empirical reliability teardown—<em>Eliminating rounding pennies lost or invented across creator, affiliate, and processor splits using Hamilton integer allocation.</em> (upstream reference: <a href="https://docs.python.org/3/library/decimal.html" rel="noopener">Python 3 Standard Library Docs</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
@@ -34,9 +34,9 @@ from pathlib import Path
 
 def allocate_basis_points(total_cents: int, shares_bps: list[tuple[str, int]]) -&gt; dict[str, int]:
     if total_cents &lt; 0:
-        raise ValueError(&quot;negative_total&quot;)
+        raise ValueError("negative_total")
     if sum(bps for _, bps in shares_bps) != 10_000:
-        raise ValueError(&quot;basis_points_must_sum_to_10000&quot;)
+        raise ValueError("basis_points_must_sum_to_10000")
 
     floors: dict[str, int] = {}
     remainders: list[tuple[int, int, str]] = []
@@ -56,8 +56,8 @@ def allocate_basis_points(total_cents: int, shares_bps: list[tuple[str, int]]) -
 
 def run_split_verification() -&gt; None:
     t0 = time.perf_counter()
-    three_way = [(&quot;creator_a&quot;, 3334), (&quot;creator_b&quot;, 3333), (&quot;creator_c&quot;, 3333)]
-    affiliate_split = [(&quot;creator_net&quot;, 7925), (&quot;affiliate_partner&quot;, 1500), (&quot;gateway_fee&quot;, 575)]
+    three_way = [("creator_a", 3334), ("creator_b", 3333), ("creator_c", 3333)]
+    affiliate_split = [("creator_net", 7925), ("affiliate_partner", 1500), ("gateway_fee", 575)]
 
     checked_orders = 0
     zero_drift_count = 0
@@ -71,47 +71,47 @@ def run_split_verification() -&gt; None:
     sample_1400 = allocate_basis_points(1400, affiliate_split)
     sample_1000 = allocate_basis_points(1000, three_way)
     report = {
-        &quot;allocations_verified&quot;: checked_orders,
-        &quot;exact_conservation_count&quot;: zero_drift_count,
-        &quot;sample_14_usd_split&quot;: sample_1400,
-        &quot;sample_10_usd_three_way&quot;: sample_1000,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "allocations_verified": checked_orders,
+        "exact_conservation_count": zero_drift_count,
+        "sample_14_usd_split": sample_1400,
+        "sample_10_usd_three_way": sample_1000,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;split_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("split_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_split_verification()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;split_report.json&quot;))
-assert r[&quot;allocations_verified&quot;] == 1000 and r[&quot;exact_conservation_count&quot;] == 1000
-assert sum(r[&quot;sample_14_usd_split&quot;].values()) == 1400 and sum(r[&quot;sample_10_usd_three_way&quot;].values()) == 1000
-print(f&quot;Verified Hamilton integer-cent splits: {r[&quot;exact_conservation_count&quot;]}/1000 exact conservation ($14 split={r[&quot;sample_14_usd_split&quot;]}).&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("split_report.json"))
+assert r["allocations_verified"] == 1000 and r["exact_conservation_count"] == 1000
+assert sum(r["sample_14_usd_split"].values()) == 1400 and sum(r["sample_10_usd_three_way"].values()) == 1000
+print(f"Verified Hamilton integer-cent splits: {r["exact_conservation_count"]}/1000 exact conservation ($14 split={r["sample_14_usd_split"]}).")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 28.4 ms)
 {
-  &quot;allocations_verified&quot;: 1000,
-  &quot;exact_conservation_count&quot;: 1000,
-  &quot;sample_14_usd_split&quot;: {
-    &quot;creator_net&quot;: 1110,
-    &quot;affiliate_partner&quot;: 210,
-    &quot;gateway_fee&quot;: 80
+  "allocations_verified": 1000,
+  "exact_conservation_count": 1000,
+  "sample_14_usd_split": {
+    "creator_net": 1110,
+    "affiliate_partner": 210,
+    "gateway_fee": 80
   },
-  &quot;sample_10_usd_three_way&quot;: {
-    &quot;creator_a&quot;: 334,
-    &quot;creator_b&quot;: 333,
-    &quot;creator_c&quot;: 333
+  "sample_10_usd_three_way": {
+    "creator_a": 334,
+    "creator_b": 333,
+    "creator_c": 333
   },
-  &quot;elapsed_ms&quot;: 2.09
+  "elapsed_ms": 2.09
 }
 
 # Block 2 (bash, exit=0, 20.7 ms)
-Verified Hamilton integer-cent splits: 1000/1000 exact conservation ($14 split={&#x27;creator_net&#x27;: 1110, &#x27;affiliate_partner&#x27;: 210, &#x27;gateway_fee&#x27;: 80}).</code></pre></div>
+Verified Hamilton integer-cent splits: 1000/1000 exact conservation ($14 split={'creator_net': 1110, 'affiliate_partner': 210, 'gateway_fee': 80}).</code></pre></div>
 <h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
 <ul><li><strong>1,000/1,000 Exact Cent Conservation:</strong> Every single cent value from <code>$0.01</code> to <code>$5.00</code> across both 3-way splits summed to <code>total_cents</code> without a single floating-point operation.</li><li><strong>Integer Basis Points (<code>10,000 == 100.00%</code>):</strong> Expressing rates as integer basis points (<code>7925</code>, <code>1500</code>, <code>575</code>) eliminates float drift entirely via exact Euclidean division (<code>// 10_000</code> and <code>% 10_000</code>).</li><li><strong>Proportional Fairness:</strong> On <code>$14.00</code>, <code>79.25% / 15.00% / 5.75%</code> allocated <code>{creator_net: 1110, affiliate_partner: 210, gateway_fee: 80}</code> (<code>= 1400</code> cents).</li></ul>
@@ -161,6 +161,7 @@ Verified Hamilton integer-cent splits: 1000/1000 exact conservation ($14 split={
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><strong>Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python (Current Lesson)</strong></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

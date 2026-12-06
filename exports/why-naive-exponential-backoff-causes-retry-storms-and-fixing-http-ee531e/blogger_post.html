@@ -81,67 +81,67 @@ def simulate_retry_herd(strategy: str, clients: int = 60, capacity_per_100ms: in
                     wake_times[cid] = -1.0
                 else:
                     total_429_throttles += 1
-                    hdr = &quot;1.0&quot; if attempt == 1 else None
+                    hdr = "1.0" if attempt == 1 else None
                     wait = (
                         fixed_exponential_delay(attempt)
-                        if strategy == &quot;naive_fixed&quot;
+                        if strategy == "naive_fixed"
                         else full_jitter_delay(attempt, rng=rng, retry_after=hdr)
                     )
                     wake_times[cid] = round((slot / 10.0) + wait, 3)
 
     succeeded = sum(1 for t in wake_times if t &lt; 0)
     return {
-        &quot;strategy&quot;: strategy,
-        &quot;clients&quot;: clients,
-        &quot;succeeded_within_6_attempts&quot;: succeeded,
-        &quot;total_http_calls&quot;: total_http_calls,
-        &quot;wasted_429_retries&quot;: total_429_throttles,
-        &quot;p95_completion_sec&quot;: round(sorted(completed_at)[int(0.95 * len(completed_at)) - 1], 2) if completed_at else None,
+        "strategy": strategy,
+        "clients": clients,
+        "succeeded_within_6_attempts": succeeded,
+        "total_http_calls": total_http_calls,
+        "wasted_429_retries": total_429_throttles,
+        "p95_completion_sec": round(sorted(completed_at)[int(0.95 * len(completed_at)) - 1], 2) if completed_at else None,
     }
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     t0 = time.perf_counter()
-    naive = simulate_retry_herd(&quot;naive_fixed&quot;)
-    jittered = simulate_retry_herd(&quot;retry_after_full_jitter&quot;)
+    naive = simulate_retry_herd("naive_fixed")
+    jittered = simulate_retry_herd("retry_after_full_jitter")
     report = {
-        &quot;naive_fixed&quot;: naive,
-        &quot;retry_after_full_jitter&quot;: jittered,
-        &quot;retry_reduction_pct&quot;: round((1.0 - jittered[&quot;wasted_429_retries&quot;] / max(1, naive[&quot;wasted_429_retries&quot;])) * 100.0, 1),
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "naive_fixed": naive,
+        "retry_after_full_jitter": jittered,
+        "retry_reduction_pct": round((1.0 - jittered["wasted_429_retries"] / max(1, naive["wasted_429_retries"])) * 100.0, 1),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;jitter_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("jitter_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))</code></pre></div>
 <p>Next, we assert that full jitter achieves <code>100%</code> completion across all 60 workers while strictly slashing wasted <code>429</code> retries:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;jitter_report.json&quot;))
-assert r[&quot;retry_after_full_jitter&quot;][&quot;succeeded_within_6_attempts&quot;] == 60
-assert r[&quot;retry_after_full_jitter&quot;][&quot;wasted_429_retries&quot;] &lt; r[&quot;naive_fixed&quot;][&quot;wasted_429_retries&quot;]
-print(f&quot;Verified Retry-After + Full Jitter: 60/60 succeeded while cutting wasted 429 retries by {r[&quot;retry_reduction_pct&quot;]}% ({r[&quot;naive_fixed&quot;][&quot;wasted_429_retries&quot;]} -&gt; {r[&quot;retry_after_full_jitter&quot;][&quot;wasted_429_retries&quot;]}).&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("jitter_report.json"))
+assert r["retry_after_full_jitter"]["succeeded_within_6_attempts"] == 60
+assert r["retry_after_full_jitter"]["wasted_429_retries"] &lt; r["naive_fixed"]["wasted_429_retries"]
+print(f"Verified Retry-After + Full Jitter: 60/60 succeeded while cutting wasted 429 retries by {r["retry_reduction_pct"]}% ({r["naive_fixed"]["wasted_429_retries"]} -&gt; {r["retry_after_full_jitter"]["wasted_429_retries"]}).")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every code block in this teardown ran inside a clean isolated environment prior to staging. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 49.3 ms)
 {
-  &quot;naive_fixed&quot;: {
-    &quot;strategy&quot;: &quot;naive_fixed&quot;,
-    &quot;clients&quot;: 60,
-    &quot;succeeded_within_6_attempts&quot;: 48,
-    &quot;total_http_calls&quot;: 240,
-    &quot;wasted_429_retries&quot;: 192,
-    &quot;p95_completion_sec&quot;: 15.5
+  "naive_fixed": {
+    "strategy": "naive_fixed",
+    "clients": 60,
+    "succeeded_within_6_attempts": 48,
+    "total_http_calls": 240,
+    "wasted_429_retries": 192,
+    "p95_completion_sec": 15.5
   },
-  &quot;retry_after_full_jitter&quot;: {
-    &quot;strategy&quot;: &quot;retry_after_full_jitter&quot;,
-    &quot;clients&quot;: 60,
-    &quot;succeeded_within_6_attempts&quot;: 60,
-    &quot;total_http_calls&quot;: 140,
-    &quot;wasted_429_retries&quot;: 80,
-    &quot;p95_completion_sec&quot;: 2.02
+  "retry_after_full_jitter": {
+    "strategy": "retry_after_full_jitter",
+    "clients": 60,
+    "succeeded_within_6_attempts": 60,
+    "total_http_calls": 140,
+    "wasted_429_retries": 80,
+    "p95_completion_sec": 2.02
   },
-  &quot;retry_reduction_pct&quot;: 58.3,
-  &quot;elapsed_ms&quot;: 0.4
+  "retry_reduction_pct": 58.3,
+  "elapsed_ms": 0.4
 }
 
 # Block 2 (bash, exit=0, 47.9 ms)
@@ -192,6 +192,7 @@ Verified Retry-After + Full Jitter: 60/60 succeeded while cutting wasted 429 ret
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

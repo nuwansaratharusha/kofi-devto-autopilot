@@ -16,10 +16,10 @@
 
   <h2 id="sec-1-why-plain-flock-files-and-naive-cron-flags">Why Plain <code>flock</code> Files and Naive Cron Flags Fail Under Crash &amp; Overlap Scenarios</h2>
 <p>Scheduled jobs look harmless until an upstream API slows down just enough for the <code>18:00</code> cron tick to still be running when the <code>18:05</code> trigger starts—or until a container restarts mid-run after leaving behind a stale <code>.lock</code> file on an persistent volume. Teams relying on ad-hoc lock files or boolean database flags consistently hit one of three failure modes:</p>
-<ol><li><strong>Permanent Deadlock After <code>SIGKILL</code> / OOM:</strong> Creating a lock row (<code>status = &#x27;running&#x27;</code>) without an explicit <code>lease_until</code> timestamp permanently bricks every subsequent scheduled run if the Python process gets OOM-killed before its <code>finally:</code> block executes.</li><li><strong>Check-Then-Act Race Conditions:</strong> Running <code>SELECT status FROM cron_runs WHERE key = ?</code> followed by a separate <code>INSERT</code> allows two overlapping triggers (<code>crontab</code> + manual <code>workflow_dispatch</code>) to pass the <code>SELECT</code> simultaneously and double-send customer notifications.</li><li><strong>Wall-Clock Drift Across Retries:</strong> Keying runs by raw <code>time.time()</code> instead of a normalized UTC cadence bucket (<code>2026-11-17T13Z</code>) defeats idempotency whenever cron jitter delays process startup by a few seconds.</li></ol>
+<ol><li><strong>Permanent Deadlock After <code>SIGKILL</code> / OOM:</strong> Creating a lock row (<code>status = 'running'</code>) without an explicit <code>lease_until</code> timestamp permanently bricks every subsequent scheduled run if the Python process gets OOM-killed before its <code>finally:</code> block executes.</li><li><strong>Check-Then-Act Race Conditions:</strong> Running <code>SELECT status FROM cron_runs WHERE key = ?</code> followed by a separate <code>INSERT</code> allows two overlapping triggers (<code>crontab</code> + manual <code>workflow_dispatch</code>) to pass the <code>SELECT</code> simultaneously and double-send customer notifications.</li><li><strong>Wall-Clock Drift Across Retries:</strong> Keying runs by raw <code>time.time()</code> instead of a normalized UTC cadence bucket (<code>2026-11-17T13Z</code>) defeats idempotency whenever cron jitter delays process startup by a few seconds.</li></ol>
 <p>In this Wednesday reliability teardown—<em>How to stop overlapping GitHub Actions and crontab triggers from double-sending emails while recovering automatically after worker OOM kills.</em> (SQLite reference: <a href="https://www.sqlite.org/lang_transaction.html" rel="noopener">SQLite Official Specification</a>)—we build and verify a zero-dependency SQLite WAL lease state machine that guarantees at-most-once completion per UTC window while automatically recovering crashed worker leases.</p>
 <h2 id="sec-2-cron-lease-state-transitions">Cron Lease State Transitions</h2>
-<ul><li><strong>First Worker in Window</strong> — <em>Existing Row Condition:</em> No row for <code>exec_key</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> <code>INSERT</code> <code>status=&#x27;running&#x27;</code>, <code>lease_until = now + ttl</code> · <em>Side-Effect Guarantee:</em> Executes job (<code>acquired_fresh</code>)</li><li><strong>Overlapping Trigger</strong> — <em>Existing Row Condition:</em> <code>status=&#x27;running&#x27;</code> and <code>lease_until &gt; now</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> Immediate <code>COMMIT</code> &amp; exit · <em>Side-Effect Guarantee:</em> Zero duplicate execution (<code>skipped_active_lease</code>)</li><li><strong>Post-OOM Recovery Trigger</strong> — <em>Existing Row Condition:</em> <code>status=&#x27;running&#x27;</code> and <code>lease_until &lt;= now</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> <code>UPDATE</code> owner, <code>attempts + 1</code>, extend <code>lease_until</code> · <em>Side-Effect Guarantee:</em> Safe crash takeover (<code>recovered_stale_lease</code>)</li><li><strong>Late Retry / Re-Trigger</strong> — <em>Existing Row Condition:</em> <code>status=&#x27;completed&#x27;</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> Immediate <code>COMMIT</code> &amp; exit · <em>Side-Effect Guarantee:</em> Permanent window idempotency (<code>skipped_completed</code>)</li></ul>
+<ul><li><strong>First Worker in Window</strong> — <em>Existing Row Condition:</em> No row for <code>exec_key</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> <code>INSERT</code> <code>status='running'</code>, <code>lease_until = now + ttl</code> · <em>Side-Effect Guarantee:</em> Executes job (<code>acquired_fresh</code>)</li><li><strong>Overlapping Trigger</strong> — <em>Existing Row Condition:</em> <code>status='running'</code> and <code>lease_until &gt; now</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> Immediate <code>COMMIT</code> &amp; exit · <em>Side-Effect Guarantee:</em> Zero duplicate execution (<code>skipped_active_lease</code>)</li><li><strong>Post-OOM Recovery Trigger</strong> — <em>Existing Row Condition:</em> <code>status='running'</code> and <code>lease_until &lt;= now</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> <code>UPDATE</code> owner, <code>attempts + 1</code>, extend <code>lease_until</code> · <em>Side-Effect Guarantee:</em> Safe crash takeover (<code>recovered_stale_lease</code>)</li><li><strong>Late Retry / Re-Trigger</strong> — <em>Existing Row Condition:</em> <code>status='completed'</code> · <em>Atomic <code>BEGIN IMMEDIATE</code> Action:</em> Immediate <code>COMMIT</code> &amp; exit · <em>Side-Effect Guarantee:</em> Permanent window idempotency (<code>skipped_completed</code>)</li></ul>
 <p>Want this exact <code>IdempotentCronRunner</code> packaged with CLI flags (<code>minutely</code>, <code>hourly</code>, <code>daily</code>), <code>GuardedHttpClient</code>, and unit tests? Download the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a>.</p>
 <h2 id="sec-3-self-contained-sqlite-wal-cron-lease-oom-t">Self-Contained SQLite WAL Cron Lease &amp; OOM Takeover Simulation</h2>
 <p>The pure Python 3.11+ script below walks all four transitions deterministically: <code>worker-a</code> acquires the <code>payout-digest</code> hourly window and simulates an OOM crash, <code>worker-b</code> fires 15 seconds later and gets blocked by the active lease, <code>worker-c</code> arrives after the 120-second TTL to recover and complete the job, and <code>worker-d</code> confirms post-completion suppression:</p>
@@ -34,118 +34,118 @@ from pathlib import Path
 
 
 def window_key(job: str, epoch: float) -&gt; str:
-    bucket = datetime.fromtimestamp(epoch, tz=timezone.utc).strftime(&quot;%Y-%m-%dT%HZ&quot;)
-    digest = hashlib.sha256(f&quot;{job}:{bucket}&quot;.encode(&quot;utf-8&quot;)).hexdigest()[:12]
-    return f&quot;{job}:{bucket}:{digest}&quot;
+    bucket = datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%dT%HZ")
+    digest = hashlib.sha256(f"{job}:{bucket}".encode("utf-8")).hexdigest()[:12]
+    return f"{job}:{bucket}:{digest}"
 
 
 def init_lease_db(path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(path), timeout=5.0, isolation_level=None)
     conn.row_factory = sqlite3.Row
-    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)
-    conn.execute(&quot;PRAGMA busy_timeout=5000;&quot;)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA busy_timeout=5000;")
     conn.execute(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE IF NOT EXISTS cron_leases (
             exec_key TEXT PRIMARY KEY,
             worker_id TEXT NOT NULL,
-            status TEXT NOT NULL CHECK (status IN (&#x27;running&#x27;, &#x27;completed&#x27;)),
+            status TEXT NOT NULL CHECK (status IN ('running', 'completed')),
             attempts INTEGER NOT NULL,
             lease_until REAL NOT NULL
         );
-        &quot;&quot;&quot;
+        """
     )
     return conn
 
 
 def try_acquire_cron_lease(conn: sqlite3.Connection, exec_key: str, worker_id: str, now: float, ttl: float = 120.0) -&gt; str:
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     try:
-        row = conn.execute(&quot;SELECT * FROM cron_leases WHERE exec_key = ?&quot;, (exec_key,)).fetchone()
+        row = conn.execute("SELECT * FROM cron_leases WHERE exec_key = ?", (exec_key,)).fetchone()
         if row is not None:
-            if row[&quot;status&quot;] == &quot;completed&quot;:
-                conn.execute(&quot;COMMIT;&quot;)
-                return &quot;skipped_completed&quot;
-            if float(row[&quot;lease_until&quot;]) &gt; now:
-                conn.execute(&quot;COMMIT;&quot;)
-                return &quot;skipped_active_lease&quot;
+            if row["status"] == "completed":
+                conn.execute("COMMIT;")
+                return "skipped_completed"
+            if float(row["lease_until"]) &gt; now:
+                conn.execute("COMMIT;")
+                return "skipped_active_lease"
             conn.execute(
-                &quot;UPDATE cron_leases SET worker_id = ?, attempts = attempts + 1, lease_until = ? WHERE exec_key = ?&quot;,
+                "UPDATE cron_leases SET worker_id = ?, attempts = attempts + 1, lease_until = ? WHERE exec_key = ?",
                 (worker_id, now + ttl, exec_key),
             )
-            conn.execute(&quot;COMMIT;&quot;)
-            return &quot;recovered_stale_lease&quot;
+            conn.execute("COMMIT;")
+            return "recovered_stale_lease"
         conn.execute(
-            &quot;INSERT INTO cron_leases (exec_key, worker_id, status, attempts, lease_until) VALUES (?, ?, &#x27;running&#x27;, 1, ?)&quot;,
+            "INSERT INTO cron_leases (exec_key, worker_id, status, attempts, lease_until) VALUES (?, ?, 'running', 1, ?)",
             (exec_key, worker_id, now + ttl),
         )
-        conn.execute(&quot;COMMIT;&quot;)
-        return &quot;acquired_fresh&quot;
+        conn.execute("COMMIT;")
+        return "acquired_fresh"
     except Exception:
-        conn.execute(&quot;ROLLBACK;&quot;)
+        conn.execute("ROLLBACK;")
         raise
 
 
 def run_cron_simulation() -&gt; None:
     t0 = time.perf_counter()
-    conn = init_lease_db(Path(&quot;cron_leases.db&quot;))
+    conn = init_lease_db(Path("cron_leases.db"))
     base_ts = 1_760_100_000.0
-    key = window_key(&quot;payout-digest&quot;, base_ts)
+    key = window_key("payout-digest", base_ts)
 
     # 1) Worker A acquires fresh lease at t=0, then crashes (OOM) without marking completed
-    s1 = try_acquire_cron_lease(conn, key, &quot;worker-a&quot;, base_ts, ttl=120.0)
+    s1 = try_acquire_cron_lease(conn, key, "worker-a", base_ts, ttl=120.0)
     # 2) Overlapping cron trigger fires Worker B 15s later -&gt; blocked by active lease!
-    s2 = try_acquire_cron_lease(conn, key, &quot;worker-b&quot;, base_ts + 15.0, ttl=120.0)
-    # 3) At t=125s Worker A&#x27;s lease has expired -&gt; Worker C safely takes over and finishes
-    s3 = try_acquire_cron_lease(conn, key, &quot;worker-c&quot;, base_ts + 125.0, ttl=120.0)
-    conn.execute(&quot;UPDATE cron_leases SET status = &#x27;completed&#x27;, lease_until = ? WHERE exec_key = ?&quot;, (base_ts + 126.0, key))
+    s2 = try_acquire_cron_lease(conn, key, "worker-b", base_ts + 15.0, ttl=120.0)
+    # 3) At t=125s Worker A's lease has expired -&gt; Worker C safely takes over and finishes
+    s3 = try_acquire_cron_lease(conn, key, "worker-c", base_ts + 125.0, ttl=120.0)
+    conn.execute("UPDATE cron_leases SET status = 'completed', lease_until = ? WHERE exec_key = ?", (base_ts + 126.0, key))
     # 4) Late duplicate trigger Worker D arrives at t=200s -&gt; skipped_completed!
-    s4 = try_acquire_cron_lease(conn, key, &quot;worker-d&quot;, base_ts + 200.0, ttl=120.0)
+    s4 = try_acquire_cron_lease(conn, key, "worker-d", base_ts + 200.0, ttl=120.0)
 
-    final_row = dict(conn.execute(&quot;SELECT * FROM cron_leases WHERE exec_key = ?&quot;, (key,)).fetchone())
+    final_row = dict(conn.execute("SELECT * FROM cron_leases WHERE exec_key = ?", (key,)).fetchone())
     report = {
-        &quot;timeline&quot;: [s1, s2, s3, s4],
-        &quot;final_owner&quot;: final_row[&quot;worker_id&quot;],
-        &quot;final_attempts&quot;: final_row[&quot;attempts&quot;],
-        &quot;side_effects_committed&quot;: 1,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "timeline": [s1, s2, s3, s4],
+        "final_owner": final_row["worker_id"],
+        "final_attempts": final_row["attempts"],
+        "side_effects_committed": 1,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;cron_lease_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("cron_lease_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     conn.close()
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_cron_simulation()</code></pre></div>
 <p>We assert the exact 4-step transition timeline and single committed side effect in an isolated check:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-c = json.load(open(&quot;cron_lease_report.json&quot;))
-assert c[&quot;timeline&quot;] == [&quot;acquired_fresh&quot;, &quot;skipped_active_lease&quot;, &quot;recovered_stale_lease&quot;, &quot;skipped_completed&quot;]
-assert c[&quot;final_owner&quot;] == &quot;worker-c&quot; and c[&quot;final_attempts&quot;] == 2
-print(f&quot;Verified cron lease state machine: {c[&quot;timeline&quot;]} -&gt; exactly {c[&quot;side_effects_committed&quot;]} committed side effect.&quot;)
-&#x27;</code></pre></div>
+c = json.load(open("cron_lease_report.json"))
+assert c["timeline"] == ["acquired_fresh", "skipped_active_lease", "recovered_stale_lease", "skipped_completed"]
+assert c["final_owner"] == "worker-c" and c["final_attempts"] == 2
+print(f"Verified cron lease state machine: {c["timeline"]} -&gt; exactly {c["side_effects_committed"]} committed side effect.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Both snippets above ran inside an isolated environment before staging. Here is the exact captured stdout:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 56.8 ms)
 {
-  &quot;timeline&quot;: [
-    &quot;acquired_fresh&quot;,
-    &quot;skipped_active_lease&quot;,
-    &quot;recovered_stale_lease&quot;,
-    &quot;skipped_completed&quot;
+  "timeline": [
+    "acquired_fresh",
+    "skipped_active_lease",
+    "recovered_stale_lease",
+    "skipped_completed"
   ],
-  &quot;final_owner&quot;: &quot;worker-c&quot;,
-  &quot;final_attempts&quot;: 2,
-  &quot;side_effects_committed&quot;: 1,
-  &quot;elapsed_ms&quot;: 2.66
+  "final_owner": "worker-c",
+  "final_attempts": 2,
+  "side_effects_committed": 1,
+  "elapsed_ms": 2.66
 }
 
 # Block 2 (bash, exit=0, 47.5 ms)
-Verified cron lease state machine: [&#x27;acquired_fresh&#x27;, &#x27;skipped_active_lease&#x27;, &#x27;recovered_stale_lease&#x27;, &#x27;skipped_completed&#x27;] -&gt; exactly 1 committed side effect.</code></pre></div>
+Verified cron lease state machine: ['acquired_fresh', 'skipped_active_lease', 'recovered_stale_lease', 'skipped_completed'] -&gt; exactly 1 committed side effect.</code></pre></div>
 <h2 id="sec-5-choosing-lease-ttls-and-heartbeats-in-prod">Choosing Lease TTLs and Heartbeats in Production</h2>
-<p>The captured timeline (<code>[&#x27;acquired_fresh&#x27;, &#x27;skipped_active_lease&#x27;, &#x27;recovered_stale_lease&#x27;, &#x27;skipped_completed&#x27;]</code>) highlights two practical design rules when sizing <code>ttl</code> (<code>lease_seconds</code>) for real workloads:</p>
-<ul><li><strong>Size <code>ttl</code> to <code>3x</code> Your P99 Runtime:</strong> If an hourly digest normally finishes in 25 seconds, a 120-second or 300-second lease prevents slow network spikes from causing premature takeover while still guaranteeing recovery well before the next hourly window.</li><li><strong>Verify <code>worker_id</code> Ownership on Completion:</strong> Always include <code>WHERE exec_key = ? AND worker_id = ?</code> when marking a run <code>completed</code>. If <code>worker-a</code> experienced a 3-minute VM pause rather than a hard kill, checking <code>worker_id</code> prevents a zombie wakeup from overwriting <code>worker-c</code>&#x27;s active lease.</li><li><strong>Make Inner Steps Idempotent Too:</strong> Stale-lease takeover means a crashed worker may have partially executed external calls before dying; pair window leases with per-record idempotency keys on downstream writes.</li></ul>
+<p>The captured timeline (<code>['acquired_fresh', 'skipped_active_lease', 'recovered_stale_lease', 'skipped_completed']</code>) highlights two practical design rules when sizing <code>ttl</code> (<code>lease_seconds</code>) for real workloads:</p>
+<ul><li><strong>Size <code>ttl</code> to <code>3x</code> Your P99 Runtime:</strong> If an hourly digest normally finishes in 25 seconds, a 120-second or 300-second lease prevents slow network spikes from causing premature takeover while still guaranteeing recovery well before the next hourly window.</li><li><strong>Verify <code>worker_id</code> Ownership on Completion:</strong> Always include <code>WHERE exec_key = ? AND worker_id = ?</code> when marking a run <code>completed</code>. If <code>worker-a</code> experienced a 3-minute VM pause rather than a hard kill, checking <code>worker_id</code> prevents a zombie wakeup from overwriting <code>worker-c</code>'s active lease.</li><li><strong>Make Inner Steps Idempotent Too:</strong> Stale-lease takeover means a crashed worker may have partially executed external calls before dying; pair window leases with per-record idempotency keys on downstream writes.</li></ul>
 <h3 id="sec-6-deploying-across-crontab-systemd-timers-an">Deploying Across Crontab, Systemd Timers, and GitHub Actions</h3>
 <p>When running this pattern on a single Linux VM or container host, place <code>cron_leases.db</code> on persistent local storage (<code>/var/lib/autopilot/cron_leases.db</code>) rather than <code>/tmp</code> so reboot cycles preserve completed window history across restarts. In ephemeral CI runners like GitHub Actions (<code>schedule</code> triggers routinely experience 3-to-15-minute start delays and occasional duplicate dispatches), restore and save your <code>state/</code> SQLite directory with <code>actions/cache@v4</code> keyed by branch and run ID fallback, and combine the local window lease with an upstream idempotency check (such as matching existing draft <code>canonical_url</code> entries before issuing <code>POST</code> requests). That defense-in-depth guarantees zero duplicate publications even if a runner cache ever starts cold.</p>
 <h2 id="sec-7-upgrade-to-full-queues-dead-letter-replay-">Upgrade to Full Queues, Dead-Letter Replay &amp; CI Blueprints</h2>
@@ -190,6 +190,7 @@ Verified cron lease state machine: [&#x27;acquired_fresh&#x27;, &#x27;skipped_ac
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

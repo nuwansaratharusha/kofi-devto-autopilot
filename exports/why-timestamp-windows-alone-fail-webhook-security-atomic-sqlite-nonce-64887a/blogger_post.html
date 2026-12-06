@@ -35,50 +35,50 @@ from pathlib import Path
 
 
 def make_sig(secret: bytes, ts: int, nonce: str, body: bytes) -&gt; str:
-    mac = hmac.new(secret, f&quot;{ts}.{nonce}.&quot;.encode(&quot;utf-8&quot;) + body, hashlib.sha256).hexdigest()
-    return f&quot;t={ts},id={nonce},v1={mac}&quot;
+    mac = hmac.new(secret, f"{ts}.{nonce}.".encode("utf-8") + body, hashlib.sha256).hexdigest()
+    return f"t={ts},id={nonce},v1={mac}"
 
 
 def init_nonce_store(db_path: Path) -&gt; None:
     conn = sqlite3.connect(str(db_path), timeout=5.0, isolation_level=None)
-    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)
-    conn.execute(&quot;PRAGMA synchronous=NORMAL;&quot;)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
     conn.execute(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE IF NOT EXISTS seen_nonces (
             nonce TEXT PRIMARY KEY,
             expires_at INTEGER NOT NULL
         );
-        &quot;&quot;&quot;
+        """
     )
-    conn.execute(&quot;CREATE INDEX IF NOT EXISTS idx_nonce_exp ON seen_nonces(expires_at);&quot;)
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_nonce_exp ON seen_nonces(expires_at);")
     conn.close()
 
 
 def verify_atomic_nonce(db_path: Path, secret: bytes, header: str, body: bytes, now_ts: int, window_sec: int = 300) -&gt; str:
-    parts = dict(item.split(&quot;=&quot;, 1) for item in header.split(&quot;,&quot;) if &quot;=&quot; in item)
-    ts = int(parts[&quot;t&quot;])
-    nonce = parts[&quot;id&quot;]
-    sig = parts[&quot;v1&quot;]
+    parts = dict(item.split("=", 1) for item in header.split(",") if "=" in item)
+    ts = int(parts["t"])
+    nonce = parts["id"]
+    sig = parts["v1"]
     if abs(now_ts - ts) &gt; window_sec:
-        return &quot;stale&quot;
-    expected = hmac.new(secret, f&quot;{ts}.{nonce}.&quot;.encode(&quot;utf-8&quot;) + body, hashlib.sha256).hexdigest()
+        return "stale"
+    expected = hmac.new(secret, f"{ts}.{nonce}.".encode("utf-8") + body, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected, sig):
-        return &quot;bad_sig&quot;
+        return "bad_sig"
 
     conn = sqlite3.connect(str(db_path), timeout=10.0, isolation_level=None)
-    conn.execute(&quot;PRAGMA busy_timeout=10000;&quot;)
+    conn.execute("PRAGMA busy_timeout=10000;")
     try:
-        conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
-        conn.execute(&quot;DELETE FROM seen_nonces WHERE expires_at &lt;= ?&quot;, (now_ts,))
+        conn.execute("BEGIN IMMEDIATE;")
+        conn.execute("DELETE FROM seen_nonces WHERE expires_at &lt;= ?", (now_ts,))
         cur = conn.execute(
-            &quot;INSERT OR IGNORE INTO seen_nonces (nonce, expires_at) VALUES (?, ?)&quot;,
+            "INSERT OR IGNORE INTO seen_nonces (nonce, expires_at) VALUES (?, ?)",
             (nonce, now_ts + window_sec * 2),
         )
-        conn.execute(&quot;COMMIT;&quot;)
-        return &quot;accepted&quot; if cur.rowcount == 1 else &quot;replay_blocked&quot;
+        conn.execute("COMMIT;")
+        return "accepted" if cur.rowcount == 1 else "replay_blocked"
     except Exception:
-        conn.execute(&quot;ROLLBACK;&quot;)
+        conn.execute("ROLLBACK;")
         raise
     finally:
         conn.close()
@@ -86,12 +86,12 @@ def verify_atomic_nonce(db_path: Path, secret: bytes, header: str, body: bytes, 
 
 def run_concurrent_replay_benchmark() -&gt; None:
     t0 = time.perf_counter()
-    db_path = Path(&quot;nonce_race.db&quot;)
+    db_path = Path("nonce_race.db")
     init_nonce_store(db_path)
-    secret = b&quot;whsec_concurrency_key_42&quot;
+    secret = b"whsec_concurrency_key_42"
     now_ts = 1_760_600_000
-    body = b&#x27;{&quot;sku&quot;:&quot;production-agent-automation-kit&quot;,&quot;amount_cents&quot;:1400}&#x27;
-    signed_hdr = make_sig(secret, now_ts - 3, &quot;evt_parallel_001&quot;, body)
+    body = b'{"sku":"production-agent-automation-kit","amount_cents":1400}'
+    signed_hdr = make_sig(secret, now_ts - 3, "evt_parallel_001", body)
 
     # Fire 16 parallel threads racing the exact same valid signed webhook at once
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -102,51 +102,51 @@ def run_concurrent_replay_benchmark() -&gt; None:
         results = [f.result() for f in futures]
 
     # Advance clock past 2*window_sec and insert 1 fresh event to trigger bounded TTL pruning
-    fresh_hdr = make_sig(secret, now_ts + 700, &quot;evt_fresh_002&quot;, body)
+    fresh_hdr = make_sig(secret, now_ts + 700, "evt_fresh_002", body)
     post_prune = verify_atomic_nonce(db_path, secret, fresh_hdr, body, now_ts + 702)
     conn = sqlite3.connect(str(db_path))
-    active_rows = int(conn.execute(&quot;SELECT COUNT(*) FROM seen_nonces&quot;).fetchone()[0])
+    active_rows = int(conn.execute("SELECT COUNT(*) FROM seen_nonces").fetchone()[0])
     conn.close()
 
     report = {
-        &quot;parallel_attempts&quot;: len(results),
-        &quot;accepted_exactly_once&quot;: results.count(&quot;accepted&quot;),
-        &quot;replays_blocked&quot;: results.count(&quot;replay_blocked&quot;),
-        &quot;post_ttl_fresh_status&quot;: post_prune,
-        &quot;retained_nonce_rows_after_ttl&quot;: active_rows,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "parallel_attempts": len(results),
+        "accepted_exactly_once": results.count("accepted"),
+        "replays_blocked": results.count("replay_blocked"),
+        "post_ttl_fresh_status": post_prune,
+        "retained_nonce_rows_after_ttl": active_rows,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;nonce_race_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("nonce_race_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_concurrent_replay_benchmark()</code></pre></div>
 <p>Next, we assert that exactly <code>1</code> of the <code>16</code> parallel threads was accepted while all <code>15</code> concurrent replays were blocked and expired rows were pruned cleanly:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-n = json.load(open(&quot;nonce_race_report.json&quot;))
-assert n[&quot;accepted_exactly_once&quot;] == 1 and n[&quot;replays_blocked&quot;] == 15
-assert n[&quot;retained_nonce_rows_after_ttl&quot;] == 1
-print(f&quot;Verified parallel replay race: {n[&quot;accepted_exactly_once&quot;]}/16 accepted, {n[&quot;replays_blocked&quot;]} concurrent replays blocked, TTL table pruned to {n[&quot;retained_nonce_rows_after_ttl&quot;]} row.&quot;)
-&#x27;</code></pre></div>
+n = json.load(open("nonce_race_report.json"))
+assert n["accepted_exactly_once"] == 1 and n["replays_blocked"] == 15
+assert n["retained_nonce_rows_after_ttl"] == 1
+print(f"Verified parallel replay race: {n["accepted_exactly_once"]}/16 accepted, {n["replays_blocked"]} concurrent replays blocked, TTL table pruned to {n["retained_nonce_rows_after_ttl"]} row.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Both blocks above ran inside a clean isolated sandbox prior to staging. Here is the exact stdout captured from the run:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 118.5 ms)
 {
-  &quot;parallel_attempts&quot;: 16,
-  &quot;accepted_exactly_once&quot;: 1,
-  &quot;replays_blocked&quot;: 15,
-  &quot;post_ttl_fresh_status&quot;: &quot;accepted&quot;,
-  &quot;retained_nonce_rows_after_ttl&quot;: 1,
-  &quot;elapsed_ms&quot;: 32.81
+  "parallel_attempts": 16,
+  "accepted_exactly_once": 1,
+  "replays_blocked": 15,
+  "post_ttl_fresh_status": "accepted",
+  "retained_nonce_rows_after_ttl": 1,
+  "elapsed_ms": 32.81
 }
 
 # Block 2 (bash, exit=0, 46.4 ms)
 Verified parallel replay race: 1/16 accepted, 15 concurrent replays blocked, TTL table pruned to 1 row.</code></pre></div>
 <h2 id="sec-5-why-begin-immediate-insert-or-ignore-wins-">Why <code>BEGIN IMMEDIATE</code> + <code>INSERT OR IGNORE</code> Wins Under Contention</h2>
 <p>Look at what happened across those 16 simultaneous threads in <code>nonce_race_report.json</code>:</p>
-<ul><li><strong>Zero Race Window (<code>1/16</code> Accepted, <code>15/16</code> Blocked):</strong> Because <code>BEGIN IMMEDIATE</code> acquires SQLite&#x27;s write lock before executing <code>INSERT OR IGNORE INTO seen_nonces</code>, SQLite serializes all 16 threads cleanly via <code>busy_timeout=10000</code>. Exactly one thread sees <code>cur.rowcount == 1</code>; the other 15 observe <code>cur.rowcount == 0</code> and return <code>replay_blocked</code> in milliseconds without raising unhandled <code>IntegrityError</code> tracebacks.</li><li><strong>Self-Pruning Storage Footprint:</strong> Rejecting <code>abs(now - ts) &gt; 300</code> <em>before</em> opening a write transaction means expired nonces can never pass the timestamp gate anyway. Pruning <code>WHERE expires_at &lt;= now</code> (<code>now + 600s</code> TTL) inside legitimate writes keeps <code>seen_nonces</code> tiny (<code>retained_nonce_rows_after_ttl == 1</code>) without needing a separate cleanup daemon.</li><li><strong>Strict Hex Validation Note:</strong> If you also verify HMAC headers in Node.js (<code>Buffer.from(sigHex, &quot;hex&quot;)</code>), always validate <code>/^[0-9a-f]64$/i.test(sigHex)</code> before decoding—Node&#x27;s hex decoder silently ignores trailing non-hex characters!</li></ul>
+<ul><li><strong>Zero Race Window (<code>1/16</code> Accepted, <code>15/16</code> Blocked):</strong> Because <code>BEGIN IMMEDIATE</code> acquires SQLite's write lock before executing <code>INSERT OR IGNORE INTO seen_nonces</code>, SQLite serializes all 16 threads cleanly via <code>busy_timeout=10000</code>. Exactly one thread sees <code>cur.rowcount == 1</code>; the other 15 observe <code>cur.rowcount == 0</code> and return <code>replay_blocked</code> in milliseconds without raising unhandled <code>IntegrityError</code> tracebacks.</li><li><strong>Self-Pruning Storage Footprint:</strong> Rejecting <code>abs(now - ts) &gt; 300</code> <em>before</em> opening a write transaction means expired nonces can never pass the timestamp gate anyway. Pruning <code>WHERE expires_at &lt;= now</code> (<code>now + 600s</code> TTL) inside legitimate writes keeps <code>seen_nonces</code> tiny (<code>retained_nonce_rows_after_ttl == 1</code>) without needing a separate cleanup daemon.</li><li><strong>Strict Hex Validation Note:</strong> If you also verify HMAC headers in Node.js (<code>Buffer.from(sigHex, "hex")</code>), always validate <code>/^[0-9a-f]64$/i.test(sigHex)</code> before decoding—Node's hex decoder silently ignores trailing non-hex characters!</li></ul>
 <h3 id="sec-6-secret-rotation-without-dropping-in-flight">Secret Rotation Without Dropping In-Flight Webhooks</h3>
 <p>During live webhook secret rotation, gateways such as Stripe and Polar temporarily sign outgoing deliveries with both the retiring key and the newly rolled key (<code>v1=&lt;sig_old&gt;,v1=&lt;sig_new&gt;</code>). Support zero-downtime key rotation by accepting an ordered tuple of active secrets <code>(current_secret, previous_secret)</code> during the 24-hour rotation window, computing <code>hmac.compare_digest</code> against each candidate before entering the <code>BEGIN IMMEDIATE</code> nonce transaction, and retiring <code>previous_secret</code> as soon as all upstream endpoints confirm cutover.</p>
 <h2 id="sec-7-get-both-python-node-js-hardened-hmac-guar">Get Both Python &amp; Node.js Hardened HMAC Guards ($14 Kit)</h2>
@@ -191,6 +191,7 @@ Verified parallel replay race: 1/16 accepted, 15 concurrent replays blocked, TTL
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

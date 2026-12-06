@@ -20,11 +20,20 @@
   <meta name="twitter:description" content="Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg" />
   <meta property="article:published_time" content="2026-11-23T01:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-06T15:13:59Z" />
+  <meta property="article:section" content="Idempotent Webhooks &amp; Double-Entry Ledger Teardowns" />
+  <meta property="article:tag" content="sql" />
+  <meta property="article:tag" content="python" />
+  <meta property="article:tag" content="fintech" />
+  <meta property="article:tag" content="backend" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL", "description": "Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.", "datePublished": "2026-11-23T01:00:00Z", "dateModified": "2026-12-06T11:40:45Z", "wordCount": 769, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL", "description": "Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.", "datePublished": "2026-11-23T01:00:00Z", "dateModified": "2026-12-06T15:13:59Z", "wordCount": 769, "articleSection": "Idempotent Webhooks \u0026 Double-Entry Ledger Teardowns", "keywords": "sql, python, fintech, backend", "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What production reliability failure does [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL address?", "acceptedAnswer": {"@type": "Answer", "text": "Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts — Card authorizations, marketplace payouts, and usage-based holds reserve funds ($20.00 held) before final settlement ($14.00 captured, $6.00 released). Tracking this with a single orders(amount, is_captured)... This guide is part of the Idempotent Webhooks \u0026 Double-Entry Ledger Teardowns track (Day 15/30) in 30 Days of Zero-Cost Production Python \u0026 AI Reliability."}}, {"@type": "Question", "name": "Does [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL require external pip dependencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers."}}, {"@type": "Question", "name": "How is the sample code in this article verified?", "acceptedAnswer": {"@type": "Answer", "text": "All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 50.3 ms across 769 prose words."}}, {"@type": "Question", "name": "How does this dispatch connect to the Webhooks \u0026 Ledgers pillar?", "acceptedAnswer": {"@type": "Answer", "text": "It is Day 15/30 under Idempotent Webhooks \u0026 Double-Entry Ledger Teardowns (Webhooks \u0026 Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/ with sibling patterns linked in the topic cluster."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"}, {"@type": "ListItem", "position": 2, "name": "Idempotent Webhooks \u0026 Double-Entry Ledger Teardowns", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend"}, {"@type": "ListItem", "position": 3, "name": "[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faultless AI", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "logo": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png", "founder": {"@type": "Person", "name": "Tharusha Nuwansara"}}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -76,6 +85,16 @@
               <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg" width="1200" height="675" alt="[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL" />
               <figcaption>Plate XV — Monarch &amp; Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection</figcaption>
             </figure>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Idempotent Webhooks &amp; Double-Entry Ledger Teardowns · Day 15/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts — Card authorizations, marketplace payouts, and usage-based holds reserve funds ($20.00 held) before final settlement ($14.00 captured, $6.00 released). Tracking this with a single orders(amount, is_captured)...</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 50.3 ms)</dd></div>
+    <div><dt>Length</dt><dd>769 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/</a></dd></div>
+  </dl>
+</section>
 <h2 id="sec-1-why-boolean-is-captured-columns-break-on-p">Why Boolean <code>is_captured</code> Columns Break on Partial Captures and Voids</h2>
 <p>Card authorizations, marketplace payouts, and usage-based holds reserve funds (<code>$20.00</code> held) before final settlement (<code>$14.00</code> captured, <code>$6.00</code> released). Tracking this with a single <code>orders(amount, is_captured)</code> column fails whenever a partial capture, duplicate capture retry, or 7-day authorization expiry void arrives.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
@@ -98,111 +117,111 @@ from pathlib import Path
 def open_hold_ledger(path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(path), timeout=5.0, isolation_level=None)
     conn.executescript(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE postings (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             auth_id TEXT NOT NULL,
             event_key TEXT NOT NULL,
             account TEXT NOT NULL,
-            direction TEXT NOT NULL CHECK (direction IN (&#x27;DEBIT&#x27;, &#x27;CREDIT&#x27;)),
+            direction TEXT NOT NULL CHECK (direction IN ('DEBIT', 'CREDIT')),
             cents INTEGER NOT NULL CHECK (cents &gt; 0),
             UNIQUE(event_key, account, direction)
         );
-        &quot;&quot;&quot;
+        """
     )
     return conn
 
 
 def remaining_hold_cents(conn: sqlite3.Connection, auth_id: str) -&gt; int:
     row = conn.execute(
-        &quot;&quot;&quot;
-        SELECT COALESCE(SUM(CASE WHEN direction = &#x27;CREDIT&#x27; THEN cents ELSE -cents END), 0)
-          FROM postings WHERE auth_id = ? AND account = &#x27;auth_hold_liability&#x27;
-        &quot;&quot;&quot;,
+        """
+        SELECT COALESCE(SUM(CASE WHEN direction = 'CREDIT' THEN cents ELSE -cents END), 0)
+          FROM postings WHERE auth_id = ? AND account = 'auth_hold_liability'
+        """,
         (auth_id,),
     ).fetchone()
     return int(row[0])
 
 
 def authorize(conn: sqlite3.Connection, auth_id: str, cents: int) -&gt; None:
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     conn.executemany(
-        &quot;INSERT INTO postings (auth_id, event_key, account, direction, cents) VALUES (?, ?, ?, ?, ?)&quot;,
-        [(auth_id, f&quot;{auth_id}:auth&quot;, &quot;customer_card_hold&quot;, &quot;DEBIT&quot;, cents), (auth_id, f&quot;{auth_id}:auth&quot;, &quot;auth_hold_liability&quot;, &quot;CREDIT&quot;, cents)],
+        "INSERT INTO postings (auth_id, event_key, account, direction, cents) VALUES (?, ?, ?, ?, ?)",
+        [(auth_id, f"{auth_id}:auth", "customer_card_hold", "DEBIT", cents), (auth_id, f"{auth_id}:auth", "auth_hold_liability", "CREDIT", cents)],
     )
-    conn.execute(&quot;COMMIT;&quot;)
+    conn.execute("COMMIT;")
 
 
 def capture_and_release_rest(conn: sqlite3.Connection, auth_id: str, event_key: str, capture_cents: int) -&gt; str:
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     try:
         rem = remaining_hold_cents(conn, auth_id)
         if rem &lt; capture_cents or capture_cents &lt;= 0:
-            conn.execute(&quot;ROLLBACK;&quot;)
-            return &quot;rejected_insufficient_hold&quot;
+            conn.execute("ROLLBACK;")
+            return "rejected_insufficient_hold"
         rows = [
-            (auth_id, event_key, &quot;auth_hold_liability&quot;, &quot;DEBIT&quot;, capture_cents),
-            (auth_id, event_key, &quot;settled_revenue&quot;, &quot;CREDIT&quot;, capture_cents),
+            (auth_id, event_key, "auth_hold_liability", "DEBIT", capture_cents),
+            (auth_id, event_key, "settled_revenue", "CREDIT", capture_cents),
         ]
         release_cents = rem - capture_cents
         if release_cents &gt; 0:
             rows.extend([
-                (auth_id, f&quot;{event_key}:rel&quot;, &quot;auth_hold_liability&quot;, &quot;DEBIT&quot;, release_cents),
-                (auth_id, f&quot;{event_key}:rel&quot;, &quot;customer_card_hold&quot;, &quot;CREDIT&quot;, release_cents),
+                (auth_id, f"{event_key}:rel", "auth_hold_liability", "DEBIT", release_cents),
+                (auth_id, f"{event_key}:rel", "customer_card_hold", "CREDIT", release_cents),
             ])
-        conn.executemany(&quot;INSERT INTO postings (auth_id, event_key, account, direction, cents) VALUES (?, ?, ?, ?, ?)&quot;, rows)
-        conn.execute(&quot;COMMIT;&quot;)
-        return &quot;captured_and_released&quot;
+        conn.executemany("INSERT INTO postings (auth_id, event_key, account, direction, cents) VALUES (?, ?, ?, ?, ?)", rows)
+        conn.execute("COMMIT;")
+        return "captured_and_released"
     except sqlite3.IntegrityError:
-        conn.execute(&quot;ROLLBACK;&quot;)
-        return &quot;duplicate_event&quot;
+        conn.execute("ROLLBACK;")
+        return "duplicate_event"
 
 
 def run_escrow_verification() -&gt; None:
     t0 = time.perf_counter()
-    conn = open_hold_ledger(Path(&quot;escrow.db&quot;))
-    authorize(conn, &quot;auth_100&quot;, 2000)
-    first = capture_and_release_rest(conn, &quot;auth_100&quot;, &quot;cap_1&quot;, 1400)
-    second_over = capture_and_release_rest(conn, &quot;auth_100&quot;, &quot;cap_2&quot;, 1400)
+    conn = open_hold_ledger(Path("escrow.db"))
+    authorize(conn, "auth_100", 2000)
+    first = capture_and_release_rest(conn, "auth_100", "cap_1", 1400)
+    second_over = capture_and_release_rest(conn, "auth_100", "cap_2", 1400)
 
-    debits = int(conn.execute(&quot;SELECT SUM(cents) FROM postings WHERE direction=&#x27;DEBIT&#x27;&quot;).fetchone()[0])
-    credits = int(conn.execute(&quot;SELECT SUM(cents) FROM postings WHERE direction=&#x27;CREDIT&#x27;&quot;).fetchone()[0])
-    settled = int(conn.execute(&quot;SELECT SUM(cents) FROM postings WHERE account=&#x27;settled_revenue&#x27;&quot;).fetchone()[0])
-    rem_hold = remaining_hold_cents(conn, &quot;auth_100&quot;)
+    debits = int(conn.execute("SELECT SUM(cents) FROM postings WHERE direction='DEBIT'").fetchone()[0])
+    credits = int(conn.execute("SELECT SUM(cents) FROM postings WHERE direction='CREDIT'").fetchone()[0])
+    settled = int(conn.execute("SELECT SUM(cents) FROM postings WHERE account='settled_revenue'").fetchone()[0])
+    rem_hold = remaining_hold_cents(conn, "auth_100")
     conn.close()
 
     report = {
-        &quot;first_capture&quot;: first,
-        &quot;second_overcapture_attempt&quot;: second_over,
-        &quot;settled_revenue_cents&quot;: settled,
-        &quot;remaining_open_hold_cents&quot;: rem_hold,
-        &quot;imbalance_cents&quot;: debits - credits,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "first_capture": first,
+        "second_overcapture_attempt": second_over,
+        "settled_revenue_cents": settled,
+        "remaining_open_hold_cents": rem_hold,
+        "imbalance_cents": debits - credits,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;escrow_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("escrow_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_escrow_verification()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;escrow_report.json&quot;))
-assert r[&quot;first_capture&quot;] == &quot;captured_and_released&quot; and r[&quot;second_overcapture_attempt&quot;] == &quot;rejected_insufficient_hold&quot;
-assert r[&quot;settled_revenue_cents&quot;] == 1400 and r[&quot;remaining_open_hold_cents&quot;] == 0 and r[&quot;imbalance_cents&quot;] == 0
-print(f&quot;Verified two-phase hold/capture ledger: settled={r[&quot;settled_revenue_cents&quot;]}c, open_hold={r[&quot;remaining_open_hold_cents&quot;]}c, imbalance={r[&quot;imbalance_cents&quot;]}c.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("escrow_report.json"))
+assert r["first_capture"] == "captured_and_released" and r["second_overcapture_attempt"] == "rejected_insufficient_hold"
+assert r["settled_revenue_cents"] == 1400 and r["remaining_open_hold_cents"] == 0 and r["imbalance_cents"] == 0
+print(f"Verified two-phase hold/capture ledger: settled={r["settled_revenue_cents"]}c, open_hold={r["remaining_open_hold_cents"]}c, imbalance={r["imbalance_cents"]}c.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 30.3 ms)
 {
-  &quot;first_capture&quot;: &quot;captured_and_released&quot;,
-  &quot;second_overcapture_attempt&quot;: &quot;rejected_insufficient_hold&quot;,
-  &quot;settled_revenue_cents&quot;: 1400,
-  &quot;remaining_open_hold_cents&quot;: 0,
-  &quot;imbalance_cents&quot;: 0,
-  &quot;elapsed_ms&quot;: 3.02
+  "first_capture": "captured_and_released",
+  "second_overcapture_attempt": "rejected_insufficient_hold",
+  "settled_revenue_cents": 1400,
+  "remaining_open_hold_cents": 0,
+  "imbalance_cents": 0,
+  "elapsed_ms": 3.02
 }
 
 # Block 2 (bash, exit=0, 20.0 ms)
@@ -212,12 +231,33 @@ Verified two-phase hold/capture ledger: settled=1400c, open_hold=0c, imbalance=0
 <ul><li><strong>Zero Over-Capture Risk:</strong> Attempting a second <code>1400c</code> capture after <code>1400c</code> captured + <code>600c</code> released saw <code>remaining_hold == 0</code> inside <code>BEGIN IMMEDIATE</code> and rejected cleanly.</li><li><strong>Clean Hold Closure:</strong> Releasing the unused <code>600c</code> hold alongside the <code>1400c</code> capture brought <code>auth_hold_liability</code> cleanly to <code>0</code> cents.</li><li><strong>Strict Double-Entry Conservation:</strong> Total <code>DEBIT</code> postings equaled total <code>CREDIT</code> postings (<code>imbalance_cents == 0</code>).</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
 <h3 id="sec-6-sweeping-expired-uncaptured-authorizations">Sweeping Expired Uncaptured Authorizations</h3>
-<p>Card holds typically expire upstream after 7 days; run a daily reconciliation query finding <code>auth_id</code>s older than 6.5 days where <code>remaining_hold_cents &gt; 0</code> and post an explicit <code>&#x27;expired_void&#x27;</code> release entry.</p>
+<p>Card holds typically expire upstream after 7 days; run a daily reconciliation query finding <code>auth_id</code>s older than 6.5 days where <code>remaining_hold_cents &gt; 0</code> and post an explicit <code>'expired_void'</code> release entry.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
 <h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+<section class="geo-faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <dl class="geo-faq-list">
+    <div class="geo-faq-item">
+      <dt>What production reliability failure does [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL address?</dt>
+      <dd>Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts — Card authorizations, marketplace payouts, and usage-based holds reserve funds ($20.00 held) before final settlement ($14.00 captured, $6.00 released). Tracking this with a single orders(amount, is_captured)... This guide is part of the Idempotent Webhooks &amp; Double-Entry Ledger Teardowns track (Day 15/30) in 30 Days of Zero-Cost Production Python &amp; AI Reliability.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>Does [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL require external pip dependencies?</dt>
+      <dd>No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How is the sample code in this article verified?</dt>
+      <dd>All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 50.3 ms across 769 prose words.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How does this dispatch connect to the Webhooks &amp; Ledgers pillar?</dt>
+      <dd>It is Day 15/30 under Idempotent Webhooks &amp; Double-Entry Ledger Teardowns (Webhooks &amp; Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/ with sibling patterns linked in the topic cluster.</dd>
+    </div>
+  </dl>
+</section>
           </div>
         </article>
         <div class="article-end-callout">
@@ -229,6 +269,16 @@ Verified two-phase hold/capture ledger: settled=1400c, open_hold=0c, imbalance=0
             <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=article_end&amp;utm_campaign=30d_exp_2026_11&amp;slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
+        <nav class="geo-cluster-links" aria-label="Topic Cluster">
+  <h2>Idempotent Webhooks &amp; Double-Entry Ledger Teardowns — Related Topic Cluster</h2>
+  <ul>
+    <li><a href="../constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">[Day 03/30] Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
+    <li><a href="../why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html">[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
+    <li><a href="../zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">[Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
+    <li><a href="../zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
+    <li><a href="../../index.html?topic=backend">Explore all Webhooks &amp; Ledgers reliability dispatches</a></li>
+  </ul>
+</nav>
         <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">Webhooks &amp; Ledgers</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></h3></div><div><div class="stream-meta"><span class="stream-topic">Webhooks &amp; Ledgers</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3></div></div></nav>
       </div>
     </div>

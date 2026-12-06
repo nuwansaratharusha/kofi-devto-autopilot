@@ -1,6 +1,6 @@
 {
   "status": "provisioned",
-  "synced_at": "2026-12-06T11:40:33Z",
+  "synced_at": "2026-12-06T15:12:24Z",
   "company_id": "biz_Af4z3lgivbct7t",
   "forum_experience_id": "exp_PZIkF3VfAuEVXy,exp_vnkaw8jVVwdlhz",
   "chat_experience_id": "exp_9vBHP5tAgRVzDk",
@@ -54,7 +54,7 @@
       "zip_filename": "complete-18day-python-reliability-code-pack.zip"
     }
   ],
-  "manifest_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/storefront/whop_provisioned_catalog.json",
+  "manifest_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/storefront/whop_provisioned_catalog.json",
   "supporter_tip_plan": {
     "sku": "daily-dispatch-supporter-tip",
     "title": "Fuel Daily Dispatch ($2 Tip)",

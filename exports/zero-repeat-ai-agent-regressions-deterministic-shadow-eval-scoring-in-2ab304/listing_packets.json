@@ -1,0 +1,236 @@
+{
+  "slug": "zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304",
+  "series_day": 18,
+  "series_denominator": 30,
+  "day_badge": "Day 18/30",
+  "pillar": "pillar_a",
+  "pillar_label": "Fault-Tolerant AI & API Guardrails",
+  "title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+  "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+  "max_storefront_links_allowed": 2,
+  "max_storefront_links_observed": 2,
+  "channels": {
+    "canonical_web_hub": {
+      "channel": "canonical_web_hub",
+      "title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+      "whop_site_url": "https://faultlessai.whop.site/article/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304",
+      "seo_geo_ready": true,
+      "copy": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nCanonical Hub: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nWhop Reader Mirror: https://faultlessai.whop.site/article/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "whop_forum": {
+      "channel": "whop_forum",
+      "title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+      "whop_url": "https://whop.com/tharusha-nuwansara",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+      "copy": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python (Fault-Tolerant AI & API Guardrails)\n\nSandbox verified (2 blocks in 42 ms, 0 third-party pip packages): Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull runnable walkthrough: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nToolkit download: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_drop&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "devto": {
+      "channel": "devto",
+      "title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+      "tags": [
+        "ai",
+        "python",
+        "programming",
+        "testing"
+      ],
+      "series": null,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+      "copy": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nCanonical reference: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=syndication&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=syndication&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "substack": {
+      "channel": "substack",
+      "title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+      "substack_url": "https://faultlessai.substack.com",
+      "rss_feed": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+      "table_free": true,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+      "copy": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nVerified in python3 -I (42 ms across 2 blocks). Read full issue: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=newsletter&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=newsletter&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "patreon": {
+      "channel": "patreon",
+      "public_title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+      "paid_title": "[Members & Shop \u00b7 Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+      "patreon_url": "https://www.patreon.com/NuwansaraT",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+      "copy": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Fault-Tolerant AI & API Guardrails\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \nCanonical archive: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nFull kit & member ZIPs: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=tier_drop&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "medium": {
+      "channel": "medium",
+      "title": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python",
+      "import_url": "https://medium.com/p/import",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+      "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
+      "unmetered": true,
+      "copy": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    }
+  },
+  "discovery_signals": {
+    "sitemap": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml",
+      "article_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/"
+    },
+    "rss": {
+      "feeds": [
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pinterest_feed.xml"
+      ]
+    },
+    "indexnow": {
+      "endpoint": "https://api.indexnow.org/indexnow",
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+      "key_location_pattern": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/<indexnow_key>.txt"
+    },
+    "llms": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms.txt"
+    },
+    "llms_full": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt"
+    }
+  },
+  "publications_and_radar": {
+    "publications": [
+      {
+        "publication": "The Repo",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Production Python engineering, standard-library architecture & reproducible benchmarks",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for The Repo (Fault-Tolerant AI & API Guardrails): [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (42 ms).",
+        "body_excerpt": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Production Python engineering, standard-library architecture & reproducible benchmarks\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_the_repo&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Stackademic",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Software engineering deep-dives, backend resilience & SQLite WAL concurrency",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Stackademic (Fault-Tolerant AI & API Guardrails): [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (42 ms).",
+        "body_excerpt": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Software engineering deep-dives, backend resilience & SQLite WAL concurrency\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_stackademic&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Towards AI",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Towards AI (Fault-Tolerant AI & API Guardrails): [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (42 ms).",
+        "body_excerpt": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_towards_ai&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Level Up Coding",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Systems debugging, API security, HMAC webhooks & zero-dependency engineering",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Level Up Coding (Fault-Tolerant AI & API Guardrails): [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (42 ms).",
+        "body_excerpt": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Systems debugging, API security, HMAC webhooks & zero-dependency engineering\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_level_up_coding&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Python in Plain English",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Python in Plain English (Fault-Tolerant AI & API Guardrails): [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (42 ms).",
+        "body_excerpt": "[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_python_in_plain_english&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      }
+    ],
+    "radar_threads": [
+      {
+        "community": "Hacker News",
+        "thread_type": "Show HN / Technical Benchmark",
+        "community_url": "https://news.ycombinator.com/submit",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "Show HN: Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python (100% Python Stdlib, 42 ms Sandbox Benchmark)",
+        "post_body": "Built and benchmarked a zero-dependency Python 3.11+ solution for fault-tolerant ai & api guardrails.\n\nKey finding: Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nVerified 2 isolated python3 -I test blocks in 42 ms. Full teardown and reproducible code: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/Python",
+        "thread_type": "Stdlib Benchmark & Reliability Discussion",
+        "community_url": "https://www.reddit.com/r/Python/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 42 ms, zero external packages).\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/LocalLLaMA",
+        "thread_type": "AI Agent Routing & Failover Guardrails",
+        "community_url": "https://www.reddit.com/r/LocalLLaMA/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 42 ms, zero external packages).\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/MachineLearning",
+        "thread_type": "Reproducible LLM Systems Reliability",
+        "community_url": "https://www.reddit.com/r/MachineLearning/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 42 ms, zero external packages).\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/backend",
+        "thread_type": "SQLite WAL Queues, Idempotency & Webhooks",
+        "community_url": "https://www.reddit.com/r/backend/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 42 ms, zero external packages).\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/programming",
+        "thread_type": "Zero-Dependency Production Teardown",
+        "community_url": "https://www.reddit.com/r/programming/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 42 ms, zero external packages).\n\nReplay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic \u2014 Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live \n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      }
+    ]
+  }
+}

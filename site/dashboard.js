@@ -500,11 +500,13 @@
       var missMed = card.getAttribute('data-missing-medium') === '1';
       var missSub = card.getAttribute('data-missing-substack') === '1';
       var missPat = card.getAttribute('data-missing-patreon') === '1';
+      var cardPillar = card.getAttribute('data-pillar') || '';
       var matchQ = !q || hay.indexOf(q) !== -1;
       var matchF = true;
       if (ledgerFilter === 'missing_medium') matchF = missMed;
       else if (ledgerFilter === 'missing_substack') matchF = missSub;
       else if (ledgerFilter === 'missing_patreon') matchF = missPat;
+      else if (ledgerFilter.indexOf('pillar_') === 0) matchF = cardPillar === ledgerFilter;
       var ok = matchQ && matchF;
       card.hidden = !ok;
       if (ok) matched.push(card);
@@ -611,6 +613,185 @@
     });
   });
   applyLedgerFilter();
+
+  function makeBadgeLink(href, label) {
+    var a = document.createElement('a');
+    a.className = 'badge badge-verified';
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = label;
+    return a;
+  }
+
+  function makeBadgeSpan(label, verified) {
+    var s = document.createElement('span');
+    s.className = verified ? 'badge badge-verified' : 'badge';
+    s.textContent = label;
+    return s;
+  }
+
+  function buildHydratedLedgerCard(item, idx) {
+    var card = document.createElement('article');
+    card.className = 'cf-dispatch-card';
+    card.setAttribute('data-ledger-card', '1');
+    if (idx >= ledgerPageSize) card.setAttribute('data-page-hidden', '1');
+    card.setAttribute('data-pillar', String(item.pillar || ''));
+    card.setAttribute('data-missing-medium', item.medium_url ? '0' : '1');
+    card.setAttribute('data-missing-substack', item.substack_url ? '0' : '1');
+    card.setAttribute('data-missing-patreon', item.patreon_post_id ? '0' : '1');
+    card.setAttribute(
+      'data-search',
+      [item.day_badge || '', item.title || '', item.pillar_label || '', item.pillar || '', item.medium_publication || ''].join(' ')
+    );
+
+    var top = document.createElement('div');
+    top.className = 'cf-dispatch-top';
+    var metaRow = document.createElement('div');
+    metaRow.className = 'meta-row';
+    var dayBadge = makeBadgeSpan((item.day_badge || '') + ' · ' + Number(item.verify_ms || 0) + ' ms', true);
+    dayBadge.className += ' tabular';
+    metaRow.appendChild(dayBadge);
+
+    if (item.devto_article_id && item.devto_url) {
+      metaRow.appendChild(makeBadgeLink(item.devto_url, 'DEV.to LIVE · ' + Number(item.devto_views || 0) + 'v / ' + (Number(item.devto_reactions || 0) + Number(item.devto_comments || 0)) + 'e ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('DEV.to Queued', false));
+    }
+
+    if (item.whop_post_id) {
+      metaRow.appendChild(makeBadgeSpan('Whop: LIVE FORUM SYNCED · ' + Number(item.whop_views || 0) + 'v', true));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Whop: 1-HR PACK READY · ' + Number(item.whop_views || 0) + 'v', false));
+    }
+
+    if (item.substack_url) {
+      metaRow.appendChild(makeBadgeLink(item.substack_url, 'Substack LIVE ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Substack RSS Ready', false));
+    }
+
+    if (item.medium_url) {
+      metaRow.appendChild(makeBadgeLink(item.medium_url, 'Medium · ' + (item.medium_publication || 'Live') + ' ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Medium Ready', false));
+    }
+
+    if (item.patreon_post_id && item.patreon_url) {
+      metaRow.appendChild(makeBadgeLink(item.patreon_url, 'Patreon LIVE ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Patreon MD Ready', false));
+    }
+    top.appendChild(metaRow);
+
+    var postHref = './posts/' + encodeURIComponent(String(item.slug || '')) + '/index.html';
+    var metrics = document.createElement('div');
+    metrics.className = 'cf-bar-metrics';
+    var viewsSpan = document.createElement('span');
+    var viewsStrong = document.createElement('strong');
+    viewsStrong.textContent = String(Number(item.views || 0));
+    viewsSpan.appendChild(viewsStrong);
+    viewsSpan.appendChild(document.createTextNode(' total views'));
+    metrics.appendChild(viewsSpan);
+    var dotSpan = document.createElement('span');
+    dotSpan.textContent = '·';
+    metrics.appendChild(dotSpan);
+    var wordsSpan = document.createElement('span');
+    wordsSpan.textContent = String(Number(item.word_count || 0)) + ' words';
+    metrics.appendChild(wordsSpan);
+    var prevLink = document.createElement('a');
+    prevLink.className = 'quiet-link';
+    prevLink.href = postHref;
+    prevLink.textContent = 'Preview →';
+    metrics.appendChild(prevLink);
+    top.appendChild(metrics);
+    card.appendChild(top);
+
+    var h3 = document.createElement('h3');
+    h3.className = 'cf-dispatch-title';
+    var titleLink = document.createElement('a');
+    titleLink.href = postHref;
+    titleLink.textContent = String(item.title || '');
+    h3.appendChild(titleLink);
+    card.appendChild(h3);
+
+    var details = document.createElement('details');
+    details.className = 'cf-drawer';
+    var summary = document.createElement('summary');
+    summary.textContent = 'Syndication & 1-Click Copy Packs (' + String(item.day_label || '') + ')';
+    details.appendChild(summary);
+    var ctaRow = document.createElement('div');
+    ctaRow.className = 'cta-row';
+    ctaRow.style.paddingTop = '0.5rem';
+    ctaRow.setAttribute('role', 'group');
+    ctaRow.setAttribute('aria-label', 'Syndication actions for ' + String(item.title || ''));
+
+    var whopBtn = document.createElement('a');
+    whopBtn.className = 'btn btn-primary';
+    whopBtn.href = String(item.whop_site_url || item.canonical_url || '#');
+    whopBtn.target = '_blank';
+    whopBtn.rel = 'noopener';
+    whopBtn.textContent = 'Open on faultlessai.whop.site ↗';
+    ctaRow.appendChild(whopBtn);
+
+    var studioBtn = document.createElement('a');
+    studioBtn.className = 'btn';
+    studioBtn.href = './studio.html';
+    studioBtn.textContent = 'Open Rich Copy Studio →';
+    ctaRow.appendChild(studioBtn);
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn copy-pack-btn';
+    copyBtn.setAttribute('data-copy-text', String(item.canonical_url || ''));
+    copyBtn.setAttribute('data-label', 'Copy Canonical URL');
+    copyBtn.textContent = 'Copy Canonical URL';
+    ctaRow.appendChild(copyBtn);
+
+    details.appendChild(ctaRow);
+    card.appendChild(details);
+    return card;
+  }
+
+  function hydrateFromCurriculumLedgerJson() {
+    if (routerMode !== 'multipage') return;
+    if (typeof fetch !== 'function' || !location.protocol || location.protocol.indexOf('http') !== 0) return;
+    fetch('./curriculum_ledger.json')
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error('ledger_unavailable');
+        return r.json();
+      })
+      .then(function (payload) {
+        if (!payload || !Array.isArray(payload.articles) || !payload.articles.length) return;
+        var list = payload.articles;
+        if (STATE && STATE.timeseries && list.length > (STATE.timeseries.curriculum || []).length) {
+          STATE.timeseries.curriculum = list;
+          renderChart();
+        }
+        var ledgerHost = document.getElementById('cf-ledger-list');
+        if (ledgerHost) {
+          while (ledgerHost.firstChild) ledgerHost.removeChild(ledgerHost.firstChild);
+          list.forEach(function (item, idx) {
+            ledgerHost.appendChild(buildHydratedLedgerCard(item, idx));
+          });
+          var totalBadge = document.getElementById('cf-ledger-total-badge');
+          if (totalBadge) totalBadge.textContent = list.length + ' Verified Total';
+          applyLedgerFilter();
+        }
+        var slugSelect = document.getElementById('m-slug');
+        if (slugSelect && list.length > slugSelect.options.length) {
+          while (slugSelect.firstChild) slugSelect.removeChild(slugSelect.firstChild);
+          list.forEach(function (item) {
+            var opt = document.createElement('option');
+            opt.value = String(item.slug || '');
+            opt.textContent = String(item.day_badge || '') + ' — ' + String(item.title || '').slice(0, 58);
+            slugSelect.appendChild(opt);
+          });
+        }
+      })
+      .catch(function () {});
+  }
+  hydrateFromCurriculumLedgerJson();
 
   // Hot-update KPIs & Platform Bars when /api/actions/* returns fresh insights
   function applyFreshInsights(nextInsights) {

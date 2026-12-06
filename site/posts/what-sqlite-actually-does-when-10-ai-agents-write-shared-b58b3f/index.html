@@ -20,11 +20,20 @@
   <meta name="twitter:description" content="What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day19.jpg" />
   <meta property="article:published_time" content="2026-11-24T09:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-06T15:13:59Z" />
+  <meta property="article:section" content="Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation" />
+  <meta property="article:tag" content="ai" />
+  <meta property="article:tag" content="python" />
+  <meta property="article:tag" content="sqlite" />
+  <meta property="article:tag" content="agents" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once", "description": "What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE.", "datePublished": "2026-11-24T09:00:00Z", "dateModified": "2026-12-06T11:40:45Z", "wordCount": 873, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day19.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once", "description": "What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE.", "datePublished": "2026-11-24T09:00:00Z", "dateModified": "2026-12-06T15:13:59Z", "wordCount": 873, "articleSection": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "keywords": "ai, python, sqlite, agents", "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day19.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What production reliability failure does [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once address?", "acceptedAnswer": {"@type": "Answer", "text": "What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation track (Day 19/30) in 30 Days of Zero-Cost Production Python \u0026 AI Reliability."}}, {"@type": "Question", "name": "Does [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once require external pip dependencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers."}}, {"@type": "Question", "name": "How is the sample code in this article verified?", "acceptedAnswer": {"@type": "Answer", "text": "All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 178.2 ms across 873 prose words."}}, {"@type": "Question", "name": "How does this dispatch connect to the SQLite \u0026 Queues pillar?", "acceptedAnswer": {"@type": "Answer", "text": "It is Day 19/30 under Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation (SQLite \u0026 Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/ with sibling patterns linked in the topic cluster."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"}, {"@type": "ListItem", "position": 2, "name": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend"}, {"@type": "ListItem", "position": 3, "name": "[Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faultless AI", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "logo": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png", "founder": {"@type": "Person", "name": "Tharusha Nuwansara"}}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -76,10 +85,20 @@
               <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day19.jpg" width="1200" height="675" alt="[Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once" />
               <figcaption>Plate XIX — Cerulean Bay Sailors · Plein-Air Oil · Faultless AI Collection</figcaption>
             </figure>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation · Day 19/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE.</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 178.2 ms)</dd></div>
+    <div><dt>Length</dt><dd>873 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/</a></dd></div>
+  </dl>
+</section>
 <h2 id="sec-1-what-sqlite-actually-does-when-multiple-ai">What SQLite Actually Does When Multiple AI Agents Write Shared State at Once</h2>
 <p>Multi-agent Python workflows routinely share local state—episodic memory, tool-call caches, and task queues—inside a single SQLite file to avoid running external Redis or Postgres containers. Under default <code>DELETE</code> journal mode and implicit <code>DEFERRED</code> transactions, however, concurrent agent threads trigger mid-transaction read-to-write deadlocks that surface immediately as <code>sqlite3.OperationalError: database is locked</code>.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
-<ol><li><strong>Implicit <code>DEFERRED</code> Upgrade Deadlocks:</strong> When two connections <code>SELECT</code> first and then <code>UPDATE</code> inside Python&#x27;s default implicit transaction, SQLite refuses <code>busy_timeout</code> waiting and aborts one writer immediately to break the lock upgrade deadlock.</li><li><strong>Duplicate Task Execution Across Parallel Workers:</strong> Reading <code>WHERE status = &#x27;queued&#x27;</code> outside an atomic <code>BEGIN IMMEDIATE</code> lease allows two agent threads to claim and execute the exact same expensive LLM call simultaneously.</li><li><strong>Forgotten <code>synchronous=NORMAL</code> &amp; <code>WAL</code> Pragmas:</strong> Leaving default rollback-journal fsync settings serializes readers behind writers and multiplies tail latency 10x under bursty fan-out.</li></ol>
+<ol><li><strong>Implicit <code>DEFERRED</code> Upgrade Deadlocks:</strong> When two connections <code>SELECT</code> first and then <code>UPDATE</code> inside Python's default implicit transaction, SQLite refuses <code>busy_timeout</code> waiting and aborts one writer immediately to break the lock upgrade deadlock.</li><li><strong>Duplicate Task Execution Across Parallel Workers:</strong> Reading <code>WHERE status = 'queued'</code> outside an atomic <code>BEGIN IMMEDIATE</code> lease allows two agent threads to claim and execute the exact same expensive LLM call simultaneously.</li><li><strong>Forgotten <code>synchronous=NORMAL</code> &amp; <code>WAL</code> Pragmas:</strong> Leaving default rollback-journal fsync settings serializes readers behind writers and multiplies tail latency 10x under bursty fan-out.</li></ol>
 <p>In this empirical reliability teardown—<em>Inspired by trending community debate on How I built my own OS (96 reactions, 31 comments)</em> (upstream reference: <a href="https://dev.to/cloudwerx/how-i-built-my-own-os-942" rel="noopener">DEV Community Trending Engineering Discussion</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
 <h2 id="sec-2-architecture-invariant-trade-off-matrix">Architecture &amp; Invariant Trade-Off Matrix</h2>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>
@@ -98,30 +117,30 @@ from pathlib import Path
 
 def open_agent_db(db_path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(db_path), timeout=10.0, isolation_level=None)
-    conn.execute(&quot;PRAGMA journal_mode = WAL;&quot;)
-    conn.execute(&quot;PRAGMA synchronous = NORMAL;&quot;)
-    conn.execute(&quot;PRAGMA busy_timeout = 5000;&quot;)
+    conn.execute("PRAGMA journal_mode = WAL;")
+    conn.execute("PRAGMA synchronous = NORMAL;")
+    conn.execute("PRAGMA busy_timeout = 5000;")
     return conn
 
 
 def init_schema(db_path: Path, total_tasks: int) -&gt; None:
     conn = open_agent_db(db_path)
     conn.execute(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE agent_tasks (
             task_id INTEGER PRIMARY KEY,
             status TEXT NOT NULL,
             claimed_by TEXT,
             result_json TEXT
         );
-        &quot;&quot;&quot;
+        """
     )
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     conn.executemany(
-        &quot;INSERT INTO agent_tasks (task_id, status) VALUES (?, &#x27;queued&#x27;)&quot;,
+        "INSERT INTO agent_tasks (task_id, status) VALUES (?, 'queued')",
         [(i,) for i in range(1, total_tasks + 1)],
     )
-    conn.execute(&quot;COMMIT;&quot;)
+    conn.execute("COMMIT;")
     conn.close()
 
 
@@ -129,30 +148,30 @@ def agent_worker(agent_id: str, db_path: Path, claimed_log: list[tuple[str, int]
     conn = open_agent_db(db_path)
     try:
         while True:
-            conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+            conn.execute("BEGIN IMMEDIATE;")
             row = conn.execute(
-                &quot;SELECT task_id FROM agent_tasks WHERE status = &#x27;queued&#x27; ORDER BY task_id ASC LIMIT 1&quot;
+                "SELECT task_id FROM agent_tasks WHERE status = 'queued' ORDER BY task_id ASC LIMIT 1"
             ).fetchone()
             if row is None:
-                conn.execute(&quot;COMMIT;&quot;)
+                conn.execute("COMMIT;")
                 break
             tid = int(row[0])
             conn.execute(
-                &quot;UPDATE agent_tasks SET status = &#x27;running&#x27;, claimed_by = ? WHERE task_id = ?&quot;,
+                "UPDATE agent_tasks SET status = 'running', claimed_by = ? WHERE task_id = ?",
                 (agent_id, tid),
             )
-            conn.execute(&quot;COMMIT;&quot;)
+            conn.execute("COMMIT;")
             claimed_log.append((agent_id, tid))
 
             # Persist deterministic agent memory output atomically
-            conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+            conn.execute("BEGIN IMMEDIATE;")
             conn.execute(
-                &quot;UPDATE agent_tasks SET status = &#x27;done&#x27;, result_json = ? WHERE task_id = ?&quot;,
-                (json.dumps({&quot;agent&quot;: agent_id, &quot;ok&quot;: True}), tid),
+                "UPDATE agent_tasks SET status = 'done', result_json = ? WHERE task_id = ?",
+                (json.dumps({"agent": agent_id, "ok": True}), tid),
             )
-            conn.execute(&quot;COMMIT;&quot;)
+            conn.execute("COMMIT;")
     except Exception as exc:
-        errors.append(f&quot;{agent_id}: {exc}&quot;)
+        errors.append(f"{agent_id}: {exc}")
     finally:
         conn.close()
 
@@ -162,13 +181,13 @@ def run_multi_agent_wal_benchmark() -&gt; None:
     total_tasks = 60
     num_agents = 10
     with tempfile.TemporaryDirectory() as tmp:
-        db_file = Path(tmp) / &quot;shared_agent_state.db&quot;
+        db_file = Path(tmp) / "shared_agent_state.db"
         init_schema(db_file, total_tasks)
 
         claimed_log: list[tuple[str, int]] = []
         errors: list[str] = []
         threads = [
-            threading.Thread(target=agent_worker, args=(f&quot;agent_{i:02d}&quot;, db_file, claimed_log, errors))
+            threading.Thread(target=agent_worker, args=(f"agent_{i:02d}", db_file, claimed_log, errors))
             for i in range(1, num_agents + 1)
         ]
         for th in threads:
@@ -177,51 +196,51 @@ def run_multi_agent_wal_benchmark() -&gt; None:
             th.join()
 
         conn = open_agent_db(db_file)
-        done_count = int(conn.execute(&quot;SELECT COUNT(*) FROM agent_tasks WHERE status = &#x27;done&#x27;&quot;).fetchone()[0])
+        done_count = int(conn.execute("SELECT COUNT(*) FROM agent_tasks WHERE status = 'done'").fetchone()[0])
         conn.close()
 
     task_ids = [tid for _, tid in claimed_log]
     report = {
-        &quot;agents_parallel&quot;: num_agents,
-        &quot;total_tasks&quot;: total_tasks,
-        &quot;completed_tasks&quot;: done_count,
-        &quot;unique_claims&quot;: len(set(task_ids)),
-        &quot;duplicate_claims&quot;: len(task_ids) - len(set(task_ids)),
-        &quot;lock_errors&quot;: len(errors),
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "agents_parallel": num_agents,
+        "total_tasks": total_tasks,
+        "completed_tasks": done_count,
+        "unique_claims": len(set(task_ids)),
+        "duplicate_claims": len(task_ids) - len(set(task_ids)),
+        "lock_errors": len(errors),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;multi_agent_wal_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("multi_agent_wal_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_multi_agent_wal_benchmark()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;multi_agent_wal_report.json&quot;))
-assert r[&quot;completed_tasks&quot;] == 60 and r[&quot;unique_claims&quot;] == 60
-assert r[&quot;duplicate_claims&quot;] == 0 and r[&quot;lock_errors&quot;] == 0
-print(f&quot;Verified 10 concurrent agents across 60 SQLite WAL tasks: 0 lock errors, 0 duplicates in {r[&quot;elapsed_ms&quot;]} ms.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("multi_agent_wal_report.json"))
+assert r["completed_tasks"] == 60 and r["unique_claims"] == 60
+assert r["duplicate_claims"] == 0 and r["lock_errors"] == 0
+print(f"Verified 10 concurrent agents across 60 SQLite WAL tasks: 0 lock errors, 0 duplicates in {r["elapsed_ms"]} ms.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 138.3 ms)
 {
-  &quot;agents_parallel&quot;: 10,
-  &quot;total_tasks&quot;: 60,
-  &quot;completed_tasks&quot;: 60,
-  &quot;unique_claims&quot;: 60,
-  &quot;duplicate_claims&quot;: 0,
-  &quot;lock_errors&quot;: 0,
-  &quot;elapsed_ms&quot;: 81.03
+  "agents_parallel": 10,
+  "total_tasks": 60,
+  "completed_tasks": 60,
+  "unique_claims": 60,
+  "duplicate_claims": 0,
+  "lock_errors": 0,
+  "elapsed_ms": 81.03
 }
 
 # Block 2 (bash, exit=0, 39.9 ms)
 Verified 10 concurrent agents across 60 SQLite WAL tasks: 0 lock errors, 0 duplicates in 81.03 ms.</code></pre></div>
 <h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
-<ul><li><strong>Zero <code>database is locked</code> Failures Across 10 Parallel Agents:</strong> Setting <code>isolation_level=None</code> and opening write phases explicitly with <code>BEGIN IMMEDIATE</code> lets SQLite&#x27;s <code>busy_timeout</code> queue writers cleanly instead of aborting mid-upgrade.</li><li><strong>Exact-Once Task Claims (<code>duplicate_claims == 0</code>):</strong> Acquiring the write lock before <code>SELECT ... LIMIT 1</code> guarantees two threads never observe the same queued task ID.</li><li><strong>Sub-100ms Local Coordination:</strong> All 60 claim-and-complete cycles across 10 worker threads finished in tens of milliseconds on a single local file with zero external daemons.</li></ul>
+<ul><li><strong>Zero <code>database is locked</code> Failures Across 10 Parallel Agents:</strong> Setting <code>isolation_level=None</code> and opening write phases explicitly with <code>BEGIN IMMEDIATE</code> lets SQLite's <code>busy_timeout</code> queue writers cleanly instead of aborting mid-upgrade.</li><li><strong>Exact-Once Task Claims (<code>duplicate_claims == 0</code>):</strong> Acquiring the write lock before <code>SELECT ... LIMIT 1</code> guarantees two threads never observe the same queued task ID.</li><li><strong>Sub-100ms Local Coordination:</strong> All 60 claim-and-complete cycles across 10 worker threads finished in tens of milliseconds on a single local file with zero external daemons.</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
 <h3 id="sec-6-scaling-single-node-multi-agent-sqlite-sta">Scaling Single-Node Multi-Agent SQLite State Safely</h3>
 <p>Keep network LLM HTTP calls outside <code>BEGIN IMMEDIATE</code> blocks—acquire the short microsecond transaction only to claim the lease and a second microsecond transaction to commit the finished JSON output so writer lock hold time stays below <code>0.5 ms</code>.</p>
@@ -230,6 +249,27 @@ Verified 10 concurrent agents across 60 SQLite WAL tasks: 0 lock errors, 0 dupli
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+<section class="geo-faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <dl class="geo-faq-list">
+    <div class="geo-faq-item">
+      <dt>What production reliability failure does [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once address?</dt>
+      <dd>What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation track (Day 19/30) in 30 Days of Zero-Cost Production Python &amp; AI Reliability.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>Does [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once require external pip dependencies?</dt>
+      <dd>No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How is the sample code in this article verified?</dt>
+      <dd>All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 178.2 ms across 873 prose words.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How does this dispatch connect to the SQLite &amp; Queues pillar?</dt>
+      <dd>It is Day 19/30 under Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation (SQLite &amp; Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/ with sibling patterns linked in the topic cluster.</dd>
+    </div>
+  </dl>
+</section>
           </div>
         </article>
         <div class="article-end-callout">
@@ -241,6 +281,16 @@ Verified 10 concurrent agents across 60 SQLite WAL tasks: 0 lock errors, 0 dupli
             <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=article_end&amp;utm_campaign=30d_exp_2026_11&amp;slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
+        <nav class="geo-cluster-links" aria-label="Topic Cluster">
+  <h2>Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation — Related Topic Cluster</h2>
+  <ul>
+    <li><a href="../replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">[Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../../index.html?topic=backend">Explore all SQLite &amp; Queues reliability dispatches</a></li>
+  </ul>
+</nav>
         <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></h3></div><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay</a></h3></div></div></nav>
       </div>
     </div>

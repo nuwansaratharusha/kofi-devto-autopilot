@@ -941,6 +941,146 @@ p, li {
   margin-top: 0.85rem;
 }
 
+.geo-citation-summary {
+  margin: 1.5rem 0;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+
+.geo-summary-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.geo-citation-summary h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.geo-citation-summary p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.geo-summary-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 0.65rem 1rem;
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.geo-summary-facts dt {
+  font-weight: 600;
+  color: var(--text-caption);
+  margin: 0;
+}
+
+.geo-summary-facts dd {
+  margin: 0.15rem 0 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.geo-faq {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.geo-faq h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-main);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.geo-faq-list {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.geo-faq-item {
+  padding: 0.95rem 1.1rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.geo-faq-list dt {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.geo-faq-list dd {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.geo-cluster-links {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.geo-cluster-links h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+
+.geo-cluster-links ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.geo-cluster-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.93rem;
+}
+
+.geo-cluster-links a:hover {
+  text-decoration: underline;
+}
+
+.geo-cluster-pill {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* Shared Dashboard & Collapsed Telemetry Drawer Classes */
 .hero {
   padding: 2rem 0 1.5rem;

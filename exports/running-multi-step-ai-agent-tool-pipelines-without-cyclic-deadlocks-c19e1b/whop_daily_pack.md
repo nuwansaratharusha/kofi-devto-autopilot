@@ -22,7 +22,7 @@ Today's lab tackles Validating LLM-planned multi-step tool graphs with Python's 
 
 What we verified inside an isolated `python3 -I` sandbox (95.7 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (24/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (25/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/

@@ -20,11 +20,20 @@
   <meta name="twitter:description" content="Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg" />
   <meta property="article:published_time" content="2026-11-21T17:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-06T15:13:58Z" />
+  <meta property="article:section" content="Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation" />
+  <meta property="article:tag" content="python" />
+  <meta property="article:tag" content="sqlite" />
+  <meta property="article:tag" content="backend" />
+  <meta property="article:tag" content="api" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts", "description": "Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.", "datePublished": "2026-11-21T17:00:00Z", "dateModified": "2026-12-06T11:40:45Z", "wordCount": 804, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts", "description": "Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.", "datePublished": "2026-11-21T17:00:00Z", "dateModified": "2026-12-06T15:13:58Z", "wordCount": 804, "articleSection": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "keywords": "python, sqlite, backend, api", "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What production reliability failure does [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts address?", "acceptedAnswer": {"@type": "Answer", "text": "Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis — Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit by 4x or 8x in production behind Gunicorn/Uvicorn workers—while fixed minute... This guide is part of the Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation track (Day 11/30) in 30 Days of Zero-Cost Production Python \u0026 AI Reliability."}}, {"@type": "Question", "name": "Does [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts require external pip dependencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers."}}, {"@type": "Question", "name": "How is the sample code in this article verified?", "acceptedAnswer": {"@type": "Answer", "text": "All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 106.5 ms across 804 prose words."}}, {"@type": "Question", "name": "How does this dispatch connect to the SQLite \u0026 Queues pillar?", "acceptedAnswer": {"@type": "Answer", "text": "It is Day 11/30 under Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation (SQLite \u0026 Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/ with sibling patterns linked in the topic cluster."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"}, {"@type": "ListItem", "position": 2, "name": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend"}, {"@type": "ListItem", "position": 3, "name": "[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faultless AI", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "logo": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png", "founder": {"@type": "Person", "name": "Tharusha Nuwansara"}}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -76,6 +85,16 @@
               <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg" width="1200" height="675" alt="[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts" />
               <figcaption>Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection</figcaption>
             </figure>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation · Day 11/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis — Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit by 4x or 8x in production behind Gunicorn/Uvicorn workers—while fixed minute...</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 106.5 ms)</dd></div>
+    <div><dt>Length</dt><dd>804 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/</a></dd></div>
+  </dl>
+</section>
 <h2 id="sec-1-why-per-process-memory-rate-limiters-break">Why Per-Process Memory Rate Limiters Break Under Multi-Worker Servers</h2>
 <p>Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit by <code>4x</code> or <code>8x</code> in production behind Gunicorn/Uvicorn workers—while fixed minute counters (<code>2026-11-18T13:00</code>) allow double-burst spikes at <code>:59.9</code> and <code>:00.1</code>.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
@@ -97,82 +116,82 @@ from pathlib import Path
 
 def open_limiter_db(path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(path), timeout=5.0, isolation_level=None)
-    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)
-    conn.execute(&quot;PRAGMA busy_timeout=5000;&quot;)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA busy_timeout=5000;")
     conn.execute(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE IF NOT EXISTS rate_buckets (
             bucket_key TEXT PRIMARY KEY,
             tokens REAL NOT NULL,
             updated_at REAL NOT NULL
         );
-        &quot;&quot;&quot;
+        """
     )
     return conn
 
 
 def consume_token(conn: sqlite3.Connection, key: str, now: float, capacity: float = 10.0, refill_per_sec: float = 2.0) -&gt; tuple[bool, float]:
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     try:
-        row = conn.execute(&quot;SELECT tokens, updated_at FROM rate_buckets WHERE bucket_key = ?&quot;, (key,)).fetchone()
+        row = conn.execute("SELECT tokens, updated_at FROM rate_buckets WHERE bucket_key = ?", (key,)).fetchone()
         if row is None:
             avail = capacity
         else:
             elapsed = max(0.0, now - float(row[1]))
             avail = min(capacity, float(row[0]) + elapsed * refill_per_sec)
         if avail &lt; 1.0:
-            conn.execute(&quot;INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)&quot;, (key, avail, now))
-            conn.execute(&quot;COMMIT;&quot;)
+            conn.execute("INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)", (key, avail, now))
+            conn.execute("COMMIT;")
             return False, round((1.0 - avail) / refill_per_sec, 3)
         remaining = avail - 1.0
-        conn.execute(&quot;INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)&quot;, (key, remaining, now))
-        conn.execute(&quot;COMMIT;&quot;)
+        conn.execute("INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)", (key, remaining, now))
+        conn.execute("COMMIT;")
         return True, 0.0
     except Exception:
-        conn.execute(&quot;ROLLBACK;&quot;)
+        conn.execute("ROLLBACK;")
         raise
 
 
 def run_bucket_benchmark() -&gt; None:
     t0 = time.perf_counter()
-    conn = open_limiter_db(Path(&quot;token_bucket.db&quot;))
+    conn = open_limiter_db(Path("token_bucket.db"))
     now = 1_763_500_000.0
-    burst_allowed = sum(1 for _ in range(25) if consume_token(conn, &quot;ip:203.0.113.9&quot;, now, capacity=10.0, refill_per_sec=2.0)[0])
+    burst_allowed = sum(1 for _ in range(25) if consume_token(conn, "ip:203.0.113.9", now, capacity=10.0, refill_per_sec=2.0)[0])
     # Advance 2.5 seconds -&gt; exactly 5.0 tokens refilled
-    refill_allowed = sum(1 for _ in range(10) if consume_token(conn, &quot;ip:203.0.113.9&quot;, now + 2.5, capacity=10.0, refill_per_sec=2.0)[0])
-    _, retry_after_sec = consume_token(conn, &quot;ip:203.0.113.9&quot;, now + 2.5, capacity=10.0, refill_per_sec=2.0)
+    refill_allowed = sum(1 for _ in range(10) if consume_token(conn, "ip:203.0.113.9", now + 2.5, capacity=10.0, refill_per_sec=2.0)[0])
+    _, retry_after_sec = consume_token(conn, "ip:203.0.113.9", now + 2.5, capacity=10.0, refill_per_sec=2.0)
     conn.close()
 
     report = {
-        &quot;initial_burst_allowed&quot;: burst_allowed,
-        &quot;initial_burst_blocked&quot;: 25 - burst_allowed,
-        &quot;after_2_5s_refill_allowed&quot;: refill_allowed,
-        &quot;computed_retry_after_sec&quot;: retry_after_sec,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "initial_burst_allowed": burst_allowed,
+        "initial_burst_blocked": 25 - burst_allowed,
+        "after_2_5s_refill_allowed": refill_allowed,
+        "computed_retry_after_sec": retry_after_sec,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;bucket_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("bucket_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_bucket_benchmark()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;bucket_report.json&quot;))
-assert r[&quot;initial_burst_allowed&quot;] == 10 and r[&quot;initial_burst_blocked&quot;] == 15
-assert r[&quot;after_2_5s_refill_allowed&quot;] == 5 and 0.45 &lt;= r[&quot;computed_retry_after_sec&quot;] &lt;= 0.55
-print(f&quot;Verified SQLite token bucket: {r[&quot;initial_burst_allowed&quot;]}/25 burst admitted, +{r[&quot;after_2_5s_refill_allowed&quot;]} after 2.5s, Retry-After={r[&quot;computed_retry_after_sec&quot;]}s.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("bucket_report.json"))
+assert r["initial_burst_allowed"] == 10 and r["initial_burst_blocked"] == 15
+assert r["after_2_5s_refill_allowed"] == 5 and 0.45 &lt;= r["computed_retry_after_sec"] &lt;= 0.55
+print(f"Verified SQLite token bucket: {r["initial_burst_allowed"]}/25 burst admitted, +{r["after_2_5s_refill_allowed"]} after 2.5s, Retry-After={r["computed_retry_after_sec"]}s.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 58.6 ms)
 {
-  &quot;initial_burst_allowed&quot;: 10,
-  &quot;initial_burst_blocked&quot;: 15,
-  &quot;after_2_5s_refill_allowed&quot;: 5,
-  &quot;computed_retry_after_sec&quot;: 0.5,
-  &quot;elapsed_ms&quot;: 10.21
+  "initial_burst_allowed": 10,
+  "initial_burst_blocked": 15,
+  "after_2_5s_refill_allowed": 5,
+  "computed_retry_after_sec": 0.5,
+  "elapsed_ms": 10.21
 }
 
 # Block 2 (bash, exit=0, 47.9 ms)
@@ -188,6 +207,27 @@ Verified SQLite token bucket: 10/25 burst admitted, +5 after 2.5s, Retry-After=0
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+<section class="geo-faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <dl class="geo-faq-list">
+    <div class="geo-faq-item">
+      <dt>What production reliability failure does [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts address?</dt>
+      <dd>Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis — Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit by 4x or 8x in production behind Gunicorn/Uvicorn workers—while fixed minute... This guide is part of the Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation track (Day 11/30) in 30 Days of Zero-Cost Production Python &amp; AI Reliability.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>Does [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts require external pip dependencies?</dt>
+      <dd>No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How is the sample code in this article verified?</dt>
+      <dd>All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 106.5 ms across 804 prose words.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How does this dispatch connect to the SQLite &amp; Queues pillar?</dt>
+      <dd>It is Day 11/30 under Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation (SQLite &amp; Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/ with sibling patterns linked in the topic cluster.</dd>
+    </div>
+  </dl>
+</section>
           </div>
         </article>
         <div class="article-end-callout">
@@ -199,6 +239,16 @@ Verified SQLite token bucket: 10/25 burst admitted, +5 after 2.5s, Retry-After=0
             <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=article_end&amp;utm_campaign=30d_exp_2026_11&amp;slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
+        <nav class="geo-cluster-links" aria-label="Topic Cluster">
+  <h2>Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation — Related Topic Cluster</h2>
+  <ul>
+    <li><a href="../replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">[Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../../index.html?topic=backend">Explore all SQLite &amp; Queues reliability dispatches</a></li>
+  </ul>
+</nav>
         <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></h3></div><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">What SQLite Actually Does When 10 AI Agents Write Shared State at Once</a></h3></div></div></nav>
       </div>
     </div>

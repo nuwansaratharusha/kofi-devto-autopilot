@@ -1,0 +1,236 @@
+{
+  "slug": "stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db",
+  "series_day": 20,
+  "series_denominator": 30,
+  "day_badge": "Day 20/30",
+  "pillar": "pillar_a",
+  "pillar_label": "Fault-Tolerant AI & API Guardrails",
+  "title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+  "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+  "max_storefront_links_allowed": 2,
+  "max_storefront_links_observed": 2,
+  "channels": {
+    "canonical_web_hub": {
+      "channel": "canonical_web_hub",
+      "title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "whop_site_url": "https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db",
+      "seo_geo_ready": true,
+      "copy": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nCanonical Hub: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nWhop Reader Mirror: https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "whop_forum": {
+      "channel": "whop_forum",
+      "title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "whop_url": "https://whop.com/tharusha-nuwansara",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "copy": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control (Fault-Tolerant AI & API Guardrails)\n\nSandbox verified (2 blocks in 55 ms, 0 third-party pip packages): Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull runnable walkthrough: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nToolkit download: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_drop&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "devto": {
+      "channel": "devto",
+      "title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "tags": [
+        "ai",
+        "python",
+        "api",
+        "programming"
+      ],
+      "series": null,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "copy": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nCanonical reference: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=syndication&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=syndication&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "substack": {
+      "channel": "substack",
+      "title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "substack_url": "https://faultlessai.substack.com",
+      "rss_feed": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+      "table_free": true,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "copy": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nVerified in python3 -I (55 ms across 2 blocks). Read full issue: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=newsletter&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=newsletter&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "patreon": {
+      "channel": "patreon",
+      "public_title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "paid_title": "[Members & Shop \u00b7 Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "patreon_url": "https://www.patreon.com/NuwansaraT",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "copy": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Fault-Tolerant AI & API Guardrails\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\nCanonical archive: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nFull kit & member ZIPs: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=tier_drop&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "medium": {
+      "channel": "medium",
+      "title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "import_url": "https://medium.com/p/import",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
+      "unmetered": true,
+      "copy": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    }
+  },
+  "discovery_signals": {
+    "sitemap": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml",
+      "article_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/"
+    },
+    "rss": {
+      "feeds": [
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pinterest_feed.xml"
+      ]
+    },
+    "indexnow": {
+      "endpoint": "https://api.indexnow.org/indexnow",
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "key_location_pattern": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/<indexnow_key>.txt"
+    },
+    "llms": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms.txt"
+    },
+    "llms_full": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt"
+    }
+  },
+  "publications_and_radar": {
+    "publications": [
+      {
+        "publication": "The Repo",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Production Python engineering, standard-library architecture & reproducible benchmarks",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for The Repo (Fault-Tolerant AI & API Guardrails): [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (55 ms).",
+        "body_excerpt": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Production Python engineering, standard-library architecture & reproducible benchmarks\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_the_repo&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Stackademic",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Software engineering deep-dives, backend resilience & SQLite WAL concurrency",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Stackademic (Fault-Tolerant AI & API Guardrails): [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (55 ms).",
+        "body_excerpt": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Software engineering deep-dives, backend resilience & SQLite WAL concurrency\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_stackademic&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Towards AI",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Towards AI (Fault-Tolerant AI & API Guardrails): [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (55 ms).",
+        "body_excerpt": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_towards_ai&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Level Up Coding",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Systems debugging, API security, HMAC webhooks & zero-dependency engineering",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Level Up Coding (Fault-Tolerant AI & API Guardrails): [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (55 ms).",
+        "body_excerpt": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Systems debugging, API security, HMAC webhooks & zero-dependency engineering\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_level_up_coding&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Python in Plain English",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "focus": "Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Python in Plain English (Fault-Tolerant AI & API Guardrails): [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (55 ms).",
+        "body_excerpt": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_python_in_plain_english&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      }
+    ],
+    "radar_threads": [
+      {
+        "community": "Hacker News",
+        "thread_type": "Show HN / Technical Benchmark",
+        "community_url": "https://news.ycombinator.com/submit",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "Show HN: Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control (100% Python Stdlib, 55 ms Sandbox Benchmark)",
+        "post_body": "Built and benchmarked a zero-dependency Python 3.11+ solution for fault-tolerant ai & api guardrails.\n\nKey finding: Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nVerified 2 isolated python3 -I test blocks in 55 ms. Full teardown and reproducible code: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/Python",
+        "thread_type": "Stdlib Benchmark & Reliability Discussion",
+        "community_url": "https://www.reddit.com/r/Python/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 55 ms, zero external packages).\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/LocalLLaMA",
+        "thread_type": "AI Agent Routing & Failover Guardrails",
+        "community_url": "https://www.reddit.com/r/LocalLLaMA/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 55 ms, zero external packages).\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/MachineLearning",
+        "thread_type": "Reproducible LLM Systems Reliability",
+        "community_url": "https://www.reddit.com/r/MachineLearning/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 55 ms, zero external packages).\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/backend",
+        "thread_type": "SQLite WAL Queues, Idempotency & Webhooks",
+        "community_url": "https://www.reddit.com/r/backend/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 55 ms, zero external packages).\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/programming",
+        "thread_type": "Zero-Dependency Production Teardown",
+        "community_url": "https://www.reddit.com/r/programming/",
+        "pillar": "pillar_a",
+        "pillar_label": "Fault-Tolerant AI & API Guardrails",
+        "headline": "[Fault-Tolerant AI & API Guardrails] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 55 ms, zero external packages).\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      }
+    ]
+  }
+}

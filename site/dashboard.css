@@ -76,6 +76,7 @@
     align-items: center;
     min-height: 44px;
     padding: 0.35rem 0.65rem;
+    text-decoration: none;
   }
   .cf-page-view[hidden] {
     display: none !important;

@@ -16,10 +16,10 @@
 
   <h2 id="sec-1-three-subtle-bugs-hiding-in-typical-paymen">Three Subtle Bugs Hiding in Typical Payment Webhook Handlers</h2>
 <p>Handling incoming <code>order.paid</code> or subscription webhooks from Stripe, Patreon, Gumroad, or Lemon Squeezy looks deceptively simple until real network retries and adversarial traffic hit your endpoint. Across dozens of production codebases, the same three vulnerabilities show up repeatedly:</p>
-<ol><li><strong>Verifying Re-Serialized JSON Instead of Raw Bytes:</strong> Parsing the HTTP request body into a Python <code>dict</code> and calling <code>json.dumps(body)</code> before computing <code>HMAC-SHA256</code> alters whitespace and key ordering, breaking legitimate signatures—while comparing hex strings with <code>==</code> instead of <code>hmac.compare_digest</code> leaks timing side-channels.</li><li><strong>Relying Exclusively on a 5-Minute Timestamp Tolerance:</strong> Checking <code>abs(now - timestamp) &lt;= 300</code> stops yesterday&#x27;s captured curl payload, but does <em>nothing</em> to stop an attacker—or an aggressive upstream retry proxy—from replaying the exact same valid signed request six times within that 300-second window.</li><li><strong>Storing Currency in <code>FLOAT</code> Columns With Mutable Balance Counters:</strong> Updating <code>SET balance = balance + 13.29</code> in IEEE-754 floating point accumulates binary rounding drift (<code>13.29 * 3 = 39.870000000000005</code>) and leaves zero audit trail when a refund or processor fee adjustment arrives out of order.</li></ol>
+<ol><li><strong>Verifying Re-Serialized JSON Instead of Raw Bytes:</strong> Parsing the HTTP request body into a Python <code>dict</code> and calling <code>json.dumps(body)</code> before computing <code>HMAC-SHA256</code> alters whitespace and key ordering, breaking legitimate signatures—while comparing hex strings with <code>==</code> instead of <code>hmac.compare_digest</code> leaks timing side-channels.</li><li><strong>Relying Exclusively on a 5-Minute Timestamp Tolerance:</strong> Checking <code>abs(now - timestamp) &lt;= 300</code> stops yesterday's captured curl payload, but does <em>nothing</em> to stop an attacker—or an aggressive upstream retry proxy—from replaying the exact same valid signed request six times within that 300-second window.</li><li><strong>Storing Currency in <code>FLOAT</code> Columns With Mutable Balance Counters:</strong> Updating <code>SET balance = balance + 13.29</code> in IEEE-754 floating point accumulates binary rounding drift (<code>13.29 * 3 = 39.870000000000005</code>) and leaves zero audit trail when a refund or processor fee adjustment arrives out of order.</li></ol>
 <p>In this Friday reliability teardown—<em>Defending payment webhooks against timing side-channels, 5-minute replay windows, and floating-point rounding drift.</em> (reference documentation: <a href="https://docs.python.org/3/library/hmac.html" rel="noopener">Python 3 Standard Library Docs</a>)—we build and test a constant-time HMAC webhook ingester backed by atomic SQLite WAL replay-nonce deduplication and an immutable, integer-cent double-entry ledger.</p>
 <h2 id="sec-2-security-accounting-invariants">Security &amp; Accounting Invariants</h2>
-<ul><li><strong>Timing Side-Channel &amp; Body Mutation</strong> — <em>Vulnerable Shortcut:</em> <code>computed_hex == header_hex</code> on re-serialized JSON · <em>Production Invariant:</em> Compute <code>HMAC-SHA256(secret, f&quot;{ts}.{nonce}.&quot; + raw_bytes)</code> and compare via <code>hmac.compare_digest</code></li><li><strong>Intra-Window Replay (<code>&lt; 300s</code>)</strong> — <em>Vulnerable Shortcut:</em> Stateless timestamp check only · <em>Production Invariant:</em> Insert <code>nonce</code> into <code>webhook_nonces(nonce PRIMARY KEY)</code> inside the <em>same</em> <code>BEGIN IMMEDIATE</code> transaction as the ledger write</li><li><strong>Floating-Point Drift</strong> — <em>Vulnerable Shortcut:</em> <code>REAL</code> / <code>FLOAT</code> dollar columns · <em>Production Invariant:</em> Store strictly positive integer minor units (<code>amount_cents INTEGER CHECK (amount_cents &gt; 0)</code>)</li><li><strong>Unbalanced Mutations</strong> — <em>Vulnerable Shortcut:</em> <code>UPDATE accounts SET balance = ...</code> · <em>Production Invariant:</em> Record immutable <code>DEBIT</code> and <code>CREDIT</code> postings per <code>tx_id</code> and assert <code>SUM(DEBIT) == SUM(CREDIT)</code></li></ul>
+<ul><li><strong>Timing Side-Channel &amp; Body Mutation</strong> — <em>Vulnerable Shortcut:</em> <code>computed_hex == header_hex</code> on re-serialized JSON · <em>Production Invariant:</em> Compute <code>HMAC-SHA256(secret, f"{ts}.{nonce}." + raw_bytes)</code> and compare via <code>hmac.compare_digest</code></li><li><strong>Intra-Window Replay (<code>&lt; 300s</code>)</strong> — <em>Vulnerable Shortcut:</em> Stateless timestamp check only · <em>Production Invariant:</em> Insert <code>nonce</code> into <code>webhook_nonces(nonce PRIMARY KEY)</code> inside the <em>same</em> <code>BEGIN IMMEDIATE</code> transaction as the ledger write</li><li><strong>Floating-Point Drift</strong> — <em>Vulnerable Shortcut:</em> <code>REAL</code> / <code>FLOAT</code> dollar columns · <em>Production Invariant:</em> Store strictly positive integer minor units (<code>amount_cents INTEGER CHECK (amount_cents &gt; 0)</code>)</li><li><strong>Unbalanced Mutations</strong> — <em>Vulnerable Shortcut:</em> <code>UPDATE accounts SET balance = ...</code> · <em>Production Invariant:</em> Record immutable <code>DEBIT</code> and <code>CREDIT</code> postings per <code>tx_id</code> and assert <code>SUM(DEBIT) == SUM(CREDIT)</code></li></ul>
 <p>Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a> to get started at zero cost.</p>
 <h2 id="sec-3-runnable-constant-time-hmac-double-entry-l">Runnable Constant-Time HMAC &amp; Double-Entry Ledger Verification</h2>
 <p>The self-contained Python 3.11+ script below processes 24 signed <code>$14.00</code> (<code>1400</code> cents gross, <code>71</code> cents fee, <code>1329</code> cents net) order webhooks, fires 6 intra-window replay attacks, 1 tampered-amount signature attack, and 1 stale-timestamp attack, and verifies that total debits equal total credits down to the exact cent:</p>
@@ -34,17 +34,17 @@ from pathlib import Path
 
 
 def sign_event(secret: bytes, ts: int, nonce: str, raw_body: bytes) -&gt; str:
-    msg = f&quot;{ts}.{nonce}.&quot;.encode(&quot;utf-8&quot;) + raw_body
+    msg = f"{ts}.{nonce}.".encode("utf-8") + raw_body
     sig = hmac.new(secret, msg, hashlib.sha256).hexdigest()
-    return f&quot;t={ts},id={nonce},v1={sig}&quot;
+    return f"t={ts},id={nonce},v1={sig}"
 
 
 def open_ledger(db_path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(db_path), timeout=5.0, isolation_level=None)
-    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)
-    conn.execute(&quot;PRAGMA foreign_keys=ON;&quot;)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA foreign_keys=ON;")
     conn.executescript(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE IF NOT EXISTS webhook_nonces (
             nonce TEXT PRIMARY KEY,
             received_at INTEGER NOT NULL
@@ -58,10 +58,10 @@ def open_ledger(db_path: Path) -&gt; sqlite3.Connection:
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             tx_id TEXT NOT NULL REFERENCES journal_entries(tx_id),
             account TEXT NOT NULL,
-            direction TEXT NOT NULL CHECK (direction IN (&#x27;DEBIT&#x27;, &#x27;CREDIT&#x27;)),
+            direction TEXT NOT NULL CHECK (direction IN ('DEBIT', 'CREDIT')),
             amount_cents INTEGER NOT NULL CHECK (amount_cents &gt; 0)
         );
-        &quot;&quot;&quot;
+        """
     )
     return conn
 
@@ -74,115 +74,115 @@ def ingest_payment_webhook(
     now_ts: int,
     tolerance_sec: int = 300,
 ) -&gt; str:
-    kv = dict(part.split(&quot;=&quot;, 1) for part in header.split(&quot;,&quot;) if &quot;=&quot; in part)
-    ts = int(kv[&quot;t&quot;])
-    nonce = kv[&quot;id&quot;]
-    provided_sig = kv[&quot;v1&quot;]
+    kv = dict(part.split("=", 1) for part in header.split(",") if "=" in part)
+    ts = int(kv["t"])
+    nonce = kv["id"]
+    provided_sig = kv["v1"]
 
     if abs(now_ts - ts) &gt; tolerance_sec:
-        return &quot;rejected_stale_timestamp&quot;
+        return "rejected_stale_timestamp"
 
-    expected_sig = hmac.new(secret, f&quot;{ts}.{nonce}.&quot;.encode(&quot;utf-8&quot;) + raw_body, hashlib.sha256).hexdigest()
+    expected_sig = hmac.new(secret, f"{ts}.{nonce}.".encode("utf-8") + raw_body, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected_sig, provided_sig):
-        return &quot;rejected_bad_signature&quot;
+        return "rejected_bad_signature"
 
-    event = json.loads(raw_body.decode(&quot;utf-8&quot;))
-    gross_cents = int(event[&quot;gross_cents&quot;])
-    fee_cents = int(event[&quot;fee_cents&quot;])
+    event = json.loads(raw_body.decode("utf-8"))
+    gross_cents = int(event["gross_cents"])
+    fee_cents = int(event["fee_cents"])
     net_cents = gross_cents - fee_cents
     if net_cents &lt;= 0 or (net_cents + fee_cents) != gross_cents:
-        raise ValueError(&quot;Unbalanced integer-cent posting&quot;)
+        raise ValueError("Unbalanced integer-cent posting")
 
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     try:
-        dup = conn.execute(&quot;SELECT 1 FROM webhook_nonces WHERE nonce = ?&quot;, (nonce,)).fetchone()
+        dup = conn.execute("SELECT 1 FROM webhook_nonces WHERE nonce = ?", (nonce,)).fetchone()
         if dup is not None:
-            conn.execute(&quot;ROLLBACK;&quot;)
-            return &quot;rejected_replay_nonce&quot;
+            conn.execute("ROLLBACK;")
+            return "rejected_replay_nonce"
 
-        conn.execute(&quot;INSERT INTO webhook_nonces (nonce, received_at) VALUES (?, ?)&quot;, (nonce, now_ts))
-        tx_id = f&quot;tx_{nonce}&quot;
+        conn.execute("INSERT INTO webhook_nonces (nonce, received_at) VALUES (?, ?)", (nonce, now_ts))
+        tx_id = f"tx_{nonce}"
         conn.execute(
-            &quot;INSERT INTO journal_entries (tx_id, external_event_id, created_at) VALUES (?, ?, ?)&quot;,
-            (tx_id, event[&quot;event_id&quot;], now_ts),
+            "INSERT INTO journal_entries (tx_id, external_event_id, created_at) VALUES (?, ?, ?)",
+            (tx_id, event["event_id"], now_ts),
         )
         conn.executemany(
-            &quot;INSERT INTO postings (tx_id, account, direction, amount_cents) VALUES (?, ?, ?, ?)&quot;,
+            "INSERT INTO postings (tx_id, account, direction, amount_cents) VALUES (?, ?, ?, ?)",
             [
-                (tx_id, &quot;cash_settlement&quot;, &quot;DEBIT&quot;, net_cents),
-                (tx_id, &quot;processor_fees&quot;, &quot;DEBIT&quot;, fee_cents),
-                (tx_id, &quot;digital_product_revenue&quot;, &quot;CREDIT&quot;, gross_cents),
+                (tx_id, "cash_settlement", "DEBIT", net_cents),
+                (tx_id, "processor_fees", "DEBIT", fee_cents),
+                (tx_id, "digital_product_revenue", "CREDIT", gross_cents),
             ],
         )
-        conn.execute(&quot;COMMIT;&quot;)
-        return &quot;posted&quot;
+        conn.execute("COMMIT;")
+        return "posted"
     except Exception:
-        conn.execute(&quot;ROLLBACK;&quot;)
+        conn.execute("ROLLBACK;")
         raise
 
 
 def run_ledger_verification() -&gt; None:
-    secret = b&quot;whsec_production_grade_key_991&quot;
-    conn = open_ledger(Path(&quot;ledger_verify.db&quot;))
+    secret = b"whsec_production_grade_key_991"
+    conn = open_ledger(Path("ledger_verify.db"))
     now_ts = 1_760_500_000
     t0 = time.perf_counter()
 
-    outcomes = {&quot;posted&quot;: 0, &quot;rejected_replay_nonce&quot;: 0, &quot;rejected_bad_signature&quot;: 0, &quot;rejected_stale_timestamp&quot;: 0}
+    outcomes = {"posted": 0, "rejected_replay_nonce": 0, "rejected_bad_signature": 0, "rejected_stale_timestamp": 0}
     for i in range(1, 25):
-        body = json.dumps({&quot;event_id&quot;: f&quot;ord_{i}&quot;, &quot;gross_cents&quot;: 1400, &quot;fee_cents&quot;: 71}).encode(&quot;utf-8&quot;)
-        hdr = sign_event(secret, now_ts - 5, f&quot;nonce_{i}&quot;, body)
+        body = json.dumps({"event_id": f"ord_{i}", "gross_cents": 1400, "fee_cents": 71}).encode("utf-8")
+        hdr = sign_event(secret, now_ts - 5, f"nonce_{i}", body)
         outcomes[ingest_payment_webhook(conn, secret, hdr, body, now_ts)] += 1
         if i &lt;= 6:
             outcomes[ingest_payment_webhook(conn, secret, hdr, body, now_ts + 2)] += 1
 
-    tampered_hdr = sign_event(secret, now_ts - 2, &quot;nonce_tamper&quot;, b&#x27;{&quot;event_id&quot;:&quot;x&quot;,&quot;gross_cents&quot;:1400,&quot;fee_cents&quot;:0}&#x27;)
-    outcomes[ingest_payment_webhook(conn, secret, tampered_hdr, b&#x27;{&quot;event_id&quot;:&quot;x&quot;,&quot;gross_cents&quot;:9900,&quot;fee_cents&quot;:0}&#x27;, now_ts)] += 1
+    tampered_hdr = sign_event(secret, now_ts - 2, "nonce_tamper", b'{"event_id":"x","gross_cents":1400,"fee_cents":0}')
+    outcomes[ingest_payment_webhook(conn, secret, tampered_hdr, b'{"event_id":"x","gross_cents":9900,"fee_cents":0}', now_ts)] += 1
 
-    stale_body = b&#x27;{&quot;event_id&quot;:&quot;stale_1&quot;,&quot;gross_cents&quot;:1400,&quot;fee_cents&quot;:71}&#x27;
-    stale_hdr = sign_event(secret, now_ts - 900, &quot;nonce_stale&quot;, stale_body)
+    stale_body = b'{"event_id":"stale_1","gross_cents":1400,"fee_cents":71}'
+    stale_hdr = sign_event(secret, now_ts - 900, "nonce_stale", stale_body)
     outcomes[ingest_payment_webhook(conn, secret, stale_hdr, stale_body, now_ts)] += 1
 
-    debits = conn.execute(&quot;SELECT SUM(amount_cents) FROM postings WHERE direction = &#x27;DEBIT&#x27;&quot;).fetchone()[0]
-    credits = conn.execute(&quot;SELECT SUM(amount_cents) FROM postings WHERE direction = &#x27;CREDIT&#x27;&quot;).fetchone()[0]
-    net_cash = conn.execute(&quot;SELECT SUM(amount_cents) FROM postings WHERE account = &#x27;cash_settlement&#x27;&quot;).fetchone()[0]
+    debits = conn.execute("SELECT SUM(amount_cents) FROM postings WHERE direction = 'DEBIT'").fetchone()[0]
+    credits = conn.execute("SELECT SUM(amount_cents) FROM postings WHERE direction = 'CREDIT'").fetchone()[0]
+    net_cash = conn.execute("SELECT SUM(amount_cents) FROM postings WHERE account = 'cash_settlement'").fetchone()[0]
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     summary = {
         **outcomes,
-        &quot;total_debits_cents&quot;: int(debits),
-        &quot;total_credits_cents&quot;: int(credits),
-        &quot;ledger_imbalance_cents&quot;: int(debits) - int(credits),
-        &quot;net_settlement_usd&quot;: round(int(net_cash) / 100.0, 2),
-        &quot;elapsed_ms&quot;: elapsed_ms,
+        "total_debits_cents": int(debits),
+        "total_credits_cents": int(credits),
+        "ledger_imbalance_cents": int(debits) - int(credits),
+        "net_settlement_usd": round(int(net_cash) / 100.0, 2),
+        "elapsed_ms": elapsed_ms,
     }
-    Path(&quot;ledger_report.json&quot;).write_text(json.dumps(summary, indent=2), encoding=&quot;utf-8&quot;)
+    Path("ledger_report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     conn.close()
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_ledger_verification()</code></pre></div>
 <p>Next, we run an independent assertion script over <code>ledger_report.json</code> to confirm zero ledger imbalance (<code>ledger_imbalance_cents == 0</code>) and <code>100%</code> rejection across all 8 simulated attacks:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-d = json.load(open(&quot;ledger_report.json&quot;))
-assert d[&quot;ledger_imbalance_cents&quot;] == 0, &quot;Double-entry ledger out of balance!&quot;
-assert d[&quot;rejected_replay_nonce&quot;] == 6 and d[&quot;rejected_bad_signature&quot;] == 1 and d[&quot;rejected_stale_timestamp&quot;] == 1
-print(f&quot;Verified zero-imbalance ledger (${d[&quot;net_settlement_usd&quot;]} net across {d[&quot;posted&quot;]} orders; 8 attacks blocked).&quot;)
-&#x27;</code></pre></div>
+d = json.load(open("ledger_report.json"))
+assert d["ledger_imbalance_cents"] == 0, "Double-entry ledger out of balance!"
+assert d["rejected_replay_nonce"] == 6 and d["rejected_bad_signature"] == 1 and d["rejected_stale_timestamp"] == 1
+print(f"Verified zero-imbalance ledger (${d["net_settlement_usd"]} net across {d["posted"]} orders; 8 attacks blocked).")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Both blocks above ran inside a clean isolated sandbox prior to staging. Here is the exact stdout captured from the run:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 55.3 ms)
 {
-  &quot;posted&quot;: 24,
-  &quot;rejected_replay_nonce&quot;: 6,
-  &quot;rejected_bad_signature&quot;: 1,
-  &quot;rejected_stale_timestamp&quot;: 1,
-  &quot;total_debits_cents&quot;: 33600,
-  &quot;total_credits_cents&quot;: 33600,
-  &quot;ledger_imbalance_cents&quot;: 0,
-  &quot;net_settlement_usd&quot;: 318.96,
-  &quot;elapsed_ms&quot;: 3.96
+  "posted": 24,
+  "rejected_replay_nonce": 6,
+  "rejected_bad_signature": 1,
+  "rejected_stale_timestamp": 1,
+  "total_debits_cents": 33600,
+  "total_credits_cents": 33600,
+  "ledger_imbalance_cents": 0,
+  "net_settlement_usd": 318.96,
+  "elapsed_ms": 3.96
 }
 
 # Block 2 (bash, exit=0, 35.7 ms)
@@ -234,6 +234,7 @@ Verified zero-imbalance ledger ($318.96 net across 24 orders; 8 attacks blocked)
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

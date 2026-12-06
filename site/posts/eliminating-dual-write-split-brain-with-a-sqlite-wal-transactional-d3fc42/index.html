@@ -20,11 +20,20 @@
   <meta name="twitter:description" content="Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg" />
   <meta property="article:published_time" content="2026-11-22T17:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-06T15:13:58Z" />
+  <meta property="article:section" content="Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation" />
+  <meta property="article:tag" content="python" />
+  <meta property="article:tag" content="sqlite" />
+  <meta property="article:tag" content="architecture" />
+  <meta property="article:tag" content="backend" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay", "description": "Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.", "datePublished": "2026-11-22T17:00:00Z", "dateModified": "2026-12-06T11:40:45Z", "wordCount": 828, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay", "description": "Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.", "datePublished": "2026-11-22T17:00:00Z", "dateModified": "2026-12-06T15:13:58Z", "wordCount": 828, "articleSection": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "keywords": "python, sqlite, architecture, backend", "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What production reliability failure does [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay address?", "acceptedAnswer": {"@type": "Answer", "text": "Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction — Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps... This guide is part of the Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation track (Day 14/30) in 30 Days of Zero-Cost Production Python \u0026 AI Reliability."}}, {"@type": "Question", "name": "Does [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay require external pip dependencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers."}}, {"@type": "Question", "name": "How is the sample code in this article verified?", "acceptedAnswer": {"@type": "Answer", "text": "All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 77.5 ms across 828 prose words."}}, {"@type": "Question", "name": "How does this dispatch connect to the SQLite \u0026 Queues pillar?", "acceptedAnswer": {"@type": "Answer", "text": "It is Day 14/30 under Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation (SQLite \u0026 Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/ with sibling patterns linked in the topic cluster."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"}, {"@type": "ListItem", "position": 2, "name": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend"}, {"@type": "ListItem", "position": 3, "name": "[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faultless AI", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "logo": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png", "founder": {"@type": "Person", "name": "Tharusha Nuwansara"}}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -76,6 +85,16 @@
               <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg" width="1200" height="675" alt="[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay" />
               <figcaption>Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection</figcaption>
             </figure>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation · Day 14/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction — Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps...</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 77.5 ms)</dd></div>
+    <div><dt>Length</dt><dd>828 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/</a></dd></div>
+  </dl>
+</section>
 <h2 id="sec-1-the-dual-write-trap-between-your-database-">The Dual-Write Trap Between Your Database and External APIs</h2>
 <p>Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps creates split-brain state: reversing the order risks sending a notification for a transaction that later rolls back, whereas committing first loses the outbound event forever if the process restarts.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
@@ -98,110 +117,131 @@ from pathlib import Path
 def init_outbox_db(path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(path), timeout=5.0, isolation_level=None)
     conn.row_factory = sqlite3.Row
-    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)
+    conn.execute("PRAGMA journal_mode=WAL;")
     conn.executescript(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE orders (order_id TEXT PRIMARY KEY, sku TEXT NOT NULL, cents INTEGER NOT NULL);
         CREATE TABLE outbox (
             event_id TEXT PRIMARY KEY,
             topic TEXT NOT NULL,
             payload_json TEXT NOT NULL,
-            status TEXT NOT NULL CHECK (status IN (&#x27;pending&#x27;, &#x27;sent&#x27;)),
+            status TEXT NOT NULL CHECK (status IN ('pending', 'sent')),
             attempts INTEGER NOT NULL DEFAULT 0
         );
-        &quot;&quot;&quot;
+        """
     )
     return conn
 
 
 def create_order_atomic(conn: sqlite3.Connection, order_id: str, sku: str, cents: int) -&gt; None:
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     try:
-        conn.execute(&quot;INSERT INTO orders VALUES (?, ?, ?)&quot;, (order_id, sku, cents))
-        payload = json.dumps({&quot;event_id&quot;: f&quot;evt_{order_id}&quot;, &quot;order_id&quot;: order_id, &quot;sku&quot;: sku, &quot;cents&quot;: cents})
-        conn.execute(&quot;INSERT INTO outbox VALUES (?, &#x27;order.created&#x27;, ?, &#x27;pending&#x27;, 0)&quot;, (f&quot;evt_{order_id}&quot;, payload))
-        conn.execute(&quot;COMMIT;&quot;)
+        conn.execute("INSERT INTO orders VALUES (?, ?, ?)", (order_id, sku, cents))
+        payload = json.dumps({"event_id": f"evt_{order_id}", "order_id": order_id, "sku": sku, "cents": cents})
+        conn.execute("INSERT INTO outbox VALUES (?, 'order.created', ?, 'pending', 0)", (f"evt_{order_id}", payload))
+        conn.execute("COMMIT;")
     except Exception:
-        conn.execute(&quot;ROLLBACK;&quot;)
+        conn.execute("ROLLBACK;")
         raise
 
 
 def run_outbox_simulation() -&gt; None:
     t0 = time.perf_counter()
-    conn = init_outbox_db(Path(&quot;outbox_demo.db&quot;))
+    conn = init_outbox_db(Path("outbox_demo.db"))
     for i in range(1, 21):
-        create_order_atomic(conn, f&quot;ord_{i:02d}&quot;, &quot;pro-kit&quot;, 1400)
+        create_order_atomic(conn, f"ord_{i:02d}", "pro-kit", 1400)
 
     # Simulate failed atomic order (duplicate PK) -&gt; neither order nor outbox row may commit
     rolled_back = False
     try:
-        create_order_atomic(conn, &quot;ord_01&quot;, &quot;pro-kit&quot;, 1400)
+        create_order_atomic(conn, "ord_01", "pro-kit", 1400)
     except sqlite3.IntegrityError:
         rolled_back = True
 
     downstream_seen: set[str] = set()
     transient_failures = 0
     while True:
-        batch = conn.execute(&quot;SELECT * FROM outbox WHERE status = &#x27;pending&#x27; ORDER BY event_id LIMIT 8&quot;).fetchall()
+        batch = conn.execute("SELECT * FROM outbox WHERE status = 'pending' ORDER BY event_id LIMIT 8").fetchall()
         if not batch:
             break
         for row in batch:
-            conn.execute(&quot;UPDATE outbox SET attempts = attempts + 1 WHERE event_id = ?&quot;, (row[&quot;event_id&quot;],))
-            if row[&quot;event_id&quot;] == &quot;evt_ord_05&quot; and int(row[&quot;attempts&quot;]) == 0:
+            conn.execute("UPDATE outbox SET attempts = attempts + 1 WHERE event_id = ?", (row["event_id"],))
+            if row["event_id"] == "evt_ord_05" and int(row["attempts"]) == 0:
                 transient_failures += 1
                 continue  # Simulated transient 502 on first relay attempt
-            downstream_seen.add(row[&quot;event_id&quot;])
-            conn.execute(&quot;UPDATE outbox SET status = &#x27;sent&#x27; WHERE event_id = ?&quot;, (row[&quot;event_id&quot;],))
+            downstream_seen.add(row["event_id"])
+            conn.execute("UPDATE outbox SET status = 'sent' WHERE event_id = ?", (row["event_id"],))
 
-    pending_left = int(conn.execute(&quot;SELECT COUNT(*) FROM outbox WHERE status = &#x27;pending&#x27;&quot;).fetchone()[0])
+    pending_left = int(conn.execute("SELECT COUNT(*) FROM outbox WHERE status = 'pending'").fetchone()[0])
     conn.close()
     report = {
-        &quot;orders_committed&quot;: 20,
-        &quot;duplicate_rolled_back_atomically&quot;: rolled_back,
-        &quot;transient_relay_retries&quot;: transient_failures,
-        &quot;downstream_unique_delivered&quot;: len(downstream_seen),
-        &quot;pending_remaining&quot;: pending_left,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "orders_committed": 20,
+        "duplicate_rolled_back_atomically": rolled_back,
+        "transient_relay_retries": transient_failures,
+        "downstream_unique_delivered": len(downstream_seen),
+        "pending_remaining": pending_left,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;outbox_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("outbox_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_outbox_simulation()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;outbox_report.json&quot;))
-assert r[&quot;duplicate_rolled_back_atomically&quot;] is True
-assert r[&quot;downstream_unique_delivered&quot;] == 20 and r[&quot;pending_remaining&quot;] == 0
-print(f&quot;Verified transactional outbox: {r[&quot;downstream_unique_delivered&quot;]}/20 delivered cleanly across {r[&quot;transient_relay_retries&quot;]} retry with 0 split-brain.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("outbox_report.json"))
+assert r["duplicate_rolled_back_atomically"] is True
+assert r["downstream_unique_delivered"] == 20 and r["pending_remaining"] == 0
+print(f"Verified transactional outbox: {r["downstream_unique_delivered"]}/20 delivered cleanly across {r["transient_relay_retries"]} retry with 0 split-brain.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 58.0 ms)
 {
-  &quot;orders_committed&quot;: 20,
-  &quot;duplicate_rolled_back_atomically&quot;: true,
-  &quot;transient_relay_retries&quot;: 1,
-  &quot;downstream_unique_delivered&quot;: 20,
-  &quot;pending_remaining&quot;: 0,
-  &quot;elapsed_ms&quot;: 30.69
+  "orders_committed": 20,
+  "duplicate_rolled_back_atomically": true,
+  "transient_relay_retries": 1,
+  "downstream_unique_delivered": 20,
+  "pending_remaining": 0,
+  "elapsed_ms": 30.69
 }
 
 # Block 2 (bash, exit=0, 19.4 ms)
 Verified transactional outbox: 20/20 delivered cleanly across 1 retry with 0 split-brain.</code></pre></div>
 <h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
-<ul><li><strong>Zero Split-Brain Commits:</strong> Inserting <code>orders</code> and <code>outbox</code> inside the same <code>BEGIN IMMEDIATE</code> transaction guaranteed that <code>20</code> committed orders produced <code>20</code> durable outbox events, while the duplicate rollback left zero ghost events.</li><li><strong>Write Locks Never Wait on Network I/O:</strong> Network delivery happens asynchronously in the relay loop, keeping SQLite write transactions sub-millisecond.</li><li><strong>Automatic Retry Survival:</strong> When <code>evt_ord_05</code> hit a simulated <code>502</code> on pass 1, it remained <code>&#x27;pending&#x27;</code> and delivered cleanly on the next relay sweep (<code>pending_remaining == 0</code>).</li></ul>
+<ul><li><strong>Zero Split-Brain Commits:</strong> Inserting <code>orders</code> and <code>outbox</code> inside the same <code>BEGIN IMMEDIATE</code> transaction guaranteed that <code>20</code> committed orders produced <code>20</code> durable outbox events, while the duplicate rollback left zero ghost events.</li><li><strong>Write Locks Never Wait on Network I/O:</strong> Network delivery happens asynchronously in the relay loop, keeping SQLite write transactions sub-millisecond.</li><li><strong>Automatic Retry Survival:</strong> When <code>evt_ord_05</code> hit a simulated <code>502</code> on pass 1, it remained <code>'pending'</code> and delivered cleanly on the next relay sweep (<code>pending_remaining == 0</code>).</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
 <h3 id="sec-6-passing-event-id-downstream-as-idempotency">Passing <code>event_id</code> Downstream as <code>Idempotency-Key</code></h3>
-<p>Because an outbox relay guarantees <em>at-least-once</em> delivery (for instance, if the relay crashes after downstream <code>200 OK</code> but before <code>SET status = &#x27;sent&#x27;</code>), always send <code>outbox.event_id</code> in the HTTP <code>Idempotency-Key</code> header so downstream receivers deduplicate replays effortlessly.</p>
+<p>Because an outbox relay guarantees <em>at-least-once</em> delivery (for instance, if the relay crashes after downstream <code>200 OK</code> but before <code>SET status = 'sent'</code>), always send <code>outbox.event_id</code> in the HTTP <code>Idempotency-Key</code> header so downstream receivers deduplicate replays effortlessly.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
 <h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+<section class="geo-faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <dl class="geo-faq-list">
+    <div class="geo-faq-item">
+      <dt>What production reliability failure does [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay address?</dt>
+      <dd>Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction — Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps... This guide is part of the Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation track (Day 14/30) in 30 Days of Zero-Cost Production Python &amp; AI Reliability.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>Does [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay require external pip dependencies?</dt>
+      <dd>No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How is the sample code in this article verified?</dt>
+      <dd>All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 77.5 ms across 828 prose words.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How does this dispatch connect to the SQLite &amp; Queues pillar?</dt>
+      <dd>It is Day 14/30 under Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation (SQLite &amp; Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/ with sibling patterns linked in the topic cluster.</dd>
+    </div>
+  </dl>
+</section>
           </div>
         </article>
         <div class="article-end-callout">
@@ -213,6 +253,16 @@ Verified transactional outbox: 20/20 delivered cleanly across 1 retry with 0 spl
             <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=article_end&amp;utm_campaign=30d_exp_2026_11&amp;slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
+        <nav class="geo-cluster-links" aria-label="Topic Cluster">
+  <h2>Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation — Related Topic Cluster</h2>
+  <ul>
+    <li><a href="../replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">[Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../../index.html?topic=backend">Explore all SQLite &amp; Queues reliability dispatches</a></li>
+  </ul>
+</nav>
         <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></h3></div><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">What SQLite Actually Does When 10 AI Agents Write Shared State at Once</a></h3></div></div></nav>
       </div>
     </div>

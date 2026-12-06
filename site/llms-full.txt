@@ -1,0 +1,476 @@
+# Faultless AI
+
+> Zero-dependency Python 3.11+ reliability engineering hub by Tharusha Nuwansara. Covers fault-tolerant AI agents, transactional SQLite WAL queues, and constant-time HMAC webhooks & ledgers.
+
+## Reliability Pillars
+- **Fault-Tolerant AI & API Guardrails (`pillar_a`)**: Fault-Tolerant AI & API Guardrails — https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=pillar_a
+- **Transactional SQLite WAL & Zero-Cost Backend Queues (`pillar_b`)**: Zero-Cost Backend, SQLite WAL Queues & Cron Automation — https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend
+- **Constant-Time HMAC Webhooks, Double-Entry Ledgers & API Security (`pillar_c`)**: Idempotent Webhooks & Double-Entry Ledger Teardowns — https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend
+
+## Discovery Feeds & Sitemaps
+- [Full LLM Knowledge Index](https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt): Complete article summaries, metrics, and FAQs.
+- [XML Sitemap](https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml): Canonical URL index for search and AI crawlers.
+- [RSS 2.0 Feed](https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml): Latest Python & AI reliability dispatches.
+- [Substack Full-Text RSS](https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml): Table-free rich syndication feed.
+- [Pinterest Pin RSS](https://nuwansaratharusha.github.io/kofi-devto-autopilot/pinterest_feed.xml): Visual engineering benchmark cards.
+- [JSON Article Catalog](https://nuwansaratharusha.github.io/kofi-devto-autopilot/articles.json): Structured machine-readable article & toolkit catalog.
+
+## Production Reliability Toolkits
+- **Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)** ($0): A drop-in, stdlib-only Python 3.11+ mini-kit featuring an atomic SQLite WAL idempotent cron runner with stale-lock recovery plus an HTTP exponential-backoff & sliding-window circuit breaker—backed by deterministic unit tests.
+- **Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)** ($14): Complete MIT-licensed engineering starter kit combining a transactional SQLite WAL job queue + dead-letter CLI, Python & Node/TypeScript LLM structured-output circuit breakers, constant-time HMAC webhook replay guards, 4 production GitHub Actions workflows, and double-entry idempotent SQL schemas.
+- **7-Day Fault-Tolerant Python & AI Agent Reliability Challenge Pack (7 Daily Labs + Workbook)** ($15): A structured 7-day hands-on reliability challenge pack featuring 7 runnable, unit-tested Python 3.11+ labs (Retry-After full jitter, strict LLM JSON schema repair, SQLite WAL job queues, time-bucketed cron leases, dual-key HMAC webhook guards, token-budgeted model routers, and an end-to-end capstone pipeline) plus a step-by-step participant workbook.
+- **Complete 21-Day Python & SQLite Reliability Code Pack (Verified .py Suite)** ($6): Instant developer code pack bundling the unified Python 3.11+ reliability module (faultless_18day_pack.py — covering multi-agent SQLite CAS, AIMD 429 concurrency control, MCP path-traversal sandboxing, quota abuse guards, double-entry escrow, and dual-key HMAC), full unittest verification suite (test_18day_code_pack.py), and the architecture cheat sheet (CURRICULUM_INDEX_01_18.md) under a commercial MIT license.
+
+## Published Articles (Day 01 -> Day N)
+- [[Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/): How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.
+- [[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/): Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.
+- [[Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/): How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.
+- [[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/): Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.
+- [[Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/): Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.
+- [[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/): Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.
+- [[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/): Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.
+- [[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/): How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.
+- [[Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/): Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.
+- [[Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
+- [[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/): Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.
+- [[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/): Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
+- [[Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/): Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.
+- [[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/): Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.
+- [[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/): Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.
+- [[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/): Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.
+- [[Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/): How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.
+- [[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/): Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.
+- [[Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/): What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE.
+- [[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/): Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.
+- [[Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- [[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/): Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+- [[Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/): Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check.
+- [[Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/): Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's Largest-Remainder method so sum(shares) == gross_cents on every order.
+- [[Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/): Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables.
+
+## Full Article Dossiers
+
+### [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 01/30
+- Tags: python, ai, architecture, backend
+- Metrics: 878 words | 2 verified blocks | 92.9 ms
+- Summary: How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code — Most AI workflows and external API integrations pass every local happy-path check and fail violently during their first upstream brownout. When a model endpoint or third-party REST gateway begins...
+- FAQs:
+  - Q: What production reliability failure does [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs address?
+    A: How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code — Most AI workflows and external API integrations pass every local happy-path check and fail violently during their first upstream brownout. When a model endpoint or third-party REST gateway begins... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 01/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 92.9 ms across 878 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 01/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/ with sibling patterns linked in the topic cluster.
+
+### [Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 02/30
+- Tags: python, sqlite, database, backend
+- Metrics: 821 words | 2 verified blocks | 152.9 ms
+- Summary: Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file — Spinning up an external Redis instance, Celery worker fleet, and broker health monitor before your service handles thousands of concurrent writes per second introduces three immediate operational taxes...
+- FAQs:
+  - Q: What production reliability failure does [Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI address?
+    A: Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file — Spinning up an external Redis instance, Celery worker fleet, and broker health monitor before your service handles thousands of concurrent writes per second introduces three immediate operational taxes... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 02/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 152.9 ms across 821 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 02/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/ with sibling patterns linked in the topic cluster.
+
+### [Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 03/30
+- Tags: python, security, sql, backend
+- Metrics: 859 words | 2 verified blocks | 91.1 ms
+- Summary: How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.
+- FAQs:
+  - Q: What production reliability failure does [Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python address?
+    A: How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings. This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 03/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 91.1 ms across 859 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 03/30 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/ with sibling patterns linked in the topic cluster.
+
+### [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 04/30
+- Tags: python, api, reliability, webdev
+- Metrics: 802 words | 2 verified blocks | 97.2 ms
+- Summary: Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.
+- FAQs:
+  - Q: What production reliability failure does [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) address?
+    A: Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 04/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 97.2 ms across 802 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 04/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/ with sibling patterns linked in the topic cluster.
+
+### [Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 05/30
+- Tags: python, devops, sqlite, automation
+- Metrics: 798 words | 2 verified blocks | 104.4 ms
+- Summary: Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.
+- FAQs:
+  - Q: What production reliability failure does [Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover address?
+    A: Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 05/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 104.4 ms across 798 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 05/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/ with sibling patterns linked in the topic cluster.
+
+### [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 06/30
+- Tags: security, python, api, database
+- Metrics: 840 words | 2 verified blocks | 164.8 ms
+- Summary: Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.
+- FAQs:
+  - Q: What production reliability failure does [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) address?
+    A: Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables. This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 06/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 164.8 ms across 840 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 06/30 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/ with sibling patterns linked in the topic cluster.
+
+### [Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 07/30
+- Tags: python, ai, security, programming
+- Metrics: 834 words | 2 verified blocks | 106.8 ms
+- Summary: Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.
+- FAQs:
+  - Q: What production reliability failure does [Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops address?
+    A: Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 07/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 106.8 ms across 834 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 07/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/ with sibling patterns linked in the topic cluster.
+
+### [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 08/30
+- Tags: python, sqlite, architecture, devops
+- Metrics: 807 words | 2 verified blocks | 166.1 ms
+- Summary: How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.
+- FAQs:
+  - Q: What production reliability failure does [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite address?
+    A: How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 08/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 166.1 ms across 807 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 08/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/ with sibling patterns linked in the topic cluster.
+
+### [Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 09/30
+- Tags: sql, python, fintech, architecture
+- Metrics: 838 words | 2 verified blocks | 135.6 ms
+- Summary: Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views — Even when your webhook endpoint verifies HMAC signatures and deduplicates nonces flawlessly, external networks still drop packets, DNS records misroute during deploys, and payment gateways eventually give up...
+- FAQs:
+  - Q: What production reliability failure does [Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings address?
+    A: Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views — Even when your webhook endpoint verifies HMAC signatures and deduplicates nonces flawlessly, external networks still drop packets, DNS records misroute during deploys, and payment gateways eventually give up... This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 09/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 135.6 ms across 838 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 09/30 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/ with sibling patterns linked in the topic cluster.
+
+### [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 10/30
+- Tags: python, ai, reliability, backend
+- Metrics: 880 words | 2 verified blocks | 92.7 ms
+- Summary: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly — Streaming Server-Sent Events (text/event-stream) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns HTTP 200 OK and flushes the first four...
+- FAQs:
+  - Q: What production reliability failure does [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python address?
+    A: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly — Streaming Server-Sent Events (text/event-stream) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns HTTP 200 OK and flushes the first four... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 10/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 92.7 ms across 880 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 10/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/ with sibling patterns linked in the topic cluster.
+
+### [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 11/30
+- Tags: python, sqlite, backend, api
+- Metrics: 804 words | 2 verified blocks | 106.5 ms
+- Summary: Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis — Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit by 4x or 8x in production behind Gunicorn/Uvicorn workers—while fixed minute...
+- FAQs:
+  - Q: What production reliability failure does [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts address?
+    A: Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis — Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit by 4x or 8x in production behind Gunicorn/Uvicorn workers—while fixed minute... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 11/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 106.5 ms across 804 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 11/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/ with sibling patterns linked in the topic cluster.
+
+### [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 12/30
+- Tags: security, python, api, backend
+- Metrics: 811 words | 2 verified blocks | 48.0 ms
+- Summary: Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time — Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single WEBHOOK_SECRET env var, rolling the secret in Lemon...
+- FAQs:
+  - Q: What production reliability failure does [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification address?
+    A: Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time — Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single WEBHOOK_SECRET env var, rolling the secret in Lemon... This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 12/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 48.0 ms across 811 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 12/30 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/ with sibling patterns linked in the topic cluster.
+
+### [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 13/30
+- Tags: python, performance, ai, architecture
+- Metrics: 844 words | 2 verified blocks | 41.9 ms
+- Summary: Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6% — When an API route chains four sequential upstream calls, even a respectable 95% fast-response rate degrades rapidly: the probability that all four steps avoid a P95 tail stall drops to 0.95^4 = 81.4%...
+- FAQs:
+  - Q: What production reliability failure does [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps address?
+    A: Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6% — When an API route chains four sequential upstream calls, even a respectable 95% fast-response rate degrades rapidly: the probability that all four steps avoid a P95 tail stall drops to 0.95^4 = 81.4%... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 13/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 41.9 ms across 844 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 13/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/ with sibling patterns linked in the topic cluster.
+
+### [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 14/30
+- Tags: python, sqlite, architecture, backend
+- Metrics: 828 words | 2 verified blocks | 77.5 ms
+- Summary: Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction — Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps...
+- FAQs:
+  - Q: What production reliability failure does [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay address?
+    A: Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction — Whenever an endpoint commits an order row to SQLite and immediately calls an external webhook, email API, or analytics endpoint in the same HTTP handler, a crash or network timeout between the two steps... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 14/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 77.5 ms across 828 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 14/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/ with sibling patterns linked in the topic cluster.
+
+### [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 15/30
+- Tags: sql, python, fintech, backend
+- Metrics: 769 words | 2 verified blocks | 50.3 ms
+- Summary: Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts — Card authorizations, marketplace payouts, and usage-based holds reserve funds ($20.00 held) before final settlement ($14.00 captured, $6.00 released). Tracking this with a single orders(amount, is_captured)...
+- FAQs:
+  - Q: What production reliability failure does [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL address?
+    A: Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts — Card authorizations, marketplace payouts, and usage-based holds reserve funds ($20.00 held) before final settlement ($14.00 captured, $6.00 released). Tracking this with a single orders(amount, is_captured)... This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 15/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 50.3 ms across 769 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 15/30 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/ with sibling patterns linked in the topic cluster.
+
+### [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 16/30
+- Tags: python, architecture, backend, security
+- Metrics: 809 words | 2 verified blocks | 110.7 ms
+- Summary: Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer — Global concurrency pools (ThreadPoolExecutor(max_workers=32)) treat all incoming work equally until one tenant launches a 500-request batch import against a slow upstream endpoint. Within two seconds all 32 worker...
+- FAQs:
+  - Q: What production reliability failure does [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools address?
+    A: Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer — Global concurrency pools (ThreadPoolExecutor(max_workers=32)) treat all incoming work equally until one tenant launches a 500-request batch import against a slow upstream endpoint. Within two seconds all 32 worker... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 16/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 110.7 ms across 809 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 16/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/ with sibling patterns linked in the topic cluster.
+
+### [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 17/30
+- Tags: ai, python, security, webdev
+- Metrics: 862 words | 2 verified blocks | 169.5 ms
+- Summary: How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.
+- FAQs:
+  - Q: What production reliability failure does [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails) address?
+    A: How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers. This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 17/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails) require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 169.5 ms across 862 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 17/30 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/ with sibling patterns linked in the topic cluster.
+
+### [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 18/30
+- Tags: ai, python, programming, testing
+- Metrics: 813 words | 2 verified blocks | 42.0 ms
+- Summary: Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic — Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live traffic when unicode punctuation, empty optional fields, or multi-paragraph...
+- FAQs:
+  - Q: What production reliability failure does [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python address?
+    A: Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic — Swapping a production classifier or extraction prompt to a cheaper model tier based on 10 hand-written examples regularly breaks in live traffic when unicode punctuation, empty optional fields, or multi-paragraph... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 18/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 42.0 ms across 813 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 18/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/ with sibling patterns linked in the topic cluster.
+
+### [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 19/30
+- Tags: ai, python, sqlite, agents
+- Metrics: 873 words | 2 verified blocks | 178.2 ms
+- Summary: What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE.
+- FAQs:
+  - Q: What production reliability failure does [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once address?
+    A: What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 19/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 178.2 ms across 873 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 19/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/ with sibling patterns linked in the topic cluster.
+
+### [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 20/30
+- Tags: ai, python, api, programming
+- Metrics: 803 words | 2 verified blocks | 55.4 ms
+- Summary: Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas — Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcoding MAX_CONCURRENCY = 20 causes non-stop HTTP 429 thrashing during peak...
+- FAQs:
+  - Q: What production reliability failure does [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control address?
+    A: Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas — Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcoding MAX_CONCURRENCY = 20 causes non-stop HTTP 429 thrashing during peak... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 20/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 55.4 ms across 803 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 20/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/ with sibling patterns linked in the topic cluster.
+
+### [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 21/30
+- Tags: ai, python, agents, programming
+- Metrics: 866 words | 2 verified blocks | 62.7 ms
+- Summary: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- FAQs:
+  - Q: What production reliability failure does [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox address?
+    A: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 21/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 62.7 ms across 866 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 21/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/ with sibling patterns linked in the topic cluster.
+
+### [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 22/30
+- Tags: ai, python, agents, architecture
+- Metrics: 785 words | 2 verified blocks | 95.7 ms
+- Summary: Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+- FAQs:
+  - Q: What production reliability failure does [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python address?
+    A: Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 22/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 95.7 ms across 785 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 22/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/ with sibling patterns linked in the topic cluster.
+
+### [Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 23/30
+- Tags: python, sqlite, devops, database
+- Metrics: 830 words | 2 verified blocks | 136.5 ms
+- Summary: Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check — Running cp pipeline.db backup.db on a live WAL database while writers are active copies database pages at inconsistent points in time while omitting or tearing in-flight frames sitting inside...
+- FAQs:
+  - Q: What production reliability failure does [Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check address?
+    A: Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check — Running cp pipeline.db backup.db on a live WAL database while writers are active copies database pages at inconsistent points in time while omitting or tearing in-flight frames sitting inside... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 23/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 136.5 ms across 830 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 23/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/ with sibling patterns linked in the topic cluster.
+
+### [Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 24/30
+- Tags: python, fintech, sql, programming
+- Metrics: 820 words | 2 verified blocks | 49.1 ms
+- Summary: Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's Largest-Remainder method so sum(shares) == gross_cents on every order.
+- FAQs:
+  - Q: What production reliability failure does [Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python address?
+    A: Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's Largest-Remainder method so sum(shares) == gross_cents on every order. This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 24/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 49.1 ms across 820 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 24/30 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/ with sibling patterns linked in the topic cluster.
+
+### [Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 25/30
+- Tags: python, sqlite, ai, performance
+- Metrics: 809 words | 2 verified blocks | 122.6 ms
+- Summary: Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables — Batch classification pipelines, syndication taggers, and embedding indexers frequently evaluate identical inputs across re-runs. Yet hashing str(payload_dict) or un-normalized JSON misses cache hits whenever...
+- FAQs:
+  - Q: What production reliability failure does [Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication address?
+    A: Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables — Batch classification pipelines, syndication taggers, and embedding indexers frequently evaluate identical inputs across re-runs. Yet hashing str(payload_dict) or un-normalized JSON misses cache hits whenever... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 25/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 122.6 ms across 809 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 25/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/ with sibling patterns linked in the topic cluster.

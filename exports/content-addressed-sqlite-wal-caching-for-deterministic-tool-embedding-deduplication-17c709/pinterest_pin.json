@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication",
+  "description": "Day 25/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 122.62 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #ai #performance",
+  "alt_text": "1000x1500 technical infographic for Day 25 of 30 (Fault-Tolerant AI & API Guardrails): Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication \u2014 verified in Python 3.11+ stdlib sandbox (809 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/pinterest_pin.svg",
+  "png_size_bytes": 11132,
+  "png_sha256": "fa8b27bb2cc44006786b525c5c3379d93fddc52bb69c74d445277e3b7893ff35",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14844
+  }
+}

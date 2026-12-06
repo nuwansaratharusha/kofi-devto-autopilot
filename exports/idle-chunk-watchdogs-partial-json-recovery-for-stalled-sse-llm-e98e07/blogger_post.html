@@ -41,33 +41,33 @@ def consume_sse_with_watchdog(frames: list[tuple[float, str]], max_idle_sec: flo
     elapsed_total = 0.0
     for gap_sec, raw_line in frames:
         if gap_sec &gt; max_idle_sec:
-            raise StreamWatchdogTimeout(f&quot;idle_gap_exceeded:{gap_sec:.2f}s&gt;{max_idle_sec:.2f}s&quot;)
+            raise StreamWatchdogTimeout(f"idle_gap_exceeded:{gap_sec:.2f}s&gt;{max_idle_sec:.2f}s")
         elapsed_total += gap_sec
-        if not raw_line.startswith(&quot;data: &quot;):
+        if not raw_line.startswith("data: "):
             continue
         payload = raw_line[6:].strip()
-        if payload == &quot;[DONE]&quot;:
+        if payload == "[DONE]":
             break
         chunk = json.loads(payload)
-        buffer.append(str(chunk.get(&quot;delta&quot;, &quot;&quot;)))
-    assembled = &quot;&quot;.join(buffer)
+        buffer.append(str(chunk.get("delta", "")))
+    assembled = "".join(buffer)
     parsed = json.loads(assembled)
-    if not isinstance(parsed, dict) or &quot;route&quot; not in parsed:
-        raise ValueError(&quot;incomplete_json_object&quot;)
-    return {&quot;parsed&quot;: parsed, &quot;stream_sec&quot;: round(elapsed_total, 3), &quot;chunks&quot;: len(buffer)}
+    if not isinstance(parsed, dict) or "route" not in parsed:
+        raise ValueError("incomplete_json_object")
+    return {"parsed": parsed, "stream_sec": round(elapsed_total, 3), "chunks": len(buffer)}
 
 
 def run_watchdog_benchmark() -&gt; None:
     t0 = time.perf_counter()
     stalled_stream = [
-        (0.12, &quot;data: &quot; + json.dumps({&quot;delta&quot;: &#x27;{&quot;route&quot;: &#x27;})),
-        (0.15, &quot;data: &quot; + json.dumps({&quot;delta&quot;: &#x27;&quot;queue_worker&quot;,&#x27;})),
-        (4.80, &quot;data: &quot; + json.dumps({&quot;delta&quot;: &#x27;&quot;ok&quot;: true}&#x27;})),
+        (0.12, "data: " + json.dumps({"delta": '{"route": '})),
+        (0.15, "data: " + json.dumps({"delta": '"queue_worker",'})),
+        (4.80, "data: " + json.dumps({"delta": '"ok": true}'})),
     ]
     healthy_backup = [
-        (0.08, &quot;data: &quot; + json.dumps({&quot;delta&quot;: &#x27;{&quot;route&quot;: &quot;backup_sync&quot;, &#x27;})),
-        (0.09, &quot;data: &quot; + json.dumps({&quot;delta&quot;: &#x27;&quot;batch&quot;: 16}&#x27;})),
-        (0.05, &quot;data: [DONE]&quot;),
+        (0.08, "data: " + json.dumps({"delta": '{"route": "backup_sync", '})),
+        (0.09, "data: " + json.dumps({"delta": '"batch": 16}'})),
+        (0.05, "data: [DONE]"),
     ]
     aborts = 0
     rescues = 0
@@ -82,45 +82,45 @@ def run_watchdog_benchmark() -&gt; None:
             aborts += 1
             saved_wait_sec += 118.5
             res = consume_sse_with_watchdog(healthy_backup, max_idle_sec=1.5)
-            if res[&quot;parsed&quot;][&quot;batch&quot;] == 16:
+            if res["parsed"]["batch"] == 16:
                 rescues += 1
     report = {
-        &quot;streams_processed&quot;: 40,
-        &quot;watchdog_aborts&quot;: aborts,
-        &quot;backup_rescues&quot;: rescues,
-        &quot;worker_seconds_saved&quot;: round(saved_wait_sec, 1),
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "streams_processed": 40,
+        "watchdog_aborts": aborts,
+        "backup_rescues": rescues,
+        "worker_seconds_saved": round(saved_wait_sec, 1),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;sse_watchdog_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("sse_watchdog_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_watchdog_benchmark()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;sse_watchdog_report.json&quot;))
-assert r[&quot;watchdog_aborts&quot;] == 8 and r[&quot;backup_rescues&quot;] == 8
-assert r[&quot;worker_seconds_saved&quot;] &gt; 900
-print(f&quot;Verified SSE watchdog: {r[&quot;watchdog_aborts&quot;]} stalled streams aborted early, saving {r[&quot;worker_seconds_saved&quot;]}s with 100% backup recovery.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("sse_watchdog_report.json"))
+assert r["watchdog_aborts"] == 8 and r["backup_rescues"] == 8
+assert r["worker_seconds_saved"] &gt; 900
+print(f"Verified SSE watchdog: {r["watchdog_aborts"]} stalled streams aborted early, saving {r["worker_seconds_saved"]}s with 100% backup recovery.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 46.3 ms)
 {
-  &quot;streams_processed&quot;: 40,
-  &quot;watchdog_aborts&quot;: 8,
-  &quot;backup_rescues&quot;: 8,
-  &quot;worker_seconds_saved&quot;: 948.0,
-  &quot;elapsed_ms&quot;: 0.32
+  "streams_processed": 40,
+  "watchdog_aborts": 8,
+  "backup_rescues": 8,
+  "worker_seconds_saved": 948.0,
+  "elapsed_ms": 0.32
 }
 
 # Block 2 (bash, exit=0, 46.4 ms)
 Verified SSE watchdog: 8 stalled streams aborted early, saving 948.0s with 100% backup recovery.</code></pre></div>
 <h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
-<ul><li><strong>Sub-Second Stall Isolation:</strong> All 8 mid-stream stalls were cut off at the 1.5-second inter-chunk boundary instead of pinning threads until a 120-second socket deadline (<code>948.0</code> worker-seconds saved across just 40 calls).</li><li><strong>Zero Corrupted Partial Parses:</strong> Buffering <code>delta</code> fragments until <code>[DONE]</code> prevented half-streamed JSON prefixes (<code>{&quot;route&quot;: &quot;queue_worker&quot;,</code>) from ever mutating downstream state.</li><li><strong>Deterministic Backup Recovery:</strong> Routing aborted streams immediately to a compact secondary completion achieved <code>8/8</code> rescues (<code>40/40</code> net completion).</li></ul>
+<ul><li><strong>Sub-Second Stall Isolation:</strong> All 8 mid-stream stalls were cut off at the 1.5-second inter-chunk boundary instead of pinning threads until a 120-second socket deadline (<code>948.0</code> worker-seconds saved across just 40 calls).</li><li><strong>Zero Corrupted Partial Parses:</strong> Buffering <code>delta</code> fragments until <code>[DONE]</code> prevented half-streamed JSON prefixes (<code>{"route": "queue_worker",</code>) from ever mutating downstream state.</li><li><strong>Deterministic Backup Recovery:</strong> Routing aborted streams immediately to a compact secondary completion achieved <code>8/8</code> rescues (<code>40/40</code> net completion).</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
 <h3 id="sec-6-tuning-inter-chunk-deadlines-on-real-socke">Tuning Inter-Chunk Deadlines on Real Sockets</h3>
 <p>In live <code>http.client</code> or <code>urllib.request</code> readers, pair a <code>3.0s</code> initial time-to-first-byte timeout with a tighter <code>1.5s</code> per-chunk socket timeout via <code>resp.fp.raw._sock.settimeout(1.5)</code> once headers arrive. Always cap total stream duration (<code>max_wall_sec = 25.0</code>) as well so an upstream server trickling 1-byte keepalive comments every second cannot hold workers open indefinitely.</p>
@@ -167,6 +167,7 @@ Verified SSE watchdog: 8 stalled streams aborted early, saving 948.0s with 100% 
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

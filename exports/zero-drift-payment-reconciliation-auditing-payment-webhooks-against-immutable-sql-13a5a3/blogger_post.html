@@ -19,7 +19,7 @@
 <ol><li><strong>Silent Dropped-Webhook Revenue Gaps:</strong> A customer completes checkout on Stripe, Patreon, Gumroad, or Lemon Squeezy during a 20-minute DNS outage; their card is charged, the payout lands in your settlement CSV, and your database has zero record of the order.</li><li><strong>Destructive Refund Overwrites:</strong> Mutating or deleting original sale amounts when a refund arrives destroys point-in-time auditability, making it impossible to reconcile gross sales, processor fee reversals, and net cash across month boundaries.</li><li><strong>Unbalanced Partial Adjustments:</strong> Ad-hoc <code>balance -= amount</code> math silently drifts whenever a payment processor retains its processing fee on a refund (<code>fee_returned == 0</code>) versus returning the fee (<code>fee_returned == 71</code>).</li></ol>
 <p>In this Friday financial-systems teardown—<em>Detecting missing webhooks and unbalanced journal entries with pure SQLite views and deterministic invariants.</em> (SQLite reference: <a href="https://www.sqlite.org/stricttables.html" rel="noopener">SQLite Official Specification</a>)—we build an append-only SQL reconciliation harness that audits processor settlement rows against immutable double-entry postings, flags a dropped webhook via <code>LEFT JOIN</code>, records a compensating refund, and auto-backfills the missing order with zero cent imbalance.</p>
 <h2 id="sec-2-append-only-reconciliation-invariants">Append-Only Reconciliation Invariants</h2>
-<ul><li><strong>Standard <code>$14.00</code> Sale (<code>71¢</code> fee)</strong> — <em>Fragile Mutable Table Approach:</em> <code>INSERT orders(amount=13.29)</code> · <em>Immutable Double-Entry + CSV Audit Pattern:</em> <code>DEBIT cash_clearing 1329</code>, <code>DEBIT gateway_fees 71</code>, <code>CREDIT product_revenue 1400</code></li><li><strong>Full Refund (Fee Returned)</strong> — <em>Fragile Mutable Table Approach:</em> <code>DELETE FROM orders</code> or <code>SET amount=0</code> · <em>Immutable Double-Entry + CSV Audit Pattern:</em> Append new <code>&#x27;refund&#x27;</code> tx: <code>DEBIT product_revenue 1400</code>, <code>CREDIT cash_clearing 1329</code>, <code>CREDIT gateway_fees 71</code></li><li><strong>Dropped Webhook Detection</strong> — <em>Fragile Mutable Table Approach:</em> Discovered only when an angry buyer emails support · <em>Immutable Double-Entry + CSV Audit Pattern:</em> Scheduled <code>LEFT JOIN</code> from <code>processor_settlement_csv</code> to <code>ledger_tx</code> catches missing <code>gateway_event_id</code>s</li><li><strong>Balance Integrity Audit</strong> — <em>Fragile Mutable Table Approach:</em> Manual spreadsheet spot-checks · <em>Immutable Double-Entry + CSV Audit Pattern:</em> SQL view <code>v_unbalanced_tx</code> asserts <code>SUM(DEBIT) == SUM(CREDIT)</code> across every <code>tx_id</code></li></ul>
+<ul><li><strong>Standard <code>$14.00</code> Sale (<code>71¢</code> fee)</strong> — <em>Fragile Mutable Table Approach:</em> <code>INSERT orders(amount=13.29)</code> · <em>Immutable Double-Entry + CSV Audit Pattern:</em> <code>DEBIT cash_clearing 1329</code>, <code>DEBIT gateway_fees 71</code>, <code>CREDIT product_revenue 1400</code></li><li><strong>Full Refund (Fee Returned)</strong> — <em>Fragile Mutable Table Approach:</em> <code>DELETE FROM orders</code> or <code>SET amount=0</code> · <em>Immutable Double-Entry + CSV Audit Pattern:</em> Append new <code>'refund'</code> tx: <code>DEBIT product_revenue 1400</code>, <code>CREDIT cash_clearing 1329</code>, <code>CREDIT gateway_fees 71</code></li><li><strong>Dropped Webhook Detection</strong> — <em>Fragile Mutable Table Approach:</em> Discovered only when an angry buyer emails support · <em>Immutable Double-Entry + CSV Audit Pattern:</em> Scheduled <code>LEFT JOIN</code> from <code>processor_settlement_csv</code> to <code>ledger_tx</code> catches missing <code>gateway_event_id</code>s</li><li><strong>Balance Integrity Audit</strong> — <em>Fragile Mutable Table Approach:</em> Manual spreadsheet spot-checks · <em>Immutable Double-Entry + CSV Audit Pattern:</em> SQL view <code>v_unbalanced_tx</code> asserts <code>SUM(DEBIT) == SUM(CREDIT)</code> across every <code>tx_id</code></li></ul>
 <p>To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a>.</p>
 <h2 id="sec-3-runnable-sql-reconciliation-compensating-r">Runnable SQL Reconciliation, Compensating Refund &amp; Backfill Benchmark</h2>
 <p>The standalone Python 3.11+ script below loads 13 settled <code>$14.00</code> processor rows where <code>ord_missing_13</code> simulates a dropped webhook during downtime, records an append-only compensating refund (<code>ref_ord_03</code>), detects and backfills <code>ord_missing_13</code> via <code>LEFT JOIN</code>, and asserts <code>0</code> unbalanced transactions in <code>v_unbalanced_tx</code>:</p>
@@ -35,17 +35,17 @@ def setup_reconciliation_db(path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(path), timeout=5.0, isolation_level=None)
     conn.row_factory = sqlite3.Row
     conn.executescript(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE ledger_tx (
             tx_id TEXT PRIMARY KEY,
             gateway_event_id TEXT NOT NULL UNIQUE,
-            entry_kind TEXT NOT NULL CHECK (entry_kind IN (&#x27;sale&#x27;, &#x27;refund&#x27;))
+            entry_kind TEXT NOT NULL CHECK (entry_kind IN ('sale', 'refund'))
         );
         CREATE TABLE ledger_lines (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             tx_id TEXT NOT NULL REFERENCES ledger_tx(tx_id),
             account TEXT NOT NULL,
-            direction TEXT NOT NULL CHECK (direction IN (&#x27;DEBIT&#x27;, &#x27;CREDIT&#x27;)),
+            direction TEXT NOT NULL CHECK (direction IN ('DEBIT', 'CREDIT')),
             cents INTEGER NOT NULL CHECK (cents &gt; 0)
         );
         CREATE TABLE processor_settlement_csv (
@@ -56,120 +56,120 @@ def setup_reconciliation_db(path: Path) -&gt; sqlite3.Connection:
         );
         CREATE VIEW v_unbalanced_tx AS
         SELECT tx_id,
-               SUM(CASE WHEN direction = &#x27;DEBIT&#x27; THEN cents ELSE 0 END) AS debits,
-               SUM(CASE WHEN direction = &#x27;CREDIT&#x27; THEN cents ELSE 0 END) AS credits
+               SUM(CASE WHEN direction = 'DEBIT' THEN cents ELSE 0 END) AS debits,
+               SUM(CASE WHEN direction = 'CREDIT' THEN cents ELSE 0 END) AS credits
           FROM ledger_lines
          GROUP BY tx_id
         HAVING debits != credits;
-        &quot;&quot;&quot;
+        """
     )
     return conn
 
 
 def record_sale(conn: sqlite3.Connection, tx_id: str, event_id: str, gross: int, fee: int) -&gt; None:
-    conn.execute(&quot;INSERT INTO ledger_tx VALUES (?, ?, &#x27;sale&#x27;)&quot;, (tx_id, event_id))
+    conn.execute("INSERT INTO ledger_tx VALUES (?, ?, 'sale')", (tx_id, event_id))
     conn.executemany(
-        &quot;INSERT INTO ledger_lines (tx_id, account, direction, cents) VALUES (?, ?, ?, ?)&quot;,
+        "INSERT INTO ledger_lines (tx_id, account, direction, cents) VALUES (?, ?, ?, ?)",
         [
-            (tx_id, &quot;cash_clearing&quot;, &quot;DEBIT&quot;, gross - fee),
-            (tx_id, &quot;gateway_fees&quot;, &quot;DEBIT&quot;, fee),
-            (tx_id, &quot;product_revenue&quot;, &quot;CREDIT&quot;, gross),
+            (tx_id, "cash_clearing", "DEBIT", gross - fee),
+            (tx_id, "gateway_fees", "DEBIT", fee),
+            (tx_id, "product_revenue", "CREDIT", gross),
         ],
     )
 
 
 def record_compensating_refund(conn: sqlite3.Connection, tx_id: str, refund_event_id: str, gross: int, fee_returned: int) -&gt; None:
-    conn.execute(&quot;INSERT INTO ledger_tx VALUES (?, ?, &#x27;refund&#x27;)&quot;, (tx_id, refund_event_id))
+    conn.execute("INSERT INTO ledger_tx VALUES (?, ?, 'refund')", (tx_id, refund_event_id))
     lines = [
-        (tx_id, &quot;product_revenue&quot;, &quot;DEBIT&quot;, gross),
-        (tx_id, &quot;cash_clearing&quot;, &quot;CREDIT&quot;, gross - fee_returned),
+        (tx_id, "product_revenue", "DEBIT", gross),
+        (tx_id, "cash_clearing", "CREDIT", gross - fee_returned),
     ]
     if fee_returned &gt; 0:
-        lines.append((tx_id, &quot;gateway_fees&quot;, &quot;CREDIT&quot;, fee_returned))
-    conn.executemany(&quot;INSERT INTO ledger_lines (tx_id, account, direction, cents) VALUES (?, ?, ?, ?)&quot;, lines)
+        lines.append((tx_id, "gateway_fees", "CREDIT", fee_returned))
+    conn.executemany("INSERT INTO ledger_lines (tx_id, account, direction, cents) VALUES (?, ?, ?, ?)", lines)
 
 
 def run_reconciliation_audit() -&gt; None:
     t0 = time.perf_counter()
-    conn = setup_reconciliation_db(Path(&quot;recon_audit.db&quot;))
+    conn = setup_reconciliation_db(Path("recon_audit.db"))
 
     # Gateway CSV contains 12 settled sales, 1 full refund, and 1 dropped webhook (ord_missing_13)
     for i in range(1, 13):
-        ev = f&quot;ord_{i:02d}&quot;
-        conn.execute(&quot;INSERT INTO processor_settlement_csv VALUES (?, 1400, 71, 1329)&quot;, (ev,))
-        record_sale(conn, f&quot;tx_{i:02d}&quot;, ev, 1400, 71)
+        ev = f"ord_{i:02d}"
+        conn.execute("INSERT INTO processor_settlement_csv VALUES (?, 1400, 71, 1329)", (ev,))
+        record_sale(conn, f"tx_{i:02d}", ev, 1400, 71)
 
-    conn.execute(&quot;INSERT INTO processor_settlement_csv VALUES (&#x27;ord_missing_13&#x27;, 1400, 71, 1329)&quot;)
-    record_compensating_refund(conn, &quot;tx_ref_01&quot;, &quot;ref_ord_03&quot;, 1400, 71)
+    conn.execute("INSERT INTO processor_settlement_csv VALUES ('ord_missing_13', 1400, 71, 1329)")
+    record_compensating_refund(conn, "tx_ref_01", "ref_ord_03", 1400, 71)
 
     missing_webhooks = [
-        r[&quot;gateway_event_id&quot;]
+        r["gateway_event_id"]
         for r in conn.execute(
-            &quot;&quot;&quot;
+            """
             SELECT c.gateway_event_id
               FROM processor_settlement_csv c
               LEFT JOIN ledger_tx t ON t.gateway_event_id = c.gateway_event_id
              WHERE t.tx_id IS NULL
-            &quot;&quot;&quot;
+            """
         ).fetchall()
     ]
-    unbalanced = conn.execute(&quot;SELECT COUNT(*) FROM v_unbalanced_tx&quot;).fetchone()[0]
+    unbalanced = conn.execute("SELECT COUNT(*) FROM v_unbalanced_tx").fetchone()[0]
     net_clearing = conn.execute(
-        &quot;&quot;&quot;
-        SELECT SUM(CASE WHEN direction = &#x27;DEBIT&#x27; THEN cents ELSE -cents END)
-          FROM ledger_lines WHERE account = &#x27;cash_clearing&#x27;
-        &quot;&quot;&quot;
+        """
+        SELECT SUM(CASE WHEN direction = 'DEBIT' THEN cents ELSE -cents END)
+          FROM ledger_lines WHERE account = 'cash_clearing'
+        """
     ).fetchone()[0]
 
     # Auto-backfill the detected missing webhook and re-verify zero drift
     for missing_ev in missing_webhooks:
-        row = conn.execute(&quot;SELECT * FROM processor_settlement_csv WHERE gateway_event_id = ?&quot;, (missing_ev,)).fetchone()
-        record_sale(conn, f&quot;tx_backfill_{missing_ev}&quot;, missing_ev, int(row[&quot;gross_cents&quot;]), int(row[&quot;fee_cents&quot;]))
+        row = conn.execute("SELECT * FROM processor_settlement_csv WHERE gateway_event_id = ?", (missing_ev,)).fetchone()
+        record_sale(conn, f"tx_backfill_{missing_ev}", missing_ev, int(row["gross_cents"]), int(row["fee_cents"]))
 
     remaining_gaps = conn.execute(
-        &quot;SELECT COUNT(*) FROM processor_settlement_csv c LEFT JOIN ledger_tx t ON t.gateway_event_id = c.gateway_event_id WHERE t.tx_id IS NULL&quot;
+        "SELECT COUNT(*) FROM processor_settlement_csv c LEFT JOIN ledger_tx t ON t.gateway_event_id = c.gateway_event_id WHERE t.tx_id IS NULL"
     ).fetchone()[0]
 
     report = {
-        &quot;detected_missing_webhooks&quot;: missing_webhooks,
-        &quot;unbalanced_transactions&quot;: int(unbalanced),
-        &quot;pre_backfill_net_cents&quot;: int(net_clearing),
-        &quot;remaining_gaps_after_backfill&quot;: int(remaining_gaps),
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "detected_missing_webhooks": missing_webhooks,
+        "unbalanced_transactions": int(unbalanced),
+        "pre_backfill_net_cents": int(net_clearing),
+        "remaining_gaps_after_backfill": int(remaining_gaps),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;recon_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("recon_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     conn.close()
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_reconciliation_audit()</code></pre></div>
 <p>We verify in an isolated shell assertion that the missing webhook was caught, backfilled idempotently, and left zero ledger drift:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;recon_report.json&quot;))
-assert r[&quot;detected_missing_webhooks&quot;] == [&quot;ord_missing_13&quot;]
-assert r[&quot;unbalanced_transactions&quot;] == 0 and r[&quot;remaining_gaps_after_backfill&quot;] == 0
-print(f&quot;Verified SQL reconciliation: caught missing webhook {r[&quot;detected_missing_webhooks&quot;][0]}, preserved 0 unbalanced postings across refund + backfill.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("recon_report.json"))
+assert r["detected_missing_webhooks"] == ["ord_missing_13"]
+assert r["unbalanced_transactions"] == 0 and r["remaining_gaps_after_backfill"] == 0
+print(f"Verified SQL reconciliation: caught missing webhook {r["detected_missing_webhooks"][0]}, preserved 0 unbalanced postings across refund + backfill.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Both blocks above were executed inside a clean isolated sandbox prior to staging. Here is the exact captured output:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 88.7 ms)
 {
-  &quot;detected_missing_webhooks&quot;: [
-    &quot;ord_missing_13&quot;
+  "detected_missing_webhooks": [
+    "ord_missing_13"
   ],
-  &quot;unbalanced_transactions&quot;: 0,
-  &quot;pre_backfill_net_cents&quot;: 14619,
-  &quot;remaining_gaps_after_backfill&quot;: 0,
-  &quot;elapsed_ms&quot;: 38.64
+  "unbalanced_transactions": 0,
+  "pre_backfill_net_cents": 14619,
+  "remaining_gaps_after_backfill": 0,
+  "elapsed_ms": 38.64
 }
 
 # Block 2 (bash, exit=0, 46.8 ms)
 Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 unbalanced postings across refund + backfill.</code></pre></div>
 <h2 id="sec-5-why-append-only-postings-simplify-tax-payo">Why Append-Only Postings Simplify Tax &amp; Payout Audits</h2>
 <p>Inspecting <code>recon_report.json</code> shows how clean financial reconciliation becomes once mutable balance columns disappear:</p>
-<ul><li><strong>Instant Gap Detection (<code>[&#x27;ord_missing_13&#x27;]</code>):</strong> Because <code>ledger_tx.gateway_event_id</code> carries a <code>UNIQUE</code> constraint mapped 1-to-1 against upstream order IDs, comparing any processor API list or settlement CSV export is a single deterministic <code>LEFT JOIN ... WHERE t.tx_id IS NULL</code> query.</li><li><strong>Compensating Refunds Preserve History:</strong> Before backfilling <code>ord_missing_13</code>, 12 sales (<code>12 × 1329 = 15,948</code> cents) minus 1 compensating refund (<code>-1,329</code> cents) yielded <code>pre_backfill_net_cents == 14619</code> (<code>$146.19</code>) while preserving both the original sale timestamp and the exact refund posting timestamp.</li><li><strong>Structural Invariant Checking (<code>v_unbalanced_tx == 0</code>):</strong> Querying <code>SELECT COUNT(*) FROM v_unbalanced_tx</code> in CI and after every nightly sync guarantees that no code path can ever create or destroy cents out of thin air.</li></ul>
+<ul><li><strong>Instant Gap Detection (<code>['ord_missing_13']</code>):</strong> Because <code>ledger_tx.gateway_event_id</code> carries a <code>UNIQUE</code> constraint mapped 1-to-1 against upstream order IDs, comparing any processor API list or settlement CSV export is a single deterministic <code>LEFT JOIN ... WHERE t.tx_id IS NULL</code> query.</li><li><strong>Compensating Refunds Preserve History:</strong> Before backfilling <code>ord_missing_13</code>, 12 sales (<code>12 × 1329 = 15,948</code> cents) minus 1 compensating refund (<code>-1,329</code> cents) yielded <code>pre_backfill_net_cents == 14619</code> (<code>$146.19</code>) while preserving both the original sale timestamp and the exact refund posting timestamp.</li><li><strong>Structural Invariant Checking (<code>v_unbalanced_tx == 0</code>):</strong> Querying <code>SELECT COUNT(*) FROM v_unbalanced_tx</code> in CI and after every nightly sync guarantees that no code path can ever create or destroy cents out of thin air.</li></ul>
 <h3 id="sec-6-multi-currency-settlement-fee-retention-ed">Multi-Currency Settlement &amp; Fee-Retention Edge Cases</h3>
 <p>If you sell digital toolkits across USD storefronts (<code>Patreon</code>, <code>Gumroad</code>, <code>Lemon Squeezy</code>) while settling payouts into a local currency bank account (such as <code>LKR</code> or <code>EUR</code>), keep each currency isolated in its own <code>currency CHAR(3)</code> account group (<code>cash_clearing_usd</code>, <code>product_revenue_usd</code>) and record foreign-exchange payout conversions via an explicit FX clearing entry at bank settlement time rather than mixing currencies inside a single sum. Likewise, when a processor retains its original <code>71</code>-cent fee on a customer refund (<code>fee_returned == 0</code>), debit <code>product_revenue</code> for <code>1400</code> cents and credit <code>cash_clearing</code> for <code>1400</code> cents so your <code>gateway_fees</code> expense account accurately reflects the non-refundable processor cost.</p>
 <h2 id="sec-7-ship-the-portable-sqlite-postgresql-ledger">Ship the Portable SQLite/PostgreSQL Ledger &amp; Automation Kit</h2>
@@ -214,6 +214,7 @@ Verified SQL reconciliation: caught missing webhook ord_missing_13, preserved 0 
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

@@ -36,70 +36,70 @@ def score_shadow_pair(baseline: dict, candidate_raw: str, required: dict[str, ty
     try:
         cand = json.loads(candidate_raw)
     except ValueError:
-        return {&quot;schema_ok&quot;: False, &quot;exact_match&quot;: False, &quot;reason&quot;: &quot;invalid_json&quot;}
+        return {"schema_ok": False, "exact_match": False, "reason": "invalid_json"}
     for key, typ in required.items():
         if key not in cand or (isinstance(cand[key], bool) and typ is int) or not isinstance(cand[key], typ):
-            return {&quot;schema_ok&quot;: False, &quot;exact_match&quot;: False, &quot;reason&quot;: f&quot;bad_field:{key}&quot;}
+            return {"schema_ok": False, "exact_match": False, "reason": f"bad_field:{key}"}
     exact = all(cand[k] == baseline[k] for k in required)
-    return {&quot;schema_ok&quot;: True, &quot;exact_match&quot;: exact, &quot;reason&quot;: &quot;ok&quot; if exact else &quot;value_drift&quot;}
+    return {"schema_ok": True, "exact_match": exact, "reason": "ok" if exact else "value_drift"}
 
 
 def run_shadow_harness() -&gt; None:
     t0 = time.perf_counter()
-    schema = {&quot;pillar&quot;: str, &quot;priority&quot;: int}
+    schema = {"pillar": str, "priority": int}
     cand_a_scores = []
     cand_b_scores = []
 
     for i in range(100):
-        base = {&quot;pillar&quot;: f&quot;pillar_{&#x27;abc&#x27;[i % 3]}&quot;, &quot;priority&quot;: (i % 5) + 1}
+        base = {"pillar": f"pillar_{'abc'[i % 3]}", "priority": (i % 5) + 1}
         # Candidate A: well-calibrated cheaper model (99% exact parity, 100% schema valid)
-        raw_a = json.dumps(base if i != 99 else {**base, &quot;priority&quot;: 5})
+        raw_a = json.dumps(base if i != 99 else {**base, "priority": 5})
         # Candidate B: uncalibrated prompt emitting string priorities on every 5th item
-        raw_b = json.dumps(base if i % 5 != 0 else {&quot;pillar&quot;: base[&quot;pillar&quot;], &quot;priority&quot;: str(base[&quot;priority&quot;])})
+        raw_b = json.dumps(base if i % 5 != 0 else {"pillar": base["pillar"], "priority": str(base["priority"])})
         cand_a_scores.append(score_shadow_pair(base, raw_a, schema))
         cand_b_scores.append(score_shadow_pair(base, raw_b, schema))
 
     def summarize(rows: list[dict]) -&gt; dict:
-        schema_pct = round(sum(1 for r in rows if r[&quot;schema_ok&quot;]) / len(rows) * 100.0, 1)
-        parity_pct = round(sum(1 for r in rows if r[&quot;exact_match&quot;]) / len(rows) * 100.0, 1)
-        return {&quot;schema_ok_pct&quot;: schema_pct, &quot;parity_pct&quot;: parity_pct, &quot;promote_ready&quot;: schema_pct == 100.0 and parity_pct &gt;= 98.0}
+        schema_pct = round(sum(1 for r in rows if r["schema_ok"]) / len(rows) * 100.0, 1)
+        parity_pct = round(sum(1 for r in rows if r["exact_match"]) / len(rows) * 100.0, 1)
+        return {"schema_ok_pct": schema_pct, "parity_pct": parity_pct, "promote_ready": schema_pct == 100.0 and parity_pct &gt;= 98.0}
 
     report = {
-        &quot;samples&quot;: 100,
-        &quot;candidate_a&quot;: summarize(cand_a_scores),
-        &quot;candidate_b&quot;: summarize(cand_b_scores),
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "samples": 100,
+        "candidate_a": summarize(cand_a_scores),
+        "candidate_b": summarize(cand_b_scores),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;shadow_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("shadow_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_shadow_harness()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;shadow_report.json&quot;))
-assert r[&quot;candidate_a&quot;][&quot;promote_ready&quot;] is True and r[&quot;candidate_b&quot;][&quot;promote_ready&quot;] is False
-assert r[&quot;candidate_b&quot;][&quot;schema_ok_pct&quot;] == 80.0
-print(f&quot;Verified shadow gate: promoted Candidate A ({r[&quot;candidate_a&quot;][&quot;parity_pct&quot;]}% parity) and blocked Candidate B ({r[&quot;candidate_b&quot;][&quot;schema_ok_pct&quot;]}% schema).&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("shadow_report.json"))
+assert r["candidate_a"]["promote_ready"] is True and r["candidate_b"]["promote_ready"] is False
+assert r["candidate_b"]["schema_ok_pct"] == 80.0
+print(f"Verified shadow gate: promoted Candidate A ({r["candidate_a"]["parity_pct"]}% parity) and blocked Candidate B ({r["candidate_b"]["schema_ok_pct"]}% schema).")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 24.1 ms)
 {
-  &quot;samples&quot;: 100,
-  &quot;candidate_a&quot;: {
-    &quot;schema_ok_pct&quot;: 100.0,
-    &quot;parity_pct&quot;: 100.0,
-    &quot;promote_ready&quot;: true
+  "samples": 100,
+  "candidate_a": {
+    "schema_ok_pct": 100.0,
+    "parity_pct": 100.0,
+    "promote_ready": true
   },
-  &quot;candidate_b&quot;: {
-    &quot;schema_ok_pct&quot;: 80.0,
-    &quot;parity_pct&quot;: 80.0,
-    &quot;promote_ready&quot;: false
+  "candidate_b": {
+    "schema_ok_pct": 80.0,
+    "parity_pct": 80.0,
+    "promote_ready": false
   },
-  &quot;elapsed_ms&quot;: 0.97
+  "elapsed_ms": 0.97
 }
 
 # Block 2 (bash, exit=0, 17.8 ms)
@@ -153,6 +153,7 @@ Verified shadow gate: promoted Candidate A (100.0% parity) and blocked Candidate
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

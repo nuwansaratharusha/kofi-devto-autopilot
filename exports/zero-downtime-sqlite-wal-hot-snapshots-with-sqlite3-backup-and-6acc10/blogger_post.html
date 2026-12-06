@@ -15,7 +15,7 @@
   </p>
 
   <h2 id="sec-1-why-plain-file-copies-corrupt-active-sqlit">Why Plain File Copies Corrupt Active SQLite WAL Databases</h2>
-<p>Running <code>cp pipeline.db backup.db</code> on a live WAL database while writers are active copies database pages at inconsistent points in time while omitting or tearing in-flight frames sitting inside <code>pipeline.db-wal</code>. Python&#x27;s built-in <code>sqlite3.Connection.backup(target, pages=...)</code> uses SQLite&#x27;s C Online Backup API to copy pages atomically in stepped chunks—yielding the lock between batches so live writers never stall—and automatically restarts torn pages if a write occurs mid-backup.</p>
+<p>Running <code>cp pipeline.db backup.db</code> on a live WAL database while writers are active copies database pages at inconsistent points in time while omitting or tearing in-flight frames sitting inside <code>pipeline.db-wal</code>. Python's built-in <code>sqlite3.Connection.backup(target, pages=...)</code> uses SQLite's C Online Backup API to copy pages atomically in stepped chunks—yielding the lock between batches so live writers never stall—and automatically restarts torn pages if a write occurs mid-backup.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
 <ol><li><strong>Raw <code>cp</code>/<code>rsync</code> Page Tearing:</strong> Copying <code>.db</code> without synchronized <code>.db-wal</code> state produces <code>database disk image is malformed</code> on restore.</li><li><strong>Untested Backups:</strong> Archiving snapshots without running <code>PRAGMA quick_check;</code> discovers corruption only during an emergency restore.</li><li><strong>Blocking Monolithic Locks:</strong> Calling <code>.backup()</code> with <code>pages=-1</code> on multi-gigabyte files holds a read lock for the entire copy instead of stepping <code>pages=250</code>.</li></ol>
 <p>In this empirical reliability teardown—<em>Capturing consistent online backups while writers are active and verifying page-level integrity + SHA-256 manifests automatically.</em> (upstream reference: <a href="https://docs.python.org/3/library/sqlite3.html" rel="noopener">Python 3 Standard Library Docs</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
@@ -52,70 +52,70 @@ def hot_backup_and_verify(src_path: Path, dst_path: Path, pages_per_step: int = 
 
     verify_conn = sqlite3.connect(str(dst_path))
     try:
-        integrity = verify_conn.execute(&quot;PRAGMA quick_check;&quot;).fetchone()[0]
-        row_count = int(verify_conn.execute(&quot;SELECT COUNT(*) FROM ledger_items&quot;).fetchone()[0])
+        integrity = verify_conn.execute("PRAGMA quick_check;").fetchone()[0]
+        row_count = int(verify_conn.execute("SELECT COUNT(*) FROM ledger_items").fetchone()[0])
     finally:
         verify_conn.close()
 
     sha256_hex = hashlib.sha256(dst_path.read_bytes()).hexdigest()
-    return {&quot;integrity&quot;: integrity, &quot;rows&quot;: row_count, &quot;steps&quot;: steps, &quot;sha256&quot;: sha256_hex[:16]}
+    return {"integrity": integrity, "rows": row_count, "steps": steps, "sha256": sha256_hex[:16]}
 
 
 def run_backup_benchmark() -&gt; None:
     t0 = time.perf_counter()
-    live_db = Path(&quot;live_wal.db&quot;)
-    snap_db = Path(&quot;snapshot_verified.db&quot;)
+    live_db = Path("live_wal.db")
+    snap_db = Path("snapshot_verified.db")
 
     conn = sqlite3.connect(str(live_db), isolation_level=None)
-    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)
-    conn.execute(&quot;CREATE TABLE ledger_items (id INTEGER PRIMARY KEY, payload TEXT NOT NULL);&quot;)
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
-    conn.executemany(&quot;INSERT INTO ledger_items (payload) VALUES (?)&quot;, [(f&quot;record_{i:04d}_&quot; + &quot;x&quot; * 80,) for i in range(600)])
-    conn.execute(&quot;COMMIT;&quot;)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("CREATE TABLE ledger_items (id INTEGER PRIMARY KEY, payload TEXT NOT NULL);")
+    conn.execute("BEGIN IMMEDIATE;")
+    conn.executemany("INSERT INTO ledger_items (payload) VALUES (?)", [(f"record_{i:04d}_" + "x" * 80,) for i in range(600)])
+    conn.execute("COMMIT;")
 
     snap_meta = hot_backup_and_verify(live_db, snap_db, pages_per_step=50)
     conn.close()
 
     report = {
         **snap_meta,
-        &quot;source_rows&quot;: 600,
-        &quot;snapshot_bytes&quot;: snap_db.stat().st_size,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "source_rows": 600,
+        "snapshot_bytes": snap_db.stat().st_size,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;backup_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("backup_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_backup_benchmark()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;backup_report.json&quot;))
-assert r[&quot;integrity&quot;] == &quot;ok&quot; and r[&quot;rows&quot;] == 600 and r[&quot;steps&quot;] &gt;= 1
-print(f&quot;Verified SQLite hot backup: integrity={r[&quot;integrity&quot;]}, {r[&quot;rows&quot;]}/600 rows preserved ({r[&quot;snapshot_bytes&quot;]} bytes, sha256={r[&quot;sha256&quot;]}).&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("backup_report.json"))
+assert r["integrity"] == "ok" and r["rows"] == 600 and r["steps"] &gt;= 1
+print(f"Verified SQLite hot backup: integrity={r["integrity"]}, {r["rows"]}/600 rows preserved ({r["snapshot_bytes"]} bytes, sha256={r["sha256"]}).")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 85.5 ms)
 {
-  &quot;integrity&quot;: &quot;ok&quot;,
-  &quot;rows&quot;: 600,
-  &quot;steps&quot;: 1,
-  &quot;sha256&quot;: &quot;f4df06cc77745f8a&quot;,
-  &quot;source_rows&quot;: 600,
-  &quot;snapshot_bytes&quot;: 69632,
-  &quot;elapsed_ms&quot;: 25.55
+  "integrity": "ok",
+  "rows": 600,
+  "steps": 1,
+  "sha256": "f4df06cc77745f8a",
+  "source_rows": 600,
+  "snapshot_bytes": 69632,
+  "elapsed_ms": 25.55
 }
 
 # Block 2 (bash, exit=0, 51.0 ms)
 Verified SQLite hot backup: integrity=ok, 600/600 rows preserved (69632 bytes, sha256=f4df06cc77745f8a).</code></pre></div>
 <h2 id="sec-5-dissecting-the-empirical-benchmark-results">Dissecting the Empirical Benchmark Results</h2>
 <p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>
-<ul><li><strong>Page-Level Consistency (<code>integrity == &#x27;ok&#x27;</code>):</strong> Even before checkpointing <code>live_wal.db</code> back to the main file, <code>src.backup(dst, pages=50)</code> captured all <code>600</code> committed WAL records cleanly into a standalone snapshot.</li><li><strong>Automatic Restore Drill:</strong> Running <code>PRAGMA quick_check;</code> + row-count verification immediately after every snapshot turns backups from hopeful files into tested artifacts.</li><li><strong>Cryptographic Auditability:</strong> Emitting a <code>sha256</code> digest alongside <code>snapshot_bytes</code> detects silent object-storage bitrot before restore.</li></ul>
+<ul><li><strong>Page-Level Consistency (<code>integrity == 'ok'</code>):</strong> Even before checkpointing <code>live_wal.db</code> back to the main file, <code>src.backup(dst, pages=50)</code> captured all <code>600</code> committed WAL records cleanly into a standalone snapshot.</li><li><strong>Automatic Restore Drill:</strong> Running <code>PRAGMA quick_check;</code> + row-count verification immediately after every snapshot turns backups from hopeful files into tested artifacts.</li><li><strong>Cryptographic Auditability:</strong> Emitting a <code>sha256</code> digest alongside <code>snapshot_bytes</code> detects silent object-storage bitrot before restore.</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
 <h3 id="sec-6-retention-rotation-without-shell-globs">Retention Rotation Without Shell Globs</h3>
-<p>Keep 7 daily snapshots and 4 weekly Sunday snapshots using deterministic ISO filenames (<code>backup-2026-11-18.db</code>), sorting <code>Path.glob(&#x27;backup-*.db&#x27;)</code> in Python and unlinking older files only <em>after</em> the latest snapshot passes <code>PRAGMA quick_check == &#x27;ok&#x27;</code>.</p>
+<p>Keep 7 daily snapshots and 4 weekly Sunday snapshots using deterministic ISO filenames (<code>backup-2026-11-18.db</code>), sorting <code>Path.glob('backup-*.db')</code> in Python and unlinking older files only <em>after</em> the latest snapshot passes <code>PRAGMA quick_check == 'ok'</code>.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
 <h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
@@ -159,6 +159,7 @@ Verified SQLite hot backup: integrity=ok, 600/600 rows preserved (69632 bytes, s
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><strong>Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check (Current Lesson)</strong></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at

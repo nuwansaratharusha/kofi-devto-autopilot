@@ -20,11 +20,20 @@
   <meta name="twitter:description" content="Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg" />
   <meta property="article:published_time" content="2026-11-23T09:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-06T15:13:59Z" />
+  <meta property="article:section" content="Fault-Tolerant AI &amp; API Guardrails" />
+  <meta property="article:tag" content="python" />
+  <meta property="article:tag" content="architecture" />
+  <meta property="article:tag" content="backend" />
+  <meta property="article:tag" content="security" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools", "description": "Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.", "datePublished": "2026-11-23T09:00:00Z", "dateModified": "2026-12-06T11:40:45Z", "wordCount": 809, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools", "description": "Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer.", "datePublished": "2026-11-23T09:00:00Z", "dateModified": "2026-12-06T15:13:59Z", "wordCount": 809, "articleSection": "Fault-Tolerant AI \u0026 API Guardrails", "keywords": "python, architecture, backend, security", "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What production reliability failure does [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools address?", "acceptedAnswer": {"@type": "Answer", "text": "Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer — Global concurrency pools (ThreadPoolExecutor(max_workers=32)) treat all incoming work equally until one tenant launches a 500-request batch import against a slow upstream endpoint. Within two seconds all 32 worker... This guide is part of the Fault-Tolerant AI \u0026 API Guardrails track (Day 16/30) in 30 Days of Zero-Cost Production Python \u0026 AI Reliability."}}, {"@type": "Question", "name": "Does [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools require external pip dependencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers."}}, {"@type": "Question", "name": "How is the sample code in this article verified?", "acceptedAnswer": {"@type": "Answer", "text": "All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 110.7 ms across 809 prose words."}}, {"@type": "Question", "name": "How does this dispatch connect to the AI Agents pillar?", "acceptedAnswer": {"@type": "Answer", "text": "It is Day 16/30 under Fault-Tolerant AI \u0026 API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/ with sibling patterns linked in the topic cluster."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"}, {"@type": "ListItem", "position": 2, "name": "Fault-Tolerant AI \u0026 API Guardrails", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=pillar_a"}, {"@type": "ListItem", "position": 3, "name": "[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faultless AI", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "logo": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png", "founder": {"@type": "Person", "name": "Tharusha Nuwansara"}}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -76,6 +85,16 @@
               <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg" width="1200" height="675" alt="[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools" />
               <figcaption>Plate XVI — Glass Pavilion Architects · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
             </figure>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Fault-Tolerant AI &amp; API Guardrails · Day 16/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer — Global concurrency pools (ThreadPoolExecutor(max_workers=32)) treat all incoming work equally until one tenant launches a 500-request batch import against a slow upstream endpoint. Within two seconds all 32 worker...</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 110.7 ms)</dd></div>
+    <div><dt>Length</dt><dd>809 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/</a></dd></div>
+  </dl>
+</section>
 <h2 id="sec-1-how-one-noisy-customer-takes-down-shared-w">How One Noisy Customer Takes Down Shared Worker Fleets</h2>
 <p>Global concurrency pools (<code>ThreadPoolExecutor(max_workers=32)</code>) treat all incoming work equally until one tenant launches a 500-request batch import against a slow upstream endpoint. Within two seconds all 32 worker slots are occupied by that single tenant, causing lightweight single-request calls from 20 other healthy customers to queue up and time out.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
@@ -107,12 +126,12 @@ class TenantBulkhead:
         with self._lock:
             cur_t = self._by_tenant.get(tenant_id, 0)
             if cur_t &gt;= self._per_tenant_cap:
-                return &quot;rejected_tenant_cap&quot;
+                return "rejected_tenant_cap"
             if self._in_flight_total &gt;= self._global_cap:
-                return &quot;rejected_global_cap&quot;
+                return "rejected_global_cap"
             self._by_tenant[tenant_id] = cur_t + 1
             self._in_flight_total += 1
-            return &quot;admitted&quot;
+            return "admitted"
 
     def release(self, tenant_id: str) -&gt; None:
         with self._lock:
@@ -126,53 +145,53 @@ def run_bulkhead_simulation() -&gt; None:
     noisy_admitted = 0
     noisy_rejected = 0
     for _ in range(50):
-        if gate.try_enter(&quot;tenant_noisy&quot;) == &quot;admitted&quot;:
+        if gate.try_enter("tenant_noisy") == "admitted":
             noisy_admitted += 1
         else:
             noisy_rejected += 1
 
-    healthy_tenants = [f&quot;tenant_ok_{i}&quot; for i in range(10)]
+    healthy_tenants = [f"tenant_ok_{i}" for i in range(10)]
     healthy_admitted = 0
     for tid in healthy_tenants:
-        if gate.try_enter(tid) == &quot;admitted&quot;:
+        if gate.try_enter(tid) == "admitted":
             healthy_admitted += 1
             gate.release(tid)
 
     for _ in range(noisy_admitted):
-        gate.release(&quot;tenant_noisy&quot;)
+        gate.release("tenant_noisy")
 
     report = {
-        &quot;noisy_burst_size&quot;: 50,
-        &quot;noisy_admitted&quot;: noisy_admitted,
-        &quot;noisy_rejected_fast&quot;: noisy_rejected,
-        &quot;healthy_tenants_served&quot;: healthy_admitted,
-        &quot;healthy_success_rate_pct&quot;: round((healthy_admitted / len(healthy_tenants)) * 100.0, 1),
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "noisy_burst_size": 50,
+        "noisy_admitted": noisy_admitted,
+        "noisy_rejected_fast": noisy_rejected,
+        "healthy_tenants_served": healthy_admitted,
+        "healthy_success_rate_pct": round((healthy_admitted / len(healthy_tenants)) * 100.0, 1),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;bulkhead_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("bulkhead_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_bulkhead_simulation()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;bulkhead_report.json&quot;))
-assert r[&quot;noisy_admitted&quot;] == 4 and r[&quot;noisy_rejected_fast&quot;] == 46
-assert r[&quot;healthy_tenants_served&quot;] == 10 and r[&quot;healthy_success_rate_pct&quot;] == 100.0
-print(f&quot;Verified bulkhead isolation: noisy tenant capped at {r[&quot;noisy_admitted&quot;]}/16 slots while {r[&quot;healthy_tenants_served&quot;]}/10 healthy tenants succeeded.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("bulkhead_report.json"))
+assert r["noisy_admitted"] == 4 and r["noisy_rejected_fast"] == 46
+assert r["healthy_tenants_served"] == 10 and r["healthy_success_rate_pct"] == 100.0
+print(f"Verified bulkhead isolation: noisy tenant capped at {r["noisy_admitted"]}/16 slots while {r["healthy_tenants_served"]}/10 healthy tenants succeeded.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 65.9 ms)
 {
-  &quot;noisy_burst_size&quot;: 50,
-  &quot;noisy_admitted&quot;: 4,
-  &quot;noisy_rejected_fast&quot;: 46,
-  &quot;healthy_tenants_served&quot;: 10,
-  &quot;healthy_success_rate_pct&quot;: 100.0,
-  &quot;elapsed_ms&quot;: 0.05
+  "noisy_burst_size": 50,
+  "noisy_admitted": 4,
+  "noisy_rejected_fast": 46,
+  "healthy_tenants_served": 10,
+  "healthy_success_rate_pct": 100.0,
+  "elapsed_ms": 0.05
 }
 
 # Block 2 (bash, exit=0, 44.8 ms)
@@ -182,12 +201,33 @@ Verified bulkhead isolation: noisy tenant capped at 4/16 slots while 10/10 healt
 <ul><li><strong>Guaranteed Headroom (<code>12/16</code> Slots Preserved):</strong> Even when <code>tenant_noisy</code> fired 50 simultaneous slow requests, <code>per_tenant_cap=4</code> left 12 global slots open for everyone else.</li><li><strong>100% Healthy-Tenant Availability:</strong> All 10 normal tenants acquired slots and released cleanly (<code>healthy_success_rate_pct == 100.0</code>) with zero queue delay.</li><li><strong>Microsecond Fast-Reject:</strong> Excess requests from <code>tenant_noisy</code> received <code>rejected_tenant_cap</code> under a single mutex acquisition (<code>46</code> fast rejections) so the caller can back off cleanly via <code>Retry-After</code>.</li></ul>
 <p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>
 <h3 id="sec-6-pairing-context-managers-with-bulkhead-rel">Pairing Context Managers With Bulkhead Releases</h3>
-<p>Always wrap <code>try_enter</code> / <code>release</code> inside a <code>@contextlib.contextmanager</code> with a <code>try ... finally: gate.release(tenant_id)</code> block so uncaught exceptions in downstream business logic can never permanently leak a tenant&#x27;s concurrency slots.</p>
+<p>Always wrap <code>try_enter</code> / <code>release</code> inside a <code>@contextlib.contextmanager</code> with a <code>try ... finally: gate.release(tenant_id)</code> block so uncaught exceptions in downstream business logic can never permanently leak a tenant's concurrency slots.</p>
 <p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>
 <h2 id="sec-7-ship-the-complete-zero-cost-reliability-st">Ship the Complete Zero-Cost Reliability Stack</h2>
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+<section class="geo-faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <dl class="geo-faq-list">
+    <div class="geo-faq-item">
+      <dt>What production reliability failure does [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools address?</dt>
+      <dd>Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer — Global concurrency pools (ThreadPoolExecutor(max_workers=32)) treat all incoming work equally until one tenant launches a 500-request batch import against a slow upstream endpoint. Within two seconds all 32 worker... This guide is part of the Fault-Tolerant AI &amp; API Guardrails track (Day 16/30) in 30 Days of Zero-Cost Production Python &amp; AI Reliability.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>Does [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools require external pip dependencies?</dt>
+      <dd>No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How is the sample code in this article verified?</dt>
+      <dd>All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 110.7 ms across 809 prose words.</dd>
+    </div>
+    <div class="geo-faq-item">
+      <dt>How does this dispatch connect to the AI Agents pillar?</dt>
+      <dd>It is Day 16/30 under Fault-Tolerant AI &amp; API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/ with sibling patterns linked in the topic cluster.</dd>
+    </div>
+  </dl>
+</section>
           </div>
         </article>
         <div class="article-end-callout">
@@ -199,7 +239,17 @@ Verified bulkhead isolation: noisy tenant capped at 4/16 slots while 10/10 healt
             <a class="btn" href="https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&amp;utm_medium=article_end&amp;utm_campaign=30d_exp_2026_11&amp;slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&amp;sku=free-idempotent-cron-mini-kit" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
-        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></h3></div><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox</a></h3></div></div></nav>
+        <nav class="geo-cluster-links" aria-label="Topic Cluster">
+  <h2>Fault-Tolerant AI &amp; API Guardrails — Related Topic Cluster</h2>
+  <ul>
+    <li><a href="../zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">[Day 01/30] Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
+    <li><a href="../why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
+    <li><a href="../enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html">[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
+    <li><a href="../idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">[Day 10/30] Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
+    <li><a href="../../index.html?topic=pillar_a">Explore all AI Agents reliability dispatches</a></li>
+  </ul>
+</nav>
+        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></h3></div><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></h3></div></div></nav>
       </div>
     </div>
   </main>

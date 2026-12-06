@@ -35,82 +35,82 @@ from pathlib import Path
 
 def open_limiter_db(path: Path) -&gt; sqlite3.Connection:
     conn = sqlite3.connect(str(path), timeout=5.0, isolation_level=None)
-    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)
-    conn.execute(&quot;PRAGMA busy_timeout=5000;&quot;)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA busy_timeout=5000;")
     conn.execute(
-        &quot;&quot;&quot;
+        """
         CREATE TABLE IF NOT EXISTS rate_buckets (
             bucket_key TEXT PRIMARY KEY,
             tokens REAL NOT NULL,
             updated_at REAL NOT NULL
         );
-        &quot;&quot;&quot;
+        """
     )
     return conn
 
 
 def consume_token(conn: sqlite3.Connection, key: str, now: float, capacity: float = 10.0, refill_per_sec: float = 2.0) -&gt; tuple[bool, float]:
-    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)
+    conn.execute("BEGIN IMMEDIATE;")
     try:
-        row = conn.execute(&quot;SELECT tokens, updated_at FROM rate_buckets WHERE bucket_key = ?&quot;, (key,)).fetchone()
+        row = conn.execute("SELECT tokens, updated_at FROM rate_buckets WHERE bucket_key = ?", (key,)).fetchone()
         if row is None:
             avail = capacity
         else:
             elapsed = max(0.0, now - float(row[1]))
             avail = min(capacity, float(row[0]) + elapsed * refill_per_sec)
         if avail &lt; 1.0:
-            conn.execute(&quot;INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)&quot;, (key, avail, now))
-            conn.execute(&quot;COMMIT;&quot;)
+            conn.execute("INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)", (key, avail, now))
+            conn.execute("COMMIT;")
             return False, round((1.0 - avail) / refill_per_sec, 3)
         remaining = avail - 1.0
-        conn.execute(&quot;INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)&quot;, (key, remaining, now))
-        conn.execute(&quot;COMMIT;&quot;)
+        conn.execute("INSERT OR REPLACE INTO rate_buckets VALUES (?, ?, ?)", (key, remaining, now))
+        conn.execute("COMMIT;")
         return True, 0.0
     except Exception:
-        conn.execute(&quot;ROLLBACK;&quot;)
+        conn.execute("ROLLBACK;")
         raise
 
 
 def run_bucket_benchmark() -&gt; None:
     t0 = time.perf_counter()
-    conn = open_limiter_db(Path(&quot;token_bucket.db&quot;))
+    conn = open_limiter_db(Path("token_bucket.db"))
     now = 1_763_500_000.0
-    burst_allowed = sum(1 for _ in range(25) if consume_token(conn, &quot;ip:203.0.113.9&quot;, now, capacity=10.0, refill_per_sec=2.0)[0])
+    burst_allowed = sum(1 for _ in range(25) if consume_token(conn, "ip:203.0.113.9", now, capacity=10.0, refill_per_sec=2.0)[0])
     # Advance 2.5 seconds -&gt; exactly 5.0 tokens refilled
-    refill_allowed = sum(1 for _ in range(10) if consume_token(conn, &quot;ip:203.0.113.9&quot;, now + 2.5, capacity=10.0, refill_per_sec=2.0)[0])
-    _, retry_after_sec = consume_token(conn, &quot;ip:203.0.113.9&quot;, now + 2.5, capacity=10.0, refill_per_sec=2.0)
+    refill_allowed = sum(1 for _ in range(10) if consume_token(conn, "ip:203.0.113.9", now + 2.5, capacity=10.0, refill_per_sec=2.0)[0])
+    _, retry_after_sec = consume_token(conn, "ip:203.0.113.9", now + 2.5, capacity=10.0, refill_per_sec=2.0)
     conn.close()
 
     report = {
-        &quot;initial_burst_allowed&quot;: burst_allowed,
-        &quot;initial_burst_blocked&quot;: 25 - burst_allowed,
-        &quot;after_2_5s_refill_allowed&quot;: refill_allowed,
-        &quot;computed_retry_after_sec&quot;: retry_after_sec,
-        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),
+        "initial_burst_allowed": burst_allowed,
+        "initial_burst_blocked": 25 - burst_allowed,
+        "after_2_5s_refill_allowed": refill_allowed,
+        "computed_retry_after_sec": retry_after_sec,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
-    Path(&quot;bucket_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)
+    Path("bucket_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     run_bucket_benchmark()</code></pre></div>
 <p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>
-<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c &#x27;
+<div class="code-frame" data-lang="BASH"><pre><code class="language-bash">python3 -I -c '
 import json
-r = json.load(open(&quot;bucket_report.json&quot;))
-assert r[&quot;initial_burst_allowed&quot;] == 10 and r[&quot;initial_burst_blocked&quot;] == 15
-assert r[&quot;after_2_5s_refill_allowed&quot;] == 5 and 0.45 &lt;= r[&quot;computed_retry_after_sec&quot;] &lt;= 0.55
-print(f&quot;Verified SQLite token bucket: {r[&quot;initial_burst_allowed&quot;]}/25 burst admitted, +{r[&quot;after_2_5s_refill_allowed&quot;]} after 2.5s, Retry-After={r[&quot;computed_retry_after_sec&quot;]}s.&quot;)
-&#x27;</code></pre></div>
+r = json.load(open("bucket_report.json"))
+assert r["initial_burst_allowed"] == 10 and r["initial_burst_blocked"] == 15
+assert r["after_2_5s_refill_allowed"] == 5 and 0.45 &lt;= r["computed_retry_after_sec"] &lt;= 0.55
+print(f"Verified SQLite token bucket: {r["initial_burst_allowed"]}/25 burst admitted, +{r["after_2_5s_refill_allowed"]} after 2.5s, Retry-After={r["computed_retry_after_sec"]}s.")
+'</code></pre></div>
 <h2 id="sec-4-real-captured-execution-output">Real Captured Execution Output</h2>
 <p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>
 <div class="code-frame" data-lang="TEXT"><pre><code class="language-text"># Block 1 (python, exit=0, 58.6 ms)
 {
-  &quot;initial_burst_allowed&quot;: 10,
-  &quot;initial_burst_blocked&quot;: 15,
-  &quot;after_2_5s_refill_allowed&quot;: 5,
-  &quot;computed_retry_after_sec&quot;: 0.5,
-  &quot;elapsed_ms&quot;: 10.21
+  "initial_burst_allowed": 10,
+  "initial_burst_blocked": 15,
+  "after_2_5s_refill_allowed": 5,
+  "computed_retry_after_sec": 0.5,
+  "elapsed_ms": 10.21
 }
 
 # Block 2 (bash, exit=0, 47.9 ms)
@@ -164,6 +164,7 @@ Verified SQLite token bucket: 10/25 burst admitted, +5 after 2.5s, Retry-After=0
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" rel="noopener">Day 22/30: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10" rel="noopener">Day 23/30: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check</a></li>
 <li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323" rel="noopener">Day 24/30: Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python</a></li>
+<li><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=blogger&amp;utm_medium=series&amp;utm_campaign=30d_exp_2026_11&amp;slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709" rel="noopener">Day 25/30: Content-Addressed SQLite WAL Caching for Deterministic Tool &amp; Embedding Deduplication</a></li>
     </ol>
     <p style="margin:0;font-size:13px;color:#475569;">
       Canonical engineering edition published by <strong>Tharusha Nuwansara</strong> at
