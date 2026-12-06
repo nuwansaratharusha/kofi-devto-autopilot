@@ -2034,7 +2034,8 @@ class WhopClient:
             )
             for art in ordered_arts:
                 d_num = int(art.series_day or 1)
-                ordered_lines.append(f"- **Day {d_num:02d}/30** — {art.title}")
+                d_denom = series_day_denominator(d_num)
+                ordered_lines.append(f"- **Day {d_num:02d}/{d_denom}** — {art.title}")
 
         curriculum_block = (
             "\n\n**📚 Ordered Python & AI Reliability Curriculum (Days 01 → 18):**\n"
@@ -2834,8 +2835,10 @@ def export_whop_daily_pack(
         configured_ls_url=config.lemonsqueezy_store_url,
     )
 
+    denom = series_day_denominator(day_num)
     series_count = len(series_articles) if series_articles else day_num
-    pack_md = f"""# Daily 60-Minute Whop Execution Pack — Day {day_num}/30
+    series_denom = series_day_denominator(max(day_num, series_count))
+    pack_md = f"""# Daily 60-Minute Whop Execution Pack — Day {day_num}/{denom}
 
 - **Article:** `{article.title}` (`{article.word_count}` words · `{blocks_n}` blocks verified in `{dur_ms} ms`)
 - **Pillar Track:** {meta["label"]} ({meta["weekday"]})
@@ -2849,17 +2852,17 @@ def export_whop_daily_pack(
 **Where to Post:** Open `{dashboard_url}` -> **Announcements** app (push notification + email alert to all free & paid Whop members) and cross-post the discussion prompt in your **Forum / Chat** app.
 
 **Announcement Headline:**
-`[Day {day_num}/30] {article.title} (Verified Python 3.11+ Benchmark)`
+`[Day {day_num}/{denom}] {article.title} (Verified Python 3.11+ Benchmark)`
 
 **Whop Announcements & Forum Body (Copy & Paste):**
 ```markdown
-Hey builders — welcome to Day {day_num}/30 of {SERIES_30D_NAME}!
+Hey builders — welcome to Day {day_num}/{denom} of {SERIES_30D_NAME}!
 
 Today's lab tackles {article.subtitle}
 
 What we verified inside an isolated `python3 -I` sandbox ({dur_ms} ms runtime across {blocks_n} executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives ({series_count}/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives ({series_count}/{series_denom} lessons live)
 
 Read today's full runnable benchmark free:
 {article.canonical_url}
@@ -2877,7 +2880,7 @@ Ready to ship all 7 production guardrails hands-on with unit tests?
 
 **Ready-to-Post Social Value Hook (2 Links Exact):**
 ```text
-[Day {day_num}/30] {article.title}
+[Day {day_num}/{denom}] {article.title}
 
 {article.subtitle}
 

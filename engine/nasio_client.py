@@ -19,7 +19,13 @@ from typing import Any, Mapping, Optional
 
 from engine.config import AppConfig
 from engine.db import utc_now_iso
-from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, StoreOrderRecord
+from engine.models import (
+    PILLAR_META,
+    SERIES_30D_NAME,
+    ArticleRecord,
+    StoreOrderRecord,
+    series_day_denominator,
+)
 from engine.patreon_client import estimate_patreon_fee_cents
 from engine.storefronts import _extract_utm_from_mapping_or_url, append_storefront_utm
 from engine.whop_client import CHALLENGE_SKU_ALIASES, estimate_whop_fee_cents
@@ -481,8 +487,10 @@ def export_nasio_daily_pack(
         configured_ls_url=config.lemonsqueezy_store_url,
     )
 
+    denom = series_day_denominator(day_num)
     series_count = len(series_articles) if series_articles else day_num
-    pack_md = f"""# Daily 60-Minute Nas.io Execution Pack — Day {day_num}/30
+    series_denom = series_day_denominator(max(day_num, series_count))
+    pack_md = f"""# Daily 60-Minute Nas.io Execution Pack — Day {day_num}/{denom}
 
 - **Article:** `{article.title}` (`{article.word_count}` words · `{blocks_n}` blocks verified in `{dur_ms} ms`)
 - **Pillar Track:** {meta["label"]} ({meta["weekday"]})
@@ -493,17 +501,17 @@ def export_nasio_daily_pack(
 ## Block 1 (`00–15 min`): Nas.io Community Feed Drop + Magic Reach Email Broadcast
 
 **Magic Reach Subject Line:**
-`[Day {day_num}/30] {article.title} (Verified Python 3.11+ Benchmark)`
+`[Day {day_num}/{denom}] {article.title} (Verified Python 3.11+ Benchmark)`
 
 **Community Feed & Magic Reach Body (Copy & Paste):**
 ```markdown
-Hey builders — welcome to Day {day_num}/30 of {SERIES_30D_NAME}!
+Hey builders — welcome to Day {day_num}/{denom} of {SERIES_30D_NAME}!
 
 Today's lab tackles {article.subtitle}
 
 What we verified inside an isolated `python3 -I` sandbox ({dur_ms} ms runtime across {blocks_n} executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives ({series_count}/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives ({series_count}/{series_denom} lessons live)
 
 Read today's full runnable benchmark free:
 {article.canonical_url}
@@ -521,7 +529,7 @@ Ready to build all 7 production guardrails hands-on with unit tests?
 
 **Ready-to-Post Social Value Hook (2 Links Exact):**
 ```text
-[Day {day_num}/30] {article.title}
+[Day {day_num}/{denom}] {article.title}
 
 {article.subtitle}
 

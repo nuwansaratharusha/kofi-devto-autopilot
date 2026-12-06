@@ -21,12 +21,19 @@ from typing import Any, Mapping, Optional
 from engine.config import AppConfig
 from engine.daily_budget import persist_daily_budget_checkpoint
 from engine.db import PipelineDatabase, utc_now_iso
+from engine.distribution_packets import (
+    MAX_STOREFRONT_LINKS_PER_ARTICLE,
+    PUBLICATIONS,
+    RADAR_COMMUNITIES,
+)
 from engine.experiment import COLOMBO_TZ, build_experiment_report, colombo_today_iso
 from engine.exporter import load_bundle_texts
 from engine.models import PILLAR_META, SERIES_30D_NAME, series_day_denominator
 from engine.nasio_client import write_nasio_setup_guide
 from engine.patreon_client import write_patreon_setup_guide
+from engine.seo_geo import AI_CRAWLERS, REQUIRED_JSONLD_TYPES, audit_site_seo_geo
 from engine.site_builder import SITE_STYLESHEET
+from engine.trend_research import research_market_trends
 from engine.whop_client import DEFAULT_WHOP_COMPANY_ID, export_whop_daily_pack, write_whop_setup_guide
 
 _SCRIPT_TAG_SPLIT_RE = re.compile(r"(<script\b[^>]*>.*?</script>)", re.DOTALL | re.IGNORECASE)
@@ -252,15 +259,20 @@ def persist_medium_article_state(
 
 def _next_colombo_slot_info() -> dict[str, str]:
     now_ist = datetime.now(COLOMBO_TZ)
-    slot_hours = (9, 19)
+    slot_times = ((8, 30), (14, 30), (20, 30))
     next_dt: Optional[datetime] = None
-    for hr in slot_hours:
-        cand = now_ist.replace(hour=hr, minute=0, second=0, microsecond=0)
+    for hr, mn in slot_times:
+        cand = now_ist.replace(hour=hr, minute=mn, second=0, microsecond=0)
         if cand > now_ist:
             next_dt = cand
             break
     if next_dt is None:
-        next_dt = (now_ist + timedelta(days=1)).replace(hour=slot_hours[0], minute=0, second=0, microsecond=0)
+        next_dt = (now_ist + timedelta(days=1)).replace(
+            hour=slot_times[0][0],
+            minute=slot_times[0][1],
+            second=0,
+            microsecond=0,
+        )
     delta_min = max(1, int((next_dt - now_ist).total_seconds() // 60))
     hrs, mins = divmod(delta_min, 60)
     countdown = f"{hrs}h {mins:02d}m" if hrs > 0 else f"{mins}m"
@@ -285,6 +297,173 @@ def _disk_health_info(path: Path) -> dict[str, Any]:
         }
     except OSError:
         return {"free_gib": 0.0, "total_gib": 0.0, "healthy": True, "status_label": "Healthy"}
+
+
+def _build_seo_geo_health(
+    config: AppConfig,
+    verified_articles: list[Any],
+) -> dict[str, Any]:
+    """Inspect site SEO/GEO files & post-level schema/GEO blocks without mid-build false negatives."""
+    posts_total = len(verified_articles)
+    posts_seo_geo_ready = 0
+    required_post_markers = (
+        "application/ld+json",
+        "geo-citation-summary",
+        "geo-faq",
+        "geo-cluster-links",
+        "og:title",
+    )
+    for art in verified_articles:
+        post_html_path = config.site_dir / "posts" / str(art.slug) / "index.html"
+        if not post_html_path.is_file():
+            continue
+        try:
+            post_txt = post_html_path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if all(marker in post_txt for marker in required_post_markers):
+            posts_seo_geo_ready += 1
+
+    files_status = {
+        "robots_txt": (config.site_dir / "robots.txt").is_file(),
+        "llms_txt": (config.site_dir / "llms.txt").is_file(),
+        "llms_full_txt": (config.site_dir / "llms-full.txt").is_file(),
+        "sitemap_xml": (config.site_dir / "sitemap.xml").is_file(),
+        "articles_json": (config.site_dir / "articles.json").is_file(),
+        "curriculum_ledger_json": (config.site_dir / "curriculum_ledger.json").is_file(),
+    }
+    core_roots_present = all(
+        files_status[k] for k in ("robots_txt", "llms_txt", "llms_full_txt", "sitemap_xml")
+    )
+    audit_passed: Optional[bool] = None
+    errors_count = 0
+    if core_roots_present:
+        audit_res = audit_site_seo_geo(
+            config.site_dir,
+            articles=verified_articles,
+            base_url=config.canonical_base_url,
+        )
+        audit_passed = bool(audit_res.get("passed"))
+        errors_count = len(audit_res.get("errors") or [])
+        status_label = "READY" if audit_passed else "NEEDS ATTENTION"
+    else:
+        status_label = "ROOT FILES PENDING"
+
+    return {
+        "ai_crawlers_count": len(AI_CRAWLERS),
+        "ai_crawlers": list(AI_CRAWLERS),
+        "required_schemas": list(REQUIRED_JSONLD_TYPES),
+        "required_schemas_count": len(REQUIRED_JSONLD_TYPES),
+        "posts_total": posts_total,
+        "posts_seo_geo_ready": posts_seo_geo_ready,
+        "files": files_status,
+        "audit_passed": audit_passed,
+        "status_label": status_label,
+        "errors_count": errors_count,
+    }
+
+
+def _build_trends_and_listing_readiness(
+    config: AppConfig,
+    eff_db: PipelineDatabase,
+    verified_articles: list[Any],
+    curriculum_series: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Assemble strictly 3-pillar reliability trend counts & subagent listing packet readiness (no live network)."""
+    pillar_keys = ("pillar_a", "pillar_b", "pillar_c")
+    article_counts: dict[str, int] = {p: 0 for p in pillar_keys}
+    view_counts: dict[str, int] = {p: 0 for p in pillar_keys}
+    for item in curriculum_series:
+        p = str(item.get("pillar") or "")
+        if p in article_counts:
+            article_counts[p] += 1
+            view_counts[p] += int(item.get("views") or 0)
+
+    live_signals: dict[str, int] = {p: 0 for p in pillar_keys}
+    unused_trending: dict[str, int] = {p: 0 for p in pillar_keys}
+    top_db_signal: dict[str, tuple[str, float]] = {}
+    with eff_db._connect() as conn:
+        for row in conn.execute(
+            """
+            SELECT pillar,
+                   COUNT(*) AS live_cnt,
+                   SUM(CASE WHEN used_at IS NULL AND score >= 265 THEN 1 ELSE 0 END) AS unused_cnt
+              FROM signals
+             WHERE source != 'deterministic_seed'
+             GROUP BY pillar
+            """
+        ).fetchall():
+            p = str(row["pillar"] or "")
+            if p in live_signals:
+                live_signals[p] = int(row["live_cnt"] or 0)
+                unused_trending[p] = int(row["unused_cnt"] or 0)
+
+        for p in pillar_keys:
+            top_row = conn.execute(
+                """
+                SELECT title, score
+                  FROM signals
+                 WHERE pillar = ?
+                   AND used_at IS NULL
+                 ORDER BY CASE WHEN source != 'deterministic_seed' THEN 0 ELSE 1 END ASC,
+                          score DESC,
+                          id ASC
+                 LIMIT 1
+                """,
+                (p,),
+            ).fetchone()
+            if top_row is not None:
+                top_db_signal[p] = (
+                    str(top_row["title"] or "").replace("`", ""),
+                    float(top_row["score"] or 0),
+                )
+
+    offline_top: dict[str, tuple[str, float]] = {}
+    try:
+        off_res = research_market_trends(offline=True, limit=12)
+        for cand in off_res.get("candidates") or []:
+            p = str(cand.get("pillar") or "")
+            if p in pillar_keys and p not in offline_top:
+                offline_top[p] = (
+                    str(cand.get("hook_title") or "").replace("`", ""),
+                    float(cand.get("composite_score") or 0.0),
+                )
+    except Exception:
+        offline_top = {}
+
+    pillars_out: list[dict[str, Any]] = []
+    for p_key in pillar_keys:
+        meta = PILLAR_META[p_key]
+        sig_title, sig_score = top_db_signal.get(p_key) or offline_top.get(p_key) or (meta["label"], 0.0)
+        pillars_out.append(
+            {
+                "pillar": p_key,
+                "label": meta["label"],
+                "articles_count": article_counts[p_key],
+                "total_views": view_counts[p_key],
+                "live_signals_total": live_signals[p_key],
+                "unused_trending_count": unused_trending[p_key],
+                "top_signal_title": sig_title.replace("`", ""),
+                "top_signal_score": round(sig_score, 1),
+            }
+        )
+
+    packets_exported = sum(
+        1
+        for a in verified_articles
+        if (config.exports_dir / str(a.slug) / "listing_packets.json").is_file()
+    )
+    return {
+        "pillars": pillars_out,
+        "listing_readiness": {
+            "configured_channels": 6,
+            "publications_count": len(PUBLICATIONS),
+            "radar_communities_count": len(RADAR_COMMUNITIES),
+            "max_storefront_links": MAX_STOREFRONT_LINKS_PER_ARTICLE,
+            "packets_exported": packets_exported,
+            "articles_total": len(verified_articles),
+        },
+    }
 
 
 def _build_daily_timeseries(
@@ -707,6 +886,13 @@ def build_insights_payload(
     daily_budget = persist_daily_budget_checkpoint(eff_db, config)
     active_cyc = daily_budget["active_cycle"]
     runway_stat = daily_budget["runway"]
+    seo_geo_health = _build_seo_geo_health(config, verified_articles)
+    trends_and_listing = _build_trends_and_listing_readiness(
+        config,
+        eff_db,
+        verified_articles,
+        curriculum_series,
+    )
 
     return {
         "generated_at": utc_now_iso(),
@@ -743,6 +929,8 @@ def build_insights_payload(
             "total_platforms": len(platforms_list),
         },
         "daily_budget": daily_budget,
+        "seo_geo": seo_geo_health,
+        "trends_and_listing": trends_and_listing,
         "platforms": platforms_list,
         "medium": medium_meta,
         "timeseries": {
@@ -850,6 +1038,7 @@ DASHBOARD_EXTRA_CSS = """
     align-items: center;
     min-height: 44px;
     padding: 0.35rem 0.65rem;
+    text-decoration: none;
   }
   .cf-page-view[hidden] {
     display: none !important;
@@ -1904,11 +2093,13 @@ DASHBOARD_INTERACTIVE_JS = r"""
       var missMed = card.getAttribute('data-missing-medium') === '1';
       var missSub = card.getAttribute('data-missing-substack') === '1';
       var missPat = card.getAttribute('data-missing-patreon') === '1';
+      var cardPillar = card.getAttribute('data-pillar') || '';
       var matchQ = !q || hay.indexOf(q) !== -1;
       var matchF = true;
       if (ledgerFilter === 'missing_medium') matchF = missMed;
       else if (ledgerFilter === 'missing_substack') matchF = missSub;
       else if (ledgerFilter === 'missing_patreon') matchF = missPat;
+      else if (ledgerFilter.indexOf('pillar_') === 0) matchF = cardPillar === ledgerFilter;
       var ok = matchQ && matchF;
       card.hidden = !ok;
       if (ok) matched.push(card);
@@ -2015,6 +2206,185 @@ DASHBOARD_INTERACTIVE_JS = r"""
     });
   });
   applyLedgerFilter();
+
+  function makeBadgeLink(href, label) {
+    var a = document.createElement('a');
+    a.className = 'badge badge-verified';
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = label;
+    return a;
+  }
+
+  function makeBadgeSpan(label, verified) {
+    var s = document.createElement('span');
+    s.className = verified ? 'badge badge-verified' : 'badge';
+    s.textContent = label;
+    return s;
+  }
+
+  function buildHydratedLedgerCard(item, idx) {
+    var card = document.createElement('article');
+    card.className = 'cf-dispatch-card';
+    card.setAttribute('data-ledger-card', '1');
+    if (idx >= ledgerPageSize) card.setAttribute('data-page-hidden', '1');
+    card.setAttribute('data-pillar', String(item.pillar || ''));
+    card.setAttribute('data-missing-medium', item.medium_url ? '0' : '1');
+    card.setAttribute('data-missing-substack', item.substack_url ? '0' : '1');
+    card.setAttribute('data-missing-patreon', item.patreon_post_id ? '0' : '1');
+    card.setAttribute(
+      'data-search',
+      [item.day_badge || '', item.title || '', item.pillar_label || '', item.pillar || '', item.medium_publication || ''].join(' ')
+    );
+
+    var top = document.createElement('div');
+    top.className = 'cf-dispatch-top';
+    var metaRow = document.createElement('div');
+    metaRow.className = 'meta-row';
+    var dayBadge = makeBadgeSpan((item.day_badge || '') + ' · ' + Number(item.verify_ms || 0) + ' ms', true);
+    dayBadge.className += ' tabular';
+    metaRow.appendChild(dayBadge);
+
+    if (item.devto_article_id && item.devto_url) {
+      metaRow.appendChild(makeBadgeLink(item.devto_url, 'DEV.to LIVE · ' + Number(item.devto_views || 0) + 'v / ' + (Number(item.devto_reactions || 0) + Number(item.devto_comments || 0)) + 'e ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('DEV.to Queued', false));
+    }
+
+    if (item.whop_post_id) {
+      metaRow.appendChild(makeBadgeSpan('Whop: LIVE FORUM SYNCED · ' + Number(item.whop_views || 0) + 'v', true));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Whop: 1-HR PACK READY · ' + Number(item.whop_views || 0) + 'v', false));
+    }
+
+    if (item.substack_url) {
+      metaRow.appendChild(makeBadgeLink(item.substack_url, 'Substack LIVE ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Substack RSS Ready', false));
+    }
+
+    if (item.medium_url) {
+      metaRow.appendChild(makeBadgeLink(item.medium_url, 'Medium · ' + (item.medium_publication || 'Live') + ' ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Medium Ready', false));
+    }
+
+    if (item.patreon_post_id && item.patreon_url) {
+      metaRow.appendChild(makeBadgeLink(item.patreon_url, 'Patreon LIVE ↗'));
+    } else {
+      metaRow.appendChild(makeBadgeSpan('Patreon MD Ready', false));
+    }
+    top.appendChild(metaRow);
+
+    var postHref = './posts/' + encodeURIComponent(String(item.slug || '')) + '/index.html';
+    var metrics = document.createElement('div');
+    metrics.className = 'cf-bar-metrics';
+    var viewsSpan = document.createElement('span');
+    var viewsStrong = document.createElement('strong');
+    viewsStrong.textContent = String(Number(item.views || 0));
+    viewsSpan.appendChild(viewsStrong);
+    viewsSpan.appendChild(document.createTextNode(' total views'));
+    metrics.appendChild(viewsSpan);
+    var dotSpan = document.createElement('span');
+    dotSpan.textContent = '·';
+    metrics.appendChild(dotSpan);
+    var wordsSpan = document.createElement('span');
+    wordsSpan.textContent = String(Number(item.word_count || 0)) + ' words';
+    metrics.appendChild(wordsSpan);
+    var prevLink = document.createElement('a');
+    prevLink.className = 'quiet-link';
+    prevLink.href = postHref;
+    prevLink.textContent = 'Preview →';
+    metrics.appendChild(prevLink);
+    top.appendChild(metrics);
+    card.appendChild(top);
+
+    var h3 = document.createElement('h3');
+    h3.className = 'cf-dispatch-title';
+    var titleLink = document.createElement('a');
+    titleLink.href = postHref;
+    titleLink.textContent = String(item.title || '');
+    h3.appendChild(titleLink);
+    card.appendChild(h3);
+
+    var details = document.createElement('details');
+    details.className = 'cf-drawer';
+    var summary = document.createElement('summary');
+    summary.textContent = 'Syndication & 1-Click Copy Packs (' + String(item.day_label || '') + ')';
+    details.appendChild(summary);
+    var ctaRow = document.createElement('div');
+    ctaRow.className = 'cta-row';
+    ctaRow.style.paddingTop = '0.5rem';
+    ctaRow.setAttribute('role', 'group');
+    ctaRow.setAttribute('aria-label', 'Syndication actions for ' + String(item.title || ''));
+
+    var whopBtn = document.createElement('a');
+    whopBtn.className = 'btn btn-primary';
+    whopBtn.href = String(item.whop_site_url || item.canonical_url || '#');
+    whopBtn.target = '_blank';
+    whopBtn.rel = 'noopener';
+    whopBtn.textContent = 'Open on faultlessai.whop.site ↗';
+    ctaRow.appendChild(whopBtn);
+
+    var studioBtn = document.createElement('a');
+    studioBtn.className = 'btn';
+    studioBtn.href = './studio.html';
+    studioBtn.textContent = 'Open Rich Copy Studio →';
+    ctaRow.appendChild(studioBtn);
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn copy-pack-btn';
+    copyBtn.setAttribute('data-copy-text', String(item.canonical_url || ''));
+    copyBtn.setAttribute('data-label', 'Copy Canonical URL');
+    copyBtn.textContent = 'Copy Canonical URL';
+    ctaRow.appendChild(copyBtn);
+
+    details.appendChild(ctaRow);
+    card.appendChild(details);
+    return card;
+  }
+
+  function hydrateFromCurriculumLedgerJson() {
+    if (routerMode !== 'multipage') return;
+    if (typeof fetch !== 'function' || !location.protocol || location.protocol.indexOf('http') !== 0) return;
+    fetch('./curriculum_ledger.json')
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error('ledger_unavailable');
+        return r.json();
+      })
+      .then(function (payload) {
+        if (!payload || !Array.isArray(payload.articles) || !payload.articles.length) return;
+        var list = payload.articles;
+        if (STATE && STATE.timeseries && list.length > (STATE.timeseries.curriculum || []).length) {
+          STATE.timeseries.curriculum = list;
+          renderChart();
+        }
+        var ledgerHost = document.getElementById('cf-ledger-list');
+        if (ledgerHost) {
+          while (ledgerHost.firstChild) ledgerHost.removeChild(ledgerHost.firstChild);
+          list.forEach(function (item, idx) {
+            ledgerHost.appendChild(buildHydratedLedgerCard(item, idx));
+          });
+          var totalBadge = document.getElementById('cf-ledger-total-badge');
+          if (totalBadge) totalBadge.textContent = list.length + ' Verified Total';
+          applyLedgerFilter();
+        }
+        var slugSelect = document.getElementById('m-slug');
+        if (slugSelect && list.length > slugSelect.options.length) {
+          while (slugSelect.firstChild) slugSelect.removeChild(slugSelect.firstChild);
+          list.forEach(function (item) {
+            var opt = document.createElement('option');
+            opt.value = String(item.slug || '');
+            opt.textContent = String(item.day_badge || '') + ' — ' + String(item.title || '').slice(0, 58);
+            slugSelect.appendChild(opt);
+          });
+        }
+      })
+      .catch(function () {});
+  }
+  hydrateFromCurriculumLedgerJson();
 
   // Hot-update KPIs & Platform Bars when /api/actions/* returns fresh insights
   function applyFreshInsights(nextInsights) {
@@ -2411,20 +2781,23 @@ def render_insights_dashboard_html(
         )
 
     # Ordered Curriculum Matrix & Syndication Drawers (Band 5 — Strict Ascending 01 -> N!)
-    article_options_html: list[str] = []
-    ledger_cards_html: list[str] = []
-    sr_chart_rows_html: list[str] = []
+    ssr_option_items = curriculum_items[-60:] if static_mode else curriculum_items
+    ssr_sr_items = curriculum_items[-16:] if static_mode else curriculum_items
+    ssr_ledger_items = curriculum_items[-16:] if static_mode else curriculum_items
 
-    for card_idx, item in enumerate(curriculum_items):
+    article_options_html: list[str] = [
+        f'<option value="{html.escape(str(item["slug"]), quote=True)}">{html.escape(item["day_badge"])} — {html.escape(item["title"][:58])}</option>'
+        for item in ssr_option_items
+    ]
+    sr_chart_rows_html: list[str] = [
+        f"<tr><td>{html.escape(item['day_badge'])}</td><td>{html.escape(item['title'])}</td>"
+        f"<td>{item['views']}</td><td>{item['clicks']}</td><td>{item['verify_ms']} ms</td></tr>"
+        for item in ssr_sr_items
+    ]
+    ledger_cards_html: list[str] = []
+
+    for card_idx, item in enumerate(ssr_ledger_items):
         slug = str(item["slug"])
-        d_num = int(item["series_day"])
-        article_options_html.append(
-            f'<option value="{html.escape(slug, quote=True)}">{html.escape(item["day_badge"])} — {html.escape(item["title"][:58])}</option>'
-        )
-        sr_chart_rows_html.append(
-            f"<tr><td>{html.escape(item['day_badge'])}</td><td>{html.escape(item['title'])}</td>"
-            f"<td>{item['views']}</td><td>{item['clicks']}</td><td>{item['verify_ms']} ms</td></tr>"
-        )
 
         bundles: dict[str, str] = {}
         if include_copy_bundles:
@@ -2464,24 +2837,24 @@ def render_insights_dashboard_html(
             )
 
         devto_badge = (
-            f'<a class="badge badge-verified" style="text-decoration:none;" href="{html.escape(item["devto_url"], quote=True)}" target="_blank" rel="noopener">'
+            f'<a class="badge badge-verified" href="{html.escape(item["devto_url"], quote=True)}" target="_blank" rel="noopener">'
             f'DEV.to LIVE · {item["devto_views"]}v / {item["devto_reactions"] + item["devto_comments"]}e ↗</a>'
             if item["devto_article_id"]
             else '<span class="badge">DEV.to Queued</span>'
         )
         med_badge = (
-            f'<a class="badge badge-verified" style="text-decoration:none;" href="{html.escape(item["medium_url"], quote=True)}" target="_blank" rel="noopener">'
+            f'<a class="badge badge-verified" href="{html.escape(item["medium_url"], quote=True)}" target="_blank" rel="noopener">'
             f'Medium · {html.escape(item["medium_publication"] or "Live")} ↗</a>'
             if item["medium_url"]
             else '<span class="badge">Medium Ready</span>'
         )
         pat_badge = (
-            f'<a class="badge badge-verified" style="text-decoration:none;" href="{html.escape(item["patreon_url"], quote=True)}" target="_blank" rel="noopener">Patreon LIVE ↗</a>'
+            f'<a class="badge badge-verified" href="{html.escape(item["patreon_url"], quote=True)}" target="_blank" rel="noopener">Patreon LIVE ↗</a>'
             if item["patreon_post_id"]
             else '<span class="badge">Patreon MD Ready</span>'
         )
         sub_badge = (
-            f'<a class="badge badge-verified" style="text-decoration:none;" href="{html.escape(item["substack_url"], quote=True)}" target="_blank" rel="noopener">Substack LIVE ↗</a>'
+            f'<a class="badge badge-verified" href="{html.escape(item["substack_url"], quote=True)}" target="_blank" rel="noopener">Substack LIVE ↗</a>'
             if item.get("substack_url")
             else '<span class="badge">Substack RSS Ready</span>'
         )
@@ -2489,7 +2862,7 @@ def render_insights_dashboard_html(
         missing_med_flag = "0" if item["medium_url"] else "1"
         missing_sub_flag = "0" if item.get("substack_url") else "1"
         missing_pat_flag = "0" if item["patreon_post_id"] else "1"
-        search_hay = f"{item['day_badge']} {item['title']} {item['pillar_label']} {item['medium_publication']}"
+        search_hay = f"{item['day_badge']} {item['title']} {item['pillar_label']} {item['pillar']} {item['medium_publication']}"
         local_post_href = f"{site_prefix}/posts/{html.escape(slug, quote=True)}/index.html"
         page_hide_attr = ' data-page-hidden="1"' if card_idx >= 8 else ""
 
@@ -2510,7 +2883,7 @@ def render_insights_dashboard_html(
               <button type="button" class="btn copy-pack-btn" data-copy-text="{html.escape(item['canonical_url'], quote=True)}" data-label="Copy Canonical URL">Copy Canonical URL</button>"""
 
         ledger_cards_html.append(
-            f"""        <article class="cf-dispatch-card" data-ledger-card="1"{page_hide_attr} data-missing-medium="{missing_med_flag}" data-missing-substack="{missing_sub_flag}" data-missing-patreon="{missing_pat_flag}" data-search="{html.escape(search_hay, quote=True)}">
+            f"""        <article class="cf-dispatch-card" data-ledger-card="1"{page_hide_attr} data-pillar="{html.escape(str(item['pillar']), quote=True)}" data-missing-medium="{missing_med_flag}" data-missing-substack="{missing_sub_flag}" data-missing-patreon="{missing_pat_flag}" data-search="{html.escape(search_hay, quote=True)}">
           <div class="cf-dispatch-top">
             <div class="meta-row">
               <span class="badge badge-verified tabular">{html.escape(item["day_badge"])} · {item["verify_ms"]} ms</span>
@@ -2604,7 +2977,7 @@ def render_insights_dashboard_html(
         slim_curr = [
             {k: row[k] for k in chart_keys if k in row}
             for row in (data.get("timeseries", {}).get("curriculum") or [])
-        ]
+        ][-30:]
         embedded_insights = {
             "generated_at": data["generated_at"],
             "kpis": data["kpis"],
@@ -2755,6 +3128,52 @@ def render_insights_dashboard_html(
           </div>
         </section>"""
 
+    seo_geo = data.get("seo_geo") or {}
+    seo_files = seo_geo.get("files") or {}
+    seo_status_lbl = str(seo_geo.get("status_label") or "ROOT FILES PENDING")
+    seo_status_cls = (
+        "badge badge-verified"
+        if seo_geo.get("audit_passed") is True
+        else ("badge badge-warn" if seo_geo.get("audit_passed") is False else "badge")
+    )
+    seo_file_badges = "".join(
+        f'<span class="{"badge badge-verified" if seo_files.get(f_key) else "badge"}">{html.escape(f_lbl)}</span>'
+        for f_key, f_lbl in (
+            ("robots_txt", "robots.txt"),
+            ("llms_txt", "llms.txt"),
+            ("llms_full_txt", "llms-full.txt"),
+            ("sitemap_xml", "sitemap.xml"),
+            ("articles_json", "articles.json"),
+            ("curriculum_ledger_json", "curriculum_ledger.json"),
+        )
+    )
+
+    trends_listing = data.get("trends_and_listing") or {}
+    pillar_rows_html: list[str] = []
+    for pr in trends_listing.get("pillars") or []:
+        p_lbl = html.escape(str(pr.get("label") or pr.get("pillar") or ""))
+        top_sig = html.escape(str(pr.get("top_signal_title") or "")[:64])
+        pillar_rows_html.append(
+            f"""            <li class="cf-bar-row">
+              <div class="cf-bar-content">
+                <div>
+                  <span class="cf-bar-name">{p_lbl}</span>
+                  <div style="font-size:0.78rem;color:var(--text-muted);">Top Signal: {top_sig}</div>
+                </div>
+                <div class="cf-bar-metrics">
+                  <span><strong>{int(pr.get("articles_count", 0))}</strong> posts</span>
+                  <span><strong>{int(pr.get("total_views", 0))}</strong> views</span>
+                  <span><strong>{int(pr.get("live_signals_total", 0))}</strong> live ({int(pr.get("unused_trending_count", 0))} &ge;265)</span>
+                </div>
+              </div>
+            </li>"""
+        )
+    listing_r = trends_listing.get("listing_readiness") or {}
+    pillar_counts = {
+        str(p): sum(1 for c in curriculum_items if c.get("pillar") == p)
+        for p in ("pillar_a", "pillar_b", "pillar_c")
+    }
+
     # --- PAGE 1: OVERVIEW ---
     overview_section_html = f"""      <section id="page-overview" class="cf-page-view" data-page-view="overview"{'' if eff_page == 'overview' else ' hidden'}>
 {_masthead("overview")}
@@ -2849,6 +3268,47 @@ def render_insights_dashboard_html(
                 <thead><tr><th scope="col">Day</th><th scope="col">Title</th><th scope="col">Views</th><th scope="col">Clicks</th><th scope="col">Sandbox</th></tr></thead>
                 <tbody>{"".join(sr_chart_rows_html)}</tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="seo-geo-trend-band" class="cf-band" aria-label="SEO, GEO and 3-Pillar Trend Readiness">
+          <div class="cf-two-col">
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">Search &amp; AI Discovery</span>
+                  <h2 class="cf-panel-title">SEO &amp; GEO Health</h2>
+                </div>
+                <span class="{seo_status_cls}">{html.escape(seo_status_lbl)}</span>
+              </div>
+              <div class="meta-row" style="margin-top:0.85rem;">
+                <span class="badge badge-verified tabular">AI Crawlers: {int(seo_geo.get("ai_crawlers_count", 9))}/9</span>
+                <span class="badge badge-verified tabular">JSON-LD Schemas: {int(seo_geo.get("required_schemas_count", 4))}/4</span>
+                <span class="badge tabular">Posts Ready: {int(seo_geo.get("posts_seo_geo_ready", 0))}/{int(seo_geo.get("posts_total", 0))}</span>
+              </div>
+              <div class="meta-row" style="margin-top:0.65rem;">
+                {seo_file_badges}
+              </div>
+            </div>
+
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">3-Pillar Reliability Flow</span>
+                  <h2 class="cf-panel-title">Dev/AI Trend &amp; Listing Readiness</h2>
+                </div>
+                <span class="badge badge-verified tabular">{int(listing_r.get("packets_exported", 0))}/{int(listing_r.get("articles_total", 0))} Packets</span>
+              </div>
+              <ul class="cf-bar-list">
+{chr(10).join(pillar_rows_html)}
+              </ul>
+              <div class="meta-row" style="margin-top:0.75rem;">
+                <span class="badge tabular">{int(listing_r.get("configured_channels", 6))} Channels</span>
+                <span class="badge tabular">{int(listing_r.get("publications_count", 5))} Tech Pubs</span>
+                <span class="badge tabular">{int(listing_r.get("radar_communities_count", 6))} Dev Communities</span>
+                <span class="badge badge-verified tabular">&le; {int(listing_r.get("max_storefront_links", 2))} Storefront Links/Post</span>
+              </div>
             </div>
           </div>
         </section>
@@ -3278,7 +3738,10 @@ def render_insights_dashboard_html(
                 <span class="topic-label" style="margin-bottom:0.15rem;">Strict Ascending Order (Day 01 → Day {kpis["verified_articles"]:02d})</span>
                 <h2 id="curriculum-ledger-heading" class="cf-panel-title">Omnichannel Curriculum &amp; 1-Click Syndication Ledger</h2>
               </div>
-              <span id="cf-ledger-count" class="badge tabular">Showing 1–{shown_initial} of {len(curriculum_items)}</span>
+              <div class="meta-row">
+                <span id="cf-ledger-count" class="badge tabular" data-total-count="{len(curriculum_items)}">Showing 1–{shown_initial} of {len(curriculum_items)}</span>
+                <span id="cf-ledger-total-badge" class="badge badge-verified tabular">{len(curriculum_items)} Verified Total</span>
+              </div>
             </div>
 
             <div class="cf-ledger-controls">
@@ -3287,6 +3750,9 @@ def render_insights_dashboard_html(
                 <button type="button" class="cf-seg-btn" data-ledger-filter="missing_substack" aria-pressed="false">Pending Substack ({pending_sub_count})</button>
                 <button type="button" class="cf-seg-btn" data-ledger-filter="missing_medium" aria-pressed="false">Pending Medium Import ({pending_med_count})</button>
                 <button type="button" class="cf-seg-btn" data-ledger-filter="missing_patreon" aria-pressed="false">Pending Patreon Post ({pending_pat_count})</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="pillar_a" aria-pressed="false">AI Agents ({pillar_counts["pillar_a"]})</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="pillar_b" aria-pressed="false">SQLite WAL ({pillar_counts["pillar_b"]})</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="pillar_c" aria-pressed="false">Webhooks &amp; Security ({pillar_counts["pillar_c"]})</button>
               </div>
               <div>
                 <label for="cf-ledger-search" class="sr-only">Search curriculum dispatches</label>
@@ -3294,7 +3760,7 @@ def render_insights_dashboard_html(
               </div>
             </div>
 
-            <div>
+            <div id="cf-ledger-list">
 {chr(10).join(ledger_cards_html) if ledger_cards_html else '<p>No articles verified yet. Run <code>python3 autopilot.py run-daily</code>.</p>'}
             </div>
 
@@ -3392,17 +3858,75 @@ def render_insights_dashboard_html(
     return _strip_backticks_outside_scripts(raw_page)
 
 
+def _build_curriculum_ledger_json_payload(insights: Mapping[str, Any]) -> dict[str, Any]:
+    """Build compact `site/curriculum_ledger.json` payload (zero `html_body`, full channel/view/pillar metadata)."""
+    ledger_articles: list[dict[str, Any]] = []
+    for item in (insights.get("timeseries") or {}).get("curriculum") or []:
+        d_num = int(item.get("series_day") or 1)
+        ledger_articles.append(
+            {
+                "slug": str(item.get("slug") or ""),
+                "series_day": d_num,
+                "series_denominator": series_day_denominator(d_num),
+                "day_badge": str(item.get("day_badge") or ""),
+                "day_label": str(item.get("day_label") or ""),
+                "pillar": str(item.get("pillar") or ""),
+                "pillar_label": str(item.get("pillar_label") or ""),
+                "title": str(item.get("title") or "").replace("`", ""),
+                "word_count": int(item.get("word_count") or 0),
+                "verify_ms": float(item.get("verify_ms") or 0.0),
+                "views": int(item.get("views") or 0),
+                "devto_views": int(item.get("devto_views") or 0),
+                "devto_reactions": int(item.get("devto_reactions") or 0),
+                "devto_comments": int(item.get("devto_comments") or 0),
+                "whop_views": int(item.get("whop_views") or 0),
+                "clicks": int(item.get("clicks") or 0),
+                "engagement": int(item.get("engagement") or 0),
+                "created_date": str(item.get("created_date") or ""),
+                "canonical_url": str(item.get("canonical_url") or ""),
+                "whop_site_url": str(item.get("whop_site_url") or ""),
+                "devto_article_id": item.get("devto_article_id"),
+                "devto_url": str(item.get("devto_url") or ""),
+                "devto_live": item.get("devto_article_id") is not None,
+                "whop_post_id": str(item.get("whop_post_id") or ""),
+                "whop_live": bool(item.get("whop_post_id")),
+                "patreon_post_id": str(item.get("patreon_post_id") or ""),
+                "patreon_url": str(item.get("patreon_url") or ""),
+                "patreon_live": bool(item.get("patreon_post_id")),
+                "medium_url": str(item.get("medium_url") or ""),
+                "medium_publication": str(item.get("medium_publication") or ""),
+                "medium_status": str(item.get("medium_status") or ""),
+                "medium_live": bool(item.get("medium_url") or item.get("medium_post_id")),
+                "substack_url": str(item.get("substack_url") or ""),
+                "substack_live": bool(item.get("substack_url") or item.get("substack_post_id")),
+            }
+        )
+    return {
+        "generated_at": str(insights.get("generated_at") or utc_now_iso()),
+        "count": len(ledger_articles),
+        "brand_name": str(insights.get("brand_name") or "Faultless AI").replace("`", ""),
+        "articles": ledger_articles,
+    }
+
+
 def write_static_dashboard(
     config: AppConfig,
     *,
     db: Optional[PipelineDatabase] = None,
 ) -> Path:
-    """Write all 5 standalone page-wise static `site/dashboard*.html` mirrors (`noindex, nofollow`)."""
+    """Write `site/curriculum_ledger.json` and all 5 standalone page-wise static `site/dashboard*.html` mirrors."""
     config.site_dir.mkdir(parents=True, exist_ok=True)
     (config.site_dir / "dashboard.css").write_text(DASHBOARD_EXTRA_CSS.strip() + "\n", encoding="utf-8")
     (config.site_dir / "dashboard.js").write_text(DASHBOARD_INTERACTIVE_JS.strip() + "\n", encoding="utf-8")
     eff_db = db or PipelineDatabase(config.db_path)
     insights = build_insights_payload(config, db=eff_db)
+    ledger_payload = _build_curriculum_ledger_json_payload(insights)
+    (config.site_dir / "curriculum_ledger.json").write_text(
+        json.dumps(ledger_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    if isinstance(insights.get("seo_geo"), dict) and isinstance(insights["seo_geo"].get("files"), dict):
+        insights["seo_geo"]["files"]["curriculum_ledger_json"] = True
     for page_key, filename in STATIC_DASHBOARD_FILES.items():
         page_path = config.site_dir / filename
         html_text = render_insights_dashboard_html(

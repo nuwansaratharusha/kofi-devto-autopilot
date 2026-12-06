@@ -400,6 +400,7 @@ def build_substack_rss_xml(articles: list[ArticleRecord], config: AppConfig) -> 
         )
         art_meta = get_article_art_metadata(art, config, fallback_day=idx_pos)
         cover_url = str(art_meta["cover_url"])
+        cover_mime = "image/svg+xml" if cover_url.lower().split("?", 1)[0].endswith(".svg") else "image/jpeg"
         rich_html = render_channel_rich_html(
             art,
             config,
@@ -415,7 +416,7 @@ def build_substack_rss_xml(articles: list[ArticleRecord], config: AppConfig) -> 
             f'      <guid isPermaLink="true">{html.escape(art.canonical_url)}</guid>\n'
             f"      <pubDate>{html.escape(pub_rfc)}</pubDate>\n"
             f"      <description>{html.escape(art.subtitle)}</description>\n"
-            f'      <enclosure url="{html.escape(cover_url, quote=True)}" type="image/jpeg" length="150000" />\n'
+            f'      <enclosure url="{html.escape(cover_url, quote=True)}" type="{cover_mime}" length="150000" />\n'
             f"      <content:encoded><![CDATA[{safe_cdata}]]></content:encoded>\n"
             "    </item>"
         )

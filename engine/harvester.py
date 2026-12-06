@@ -16,6 +16,7 @@ from engine.curriculum_30d import EXTRA_21_PILLAR_SEEDS
 from engine.db import utc_now_iso
 from engine.devto_client import build_ssl_context
 from engine.models import TopicSignal
+from engine.trend_research import research_market_trends
 from engine.verifier import BANNED_SLOP_PHRASES
 
 _HARVESTER_SSL_CTX = build_ssl_context()
@@ -520,6 +521,8 @@ def harvest_signals(
         collected.extend(fetch_hn_signals(http_get=http_get, sleeper=sleeper))
         collected.extend(fetch_github_trending_signals(http_get=http_get, sleeper=sleeper))
         collected.extend(fetch_pypi_rss_signals(http_get=http_get, sleeper=sleeper))
+        trend_report = research_market_trends(offline=False, http_get=http_get, sleeper=sleeper)
+        collected.extend(trend_report.get("signals", []))
 
     collected.extend(seed.with_defaults(now_iso) for seed in DETERMINISTIC_PILLAR_SEEDS)
 

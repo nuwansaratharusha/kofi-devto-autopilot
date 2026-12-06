@@ -20,7 +20,7 @@ from typing import Any, Callable, Mapping, Optional
 
 from engine.config import AppConfig
 from engine.devto_client import HttpResult, _urllib_sender
-from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord
+from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, series_day_denominator
 from engine.site_builder import render_markdown_to_html
 from engine.storefronts import append_storefront_utm
 
@@ -88,9 +88,10 @@ def _rewrite_html_utm_for_blogger(
     return re.sub(r'href="([^"]+)"', _replace_href, no_buttons)
 
 
-def format_blogger_series_title(article: ArticleRecord, total_days: int = 30) -> str:
+def format_blogger_series_title(article: ArticleRecord, total_days: Optional[int] = None) -> str:
     day_num = max(1, int(article.series_day or 1))
-    prefix = f"[Day {day_num}/{total_days}] "
+    eff_total = int(total_days) if total_days is not None else series_day_denominator(day_num)
+    prefix = f"[Day {day_num}/{eff_total}] "
     if article.title.startswith("[Day "):
         return article.title
     return f"{prefix}{article.title}"
@@ -101,10 +102,14 @@ def build_blogger_series_html(
     config: AppConfig,
     *,
     series_articles: Optional[list[ArticleRecord]] = None,
-    total_days: int = 30,
+    total_days: Optional[int] = None,
 ) -> str:
     """Render complete Blogger API v3 HTML body with series banner, UTMs, and series index."""
     day_num = max(1, int(article.series_day or 1))
+    max_day = max(
+        [day_num] + [max(1, int(a.series_day or 1)) for a in (series_articles or [])]
+    )
+    eff_total = int(total_days) if total_days is not None else series_day_denominator(max_day)
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
     dur_ms = article.verification.get("total_duration_ms", 0)
     blocks_n = article.verification.get("code_blocks_tested", 2)
@@ -137,16 +142,16 @@ def build_blogger_series_html(
             target = item.blogger_url or append_blogger_utm(item.canonical_url, slug=item.slug)
             if item.slug == article.slug:
                 index_items.append(
-                    f"<li><strong>Day {item_day}/{total_days}: {html.escape(item.title)} (Current Lesson)</strong></li>"
+                    f"<li><strong>Day {item_day}/{eff_total}: {html.escape(item.title)} (Current Lesson)</strong></li>"
                 )
             else:
                 index_items.append(
                     f'<li><a href="{html.escape(target, quote=True)}" rel="noopener">'
-                    f"Day {item_day}/{total_days}: {html.escape(item.title)}</a></li>"
+                    f"Day {item_day}/{eff_total}: {html.escape(item.title)}</a></li>"
                 )
     else:
         index_items.append(
-            f"<li><strong>Day {day_num}/{total_days}: {html.escape(article.title)}</strong></li>"
+            f"<li><strong>Day {day_num}/{eff_total}: {html.escape(article.title)}</strong></li>"
         )
 
     series_index_html = "\n".join(index_items)
@@ -154,12 +159,12 @@ def build_blogger_series_html(
     return f"""<div class="autopilot-blogger-series" style="line-height:1.7;font-size:16px;">
   <div style="padding:16px 18px;margin-bottom:22px;border-left:4px solid #0f766e;background:#f1f5f9;color:#0f172a;border-radius:6px;">
     <p style="margin:0 0 6px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:0.04em;color:#0f766e;">
-      Series: {html.escape(SERIES_30D_NAME)} · Day {day_num} of {total_days}
+      Series: {html.escape(SERIES_30D_NAME)} · Day {day_num} of {eff_total}
     </p>
     <p style="margin:0;font-size:14px;color:#334155;">
       <strong>Track:</strong> {html.escape(meta["label"])} ·
       <strong>Sandbox Gate:</strong> {blocks_n} runnable blocks verified in {dur_ms} ms (<code>python3 -I</code> exit 0) ·
-      <a href="{html.escape(hub_url, quote=True)}" rel="noopener" style="color:#0f766e;font-weight:700;">Browse All 30 Days &amp; Benchmarks</a>
+      <a href="{html.escape(hub_url, quote=True)}" rel="noopener" style="color:#0f766e;font-weight:700;">Browse All {eff_total} Days &amp; Benchmarks</a>
     </p>
   </div>
 
@@ -200,10 +205,16 @@ def build_blogger_payload(
     series_articles: Optional[list[ArticleRecord]] = None,
 ) -> tuple[dict[str, Any], str]:
     """Construct Blogger API v3 post resource and raw HTML string."""
+    day_num = max(1, int(article.series_day or 1))
+    max_day = max(
+        [day_num] + [max(1, int(a.series_day or 1)) for a in (series_articles or [])]
+    )
+    eff_total = series_day_denominator(max_day)
     content_html = build_blogger_series_html(
         article,
         config,
         series_articles=series_articles,
+        total_days=eff_total,
     )
     raw_labels = [*article.tags[:4], "30dayseries", "python", "reliability"]
     labels: list[str] = []
@@ -214,7 +225,7 @@ def build_blogger_payload(
     labels = labels[:8]
     payload: dict[str, Any] = {
         "kind": "blogger#post",
-        "title": format_blogger_series_title(article),
+        "title": format_blogger_series_title(article, total_days=eff_total),
         "content": content_html,
         "labels": labels,
     }

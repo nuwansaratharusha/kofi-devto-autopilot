@@ -61,8 +61,10 @@ from engine.patreon_client import (
     write_patreon_setup_guide,
 )
 from engine.pinterest_client import PinterestClient
+from engine.seo_geo import audit_site_seo_geo, submit_indexnow
 from engine.site_builder import SITE_STYLESHEET, build_static_site, refresh_site_scoreboard
 from engine.storefronts import StorefrontApiError, sync_storefronts
+from engine.trend_research import research_market_trends
 from engine.verifier import verify_article
 from engine.whop_client import (
     DEFAULT_WHOP_COMPANY_ID,
@@ -320,8 +322,10 @@ def cmd_run_pipeline(
         )
         for item in processed_articles:
             devto_state = item.get("devto", {}).get("status", "local_bundle_ready")
+            item_day = int(item.get("series_day") or 1)
+            item_denom = series_day_denominator(item_day)
             print(
-                f"  - [Day {item['series_day']}/30 | {item['status']}] {item['slug']} ({item['word_count']} words | dev.to: {devto_state})"
+                f"  - [Day {item['series_day']}/{item_denom} | {item['status']}] {item['slug']} ({item['word_count']} words | dev.to: {devto_state})"
             )
         print(f"Static site built at: {site_summary['index_html']}")
     return summary
@@ -349,15 +353,21 @@ def cmd_run_daily(
     advance_series: bool = False,
     max_new_articles: int = 1,
     slot_cooldown_minutes: int = 90,
+    clamp_30d: Optional[bool] = None,
     as_json: bool = False,
 ) -> dict[str, Any]:
-    """Execute daily/multi-slot omnichannel publishing (up to 3 new verified articles/day)."""
+    """Execute daily/multi-slot omnichannel publishing (up to 3 new verified [Day NN] articles/day)."""
     run_id = f"daily_{uuid.uuid4().hex[:12]}"
     started_at = utc_now_iso()
     effective_date = (date_str or colombo_today_iso()).strip()
-    day_num = compute_series_day_for_date(effective_date, config.experiment_start_date)
     clamped_max_new = max(1, min(3, int(max_new_articles)))
     use_advance = bool(advance_series) or clamped_max_new > 1
+    eff_clamp = (not use_advance) if clamp_30d is None else bool(clamp_30d)
+    day_num = compute_series_day_for_date(
+        effective_date,
+        config.experiment_start_date,
+        clamp_30d=eff_clamp,
+    )
 
     db = PipelineDatabase(config.db_path)
     product_info = _load_or_build_products(config, force_rebuild=False)
@@ -443,6 +453,7 @@ def cmd_run_daily(
         n_res: dict[str, Any] = {"status": "no_article_available"}
         pin_res: dict[str, Any] = {"status": "no_article_available"}
         d_res: dict[str, Any] = {"status": "no_article_available"}
+        bundle_res: dict[str, str] = {}
 
         if cur_art.status in {"code_verified", "staged_draft", "published_live"}:
             all_verified_pre = db.list_articles(verified_only=True)
@@ -511,7 +522,7 @@ def cmd_run_daily(
             cur_art = db.save_article(cur_art)
 
             all_verified_cur = db.list_articles(verified_only=True)
-            export_article_bundle(cur_art, config, series_articles=all_verified_cur)
+            bundle_res = export_article_bundle(cur_art, config, series_articles=all_verified_cur)
 
             if force_devto or is_mon_wed_fri(effective_date):
                 if offline and config.devto_api_key:
@@ -558,6 +569,7 @@ def cmd_run_daily(
         articles_batch.append(
             {
                 "series_day": int(cur_art.series_day or day_num),
+                "series_denominator": series_day_denominator(int(cur_art.series_day or day_num)),
                 "slug": cur_art.slug,
                 "title": cur_art.title,
                 "status": cur_art.status,
@@ -565,6 +577,8 @@ def cmd_run_daily(
                 "whop_status": w_res.get("status"),
                 "devto_status": d_res.get("status"),
                 "devto_url": cur_art.devto_url,
+                "listing_packets_json": bundle_res.get("listing_packets_json", ""),
+                "listing_packets_md": bundle_res.get("listing_packets_md", ""),
             }
         )
 
@@ -667,6 +681,20 @@ def cmd_run_daily(
         config,
         experiment_report=exp_artifacts["report"],
     )
+    indexnow_urls = [
+        a.canonical_url for a in target_articles if getattr(a, "canonical_url", "")
+    ]
+    indexnow_urls.append(f"{config.canonical_base_url.rstrip('/')}/")
+    indexnow_res = submit_indexnow(
+        indexnow_urls,
+        config.canonical_base_url,
+        offline=offline,
+        site_dir=config.site_dir,
+    )
+    budget_res = persist_daily_budget_checkpoint(db, config)
+    trend_signals_count = sum(
+        1 for s in discovered if getattr(s, "source", "") != "deterministic_seed"
+    )
     radar_summary = generate_daily_growth_radar(
         db,
         config,
@@ -727,6 +755,15 @@ def cmd_run_daily(
         "storefronts": store_sync_res,
         "analytics": analytics_sync_res,
         "site": site_summary,
+        "indexnow": indexnow_res,
+        "daily_budget": {
+            "target_usd": budget_res["target_usd"],
+            "active_cycle": budget_res["active_cycle"],
+            "runway": budget_res["runway"],
+            "state_path": budget_res["state_path"],
+            "export_path": budget_res["export_path"],
+        },
+        "trend_signals_count": trend_signals_count,
         "radar": radar_summary,
         "experiment_report_json": exp_artifacts["json_path"],
         "experiment_report_md": exp_artifacts["markdown_path"],
@@ -750,6 +787,7 @@ def cmd_batch_patreon(
     start_date: Optional[str] = None,
     days: int = 7,
     offline: bool = False,
+    clamp_30d: bool = True,
     as_json: bool = False,
 ) -> dict[str, Any]:
     """Generate a 7-day verified Patreon Public + Paid/Shop queue pack + attachment manifest."""
@@ -760,6 +798,7 @@ def cmd_batch_patreon(
         start_date=eff_start,
         days=days,
         offline=offline,
+        clamp_30d=clamp_30d,
     )
     db = PipelineDatabase(config.db_path)
     all_verified = db.list_articles(verified_only=True)
@@ -779,8 +818,10 @@ def cmd_batch_patreon(
             f"Generated {batch_res['days']}-day Patreon Scheduler Batch ({batch_res['start_date']} -> {batch_res['end_date']}):"
         )
         for item in batch_res["items"]:
+            item_day = int(item["series_day"])
+            item_denom = item.get("series_denominator") or series_day_denominator(item_day)
             print(
-                f"  - [Day {item['series_day']}/30 | {item['date']}] {item['slug']} -> {Path(item['public_markdown_path']).name}"
+                f"  - [Day {item['series_day']}/{item_denom} | {item['date']}] {item['slug']} -> {Path(item['public_markdown_path']).name}"
             )
         print(f"Batch manifest ready at: {batch_res['manifest_path']}")
     return batch_res
@@ -1129,6 +1170,162 @@ def cmd_build_site(
     return out
 
 
+def cmd_research_trends(
+    config: AppConfig,
+    *,
+    pillar: Optional[str] = None,
+    limit: int = 12,
+    offline: bool = False,
+    persist: bool = False,
+    as_json: bool = False,
+) -> dict[str, Any]:
+    """Harvest and score live 3-pillar developer & AI-engineering trend candidates."""
+    pillar_code = PILLAR_CLI_MAP.get(pillar.lower(), pillar) if pillar else None
+    raw_res = research_market_trends(
+        offline=offline,
+        pillar=pillar_code,
+        limit=max(1, int(limit)),
+    )
+    signals_objs = list(raw_res.get("signals") or [])
+    persisted_count = 0
+    if persist and signals_objs:
+        db = PipelineDatabase(config.db_path)
+        persisted_count = int(db.upsert_signals(signals_objs))
+
+    out: dict[str, Any] = {
+        "ok": bool(raw_res.get("ok", True)),
+        "mode": raw_res.get("mode", "offline" if offline else "live"),
+        "pillar_filter": raw_res.get("pillar_filter"),
+        "total_raw": int(raw_res.get("total_raw", 0)),
+        "filtered_zero_trend": int(raw_res.get("filtered_zero_trend", 0)),
+        "persisted_count": persisted_count,
+        "candidates": list(raw_res.get("candidates") or []),
+        "signals": [s.to_dict() if hasattr(s, "to_dict") else s for s in signals_objs],
+    }
+    if as_json:
+        print(json.dumps(out, indent=2))
+    else:
+        print(
+            f"Trend Research ({out['mode']}): {len(out['candidates'])} scored candidates "
+            f"(raw={out['total_raw']}, filtered_zero_trend={out['filtered_zero_trend']}, persisted={persisted_count})"
+        )
+        for cand in out["candidates"]:
+            print(
+                f"  - [{cand['pillar']} -> {cand['blueprint_key']} | score={cand['scaled_score']} "
+                f"(comp={cand['composite_score']})] {cand['title']}"
+            )
+    return out
+
+
+def cmd_audit_seo_geo(
+    config: AppConfig,
+    *,
+    site_dir: Optional[Path | str] = None,
+    as_json: bool = False,
+) -> dict[str, Any]:
+    """Audit static site SEO/GEO completeness, crawler access, and HTML invariants."""
+    target_site = Path(site_dir) if site_dir is not None else config.site_dir
+    if target_site.resolve() != config.site_dir.resolve():
+        articles = None
+    else:
+        db = PipelineDatabase(config.db_path)
+        articles = db.list_articles(verified_only=True) or None
+
+    audit = audit_site_seo_geo(
+        target_site,
+        articles=articles,
+        base_url=config.canonical_base_url,
+    )
+    if as_json:
+        print(json.dumps(audit, indent=2))
+    else:
+        status_lbl = "PASS" if audit.get("passed") else "FAIL"
+        checks = audit.get("checks") or {}
+        print(
+            f"SEO/GEO Audit [{status_lbl}] ({audit.get('site_dir')}): "
+            f"posts={checks.get('posts_passed', 0)}/{checks.get('posts_total', 0)}, "
+            f"robots={checks.get('robots_txt')}, llms={checks.get('llms_txt')}, "
+            f"llms_full={checks.get('llms_full_txt')}, sitemap={checks.get('sitemap_xml')}"
+        )
+        for err in audit.get("errors") or []:
+            print(f"  ERROR: {err}")
+        for warn in audit.get("warnings") or []:
+            print(f"  WARN : {warn}")
+    return audit
+
+
+def cmd_list_articles(
+    config: AppConfig,
+    *,
+    pillar: Optional[str] = None,
+    day_min: Optional[int] = None,
+    day_max: Optional[int] = None,
+    include_unverified: bool = False,
+    as_json: bool = False,
+) -> dict[str, Any]:
+    """List curriculum articles in ascending series_day order with channel live flags."""
+    db = PipelineDatabase(config.db_path)
+    articles = db.list_articles(verified_only=not include_unverified)
+    pillar_code = PILLAR_CLI_MAP.get(pillar.lower(), pillar) if pillar else None
+
+    rows: list[dict[str, Any]] = []
+    for art in sorted(articles, key=lambda a: (int(a.series_day or 999999), a.slug)):
+        day_val = int(art.series_day or 0)
+        if pillar_code and art.pillar != pillar_code:
+            continue
+        if day_min is not None and day_val < int(day_min):
+            continue
+        if day_max is not None and day_val > int(day_max):
+            continue
+        denom_val = series_day_denominator(max(1, day_val))
+        day_badge = f"Day {day_val:02d}/{denom_val}" if day_val > 0 else art.scheduled_slot
+        meta = PILLAR_META.get(art.pillar, PILLAR_META["pillar_a"])
+        rows.append(
+            {
+                "slug": art.slug,
+                "title": art.title,
+                "day_badge": day_badge,
+                "series_day": day_val,
+                "series_denominator": denom_val,
+                "pillar": art.pillar,
+                "pillar_label": meta["label"],
+                "status": art.status,
+                "word_count": int(art.word_count or 0),
+                "canonical_url": art.canonical_url,
+                "devto_live": bool(art.devto_article_id),
+                "whop_live": bool(art.whop_post_id),
+                "patreon_live": bool(art.patreon_post_id),
+                "blogger_live": bool(art.blogger_post_id),
+                "medium_live": bool(art.medium_url),
+                "substack_live": bool(art.substack_url),
+            }
+        )
+
+    out = {"count": len(rows), "articles": rows}
+    if as_json:
+        print(json.dumps(out, indent=2))
+    else:
+        print(f"Articles ({len(rows)}):")
+        for row in rows:
+            live_flags = ",".join(
+                name
+                for name, flag in (
+                    ("devto", row["devto_live"]),
+                    ("whop", row["whop_live"]),
+                    ("patreon", row["patreon_live"]),
+                    ("blogger", row["blogger_live"]),
+                    ("medium", row["medium_live"]),
+                    ("substack", row["substack_live"]),
+                )
+                if flag
+            ) or "local"
+            print(
+                f"  - [{row['day_badge']} | {row['pillar']} | {row['word_count']}w | {live_flags}] "
+                f"{row['slug']} -> {row['canonical_url']}"
+            )
+    return out
+
+
 def cmd_report_30d(
     config: AppConfig,
     *,
@@ -1309,13 +1506,19 @@ def cmd_status(config: AppConfig, *, as_json: bool = False) -> dict[str, Any]:
         print(f"Schedule       : {info['schedule']}")
         print(f"Free Checkout  : {info['free_checkout_url']}")
         print(f"Paid Checkout  : {info['paid_checkout_url']}")
+        max_day = max([int(a.get("series_day") or 0) for a in info["articles"]] or [1])
+        denom_tot = series_day_denominator(max(max_day, int(info["counts"]["articles_verified"] or 1)))
         print(
-            f"Ledger Counts  : {info['counts']['articles_verified']}/30 verified articles / "
+            f"Ledger Counts  : {info['counts']['articles_verified']}/{denom_tot} verified articles / "
             f"{info['counts']['signals_unused']} unused signals queued"
         )
         print(f"Built Products : {len(info['products'])} .zip kits in products/dist/")
         for a in info["articles"]:
-            day_tag = f"Day {a['series_day']}/30" if a.get("series_day") else a["scheduled_slot"]
+            if a.get("series_day"):
+                a_day = int(a["series_day"])
+                day_tag = f"Day {a_day}/{series_day_denominator(a_day)}"
+            else:
+                day_tag = a["scheduled_slot"]
             print(f"  * [{day_tag} | {a['status']}] {a['slug']} ({a['word_count']} words)")
     return info
 
@@ -1474,7 +1677,7 @@ def _legacy_render_dashboard_unused(config: AppConfig) -> str:
             f"""        <article class="card">
           <div>
             <div class="meta-row">
-              <span class="badge badge-verified">DAY {day_num}/30 · {html.escape(str(art["status"]).upper())} ({art["duration_ms"]} ms)</span>
+              <span class="badge badge-verified">DAY {day_num}/{series_day_denominator(int(day_num or 1))} · {html.escape(str(art["status"]).upper())} ({art["duration_ms"]} ms)</span>
               {lead_badge}
               <span class="badge">Patreon: {patreon_state}</span>
               <span class="badge">Blogger: {blogger_state}</span>
@@ -2257,6 +2460,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=90,
         help="Dual-runner deduplication window in minutes when --advance-series runs with --max-new-articles=1 (default: 90)",
     )
+    p_daily.add_argument(
+        "--unclamped",
+        action="store_true",
+        help="Allow calendar series_day computation past Day 30 even without --advance-series",
+    )
     p_daily.add_argument("--json", action="store_true", help="Emit JSON summary")
 
     p_batch_pt = sub.add_parser(
@@ -2266,6 +2474,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_batch_pt.add_argument("--start-date", default=None, help="Batch start date YYYY-MM-DD (default: today in Asia/Colombo)")
     p_batch_pt.add_argument("--days", type=int, default=7, help="Number of consecutive days to generate (1..30, default: 7)")
     p_batch_pt.add_argument("--offline", action="store_true", help="Skip live HTTP calls during batch generation")
+    p_batch_pt.add_argument("--no-clamp", action="store_true", help="Advance batch past Day 30 into Day 31+")
     p_batch_pt.add_argument("--json", action="store_true", help="Emit JSON output")
 
     p_order = sub.add_parser(
@@ -2346,6 +2555,43 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_radar.add_argument("--offline", action="store_true", help="Skip live HTTP thread fetch and use deterministic fallback")
     p_radar.add_argument("--json", action="store_true", help="Emit JSON summary")
 
+    p_trends = sub.add_parser(
+        "research-trends",
+        help="Harvest & score live developer/AI-engineering trend signals across the 3 reliability pillars",
+    )
+    p_trends.add_argument(
+        "--pillar",
+        choices=["pillar_a", "pillar_b", "pillar_c"],
+        default=None,
+        help="Optional pillar filter",
+    )
+    p_trends.add_argument("--limit", type=int, default=12, help="Max scored candidates to return (default: 12)")
+    p_trends.add_argument("--offline", action="store_true", help="Use deterministic offline trend fallback")
+    p_trends.add_argument("--persist", action="store_true", help="Upsert discovered TopicSignals into SQLite")
+    p_trends.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    p_audit = sub.add_parser(
+        "audit-seo-geo",
+        help="Audit generated static site for SEO/GEO completeness, crawlers, and HTML invariants",
+    )
+    p_audit.add_argument("--site-dir", default=None, help="Optional static site directory override")
+    p_audit.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    p_list = sub.add_parser(
+        "list-articles",
+        help="List curriculum articles in ascending series_day order with channel live status",
+    )
+    p_list.add_argument(
+        "--pillar",
+        choices=["pillar_a", "pillar_b", "pillar_c"],
+        default=None,
+        help="Optional pillar filter",
+    )
+    p_list.add_argument("--day-min", type=int, default=None, help="Minimum series_day filter")
+    p_list.add_argument("--day-max", type=int, default=None, help="Maximum series_day filter")
+    p_list.add_argument("--all", action="store_true", dest="include_unverified", help="Include unverified articles")
+    p_list.add_argument("--json", action="store_true", help="Emit JSON output")
+
     p_serve = sub.add_parser("serve", help="Start localhost review & 1-click copy dashboard")
     p_serve.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     p_serve.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
@@ -2384,6 +2630,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 advance_series=args.advance_series,
                 max_new_articles=args.max_new_articles,
                 slot_cooldown_minutes=args.slot_cooldown_minutes,
+                clamp_30d=False if args.unclamped else None,
                 as_json=args.json,
             )
             art_info = res_daily.get("article") or {}
@@ -2403,6 +2650,34 @@ def main(argv: Optional[list[str]] = None) -> int:
                 start_date=args.start_date,
                 days=args.days,
                 offline=args.offline,
+                clamp_30d=not args.no_clamp,
+                as_json=args.json,
+            )
+            return 0
+        if args.command == "research-trends":
+            cmd_research_trends(
+                config,
+                pillar=args.pillar,
+                limit=args.limit,
+                offline=args.offline,
+                persist=args.persist,
+                as_json=args.json,
+            )
+            return 0
+        if args.command == "audit-seo-geo":
+            audit_res = cmd_audit_seo_geo(
+                config,
+                site_dir=args.site_dir,
+                as_json=args.json,
+            )
+            return 0 if audit_res.get("passed") else 1
+        if args.command == "list-articles":
+            cmd_list_articles(
+                config,
+                pillar=args.pillar,
+                day_min=args.day_min,
+                day_max=args.day_max,
+                include_unverified=args.include_unverified,
                 as_json=args.json,
             )
             return 0

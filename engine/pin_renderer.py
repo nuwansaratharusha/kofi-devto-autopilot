@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from engine.config import AppConfig
-from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord
+from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, series_day_denominator
 
 PIN_WIDTH = 1000
 PIN_HEIGHT = 1500
@@ -307,15 +307,19 @@ def render_pin_png_bytes(article: ArticleRecord, config: AppConfig) -> bytes:
     canvas.fill_rect(0, 0, PIN_WIDTH, 14, 8)
     canvas.stroke_rect(36, 36, PIN_WIDTH - 72, PIN_HEIGHT - 72, 2, 3)
 
-    # Top badges: DAY N/30 + SANDBOX PASS (EXIT 0)
-    day_badge_txt = f"DAY {day_num:02d}/30 SERIES"
-    canvas.fill_rect(64, 72, 326, 52, 7)
+    # Top badges: DAY N/denom + SANDBOX PASS (EXIT 0)
+    denom = series_day_denominator(day_num)
+    day_badge_txt = f"DAY {day_num:02d}/{denom} SERIES"
+    badge_w = max(326, len(day_badge_txt) * 18 + 38)
+    canvas.fill_rect(64, 72, badge_w, 52, 7)
     canvas.draw_text(84, 87, day_badge_txt, scale=3, color_idx=4)
 
     pass_badge_txt = "SANDBOX PASS (EXIT 0)"
-    canvas.fill_rect(410, 72, 418, 52, 9)
-    canvas.stroke_rect(410, 72, 418, 52, 2, 10)
-    canvas.draw_text(430, 87, pass_badge_txt, scale=3, color_idx=10)
+    pass_x = 64 + badge_w + 20
+    pass_w = min(418, PIN_WIDTH - 64 - pass_x)
+    canvas.fill_rect(pass_x, 72, pass_w, 52, 9)
+    canvas.stroke_rect(pass_x, 72, pass_w, 52, 2, 10)
+    canvas.draw_text(pass_x + 20, 87, pass_badge_txt, scale=3, color_idx=10)
 
     # Pillar subtitle kicker (crisp full-word uppercase label)
     kicker_txt = PIN_PILLAR_KICKERS.get(article.pillar, _wrap_text(meta["label"].upper(), 46, 1)[0])
@@ -372,7 +376,7 @@ def render_pin_png_bytes(article: ArticleRecord, config: AppConfig) -> bytes:
     canvas.stroke_rect(64, cta_y, PIN_WIDTH - 128, cta_h, 2, 8)
     canvas.draw_text(92, cta_y + 38, "READ FULL BENCHMARK + GRAB FREE $0 KIT", scale=3, color_idx=4)
     canvas.draw_text(92, cta_y + 92, "ZERO-COST PYTHON, SQLITE WAL & AI LAB", scale=3, color_idx=10)
-    author_line = f"BY {config.author_name.upper()} | 30-DAY SERIES"
+    author_line = f"BY {config.author_name.upper()} | {denom}-DAY SERIES"
     canvas.draw_text(92, cta_y + 148, author_line[:45], scale=2, color_idx=4)
 
     return canvas.encode_png()
@@ -381,6 +385,10 @@ def render_pin_png_bytes(article: ArticleRecord, config: AppConfig) -> bytes:
 def render_pin_svg(article: ArticleRecord, config: AppConfig) -> str:
     """Render matching 1000x1500 (`2:3`) vector SVG infographic for `exports/<slug>/pinterest_pin.svg`."""
     day_num = max(1, int(article.series_day or 1))
+    denom = series_day_denominator(day_num)
+    svg_badge_txt = f"DAY {day_num:02d}/{denom} SERIES"
+    svg_badge_w = max(290, len(svg_badge_txt) * 15 + 48)
+    svg_pass_x = 64 + svg_badge_w + 20
     meta = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])
     dur_ms = int(round(float(article.verification.get("total_duration_ms", 12))))
     blocks_n = int(article.verification.get("code_blocks_tested", 2))
@@ -404,11 +412,11 @@ def render_pin_svg(article: ArticleRecord, config: AppConfig) -> str:
   <rect width="1000" height="14" fill="#2dd4bf" />
   <rect x="36" y="36" width="928" height="1428" fill="none" stroke="#334155" stroke-width="2" rx="16" />
 
-  <rect x="64" y="72" width="290" height="52" rx="8" fill="#0f766e" />
-  <text x="86" y="106" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="800">DAY {day_num:02d}/30 SERIES</text>
+  <rect x="64" y="72" width="{svg_badge_w}" height="52" rx="8" fill="#0f766e" />
+  <text x="86" y="106" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="800">{svg_badge_txt}</text>
 
-  <rect x="374" y="72" width="380" height="52" rx="8" fill="#052e16" stroke="#86efac" stroke-width="2" />
-  <text x="398" y="106" fill="#86efac" font-family="sans-serif" font-size="22" font-weight="800">SANDBOX PASS (EXIT 0)</text>
+  <rect x="{svg_pass_x}" y="72" width="380" height="52" rx="8" fill="#052e16" stroke="#86efac" stroke-width="2" />
+  <text x="{svg_pass_x + 24}" y="106" fill="#86efac" font-family="sans-serif" font-size="22" font-weight="800">SANDBOX PASS (EXIT 0)</text>
 
   <text x="64" y="168" fill="#2dd4bf" font-family="sans-serif" font-size="22" font-weight="700">{html.escape(meta["label"].upper())}</text>
   <text x="64" y="226" fill="#f8fafc" font-family="sans-serif" font-size="42" font-weight="800">{headline_tspans}</text>

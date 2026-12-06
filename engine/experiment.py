@@ -45,11 +45,18 @@ def is_mon_wed_fri(date_str: str) -> bool:
     return dt.weekday() in {0, 2, 4}
 
 
-def compute_series_day_for_date(date_str: str, start_date_str: str) -> int:
+def compute_series_day_for_date(
+    date_str: str,
+    start_date_str: str,
+    *,
+    clamp_30d: bool = True,
+) -> int:
     target = date.fromisoformat(date_str)
     start = date.fromisoformat(start_date_str)
     raw_day = (target - start).days + 1
-    return max(1, min(30, raw_day))
+    if clamp_30d:
+        return max(1, min(30, raw_day))
+    return max(1, raw_day)
 
 
 def normalize_utm_channel(raw_source: str) -> str:

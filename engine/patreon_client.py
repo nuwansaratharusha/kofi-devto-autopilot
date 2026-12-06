@@ -186,7 +186,7 @@ def export_patreon_bundle(
         )
         if len(ordered) > 1:
             items = "\n".join(
-                f"{int(a.series_day or 1)}. **Day {int(a.series_day or 1):02d}/30:** "
+                f"{int(a.series_day or 1)}. **Day {int(a.series_day or 1):02d}/{series_day_denominator(int(a.series_day or 1))}:** "
                 f"[{a.title}]({a.patreon_url or f'https://faultlessai.whop.site/article/{a.slug}'})"
                 for a in ordered
             )
@@ -651,9 +651,10 @@ def generate_patreon_weekly_batch(
     start_date: str,
     days: int = 7,
     offline: bool = False,
+    clamp_30d: bool = True,
     sender: Callable[[urllib.request.Request, float], HttpResult] = _urllib_sender,
 ) -> dict[str, Any]:
-    """Generate `days` consecutive verified `[Day N/30]` Patreon Public & Paid/Shop posts + manifest."""
+    """Generate `days` consecutive verified `[Day N/denom]` Patreon Public & Paid/Shop posts + manifest."""
     from engine.composer import compose_article
     from engine.experiment import compute_series_day_for_date
     from engine.harvester import harvest_signals
@@ -690,13 +691,14 @@ def generate_patreon_weekly_batch(
     for offset in range(days):
         d_dt = start_dt + timedelta(days=offset)
         d_iso = d_dt.isoformat()
-        day_num = compute_series_day_for_date(d_iso, config.experiment_start_date)
+        day_num = compute_series_day_for_date(d_iso, config.experiment_start_date, clamp_30d=clamp_30d)
         if day_num in seen_days_in_batch:
             highest_seen = max(seen_days_in_batch)
-            if highest_seen >= 30:
+            if clamp_30d and highest_seen >= 30:
                 break
             day_num = highest_seen + 1
         seen_days_in_batch.add(day_num)
+        denom = series_day_denominator(day_num)
 
         saved = db.get_article_by_series_day(day_num)
         composed_fresh = False
@@ -744,10 +746,10 @@ def generate_patreon_weekly_batch(
         batch_paid_path = batch_dir / f"day{day_num:02d}_{d_iso}_paid_tier_and_shop.md"
 
         pub_header = (
-            f"<!-- PATREON WEEKLY BATCH · DAY {day_num}/30 · SCHEDULE: {sched_colombo} ({sched_utc}) · ACCESS: PUBLIC (FREE) -->\n\n"
+            f"<!-- PATREON WEEKLY BATCH · DAY {day_num}/{denom} · SCHEDULE: {sched_colombo} ({sched_utc}) · ACCESS: PUBLIC (FREE) -->\n\n"
         )
         paid_header = (
-            f"<!-- PATREON WEEKLY BATCH · DAY {day_num}/30 · SCHEDULE: {sched_colombo} ({sched_utc}) · "
+            f"<!-- PATREON WEEKLY BATCH · DAY {day_num}/{denom} · SCHEDULE: {sched_colombo} ({sched_utc}) · "
             f"ACCESS: PAID MEMBERS ($5/MO) & SHOP · ATTACH: products/dist/{primary_zip_name} -->\n\n"
         )
         batch_pub_path.write_text(pub_header + pub_src, encoding="utf-8")
@@ -757,11 +759,12 @@ def generate_patreon_weekly_batch(
             {
                 "date": d_iso,
                 "series_day": day_num,
+                "series_denominator": denom,
                 "slug": saved.slug,
                 "composed_fresh": composed_fresh,
                 "word_count": saved.word_count,
-                "public_title": f"[Day {day_num:02d}/30] {saved.title}",
-                "paid_title": f"[Members & Shop · Day {day_num:02d}/30] Runnable Kit + Full Benchmark: {saved.title}",
+                "public_title": f"[Day {day_num:02d}/{denom}] {saved.title}",
+                "paid_title": f"[Members & Shop · Day {day_num:02d}/{denom}] Runnable Kit + Full Benchmark: {saved.title}",
                 "scheduled_at_colombo": sched_colombo,
                 "scheduled_at_utc": sched_utc,
                 "public_markdown_path": str(batch_pub_path),
@@ -816,7 +819,7 @@ def generate_patreon_weekly_batch(
     manifest_path.write_text(json.dumps(manifest_obj, indent=2) + "\n", encoding="utf-8")
 
     table_lines = "\n".join(
-        f"| Day `{it['series_day']}/30` | `{it['date']}` (`18:30 IST`) | `{Path(it['public_markdown_path']).name}` | "
+        f"| Day `{it['series_day']}/{it.get('series_denominator', series_day_denominator(int(it['series_day'])))}` | `{it['date']}` (`18:30 IST`) | `{Path(it['public_markdown_path']).name}` | "
         f"`{Path(it['paid_markdown_path']).name}` | `{it['recommended_attachment_zip']}` | "
         f"`{'LIVE (' + str(it['patreon_post_id']) + ')' if it['reconciled_live'] else 'READY TO SCHEDULE'}` |"
         for it in batch_items

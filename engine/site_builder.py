@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import os
 import re
 import statistics
 from datetime import datetime, timezone
@@ -15,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 from engine.art_catalog import get_article_art_metadata
 from engine.config import AppConfig
-from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord
+from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, series_day_denominator
 from engine.pin_renderer import PIN_HEIGHT, PIN_WIDTH, generate_pin_assets
 from engine.pinterest_client import build_pinterest_pin_copy
 from engine.rich_syndicator import (
@@ -24,6 +25,14 @@ from engine.rich_syndicator import (
     compute_monotonic_iso,
     flatten_markdown_tables_to_bullets,
     formatted_day_title,
+)
+from engine.seo_geo import (
+    build_article_seo_geo_payload,
+    render_llms_full_txt,
+    render_llms_txt,
+    render_robots_txt,
+    render_sitemap_xml,
+    submit_indexnow,
 )
 from engine.storefronts import append_storefront_utm
 from products.builder import load_affiliate_partners
@@ -983,6 +992,146 @@ p, li {
   margin-top: 0.85rem;
 }
 
+.geo-citation-summary {
+  margin: 1.5rem 0;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+
+.geo-summary-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.geo-citation-summary h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.geo-citation-summary p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.geo-summary-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 0.65rem 1rem;
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.geo-summary-facts dt {
+  font-weight: 600;
+  color: var(--text-caption);
+  margin: 0;
+}
+
+.geo-summary-facts dd {
+  margin: 0.15rem 0 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.geo-faq {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.geo-faq h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-main);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.geo-faq-list {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.geo-faq-item {
+  padding: 0.95rem 1.1rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.geo-faq-list dt {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.geo-faq-list dd {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.geo-cluster-links {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.geo-cluster-links h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+
+.geo-cluster-links ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.geo-cluster-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.93rem;
+}
+
+.geo-cluster-links a:hover {
+  text-decoration: underline;
+}
+
+.geo-cluster-pill {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* Shared Dashboard & Collapsed Telemetry Drawer Classes */
 .hero {
   padding: 2rem 0 1.5rem;
@@ -1410,13 +1559,17 @@ def _strip_backticks(value: str) -> str:
     return value.replace("`", "")
 
 
+def _escape_html_no_backticks(value: str, *, quote: bool = False) -> str:
+    return html.escape(value, quote=quote).replace("`", "&#96;")
+
+
 def _render_inline_no_code(text: str) -> str:
     """Recursively render links, **bold**, and *italic* on text whose `code` spans are tokenized."""
     parts: list[str] = []
     last_idx = 0
     for match in INLINE_MARKUP_RE.finditer(text):
         if match.start() > last_idx:
-            parts.append(html.escape(text[last_idx : match.start()]))
+            parts.append(_escape_html_no_backticks(text[last_idx : match.start()]))
         tok = match.group(0)
         if tok.startswith("**") and tok.endswith("**"):
             parts.append(f"<strong>{_render_inline_no_code(tok[2:-2])}</strong>")
@@ -1427,11 +1580,11 @@ def _render_inline_no_code(text: str) -> str:
             label = tok[1:sep]
             url = tok[sep + 2 : -1]
             parts.append(
-                f'<a href="{html.escape(url, quote=True)}" rel="noopener">{_render_inline_no_code(label)}</a>'
+                f'<a href="{_escape_html_no_backticks(url, quote=True)}" rel="noopener">{_render_inline_no_code(label)}</a>'
             )
         last_idx = match.end()
     if last_idx < len(text):
-        parts.append(html.escape(text[last_idx:]))
+        parts.append(_escape_html_no_backticks(text[last_idx:]))
     return "".join(parts)
 
 
@@ -1449,7 +1602,7 @@ def _render_inline(text: str) -> str:
     rendered = _render_inline_no_code(tokenized)
     for idx, raw_code in enumerate(code_spans):
         rendered = rendered.replace(
-            f"\x00CODE{idx}\x00", f"<code>{html.escape(raw_code)}</code>"
+            f"\x00CODE{idx}\x00", f"<code>{_escape_html_no_backticks(raw_code)}</code>"
         )
     return rendered
 
@@ -1482,8 +1635,8 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
                 i += 1
             if i < n:
                 i += 1
-            escaped_code = html.escape("\n".join(code_lines))
-            safe_lang = html.escape(lang.upper(), quote=True)
+            escaped_code = _escape_html_no_backticks("\n".join(code_lines))
+            safe_lang = html.escape(_strip_backticks(lang.upper()), quote=True)
             out.append(
                 f'<div class="code-frame" data-lang="{safe_lang}">'
                 f'<pre><code class="language-{html.escape(lang_slug, quote=True)}">{escaped_code}</code></pre>'
@@ -1621,7 +1774,7 @@ def _compute_telemetry_summary(articles: list[ArticleRecord]) -> dict[str, Any]:
     )
     return {
         "published_count": len(articles),
-        "target_count": 30,
+        "target_count": series_day_denominator(max(int(a.series_day or 0) for a in articles) if articles else 30),
         "median_verify_ms": median_ms,
         "edition_date": latest_iso[:10],
     }
@@ -1645,8 +1798,11 @@ def _page_shell(
     main_html: str,
     footer_extra_html: str = "",
     is_article: bool = False,
-    json_ld: Optional[dict[str, Any]] = None,
+    json_ld: Optional[dict[str, Any] | list[dict[str, Any]]] = None,
     published_iso: str = "",
+    modified_iso: str = "",
+    article_section: str = "",
+    article_tags: Optional[list[str]] = None,
     og_image_url: str = "",
 ) -> str:
     safe_title = html.escape(_strip_backticks(title))
@@ -1664,12 +1820,36 @@ def _page_shell(
     )
 
     og_type = "article" if is_article else "website"
-    pub_meta = (
-        f'\n  <meta property="article:published_time" content="{html.escape(published_iso, quote=True)}" />'
-        if is_article and published_iso
-        else ""
-    )
-    ld_html = f"\n  {_safe_json_ld(json_ld)}" if json_ld else ""
+    article_meta_parts: list[str] = []
+    if is_article:
+        if published_iso:
+            article_meta_parts.append(
+                f'  <meta property="article:published_time" content="{html.escape(published_iso, quote=True)}" />'
+            )
+        eff_modified = modified_iso or published_iso
+        if eff_modified:
+            article_meta_parts.append(
+                f'  <meta property="article:modified_time" content="{html.escape(eff_modified, quote=True)}" />'
+            )
+        if article_section:
+            article_meta_parts.append(
+                f'  <meta property="article:section" content="{html.escape(_strip_backticks(article_section), quote=True)}" />'
+            )
+        for tag in article_tags or []:
+            clean_tag = _strip_backticks(str(tag).strip())
+            if clean_tag:
+                article_meta_parts.append(
+                    f'  <meta property="article:tag" content="{html.escape(clean_tag, quote=True)}" />'
+                )
+    pub_meta = ("\n" + "\n".join(article_meta_parts)) if article_meta_parts else ""
+
+    if isinstance(json_ld, list):
+        ld_blocks = [_safe_json_ld(item) for item in json_ld if isinstance(item, dict)]
+        ld_html = ("\n  " + "\n  ".join(ld_blocks)) if ld_blocks else ""
+    elif json_ld:
+        ld_html = f"\n  {_safe_json_ld(json_ld)}"
+    else:
+        ld_html = ""
     progress_html = (
         '\n  <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>'
         if is_article
@@ -2019,6 +2199,20 @@ def _render_article_page(
         start_date_iso=config.experiment_start_date,
         fallback_index=fallback_day_num or 1,
     )
+    mod_iso = article.updated_at or pub_iso
+    canon_url = article.canonical_url or f"{config.canonical_base_url}/posts/{article.slug}/"
+    brand_name = _strip_backticks(config.brand_name or "Faultless AI")
+    pillar_section = PILLAR_META.get(article.pillar, PILLAR_META["pillar_a"])["label"]
+
+    seo_geo_payload = build_article_seo_geo_payload(
+        article,
+        all_articles or [article],
+        config.canonical_base_url,
+        cover_url=cover_og_url,
+        author_name=config.author_name,
+        brand_name=brand_name,
+        start_date_iso=config.experiment_start_date,
+    )
 
     main_html = f"""    <div class="container">
       <div class="article-shell">
@@ -2045,7 +2239,9 @@ def _render_article_page(
               <img src="{lead_img_src}" width="1200" height="675" alt="{html.escape(safe_title_clean, quote=True)}" />
               <figcaption>{lead_caption}</figcaption>
             </figure>
+{seo_geo_payload["citation_summary_html"]}
 {rendered_body}
+{seo_geo_payload["faq_html"]}
           </div>
         </article>
         <div class="article-end-callout">
@@ -2057,47 +2253,26 @@ def _render_article_page(
             <a class="btn" href="{free_url}" rel="noopener">Free $0 Mini-Kit</a>
           </div>
         </div>
+        {seo_geo_payload["cluster_links_html"]}
         {read_next_html}
       </div>
     </div>"""
 
-    brand_name = _strip_backticks(config.brand_name or "Faultless AI")
-    article_ld = {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": safe_title_clean,
-        "description": safe_sub_clean,
-        "datePublished": pub_iso,
-        "dateModified": article.updated_at or pub_iso,
-        "wordCount": int(article.word_count),
-        "author": {
-            "@type": "Person",
-            "name": config.author_name,
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": brand_name,
-            "logo": {
-                "@type": "ImageObject",
-                "url": f"{config.canonical_base_url}/logo.png",
-            },
-        },
-        "mainEntityOfPage": article.canonical_url,
-        "image": cover_og_url,
-    }
-
     return _page_shell(
         title=f"{safe_title_clean} — {brand_name}",
         description=safe_sub_clean,
-        canonical_url=article.canonical_url,
+        canonical_url=canon_url,
         css_href="../../style.css",
         home_href="../../index.html",
         feed_href="../../feed.xml",
         config=config,
         main_html=main_html,
         is_article=True,
-        json_ld=article_ld,
+        json_ld=seo_geo_payload["json_ld_blocks"],
         published_iso=pub_iso,
+        modified_iso=mod_iso,
+        article_section=pillar_section,
+        article_tags=article.tags[:4],
         og_image_url=cover_og_url,
     )
 
@@ -2498,6 +2673,7 @@ def _build_articles_catalog_json(
             {
                 "slug": art.slug,
                 "series_day": day_num,
+                "series_denominator": series_day_denominator(day_num),
                 "pillar": art.pillar,
                 "desk": DESK_LABELS.get(art.pillar, "AI Agents"),
                 "kicker": DESK_SHORT_KICKERS.get(art.pillar, "AI Agents"),
@@ -2520,6 +2696,15 @@ def _build_articles_catalog_json(
                 "whop_url": art.whop_url,
                 "patreon_url": art.patreon_url,
                 "blogger_url": art.blogger_url,
+                "devto_live": art.devto_article_id is not None,
+                "whop_live": bool(art.whop_post_id),
+                "patreon_live": bool(art.patreon_post_id),
+                "medium_live": bool(art.medium_url or art.medium_post_id),
+                "substack_live": bool(art.substack_url or art.substack_post_id),
+                "medium_url": art.medium_url or "",
+                "medium_publication": art.medium_publication or "",
+                "substack_url": art.substack_url or "",
+                "whop_site_url": f"https://faultlessai.whop.site/article/{art.slug}",
                 "toc": toc_entries,
                 "html_body": clean_html,
             }
@@ -2670,18 +2855,7 @@ def _build_pinterest_rss_xml(articles: list[ArticleRecord], config: AppConfig) -
 
 
 def _build_sitemap_xml(articles: list[ArticleRecord], config: AppConfig) -> str:
-    urlset = ET.Element("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"})
-    root_url = ET.SubElement(urlset, "url")
-    ET.SubElement(root_url, "loc").text = f"{config.canonical_base_url}/"
-
-    for art in articles:
-        u = ET.SubElement(urlset, "url")
-        ET.SubElement(u, "loc").text = art.canonical_url
-        if art.updated_at:
-            ET.SubElement(u, "lastmod").text = art.updated_at[:10]
-
-    xml_bytes = ET.tostring(urlset, encoding="utf-8", xml_declaration=True)
-    return xml_bytes.decode("utf-8") + "\n"
+    return render_sitemap_xml(articles, config.canonical_base_url)
 
 
 def refresh_site_scoreboard(
@@ -2783,12 +2957,50 @@ def build_static_site(
     studio_path = site_dir / "studio.html"
     studio_path.write_text(build_syndication_studio_html(articles, config), encoding="utf-8")
 
+    sitemap_path = site_dir / "sitemap.xml"
+    sitemap_path.write_text(_build_sitemap_xml(articles, config), encoding="utf-8")
+
+    llms_catalog: Optional[dict[str, Any]] = {"products": products} if products else None
+    catalog_json_file = config.project_root / "products" / "catalog.json"
+    if catalog_json_file.is_file():
+        try:
+            loaded_cat = json.loads(catalog_json_file.read_text(encoding="utf-8"))
+            if isinstance(loaded_cat, dict) and loaded_cat.get("products"):
+                llms_catalog = loaded_cat
+        except (OSError, ValueError):
+            pass
+
+    robots_path = site_dir / "robots.txt"
+    robots_path.write_text(render_robots_txt(config.canonical_base_url), encoding="utf-8")
+
+    llms_path = site_dir / "llms.txt"
+    llms_path.write_text(
+        render_llms_txt(articles, config.canonical_base_url, catalog=llms_catalog),
+        encoding="utf-8",
+    )
+
+    llms_full_path = site_dir / "llms-full.txt"
+    llms_full_path.write_text(
+        render_llms_full_txt(articles, config.canonical_base_url, catalog=llms_catalog),
+        encoding="utf-8",
+    )
+
+    indexnow_key_file = ""
+    env_indexnow_key = os.environ.get("INDEXNOW_KEY", "").strip()
+    if env_indexnow_key:
+        in_urls = [art.canonical_url or f"{config.canonical_base_url}/posts/{art.slug}/" for art in articles]
+        in_res = submit_indexnow(
+            in_urls,
+            config.canonical_base_url,
+            key=env_indexnow_key,
+            offline=True,
+            site_dir=site_dir,
+        )
+        indexnow_key_file = str(in_res.get("key_file") or "")
+
     from engine.dashboard import write_static_dashboard
 
     dashboard_path = write_static_dashboard(config)
-
-    sitemap_path = site_dir / "sitemap.xml"
-    sitemap_path.write_text(_build_sitemap_xml(articles, config), encoding="utf-8")
 
     return {
         "site_dir": str(site_dir),
@@ -2801,6 +3013,10 @@ def build_static_site(
         "studio_html": str(studio_path),
         "dashboard_html": str(dashboard_path),
         "sitemap_xml": str(sitemap_path),
+        "robots_txt": str(robots_path),
+        "llms_txt": str(llms_path),
+        "llms_full_txt": str(llms_full_path),
+        "indexnow_key_file": indexnow_key_file,
         "post_pages": post_paths,
         "pin_images": pin_paths,
     }

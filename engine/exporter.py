@@ -11,6 +11,10 @@ from engine.art_catalog import get_article_art_metadata
 from engine.blogger_client import BloggerClient
 from engine.config import AppConfig
 from engine.devto_client import build_devto_payload
+from engine.distribution_packets import (
+    build_article_distribution_packets,
+    write_distribution_packets,
+)
 from engine.models import PILLAR_META, ArticleRecord, series_day_denominator
 from engine.nasio_client import export_nasio_daily_pack, write_nasio_setup_guide
 from engine.patreon_client import export_patreon_bundle, write_patreon_setup_guide
@@ -21,6 +25,7 @@ from engine.rich_syndicator import (
     render_channel_rich_html,
     rewrite_storefront_links_for_channel,
 )
+from engine.seo_geo import build_article_seo_geo_payload
 from engine.storefronts import append_storefront_utm
 from engine.whop_client import export_whop_daily_pack, write_whop_setup_guide
 
@@ -148,7 +153,7 @@ def export_article_bundle(
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `{article.canonical_url}` is live).
 2. Open https://medium.com/p/import and paste `{article.canonical_url}`.
-   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+   Medium automatically imports the `[Day NN/{medium_denom}]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
 3. Confirm preview image (`{art_meta["thumb_url"]}`) and keep FREE / un-paywalled.
 -->
 
@@ -286,6 +291,21 @@ Free $0+ Mini-Kit & MIT Starter Kit in my shop:
     )
     pin_info = PinterestClient(dry_pin_cfg).render_and_publish(article)
 
+    # 10. Subagent listing & traffic distribution packets (<= 2 storefront links enforced)
+    seo_geo_payload = build_article_seo_geo_payload(
+        article,
+        series_articles or [article],
+        config.canonical_base_url,
+        cover_url=str(art_meta["cover_url"]),
+    )
+    dist_packets = build_article_distribution_packets(
+        article,
+        config,
+        config.canonical_base_url,
+        seo_geo_payload=seo_geo_payload,
+    )
+    dist_paths = write_distribution_packets(bundle_dir, dist_packets)
+
     return {
         "bundle_dir": str(bundle_dir),
         "devto_payload": str(devto_path),
@@ -301,6 +321,8 @@ Free $0+ Mini-Kit & MIT Starter Kit in my shop:
         "pinterest_pin_png": str(pin_info["png_path"]),
         "pinterest_pin_svg": str(pin_info["svg_path"]),
         "pinterest_pin_json": str(pin_info["metadata_path"]),
+        "listing_packets_json": str(dist_paths["json_path"]),
+        "listing_packets_md": str(dist_paths["markdown_path"]),
     }
 
 
@@ -320,6 +342,8 @@ def load_bundle_texts(exports_dir: Path, slug: str) -> dict[str, Any]:
         ("linkedin_snippet", "linkedin_snippet.txt"),
         ("blogger_html", "blogger_post.html"),
         ("pinterest_json", "pinterest_pin.json"),
+        ("listing_packets_json", "listing_packets.json"),
+        ("listing_packets_md", "listing_packets.md"),
     ):
         p = d / filename
         result[key] = p.read_text(encoding="utf-8") if p.is_file() else ""

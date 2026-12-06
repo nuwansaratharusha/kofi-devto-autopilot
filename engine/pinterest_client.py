@@ -79,7 +79,7 @@ def build_pinterest_pin_copy(article: ArticleRecord, config: AppConfig) -> dict[
     description = _truncate_clean(raw_desc, 800)
 
     raw_alt = (
-        f"1000x1500 technical infographic for Day {day_num} of 30 ({meta['label']}): "
+        f"1000x1500 technical infographic for Day {day_num} of {denom} ({meta['label']}): "
         f"{article.title} — verified in Python 3.11+ stdlib sandbox ({article.word_count} words)."
     )
     alt_text = _truncate_clean(raw_alt, 500)

@@ -1,16 +1,43 @@
-"""Empirical, code-first tutorial composer across 9 Mon/Wed/Fri reliability blueprints."""
+"""Empirical, code-first tutorial composer across 33 reliability blueprints."""
 
 from __future__ import annotations
 
 import re
 import urllib.parse
+from dataclasses import replace
 from typing import Optional
 
 from engine.config import AppConfig
 from engine.curriculum_30d import BLUEPRINT_SPECS, compose_extra_blueprint_prose
 from engine.models import PILLAR_META, ArticleRecord, TopicSignal
 from engine.storefronts import append_storefront_utm
-from engine.verifier import _lint_links_and_slop, count_prose_words
+from engine.verifier import (
+    BANNED_SLOP_PHRASES,
+    STOREFRONT_HOSTS,
+    _is_recognized_storefront_host,
+    _lint_links_and_slop,
+    count_prose_words,
+)
+
+CORE_BLUEPRINT_KEYS: frozenset[str] = frozenset(
+    {
+        "pillar_a_circuit_breaker_json",
+        "pillar_a_retry_after_jitter",
+        "pillar_a_token_budget_failover",
+        "pillar_b_sqlite_wal_queue",
+        "pillar_b_idempotent_cron_leases",
+        "pillar_b_priority_backoff_dlq",
+        "pillar_c_hmac_ledger",
+        "pillar_c_replay_nonce_dedup",
+        "pillar_c_reconciliation_audit",
+    }
+)
+VALID_BLUEPRINT_KEYS: frozenset[str] = CORE_BLUEPRINT_KEYS | frozenset(BLUEPRINT_SPECS.keys())
+
+_MD_LINK_CLEAN_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+_RAW_URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_UNSAFE_PROSE_CHARS_RE = re.compile(r"[*_`<>[\]()]")
 
 
 def slugify(title: str, fingerprint: str = "") -> str:
@@ -47,16 +74,97 @@ def _source_label(signal: TopicSignal) -> str:
         return "SQLite Official Specification"
     if "aws.amazon.com" in url:
         return "AWS Architecture Blog"
+    if "arxiv.org" in url:
+        return "arXiv Technical Preprint"
+    if "reddit.com" in url:
+        return "Reddit Engineering Thread"
     source_labels = {
         "devto_trending": "DEV Community Trending Engineering Discussion",
         "hn_algolia": "Hacker News Engineering Discussion",
+        "reddit_json": "Reddit Engineering Thread",
+        "reddit_rss": "Reddit Engineering Thread",
+        "reddit": "Reddit Engineering Thread",
+        "arxiv_atom": "arXiv Technical Preprint",
+        "arxiv": "arXiv Technical Preprint",
         "github_trending": "GitHub Trending Repository",
         "github_rest": "GitHub Trending Repository",
         "pypi_rss": "PyPI Package Release",
         "python_blog_rss": "Python Core Developer Blog",
+        "trend_research": "Live Developer Trend Signal",
+        "offline_trend_seed": "Curated Developer Trend Benchmark",
         "deterministic_seed": "Upstream Architecture Specification",
     }
     return source_labels.get(signal.source, "Upstream Engineering Reference")
+
+
+def _sanitize_summary_for_prose(raw: str) -> str:
+    """Strip unsafe formatting, URLs, and banned slop before interpolating summary into prose."""
+    txt = _HTML_TAG_RE.sub(" ", str(raw or ""))
+    txt = _MD_LINK_CLEAN_RE.sub(r"\1", txt)
+    txt = _RAW_URL_RE.sub(" ", txt)
+    txt = _UNSAFE_PROSE_CHARS_RE.sub(" ", txt)
+    for phrase in BANNED_SLOP_PHRASES:
+        txt = re.sub(re.escape(phrase), " ", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\s+", " ", txt).strip(" -:;,.|")
+    return txt or "production Python and AI reliability engineering patterns"
+
+
+def _collect_storefront_hosts(config: Optional[AppConfig]) -> set[str]:
+    hosts = set(STOREFRONT_HOSTS)
+    if config is not None:
+        for url_candidate in (
+            config.primary_store_url,
+            config.mirror_store_url,
+            config.kofi_profile_url,
+            config.lemonsqueezy_store_url,
+            config.gumroad_store_url,
+            config.patreon_url,
+            config.whop_store_url,
+            config.whop_free_checkout_url,
+            config.whop_impulse_checkout_url,
+            config.whop_paid_checkout_url,
+            config.whop_challenge_checkout_url,
+            config.nasio_store_url,
+        ):
+            if url_candidate:
+                parsed_host = (urllib.parse.urlparse(url_candidate).hostname or "").strip().lower()
+                if parsed_host:
+                    hosts.add(parsed_host)
+    return hosts
+
+
+def _sanitize_source_url_for_prose(raw_url: str, config: Optional[AppConfig] = None) -> str:
+    """Ensure bridged source_url is safe https:// and never steals a storefront link slot."""
+    fallback = "https://docs.python.org/3/"
+    candidate = str(raw_url or "").strip()
+    if not candidate or any(ch in candidate for ch in (" ", "\n", "\r", "\t", "(", ")", "`", '"', "'")):
+        return fallback
+    low = candidate.lower()
+    if low.startswith("http://"):
+        candidate = "https://" + candidate[7:]
+        low = candidate.lower()
+    if not low.startswith("https://"):
+        return fallback
+    parsed = urllib.parse.urlparse(candidate)
+    host = (parsed.hostname or "").strip().lower()
+    if not host or host in {"example.com", "www.example.com", "localhost", "127.0.0.1"}:
+        return fallback
+    if any(phrase in low for phrase in BANNED_SLOP_PHRASES):
+        return fallback
+    if _is_recognized_storefront_host(host, _collect_storefront_hosts(config)):
+        return fallback
+    return candidate
+
+
+def _sanitize_signal_for_prose(
+    signal: TopicSignal,
+    config: Optional[AppConfig] = None,
+) -> TopicSignal:
+    return replace(
+        signal,
+        summary=_sanitize_summary_for_prose(signal.summary),
+        source_url=_sanitize_source_url_for_prose(signal.source_url, config=config),
+    )
 
 
 # ============================================================================
@@ -1207,19 +1315,26 @@ def _compose_pillar_prose(
     free_url: str,
     paid_url: str,
     author_name: str,
+    config: Optional[AppConfig] = None,
 ) -> tuple[str, str]:
-    """Return `(subtitle, markdown_body)` tailored to each of the 30 blueprint keys."""
-    meta = PILLAR_META.get(signal.pillar, PILLAR_META["pillar_a"])
-    bp = signal.blueprint_key
+    """Return `(subtitle, markdown_body)` tailored to each of the 33 valid blueprint keys."""
+    safe_signal = _sanitize_signal_for_prose(signal, config=config)
+    meta = PILLAR_META.get(safe_signal.pillar, PILLAR_META["pillar_a"])
+    bp = (safe_signal.blueprint_key or "").strip()
+
+    if bp not in VALID_BLUEPRINT_KEYS:
+        raise ValueError(f"Unknown blueprint_key: {bp!r}")
 
     if bp in BLUEPRINT_SPECS:
         return compose_extra_blueprint_prose(
-            signal,
-            source_label=_source_label(signal),
+            safe_signal,
+            source_label=_source_label(safe_signal),
             free_url=free_url,
             paid_url=paid_url,
             author_name=author_name,
         )
+
+    signal = safe_signal
 
     # ------------------------------------------------------------------
     # PILLAR A2: Retry-After + Full Jitter Backoff Simulation
@@ -1375,9 +1490,9 @@ Want production-ready Python (`llm_circuit_breaker.py`) and Node/TypeScript (`ag
         return subtitle, body.strip()
 
     # ------------------------------------------------------------------
-    # PILLAR A1 (Default Pillar A): Circuit Breakers & JSON Routers
+    # PILLAR A1: Circuit Breakers & JSON Routers
     # ------------------------------------------------------------------
-    if signal.pillar == "pillar_a":
+    if bp == "pillar_a_circuit_breaker_json":
         py_code, sh_code = _pillar_a1_circuit_breaker_snippets()
         subtitle = (
             "How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, "
@@ -1608,9 +1723,9 @@ The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, 
         return subtitle, body.strip()
 
     # ------------------------------------------------------------------
-    # PILLAR B1 (Default Pillar B): Transactional SQLite WAL Queue
+    # PILLAR B1: Transactional SQLite WAL Queue
     # ------------------------------------------------------------------
-    if signal.pillar == "pillar_b":
+    if bp == "pillar_b_sqlite_wal_queue":
         py_code, sh_code = _pillar_b1_wal_queue_snippets()
         subtitle = (
             "Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, "
@@ -1838,14 +1953,15 @@ Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite W
         return subtitle, body.strip()
 
     # ------------------------------------------------------------------
-    # PILLAR C1 (Default Pillar C): Constant-Time HMAC & Double-Entry Ledger
+    # PILLAR C1: Constant-Time HMAC & Double-Entry Ledger
     # ------------------------------------------------------------------
-    py_code, sh_code = _pillar_c1_hmac_ledger_snippets()
-    subtitle = (
-        "How to verify raw webhook bytes in constant time, block intra-window replay attacks "
-        "with SQLite WAL nonces, and record zero-drift integer-cent journal postings."
-    )
-    body = f"""## Three Subtle Bugs Hiding in Typical Payment Webhook Handlers
+    if bp == "pillar_c_hmac_ledger":
+        py_code, sh_code = _pillar_c1_hmac_ledger_snippets()
+        subtitle = (
+            "How to verify raw webhook bytes in constant time, block intra-window replay attacks "
+            "with SQLite WAL nonces, and record zero-drift integer-cent journal postings."
+        )
+        body = f"""## Three Subtle Bugs Hiding in Typical Payment Webhook Handlers
 
 Handling incoming `order.paid` or subscription webhooks from Stripe, Patreon, Gumroad, or Lemon Squeezy looks deceptively simple until real network retries and adversarial traffic hit your endpoint. Across dozens of production codebases, the same three vulnerabilities show up repeatedly:
 
@@ -1910,7 +2026,9 @@ To skip wiring boilerplate from scratch, grab the [Production AI Agent & Zero-Co
 
 *Verification & Disclosure: Published under the **{meta["series"]}** column by **{author_name}**. Every Python and shell block above was executed and verified inside an isolated `python3 -I` sandbox (`returncode == 0`) prior to publication.*
 """
-    return subtitle, body.strip()
+        return subtitle, body.strip()
+
+    raise ValueError(f"Unknown blueprint_key: {bp!r}")
 
 
 def compose_article(
@@ -1952,6 +2070,7 @@ def compose_article(
         free_url=free_url,
         paid_url=paid_url,
         author_name=config.author_name,
+        config=config,
     )
     if use_impulse_mid_cta:
         markdown_body = re.sub(
