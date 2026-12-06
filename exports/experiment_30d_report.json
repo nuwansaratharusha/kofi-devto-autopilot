@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T03:03:14Z",
+  "generated_at": "2026-12-06T05:37:35Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -178,19 +178,19 @@
       "channel": "devto",
       "posts_prepared": 22,
       "posts_remote_id_logged": 22,
-      "views": 143,
+      "views": 153,
       "clicks": 4,
-      "ctr_pct": 2.8,
+      "ctr_pct": 2.61,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (143 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (153 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (143 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (153 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -237,15 +237,15 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 10,
-      "views": 66,
+      "views": 76,
       "clicks": 4,
-      "ctr_pct": 6.06,
+      "ctr_pct": 5.26,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (66 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (76 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -327,9 +327,9 @@
         "missing_env_keys": [],
         "posts_prepared": 22,
         "posts_remote_id_logged": 22,
-        "views": 143,
+        "views": 153,
         "clicks": 4,
-        "diagnostic_note": "Top-of-funnel reach confirmed (143 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "diagnostic_note": "Top-of-funnel reach confirmed (153 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",
@@ -362,6 +362,24 @@
   "content_velocity": {
     "as_of_date": "2026-12-06",
     "top_articles": [
+      {
+        "slug": "running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b",
+        "series_day": 22,
+        "title": "Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python",
+        "pillar": "pillar_a",
+        "tags": [
+          "ai",
+          "python",
+          "agents",
+          "architecture"
+        ],
+        "age_days": 1,
+        "total_views": 10,
+        "total_clicks": 0,
+        "views_per_day": 10.0,
+        "engagement_rate_pct": 0.0,
+        "devto_live": true
+      },
       {
         "slug": "what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f",
         "series_day": 19,
@@ -433,24 +451,6 @@
         "views_per_day": 1.83,
         "engagement_rate_pct": 0.0,
         "devto_live": true
-      },
-      {
-        "slug": "cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42",
-        "series_day": 13,
-        "title": "Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
-        "pillar": "pillar_a",
-        "tags": [
-          "python",
-          "performance",
-          "ai",
-          "architecture"
-        ],
-        "age_days": 8,
-        "total_views": 12,
-        "total_clicks": 0,
-        "views_per_day": 1.5,
-        "engagement_rate_pct": 0.0,
-        "devto_live": true
       }
     ],
     "top_performing_tags": [
@@ -493,8 +493,8 @@
       {
         "tag": "architecture",
         "articles": 7,
-        "total_views": 61,
-        "avg_views_per_article": 8.71
+        "total_views": 71,
+        "avg_views_per_article": 10.14
       },
       {
         "tag": "devops",
