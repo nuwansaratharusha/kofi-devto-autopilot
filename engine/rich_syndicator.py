@@ -354,7 +354,7 @@ def render_channel_rich_html(
             f'<a href="{html.escape(hub_url, quote=True)}">{html.escape(hub_url)}</a>.</p></blockquote>'
         )
     else:
-        sub_pub = (config.substack_publication_url or "https://nuwansarat.substack.com").strip().rstrip("/")
+        sub_pub = (config.substack_publication_url or "https://faultlessai.substack.com").strip().rstrip("/")
         curriculum_line = (
             f"<blockquote><p><strong>Ordered Python &amp; AI Reliability Curriculum (Lesson {day_num:02d} of {denom:02d}):</strong> "
             f"Every code block in this issue passed isolated <code>python3 -I</code> sandbox verification "
@@ -543,8 +543,8 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
     <div class="callout">
       <h2>Substack Live Publication &amp; Full-Archive RSS Sync (Zero Stripe Required)</h2>
       <ol>
-        <li>Live Free Publication: <a href="https://nuwansarat.substack.com/" target="_blank" rel="noopener">nuwansarat.substack.com</a> (100% Free Newsletter mode — paid upgrades route directly to your <strong>$6 Whop Code Pack</strong> &amp; Patreon).</li>
-        <li>To pull newly verified dispatches via RSS, open <a href="https://nuwansarat.substack.com/publish/settings" target="_blank" rel="noopener">Substack Settings → Import</a> and paste: <code>{html.escape(substack_rss_url)}</code> <button type="button" class="sbtn sbtn-primary" id="copy-rss-btn" style="margin-left:0.4rem;">Copy Substack RSS URL</button> (or paste single issues directly at <a href="https://nuwansarat.substack.com/publish/post" target="_blank" rel="noopener">New Post</a> using <strong>Copy Rich Substack Body</strong> below).</li>
+        <li>Live Free Publication: <a href="https://faultlessai.substack.com/" target="_blank" rel="noopener">faultlessai.substack.com</a> (100% Free Newsletter mode — paid upgrades route directly to your <strong>$6 Whop Code Pack</strong> &amp; Patreon).</li>
+        <li>To pull newly verified dispatches via RSS, open <a href="https://faultlessai.substack.com/publish/settings" target="_blank" rel="noopener">Substack Settings → Import</a> and paste: <code>{html.escape(substack_rss_url)}</code> <button type="button" class="sbtn sbtn-primary" id="copy-rss-btn" style="margin-left:0.4rem;">Copy Substack RSS URL</button> (or paste single issues directly at <a href="https://faultlessai.substack.com/publish/post" target="_blank" rel="noopener">New Post</a> using <strong>Copy Rich Substack Body</strong> below).</li>
       </ol>
     </div>
 

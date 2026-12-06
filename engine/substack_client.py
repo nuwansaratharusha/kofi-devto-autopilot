@@ -1,4 +1,4 @@
-"""Zero-Stripe Substack Archive & RSS Telemetry Client (`nuwansarat.substack.com`).
+"""Zero-Stripe Substack Archive & RSS Telemetry Client (`faultlessai.substack.com`).
 
 Syncs live published post URLs, Substack post IDs, reaction/heart counts, and comment counts
 from Substack's public `/api/v1/archive` endpoint (with `/feed` RSS 2.0 XML fallback) using
@@ -64,12 +64,10 @@ class SubstackClient:
         pub = self.publication_url
         clean_slug = slug.strip().strip("/")
         cand = raw_url.strip()
-        if clean_slug and pub and ("substack.com/p/" not in cand.lower()):
+        if clean_slug and pub:
             return f"{pub}/p/{clean_slug}"
         if cand.startswith("https://") and "substack.com/" in cand.lower():
             return cand
-        if clean_slug and pub:
-            return f"{pub}/p/{clean_slug}"
         return cand
 
     def list_archive_posts(self, *, limit: int = 12, max_pages: int = 5) -> tuple[str, list[dict[str, Any]]]:

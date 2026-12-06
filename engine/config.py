@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Mapping, Optional
 
 
-DEFAULT_SUBSTACK_PUBLICATION_URL = "https://nuwansarat.substack.com"
+DEFAULT_SUBSTACK_PUBLICATION_URL = "https://faultlessai.substack.com"
 
 
 def _clean_public_whop_url(raw_val: str) -> str:

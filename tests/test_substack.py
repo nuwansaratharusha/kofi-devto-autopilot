@@ -33,7 +33,7 @@ class TestSubstackZeroStripeIntegration(unittest.TestCase):
                 ws,
                 environ={
                     "BRAND_NAME": "Faultless AI",
-                    "SUBSTACK_PUBLICATION_URL": "https://nuwansarat.substack.com",
+                    "SUBSTACK_PUBLICATION_URL": "https://faultlessai.substack.com",
                     "DEVTO_API_KEY": "",
                     "WHOP_API_KEY": "",
                     "PATREON_CREATOR_ACCESS_TOKEN": "",
@@ -63,7 +63,7 @@ class TestSubstackZeroStripeIntegration(unittest.TestCase):
                             "id": 99002,
                             "slug": slug2,
                             "title": f"[Day 02/30] {daily2['article']['title']}",
-                            "canonical_url": f"https://nuwansarat.substack.com/p/{slug2}",
+                            "canonical_url": f"https://faultlessai.substack.com/p/{slug2}",
                             "post_date": "2026-11-18T17:00:00.000Z",
                             "reaction_count": 3,
                             "comment_count": 1,
@@ -82,8 +82,8 @@ class TestSubstackZeroStripeIntegration(unittest.TestCase):
             art1 = db.get_article(slug1)
             self.assertIsNotNone(art1)
             assert art1 is not None
-            # Must normalize github.io echo to https://nuwansarat.substack.com/p/<slug>!
-            self.assertEqual(art1.substack_url, f"https://nuwansarat.substack.com/p/{slug1}")
+            # Must normalize github.io echo to https://faultlessai.substack.com/p/<slug>!
+            self.assertEqual(art1.substack_url, f"https://faultlessai.substack.com/p/{slug1}")
             self.assertEqual(art1.substack_post_id, "99001")
 
             ins = build_insights_payload(cfg, db=db)
@@ -102,8 +102,8 @@ class TestSubstackZeroStripeIntegration(unittest.TestCase):
 <rss version="2.0"><channel>
   <item>
     <title>[Day 01/30] {html.escape(daily1['article']['title'])}</title>
-    <link>https://nuwansarat.substack.com/p/{slug1}</link>
-    <guid>https://nuwansarat.substack.com/p/{slug1}</guid>
+    <link>https://faultlessai.substack.com/p/{slug1}</link>
+    <guid>https://faultlessai.substack.com/p/{slug1}</guid>
     <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
   </item>
 </channel></rss>"""
@@ -113,7 +113,7 @@ class TestSubstackZeroStripeIntegration(unittest.TestCase):
             mode, fb_posts = fb_client.list_archive_posts()
             self.assertEqual(mode, "rss_feed_fallback")
             self.assertEqual(len(fb_posts), 1)
-            self.assertEqual(fb_posts[0]["url"], f"https://nuwansarat.substack.com/p/{slug1}")
+            self.assertEqual(fb_posts[0]["url"], f"https://faultlessai.substack.com/p/{slug1}")
 
 
 if __name__ == "__main__":

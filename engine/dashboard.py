@@ -633,7 +633,7 @@ def build_insights_payload(
         },
         {
             "key": "substack",
-            "name": "Substack (nuwansarat.substack.com · Free Archive & Notes)",
+            "name": "Substack (faultlessai.substack.com · Free Archive & Notes)",
             "mode": "LIVE ARCHIVE SYNC" if substack_live_n > 0 else "RSS + STUDIO READY",
             "connected": substack_live_n > 0 or (config.site_dir / "substack_feed.xml").is_file(),
             "live_count": substack_live_n if substack_live_n > 0 else (total_verified_n if (config.site_dir / "substack_feed.xml").is_file() else 0),
@@ -2786,7 +2786,7 @@ def render_insights_dashboard_html(
                   <p class="cf-panel-subtitle">DEV.to, Whop, Patreon, and Substack archive posts sync automatically. Log Medium Partner/Publication views or manual orders below.</p>
                 </div>
                 <div class="cta-row">
-                  <a class="btn" href="{html.escape(config.substack_publication_url or 'https://nuwansarat.substack.com', quote=True)}" target="_blank" rel="noopener">Substack Archive ↗</a>
+                  <a class="btn" href="{html.escape(config.substack_publication_url or 'https://faultlessai.substack.com', quote=True)}" target="_blank" rel="noopener">Substack Archive ↗</a>
                   <a class="btn" href="{html.escape(data['medium']['reading_list_url'], quote=True)}" target="_blank" rel="noopener">Medium Ordered List ↗</a>
                 </div>
               </div>
