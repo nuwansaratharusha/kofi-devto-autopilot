@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day18.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day18.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day18.jpg)
 *Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 18 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 18 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Offline Toy Evals Miss Real Production Prompt Regressions
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **10-Row Static Notebook Eval** | Fast, misses real-world input distribution drift | High surprise regression risk |
-| **Immediate 50/50 Split Test** | Exposes 50% of live users to unverified candidate bugs | Customer-visible failures |
-| **Isolated Shadow Harness + Parity Gate** | 0% user impact; promotes only if parity `>= 98%` | Deterministic promotion criteria |
+- **10-Row Static Notebook Eval** — *Failure Behavior Under Load / Crash:* Fast, misses real-world input distribution drift · *Production Guarantee:* High surprise regression risk
+- **Immediate 50/50 Split Test** — *Failure Behavior Under Load / Crash:* Exposes 50% of live users to unverified candidate bugs · *Production Guarantee:* Customer-visible failures
+- **Isolated Shadow Harness + Parity Gate** — *Failure Behavior Under Load / Crash:* 0% user impact; promotes only if parity `>= 98%` · *Production Guarantee:* Deterministic promotion criteria
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

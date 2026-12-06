@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Default SQLite (`DELETE` + Implicit Tx)** | Mid-transaction lock upgrades fail with `database is locked` | Dropped agent writes & duplicate tool calls |
-| **External Redis + Celery Broker** | Eliminates local lock contention at cost of 2 extra daemons + RAM | Overkill operational overhead on 1-node hosts |
-| **SQLite `WAL` + `BEGIN IMMEDIATE` Leases** | Serializes write acquisition cleanly via `busy_timeout` with parallel reads | Zero lost writes & zero duplicate claims across 10 agents |
+- **Default SQLite (`DELETE` + Implicit Tx)** — *Failure Behavior Under Load / Crash:* Mid-transaction lock upgrades fail with `database is locked` · *Production Guarantee:* Dropped agent writes & duplicate tool calls
+- **External Redis + Celery Broker** — *Failure Behavior Under Load / Crash:* Eliminates local lock contention at cost of 2 extra daemons + RAM · *Production Guarantee:* Overkill operational overhead on 1-node hosts
+- **SQLite `WAL` + `BEGIN IMMEDIATE` Leases** — *Failure Behavior Under Load / Crash:* Serializes write acquisition cleanly via `busy_timeout` with parallel reads · *Production Guarantee:* Zero lost writes & zero duplicate claims across 10 agents
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=what-sqlite-actually-does-when-10-ai-agents-writ&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

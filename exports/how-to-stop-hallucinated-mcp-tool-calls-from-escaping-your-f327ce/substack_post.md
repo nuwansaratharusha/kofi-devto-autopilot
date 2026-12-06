@@ -1,8 +1,11 @@
-# How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox
+# [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox
 
-**Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.**
+*Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.*
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`62.73 ms` total verification runtime across `2` blocks).
+![Plate XXI — Hillside Veranda Silk Weavers · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day21.jpg)
+*Plate XXI — Hillside Veranda Silk Weavers · Colored Pencil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`62.73 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Raw `json.loads` + `open(path)`** | Vulnerable to `../` traversal, symlink escapes & `bool`-as-`int` bugs | Zero workspace isolation or loop budget |
-| **Heavy Third-Party Validation Frameworks** | Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons | Slow cold-start on ephemeral local tool invocations |
-| **Stdlib `McpToolFirewall` (`resolve` + Budgets)** | Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets | Sub-millisecond enforcement with zero pip packages |
+- **Raw `json.loads` + `open(path)`** — *Failure Behavior Under Load / Crash:* Vulnerable to `../` traversal, symlink escapes & `bool`-as-`int` bugs · *Production Guarantee:* Zero workspace isolation or loop budget
+- **Heavy Third-Party Validation Frameworks** — *Failure Behavior Under Load / Crash:* Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons · *Production Guarantee:* Slow cold-start on ephemeral local tool invocations
+- **Stdlib `McpToolFirewall` (`resolve` + Budgets)** — *Failure Behavior Under Load / Crash:* Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets · *Production Guarantee:* Sub-millisecond enforcement with zero pip packages
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -217,6 +219,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/).*

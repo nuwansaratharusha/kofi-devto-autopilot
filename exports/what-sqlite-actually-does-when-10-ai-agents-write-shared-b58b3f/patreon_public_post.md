@@ -28,11 +28,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Default SQLite (`DELETE` + Implicit Tx)** | Mid-transaction lock upgrades fail with `database is locked` | Dropped agent writes & duplicate tool calls |
-| **External Redis + Celery Broker** | Eliminates local lock contention at cost of 2 extra daemons + RAM | Overkill operational overhead on 1-node hosts |
-| **SQLite `WAL` + `BEGIN IMMEDIATE` Leases** | Serializes write acquisition cleanly via `busy_timeout` with parallel reads | Zero lost writes & zero duplicate claims across 10 agents |
+- **Default SQLite (`DELETE` + Implicit Tx)** — *Failure Behavior Under Load / Crash:* Mid-transaction lock upgrades fail with `database is locked` · *Production Guarantee:* Dropped agent writes & duplicate tool calls
+- **External Redis + Celery Broker** — *Failure Behavior Under Load / Crash:* Eliminates local lock contention at cost of 2 extra daemons + RAM · *Production Guarantee:* Overkill operational overhead on 1-node hosts
+- **SQLite `WAL` + `BEGIN IMMEDIATE` Leases** — *Failure Behavior Under Load / Crash:* Serializes write acquisition cleanly via `busy_timeout` with parallel reads · *Production Guarantee:* Zero lost writes & zero duplicate claims across 10 agents
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=what-sqlite-actually-does-when-10-ai-agents-writ&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -214,13 +213,13 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day19&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=free-idempotent-cron-mini-kit)
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day19&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=complete-18day-python-reliability-code-pack)
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day19&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=complete-18day-python-reliability-code-pack)
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day19&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 
 ---
 
-### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 21)
+### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 22)
 1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
@@ -242,3 +241,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 19. **Day 19/30:** [What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f)
 20. **Day 20/30:** [Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db)
 21. **Day 21/30:** [How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce)
+22. **Day 22/30:** [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python](https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b)

@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg)
 *Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 12 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 12 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Single-String `WEBHOOK_SECRET` Configs Drop Orders During Key Rotation
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Accepting overlapping primary and reti
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Single `WEBHOOK_SECRET` String** | Drops webhooks during deploy skew | Manual CSV backfill required |
-| **Temporarily Disabling Signature Check** | Zero dropped events, wide open to forged `order.paid` POSTs! | Severe financial vulnerability |
-| **Dual-Key Ring (`current, retiring`)** | Verifies `hmac.compare_digest` across non-empty active keys + tags key ID | Zero downtime, full cryptographic safety |
+- **Single `WEBHOOK_SECRET` String** — *Failure Behavior Under Load / Crash:* Drops webhooks during deploy skew · *Production Guarantee:* Manual CSV backfill required
+- **Temporarily Disabling Signature Check** — *Failure Behavior Under Load / Crash:* Zero dropped events, wide open to forged `order.paid` POSTs! · *Production Guarantee:* Severe financial vulnerability
+- **Dual-Key Ring (`current, retiring`)** — *Failure Behavior Under Load / Crash:* Verifies `hmac.compare_digest` across non-empty active keys + tags key ID · *Production Guarantee:* Zero downtime, full cryptographic safety
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-downtime-webhook-secret-rotation-with-dual-&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

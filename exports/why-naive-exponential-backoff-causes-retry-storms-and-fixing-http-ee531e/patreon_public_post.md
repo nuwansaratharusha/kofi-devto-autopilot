@@ -26,11 +26,10 @@ In this empirical teardown—focused on *Empirical simulation comparing synchron
 
 ## Retry Strategy Comparison Matrix
 
-| Backoff Policy | Formula | Contention Behavior Under Burst Load | `Retry-After` Compliance |
-| :--- | :--- | :--- | :--- |
-| **Fixed Exponential** | `min(cap, base * 2^(n-1))` | Preserves worker synchronization; triggers repeated retry spikes at identical timestamps | None — ignores server cooldown hints |
-| **Equal Jitter** | `ceiling/2 + uniform(0, ceiling/2)` | Halves collision density but still clusters wakeups in the upper half of every window | Partial unless combined with header floor |
-| **Retry-After + Full Jitter** | `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` | Spreads retries across continuous time slots while respecting upstream penalty windows | Full — honors server floor plus anti-herd spread |
+- **Fixed Exponential** — *Formula:* `min(cap, base * 2^(n-1))` · *Contention Behavior Under Burst Load:* Preserves worker synchronization; triggers repeated retry spikes at identical timestamps · *`Retry-After` Compliance:* None — ignores server cooldown hints
+- **Equal Jitter** — *Formula:* `ceiling/2 + uniform(0, ceiling/2)` · *Contention Behavior Under Burst Load:* Halves collision density but still clusters wakeups in the upper half of every window · *`Retry-After` Compliance:* Partial unless combined with header floor
+- **Retry-After + Full Jitter** — *Formula:* `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` · *Contention Behavior Under Burst Load:* Spreads retries across continuous time slots while respecting upstream penalty windows · *`Retry-After` Compliance:* Full — honors server floor plus anti-herd spread
+
 
 If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack).
 
@@ -196,13 +195,13 @@ Building production scrapers, webhook dispatchers, or AI tool pipelines on `$0` 
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit)
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack)
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack)
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day04&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 
 ---
 
-### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 21)
+### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 22)
 1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
@@ -224,3 +223,4 @@ Building production scrapers, webhook dispatchers, or AI tool pipelines on `$0` 
 19. **Day 19/30:** [What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f)
 20. **Day 20/30:** [Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db)
 21. **Day 21/30:** [How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce)
+22. **Day 22/30:** [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python](https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b)

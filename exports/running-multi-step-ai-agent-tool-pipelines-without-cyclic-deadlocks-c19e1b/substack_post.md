@@ -1,8 +1,11 @@
-# Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python
+# [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python
 
-**Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.**
+*Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.*
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`95.7 ms` total verification runtime across `2` blocks).
+![Plate XXII — Sandstone Plateau Balloonists · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg)
+*Plate XXII — Sandstone Plateau Balloonists · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`95.7 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Sequential Loop** | Simple, slow (`O(N)` sum of latencies) | Cannot detect missing forward refs early |
-| **Ad-Hoc Recursion** | Crashes with `RecursionError` on cycles | Partial side effects before failure |
-| **`graphlib.TopologicalSorter` Waves** | Rejects `CycleError` pre-flight; yields parallel ready sets | Zero third-party orchestration bloat |
+- **Sequential Loop** — *Failure Behavior Under Load / Crash:* Simple, slow (`O(N)` sum of latencies) · *Production Guarantee:* Cannot detect missing forward refs early
+- **Ad-Hoc Recursion** — *Failure Behavior Under Load / Crash:* Crashes with `RecursionError` on cycles · *Production Guarantee:* Partial side effects before failure
+- **`graphlib.TopologicalSorter` Waves** — *Failure Behavior Under Load / Crash:* Rejects `CycleError` pre-flight; yields parallel ready sets · *Production Guarantee:* Zero third-party orchestration bloat
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -177,6 +179,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/).*

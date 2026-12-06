@@ -1,8 +1,11 @@
-# Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
+# [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
 
-**How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.**
+*How to prevent two malformed high-priority webhooks from starving 150 healthy background jobs—and replay quarantined dead-letter payloads cleanly after deploying a hotfix.*
 
-Hey builders — happy Wednesday! Today's issue of **Zero-Cost Production Reliability** breaks down **Zero-Cost Backend, SQLite WAL Queues & Cron Automation** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`166.06 ms` total verification runtime across `2` blocks).
+![Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg)
+*Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`166.06 ms` across `2` blocks).
 
 ---
 
@@ -20,12 +23,11 @@ In this teardown exploring *Isolating malformed background payloads so 1 failing
 
 ## Poison-Pill Defense Architecture
 
-| Queue Stage | Naive Queue Behavior | Priority + Backoff + DLQ Behavior |
-| :--- | :--- | :--- |
-| **Attempt 1 Fails (`priority=1`)** | Immediately eligible again at `priority=1`; blocks all `priority=10` work | `available_at` pushed `+4s`; worker immediately drains ready `priority=10` and `50` tasks |
-| **Attempt 2 Fails (`priority=1`)** | Continues tight retry loop | `available_at` pushed `+8s`; healthy throughput remains completely unaffected |
-| **Attempt 3 Reaches `max_attempts`** | Retries forever or drops row on `DELETE` | Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'` |
-| **Operator Deploys Fix** | Lost payload must be reconstructed from raw HTTP logs | Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly |
+- **Attempt 1 Fails (`priority=1`)** — *Naive Queue Behavior:* Immediately eligible again at `priority=1`; blocks all `priority=10` work · *Priority + Backoff + DLQ Behavior:* `available_at` pushed `+4s`; worker immediately drains ready `priority=10` and `50` tasks
+- **Attempt 2 Fails (`priority=1`)** — *Naive Queue Behavior:* Continues tight retry loop · *Priority + Backoff + DLQ Behavior:* `available_at` pushed `+8s`; healthy throughput remains completely unaffected
+- **Attempt 3 Reaches `max_attempts`** — *Naive Queue Behavior:* Retries forever or drops row on `DELETE` · *Priority + Backoff + DLQ Behavior:* Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'`
+- **Operator Deploys Fix** — *Naive Queue Behavior:* Lost payload must be reconstructed from raw HTTP logs · *Priority + Backoff + DLQ Behavior:* Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly
+
 
 Need a lightweight idempotent cron lock and HTTP retry guard first? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=complete-18day-python-reliability-code-pack) to protect scheduled scripts in 30 seconds.
 
@@ -210,6 +212,4 @@ The full [Production AI Agent & Zero-Cost Backend Reliability Starter Kit ($14, 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/).*

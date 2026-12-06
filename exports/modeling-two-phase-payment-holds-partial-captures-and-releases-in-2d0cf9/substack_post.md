@@ -1,8 +1,11 @@
-# Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL
+# [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL
 
-**Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.**
+*Preventing over-capture and orphaned holds in two-phase payment flows using immutable SQLite double-entry authorization and settlement accounts.*
 
-Hey builders — happy Friday! Today's issue of **Zero-Cost Production Reliability** breaks down **Idempotent Webhooks & Double-Entry Ledger Teardowns** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`50.34 ms` total verification runtime across `2` blocks).
+![Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg)
+*Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`50.34 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Tracking authorized funds, partial set
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Mutable `status` + `amount` Row** | Cannot represent partial capture + release cleanly | Over-capture race risk |
-| **Ad-Hoc Balance Counters** | Drifts on retries and partial voids | Fails audit reconciliation |
-| **Double-Entry Hold -> Capture/Release** | Asserts `remaining_hold >= capture_cents` inside `BEGIN IMMEDIATE` | Zero over-capture, exact conservation |
+- **Mutable `status` + `amount` Row** — *Failure Behavior Under Load / Crash:* Cannot represent partial capture + release cleanly · *Production Guarantee:* Over-capture race risk
+- **Ad-Hoc Balance Counters** — *Failure Behavior Under Load / Crash:* Drifts on retries and partial voids · *Production Guarantee:* Fails audit reconciliation
+- **Double-Entry Hold -> Capture/Release** — *Failure Behavior Under Load / Crash:* Asserts `remaining_hold >= capture_cents` inside `BEGIN IMMEDIATE` · *Production Guarantee:* Zero over-capture, exact conservation
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -194,6 +196,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/).*

@@ -1,8 +1,11 @@
-# What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)
+# [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)
 
-**How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.**
+*How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.*
 
-Hey builders — happy Friday! Today's issue of **Zero-Cost Production Reliability** breaks down **Idempotent Webhooks & Double-Entry Ledger Teardowns** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`169.46 ms` total verification runtime across `2` blocks).
+![Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day17.jpg)
+*Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`169.46 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Per-User `SELECT` Then `UPDATE`** | Defeated by multi-account scripts & parallel race conditions | Surprise overnight LLM API invoices |
-| **Managed Enterprise Bot Firewalls** | $200+/mo fixed SaaS contracts before your first paying user | Breaks $0-overhead indie unit economics |
-| **Atomic SQLite Sybil + Spend Ledger** | Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction | Zero negative balances & instant Sybil containment |
+- **Per-User `SELECT` Then `UPDATE`** — *Failure Behavior Under Load / Crash:* Defeated by multi-account scripts & parallel race conditions · *Production Guarantee:* Surprise overnight LLM API invoices
+- **Managed Enterprise Bot Firewalls** — *Failure Behavior Under Load / Crash:* $200+/mo fixed SaaS contracts before your first paying user · *Production Guarantee:* Breaks $0-overhead indie unit economics
+- **Atomic SQLite Sybil + Spend Ledger** — *Failure Behavior Under Load / Crash:* Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction · *Production Guarantee:* Zero negative balances & instant Sybil containment
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -235,6 +237,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/).*

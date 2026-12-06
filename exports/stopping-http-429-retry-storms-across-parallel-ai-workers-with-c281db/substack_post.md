@@ -1,8 +1,11 @@
-# Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control
+# [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control
 
-**Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.**
+*Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.*
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`55.43 ms` total verification runtime across `2` blocks).
+![Plate XX — Oculus Rotunda Scholars · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg)
+*Plate XX — Oculus Rotunda Scholars · Oil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`55.43 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Fixed High Concurrency (`24`)** | Constant `429` storms whenever upstream quota tightens | High retry waste |
-| **Fixed Conservative (`2`)** | Zero `429` errors, wastes 85% available throughput | Slow batch completion |
-| **AIMD (`+1` per window, `×0.5` on `429`)** | Converges smoothly just below real upstream ceiling | Self-tuning across shifting quotas |
+- **Fixed High Concurrency (`24`)** — *Failure Behavior Under Load / Crash:* Constant `429` storms whenever upstream quota tightens · *Production Guarantee:* High retry waste
+- **Fixed Conservative (`2`)** — *Failure Behavior Under Load / Crash:* Zero `429` errors, wastes 85% available throughput · *Production Guarantee:* Slow batch completion
+- **AIMD (`+1` per window, `×0.5` on `429`)** — *Failure Behavior Under Load / Crash:* Converges smoothly just below real upstream ceiling · *Production Guarantee:* Self-tuning across shifting quotas
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -166,6 +168,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/).*

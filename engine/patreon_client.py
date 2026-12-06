@@ -30,6 +30,10 @@ from engine.models import (
     StoreOrderRecord,
     series_day_denominator,
 )
+from engine.rich_syndicator import (
+    flatten_markdown_tables_to_bullets,
+    render_channel_rich_html,
+)
 from engine.storefronts import append_storefront_utm
 
 PATREON_API_BASE = "https://www.patreon.com/api/oauth2/v2"
@@ -194,6 +198,7 @@ def export_patreon_bundle(
     art_meta = get_article_art_metadata(article, config)
     denom = series_day_denominator(day_num)
     public_title = f"[Day {day_num:02d}/{denom}] {article.title}"
+    patreon_body_flat = flatten_markdown_tables_to_bullets(article.markdown_body)
     public_md = f"""# {public_title}
 
 **{article.subtitle}**
@@ -208,13 +213,13 @@ Welcome to **Day {day_num:02d} of {denom}** in *{SERIES_30D_NAME}* ({meta["label
 
 ---
 
-{article.markdown_body}
+{patreon_body_flat}
 
 ---
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit]({free_url})
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet]({impulse_url})
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet]({impulse_url})
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit]({paid_url})
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [{patreon_home}]({patreon_home})!)*
 {recent_links}"""
@@ -230,15 +235,20 @@ Thank you for backing **{SERIES_30D_NAME}**! Attached to this post is the latest
 
 ---
 
-{article.markdown_body}
+{patreon_body_flat}
 """
 
     public_path = bundle_dir / "patreon_public_post.md"
     paid_path = bundle_dir / "patreon_paid_tier_post.md"
+    rich_html_path = bundle_dir / "patreon_post.html"
     json_path = bundle_dir / "patreon_post_pack.json"
 
     public_path.write_text(public_md, encoding="utf-8")
     paid_path.write_text(paid_md, encoding="utf-8")
+    rich_html_path.write_text(
+        render_channel_rich_html(article, config, source="patreon", series_articles=series_articles, include_h1=False),
+        encoding="utf-8",
+    )
 
     pack_meta = {
         "series_day": day_num,

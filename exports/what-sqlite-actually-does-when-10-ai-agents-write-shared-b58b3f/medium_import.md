@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day19.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day19.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XIX — Cerulean Bay Sailors · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day19.jpg)
 *Plate XIX — Cerulean Bay Sailors · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 19 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 19 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## What SQLite Actually Does When Multiple AI Agents Write Shared State at Once
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Default SQLite (`DELETE` + Implicit Tx)** | Mid-transaction lock upgrades fail with `database is locked` | Dropped agent writes & duplicate tool calls |
-| **External Redis + Celery Broker** | Eliminates local lock contention at cost of 2 extra daemons + RAM | Overkill operational overhead on 1-node hosts |
-| **SQLite `WAL` + `BEGIN IMMEDIATE` Leases** | Serializes write acquisition cleanly via `busy_timeout` with parallel reads | Zero lost writes & zero duplicate claims across 10 agents |
+- **Default SQLite (`DELETE` + Implicit Tx)** — *Failure Behavior Under Load / Crash:* Mid-transaction lock upgrades fail with `database is locked` · *Production Guarantee:* Dropped agent writes & duplicate tool calls
+- **External Redis + Celery Broker** — *Failure Behavior Under Load / Crash:* Eliminates local lock contention at cost of 2 extra daemons + RAM · *Production Guarantee:* Overkill operational overhead on 1-node hosts
+- **SQLite `WAL` + `BEGIN IMMEDIATE` Leases** — *Failure Behavior Under Load / Crash:* Serializes write acquisition cleanly via `busy_timeout` with parallel reads · *Production Guarantee:* Zero lost writes & zero duplicate claims across 10 agents
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=what-sqlite-actually-does-when-10-ai-agents-writ&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

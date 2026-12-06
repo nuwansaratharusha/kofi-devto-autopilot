@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python — Faultless AI</title>
+  <title>[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python — Faultless AI</title>
   <meta name="description" content="Validating LLM-planned multi-step tool graphs with Python&#x27;s stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python — Faultless AI" />
+  <meta property="og:title" content="[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python — Faultless AI" />
   <meta property="og:description" content="Validating LLM-planned multi-step tool graphs with Python&#x27;s stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python — Faultless AI" />
+  <meta name="twitter:title" content="[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python — Faultless AI" />
   <meta name="twitter:description" content="Validating LLM-planned multi-step tool graphs with Python&#x27;s stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg" />
-  <meta property="article:published_time" content="2026-12-06T03:02:52Z" />
+  <meta property="article:published_time" content="2026-11-25T09:00:00Z" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python", "description": "Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.", "datePublished": "2026-12-06T03:02:52Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 785, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python", "description": "Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.", "datePublished": "2026-11-25T09:00:00Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 785, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -60,12 +60,12 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</h1>
+            <h1 class="p-name">[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</h1>
             <p class="p-summary article-subtitle">Validating LLM-planned multi-step tool graphs with Python&#x27;s stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
               <span>·</span>
-              <time class="dt-published tabular" datetime="2026-12-06T03:02:52Z">Dec 6, 2026</time>
+              <time class="dt-published tabular" datetime="2026-11-25T09:00:00Z">Dec 6, 2026</time>
               <span>·</span>
               <span class="tabular">5 min read</span>
               <span class="badge badge-verified">Verified in Python 3.11</span>
@@ -73,7 +73,7 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="../../art_plates/day22.jpg" width="1200" height="675" alt="Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg" width="1200" height="675" alt="[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python" />
               <figcaption>Plate XXII — Sandstone Plateau Balloonists · Plein-Air Oil · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-why-planner-generated-tool-lists-deadlock-">Why Planner-Generated Tool Lists Deadlock Without DAG Validation</h2>
@@ -83,7 +83,7 @@
 <p>In this empirical reliability teardown—<em>Inspired by trending community debate on How I Turned Gemini Neon Into a Full Video Production Pipeline (38 reactions, 9 comments)</em> (upstream reference: <a href="https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85" rel="noopener">DEV Community Trending Engineering Discussion</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
 <h2 id="sec-2-architecture-invariant-trade-off-matrix">Architecture &amp; Invariant Trade-Off Matrix</h2>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">Approach</th><th scope="col">Failure Behavior Under Load / Crash</th><th scope="col">Production Guarantee</th></tr></thead><tbody><tr><td><strong>Sequential Loop</strong></td><td>Simple, slow (<code>O(N)</code> sum of latencies)</td><td>Cannot detect missing forward refs early</td></tr><tr><td><strong>Ad-Hoc Recursion</strong></td><td>Crashes with <code>RecursionError</code> on cycles</td><td>Partial side effects before failure</td></tr><tr><td><strong><code>graphlib.TopologicalSorter</code> Waves</strong></td><td>Rejects <code>CycleError</code> pre-flight; yields parallel ready sets</td><td>Zero third-party orchestration bloat</td></tr></tbody></table></div>
+<ul><li><strong>Sequential Loop</strong> — <em>Failure Behavior Under Load / Crash:</em> Simple, slow (<code>O(N)</code> sum of latencies) · <em>Production Guarantee:</em> Cannot detect missing forward refs early</li><li><strong>Ad-Hoc Recursion</strong> — <em>Failure Behavior Under Load / Crash:</em> Crashes with <code>RecursionError</code> on cycles · <em>Production Guarantee:</em> Partial side effects before failure</li><li><strong><code>graphlib.TopologicalSorter</code> Waves</strong> — <em>Failure Behavior Under Load / Crash:</em> Rejects <code>CycleError</code> pre-flight; yields parallel ready sets · <em>Production Guarantee:</em> Zero third-party orchestration bloat</li></ul>
 <p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a> and run its unit tests locally alongside this lesson.</p>
 <h2 id="sec-3-self-contained-python-3-11-implementation-">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
 <p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>

@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Raw `json.loads` + `open(path)`** | Vulnerable to `../` traversal, symlink escapes & `bool`-as-`int` bugs | Zero workspace isolation or loop budget |
-| **Heavy Third-Party Validation Frameworks** | Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons | Slow cold-start on ephemeral local tool invocations |
-| **Stdlib `McpToolFirewall` (`resolve` + Budgets)** | Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets | Sub-millisecond enforcement with zero pip packages |
+- **Raw `json.loads` + `open(path)`** — *Failure Behavior Under Load / Crash:* Vulnerable to `../` traversal, symlink escapes & `bool`-as-`int` bugs · *Production Guarantee:* Zero workspace isolation or loop budget
+- **Heavy Third-Party Validation Frameworks** — *Failure Behavior Under Load / Crash:* Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons · *Production Guarantee:* Slow cold-start on ephemeral local tool invocations
+- **Stdlib `McpToolFirewall` (`resolve` + Budgets)** — *Failure Behavior Under Load / Crash:* Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets · *Production Guarantee:* Sub-millisecond enforcement with zero pip packages
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

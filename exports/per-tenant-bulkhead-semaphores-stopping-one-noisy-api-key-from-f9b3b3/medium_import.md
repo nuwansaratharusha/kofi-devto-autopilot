@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day16.jpg)
 *Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 16 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 16 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## How One Noisy Customer Takes Down Shared Worker Fleets
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Partitioning worker concurrency with d
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Single Shared Queue** | 1 bursty tenant starves 100% of peers | High tail latency across all accounts |
-| **Hard Dedicated Pools** | Zero cross-talk, wastes idle RAM when quiet | Poor utilization for long-tail users |
-| **Bounded Non-Blocking Bulkhead** | Caps each tenant at `K` slots (`acquire(blocking=False)`) | 100% availability for well-behaved tenants |
+- **Single Shared Queue** — *Failure Behavior Under Load / Crash:* 1 bursty tenant starves 100% of peers · *Production Guarantee:* High tail latency across all accounts
+- **Hard Dedicated Pools** — *Failure Behavior Under Load / Crash:* Zero cross-talk, wastes idle RAM when quiet · *Production Guarantee:* Poor utilization for long-tail users
+- **Bounded Non-Blocking Bulkhead** — *Failure Behavior Under Load / Crash:* Caps each tenant at `K` slots (`acquire(blocking=False)`) · *Production Guarantee:* 100% availability for well-behaved tenants
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=per-tenant-bulkhead-semaphores-stopping-one-nois&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

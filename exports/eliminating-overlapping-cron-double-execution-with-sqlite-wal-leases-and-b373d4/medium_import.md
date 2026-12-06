@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg)
 *Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 05 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 05 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Plain `flock` Files and Naive Cron Flags Fail Under Crash & Overlap Scenarios
 
@@ -27,12 +27,11 @@ In this Wednesday reliability teardown—*How to stop overlapping GitHub Actions
 
 ## Cron Lease State Transitions
 
-| Incoming Trigger State | Existing Row Condition | Atomic `BEGIN IMMEDIATE` Action | Side-Effect Guarantee |
-| :--- | :--- | :--- | :--- |
-| **First Worker in Window** | No row for `exec_key` | `INSERT` `status='running'`, `lease_until = now + ttl` | Executes job (`acquired_fresh`) |
-| **Overlapping Trigger** | `status='running'` and `lease_until > now` | Immediate `COMMIT` & exit | Zero duplicate execution (`skipped_active_lease`) |
-| **Post-OOM Recovery Trigger** | `status='running'` and `lease_until <= now` | `UPDATE` owner, `attempts + 1`, extend `lease_until` | Safe crash takeover (`recovered_stale_lease`) |
-| **Late Retry / Re-Trigger** | `status='completed'` | Immediate `COMMIT` & exit | Permanent window idempotency (`skipped_completed`) |
+- **First Worker in Window** — *Existing Row Condition:* No row for `exec_key` · *Atomic `BEGIN IMMEDIATE` Action:* `INSERT` `status='running'`, `lease_until = now + ttl` · *Side-Effect Guarantee:* Executes job (`acquired_fresh`)
+- **Overlapping Trigger** — *Existing Row Condition:* `status='running'` and `lease_until > now` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Zero duplicate execution (`skipped_active_lease`)
+- **Post-OOM Recovery Trigger** — *Existing Row Condition:* `status='running'` and `lease_until <= now` · *Atomic `BEGIN IMMEDIATE` Action:* `UPDATE` owner, `attempts + 1`, extend `lease_until` · *Side-Effect Guarantee:* Safe crash takeover (`recovered_stale_lease`)
+- **Late Retry / Re-Trigger** — *Existing Row Condition:* `status='completed'` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Permanent window idempotency (`skipped_completed`)
+
 
 Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack).
 

@@ -24,12 +24,11 @@ In this Friday security teardown—*Blocking captured-payload replay attacks ins
 
 ## Replay Defense Layering
 
-| Defense Layer | Attack / Bug Mitigated | What Still Slips Through Without Next Layer |
-| :--- | :--- | :--- |
-| **1. Raw-Byte `hmac.compare_digest`** | Payload tampering & timing side-channel leaks | Any unmodified captured request replayed indefinitely |
-| **2. Timestamp Window (`abs(now - ts) <= 300`)** | Replays of old captured logs (`> 5 min` old) | Intra-window replays and parallel retry storms inside the 300s window |
-| **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** | Concurrent thread races & intra-window replays | Table growth over months unless paired with TTL pruning |
-| **4. Opportunistic `expires_at <= now` Prune** | Unbounded index growth on disk | Bounded to `2 * window_sec` (10 minutes of active rows) |
+- **1. Raw-Byte `hmac.compare_digest`** — *Attack / Bug Mitigated:* Payload tampering & timing side-channel leaks · *What Still Slips Through Without Next Layer:* Any unmodified captured request replayed indefinitely
+- **2. Timestamp Window (`abs(now - ts) <= 300`)** — *Attack / Bug Mitigated:* Replays of old captured logs (`> 5 min` old) · *What Still Slips Through Without Next Layer:* Intra-window replays and parallel retry storms inside the 300s window
+- **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** — *Attack / Bug Mitigated:* Concurrent thread races & intra-window replays · *What Still Slips Through Without Next Layer:* Table growth over months unless paired with TTL pruning
+- **4. Opportunistic `expires_at <= now` Prune** — *Attack / Bug Mitigated:* Unbounded index growth on disk · *What Still Slips Through Without Next Layer:* Bounded to `2 * window_sec` (10 minutes of active rows)
+
 
 Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack).
 
@@ -196,13 +195,13 @@ Skip subtle crypto and concurrency pitfalls: the [Production AI Agent & Zero-Cos
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day06&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=free-idempotent-cron-mini-kit)
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day06&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack)
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day06&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack)
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day06&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 
 ---
 
-### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 21)
+### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 22)
 1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
@@ -224,3 +223,4 @@ Skip subtle crypto and concurrency pitfalls: the [Production AI Agent & Zero-Cos
 19. **Day 19/30:** [What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f)
 20. **Day 20/30:** [Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db)
 21. **Day 21/30:** [How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce)
+22. **Day 22/30:** [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python](https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b)

@@ -20,12 +20,11 @@ In this Wednesday reliability teardown—*How to stop overlapping GitHub Actions
 
 ## Cron Lease State Transitions
 
-| Incoming Trigger State | Existing Row Condition | Atomic `BEGIN IMMEDIATE` Action | Side-Effect Guarantee |
-| :--- | :--- | :--- | :--- |
-| **First Worker in Window** | No row for `exec_key` | `INSERT` `status='running'`, `lease_until = now + ttl` | Executes job (`acquired_fresh`) |
-| **Overlapping Trigger** | `status='running'` and `lease_until > now` | Immediate `COMMIT` & exit | Zero duplicate execution (`skipped_active_lease`) |
-| **Post-OOM Recovery Trigger** | `status='running'` and `lease_until <= now` | `UPDATE` owner, `attempts + 1`, extend `lease_until` | Safe crash takeover (`recovered_stale_lease`) |
-| **Late Retry / Re-Trigger** | `status='completed'` | Immediate `COMMIT` & exit | Permanent window idempotency (`skipped_completed`) |
+- **First Worker in Window** — *Existing Row Condition:* No row for `exec_key` · *Atomic `BEGIN IMMEDIATE` Action:* `INSERT` `status='running'`, `lease_until = now + ttl` · *Side-Effect Guarantee:* Executes job (`acquired_fresh`)
+- **Overlapping Trigger** — *Existing Row Condition:* `status='running'` and `lease_until > now` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Zero duplicate execution (`skipped_active_lease`)
+- **Post-OOM Recovery Trigger** — *Existing Row Condition:* `status='running'` and `lease_until <= now` · *Atomic `BEGIN IMMEDIATE` Action:* `UPDATE` owner, `attempts + 1`, extend `lease_until` · *Side-Effect Guarantee:* Safe crash takeover (`recovered_stale_lease`)
+- **Late Retry / Re-Trigger** — *Existing Row Condition:* `status='completed'` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Permanent window idempotency (`skipped_completed`)
+
 
 Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack).
 

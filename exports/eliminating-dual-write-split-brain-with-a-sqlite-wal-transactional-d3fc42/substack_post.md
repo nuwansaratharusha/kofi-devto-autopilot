@@ -1,8 +1,11 @@
-# Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay
+# [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay
 
-**Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.**
+*Preventing silent lost notifications when HTTP calls fail mid-request by committing business rows and outbox events inside one SQLite WAL transaction.*
 
-Hey builders — happy Wednesday! Today's issue of **Zero-Cost Production Reliability** breaks down **Zero-Cost Backend, SQLite WAL Queues & Cron Automation** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`77.45 ms` total verification runtime across `2` blocks).
+![Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg)
+*Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`77.45 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Committing domain state changes and ou
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Inline HTTP After `COMMIT`** | Fast happy path; drops events on network/process crash | Lost webhooks & emails |
-| **Inline HTTP Inside DB Transaction** | Holds SQLite write lock across 2s external network I/O! | Severe `database is locked` stalls |
-| **Transactional Outbox + Relay Worker** | Commits row + `outbox` insert in `< 1ms`; relays outside lock | At-least-once delivery + fast DB writes |
+- **Inline HTTP After `COMMIT`** — *Failure Behavior Under Load / Crash:* Fast happy path; drops events on network/process crash · *Production Guarantee:* Lost webhooks & emails
+- **Inline HTTP Inside DB Transaction** — *Failure Behavior Under Load / Crash:* Holds SQLite write lock across 2s external network I/O! · *Production Guarantee:* Severe `database is locked` stalls
+- **Transactional Outbox + Relay Worker** — *Failure Behavior Under Load / Crash:* Commits row + `outbox` insert in `< 1ms`; relays outside lock · *Production Guarantee:* At-least-once delivery + fast DB writes
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=eliminating-dual-write-split-brain-with-a-sqlite&slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -178,6 +180,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=eliminating-dual-write-split-brain-with-a-sqlite&slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=eliminating-dual-write-split-brain-with-a-sqlite&slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/).*

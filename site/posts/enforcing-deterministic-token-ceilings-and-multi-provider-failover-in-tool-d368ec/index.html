@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI</title>
+  <title>[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI</title>
   <meta name="description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
+  <meta property="og:title" content="[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
   <meta property="og:description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
+  <meta name="twitter:title" content="[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
   <meta name="twitter:description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg" />
-  <meta property="article:published_time" content="2026-11-20T00:26:48Z" />
+  <meta property="article:published_time" content="2026-11-20T09:00:00Z" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops", "description": "Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.", "datePublished": "2026-11-20T00:26:48Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 834, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops", "description": "Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.", "datePublished": "2026-11-20T09:00:00Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 834, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -60,12 +60,12 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</h1>
+            <h1 class="p-name">[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</h1>
             <p class="p-summary article-subtitle">Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
               <span>·</span>
-              <time class="dt-published tabular" datetime="2026-11-20T00:26:48Z">Nov 20, 2026</time>
+              <time class="dt-published tabular" datetime="2026-11-20T09:00:00Z">Nov 20, 2026</time>
               <span>·</span>
               <span class="tabular">5 min read</span>
               <span class="badge badge-verified">Verified in Python 3.11</span>
@@ -73,7 +73,7 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="../../art_plates/day07.jpg" width="1200" height="675" alt="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg" width="1200" height="675" alt="[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
               <figcaption>Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-why-unbounded-tool-calling-loops-quietly-b">Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight</h2>
@@ -81,7 +81,7 @@
 <ol><li><strong>Missing Cumulative Token &amp; Cost Ceilings:</strong> Per-request <code>max_tokens</code> parameters only cap a single HTTP call—they do nothing to stop a malfunctioning <code>while</code> loop from issuing 400 sequential 300-token tool calls in ten minutes.</li><li><strong>Python&#x27;s <code>isinstance(True, int)</code> Trap:</strong> When validating structured tool arguments in Python, <code>bool</code> is a subclass of <code>int</code>. A hallucinated JSON payload <code>{&quot;limit&quot;: true}</code> passes <code>isinstance(val, int)</code> unless booleans are explicitly rejected before arithmetic or SQL binding.</li><li><strong>Treating Validation Errors and <code>502</code> Outages Identically:</strong> Retrying a <code>502 Bad Gateway</code> against the same broken primary model wastes latency, whereas failing over to a secondary model on a minor JSON syntax typo throws away context that a 1-turn <code>REPAIR_JSON</code> hint fixes locally.</li></ol>
 <p>In this teardown covering <em>Preventing runaway overnight API bills with strict scalar schema validation and instant secondary-provider failover.</em> (reference: <a href="https://docs.python.org/3/library/dataclasses.html" rel="noopener">Python 3 Standard Library Docs</a>), we implement and verify a 90-line <code>DeterministicToolRouter</code> in pure Python 3.11+ that enforces strict scalar validation, repairs malformed JSON in place, fails over across model tiers on <code>502</code> errors, and halts deterministically the instant a token or cent ceiling is reached.</p>
 <h2 id="sec-2-four-guardrails-every-tool-calling-loop-ne">Four Guardrails Every Tool-Calling Loop Needs</h2>
-<div class="table-scroll"><table><thead><tr><th scope="col">Risk Vector</th><th scope="col">Fragile Pattern</th><th scope="col">Deterministic Guardrail</th></tr></thead><tbody><tr><td><strong>Cyclic Tool Loops</strong></td><td>Limiting only <code>max_output_tokens</code> per single completion</td><td>Track cumulative <code>tokens_used</code> and <code>cost_cents</code> across every attempt and raise <code>BudgetCeilingError</code> pre-call</td></tr><tr><td><strong>Boolean Type Confusion</strong></td><td><code>isinstance(payload[&quot;limit&quot;], int)</code></td><td>Explicitly reject <code>isinstance(val, bool) and expected_type is int</code> before accepting tool arguments</td></tr><tr><td><strong>Malformed JSON Output</strong></td><td>Crashing the entire job on the first invalid field</td><td>Append a concise <code>REPAIR_JSON</code> hint for at most 1 local retry before escalating</td></tr><tr><td><strong>Primary Gateway <code>502</code>/<code>503</code></strong></td><td>Sleeping on the broken primary provider</td><td>Break out of the primary retry loop immediately on transport errors and route to <code>lean-secondary</code></td></tr></tbody></table></div>
+<ul><li><strong>Cyclic Tool Loops</strong> — <em>Fragile Pattern:</em> Limiting only <code>max_output_tokens</code> per single completion · <em>Deterministic Guardrail:</em> Track cumulative <code>tokens_used</code> and <code>cost_cents</code> across every attempt and raise <code>BudgetCeilingError</code> pre-call</li><li><strong>Boolean Type Confusion</strong> — <em>Fragile Pattern:</em> <code>isinstance(payload[&quot;limit&quot;], int)</code> · <em>Deterministic Guardrail:</em> Explicitly reject <code>isinstance(val, bool) and expected_type is int</code> before accepting tool arguments</li><li><strong>Malformed JSON Output</strong> — <em>Fragile Pattern:</em> Crashing the entire job on the first invalid field · <em>Deterministic Guardrail:</em> Append a concise <code>REPAIR_JSON</code> hint for at most 1 local retry before escalating</li><li><strong>Primary Gateway <code>502</code>/<code>503</code></strong> — <em>Fragile Pattern:</em> Sleeping on the broken primary provider · <em>Deterministic Guardrail:</em> Break out of the primary retry loop immediately on transport errors and route to <code>lean-secondary</code></li></ul>
 <p>For a standalone HTTP <code>Retry-After</code> client and SQLite cron guard you can drop into any Python script at zero cost, grab the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a>.</p>
 <h2 id="sec-3-runnable-token-ceiling-multi-provider-fail">Runnable Token-Ceiling &amp; Multi-Provider Failover Benchmark</h2>
 <p>The standalone script below simulates a 30-step agent loop where step 2 emits a hallucinated boolean (<code>{&quot;limit&quot;: true}</code>), steps 4 and 5 hit <code>HTTP 502</code> on <code>frontier-primary</code> (routing automatically to <code>lean-secondary</code> at <code>1/6th</code> the token cost), and the cumulative <code>4,000</code>-token ceiling halts execution cleanly before the loop can overspend:</p>

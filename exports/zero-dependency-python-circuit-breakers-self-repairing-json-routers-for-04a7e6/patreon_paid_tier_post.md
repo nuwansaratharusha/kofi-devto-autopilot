@@ -22,12 +22,11 @@ In this empirical teardown—*Benchmarking deterministic CLOSED -> OPEN -> HALF_
 
 Before adding a single retry loop, production reliability code needs four explicit invariants that hold without Redis, Celery, or heavyweight agent SDKs:
 
-| Invariant | Naive Implementation Flaw | Deterministic Fix |
-| :--- | :--- | :--- |
-| **Fast-Fail State Machine** | Every request pays a 10-second socket timeout during a provider outage | Track consecutive transport failures and trip `CLOSED -> OPEN` so callers fail over in `< 0.01 ms` |
-| **Half-Open Probe Recovery** | Permanently blacklists a recovered primary provider until process restart | Automatically transition `OPEN -> HALF_OPEN` once `cooldown_sec` elapses and promote back to `CLOSED` on the first clean probe |
-| **Strict Scalar Coercion** | `isinstance(True, int)` silently passes boolean hallucinations into numeric math | Reject booleans explicitly when `int` is required and extract fenced JSON deterministically |
-| **Bounded Repair Attempts** | Unbounded retry loops burn tens of thousands of tokens overnight | Cap repair retries per provider and enforce a hard cumulative token budget per job |
+- **Fast-Fail State Machine** — *Naive Implementation Flaw:* Every request pays a 10-second socket timeout during a provider outage · *Deterministic Fix:* Track consecutive transport failures and trip `CLOSED -> OPEN` so callers fail over in `< 0.01 ms`
+- **Half-Open Probe Recovery** — *Naive Implementation Flaw:* Permanently blacklists a recovered primary provider until process restart · *Deterministic Fix:* Automatically transition `OPEN -> HALF_OPEN` once `cooldown_sec` elapses and promote back to `CLOSED` on the first clean probe
+- **Strict Scalar Coercion** — *Naive Implementation Flaw:* `isinstance(True, int)` silently passes boolean hallucinations into numeric math · *Deterministic Fix:* Reject booleans explicitly when `int` is required and extract fenced JSON deterministically
+- **Bounded Repair Attempts** — *Naive Implementation Flaw:* Unbounded retry loops burn tens of thousands of tokens overnight · *Deterministic Fix:* Cap repair retries per provider and enforce a hard cumulative token budget per job
+
 
 If you want a drop-in HTTP `Retry-After` guard and idempotent cron runner ready for immediate use, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this walkthrough.
 

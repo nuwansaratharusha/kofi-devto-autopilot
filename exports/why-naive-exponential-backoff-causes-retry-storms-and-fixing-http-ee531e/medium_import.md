@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg)
 *Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 04 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 04 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## How Deterministic `2^n` Backoff Turns Brief Rate Limits Into Multi-Minute Outages
 
@@ -29,11 +29,10 @@ In this empirical teardown—focused on *Empirical simulation comparing synchron
 
 ## Retry Strategy Comparison Matrix
 
-| Backoff Policy | Formula | Contention Behavior Under Burst Load | `Retry-After` Compliance |
-| :--- | :--- | :--- | :--- |
-| **Fixed Exponential** | `min(cap, base * 2^(n-1))` | Preserves worker synchronization; triggers repeated retry spikes at identical timestamps | None — ignores server cooldown hints |
-| **Equal Jitter** | `ceiling/2 + uniform(0, ceiling/2)` | Halves collision density but still clusters wakeups in the upper half of every window | Partial unless combined with header floor |
-| **Retry-After + Full Jitter** | `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` | Spreads retries across continuous time slots while respecting upstream penalty windows | Full — honors server floor plus anti-herd spread |
+- **Fixed Exponential** — *Formula:* `min(cap, base * 2^(n-1))` · *Contention Behavior Under Burst Load:* Preserves worker synchronization; triggers repeated retry spikes at identical timestamps · *`Retry-After` Compliance:* None — ignores server cooldown hints
+- **Equal Jitter** — *Formula:* `ceiling/2 + uniform(0, ceiling/2)` · *Contention Behavior Under Burst Load:* Halves collision density but still clusters wakeups in the upper half of every window · *`Retry-After` Compliance:* Partial unless combined with header floor
+- **Retry-After + Full Jitter** — *Formula:* `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` · *Contention Behavior Under Burst Load:* Spreads retries across continuous time slots while respecting upstream penalty windows · *`Retry-After` Compliance:* Full — honors server floor plus anti-herd spread
+
 
 If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack).
 

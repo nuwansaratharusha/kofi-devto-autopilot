@@ -20,12 +20,11 @@ In this Friday financial-systems teardown—*Detecting missing webhooks and unba
 
 ## Append-Only Reconciliation Invariants
 
-| Accounting Event | Fragile Mutable Table Approach | Immutable Double-Entry + CSV Audit Pattern |
-| :--- | :--- | :--- |
-| **Standard `$14.00` Sale (`71¢` fee)** | `INSERT orders(amount=13.29)` | `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400` |
-| **Full Refund (Fee Returned)** | `DELETE FROM orders` or `SET amount=0` | Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71` |
-| **Dropped Webhook Detection** | Discovered only when an angry buyer emails support | Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s |
-| **Balance Integrity Audit** | Manual spreadsheet spot-checks | SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id` |
+- **Standard `$14.00` Sale (`71¢` fee)** — *Fragile Mutable Table Approach:* `INSERT orders(amount=13.29)` · *Immutable Double-Entry + CSV Audit Pattern:* `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400`
+- **Full Refund (Fee Returned)** — *Fragile Mutable Table Approach:* `DELETE FROM orders` or `SET amount=0` · *Immutable Double-Entry + CSV Audit Pattern:* Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71`
+- **Dropped Webhook Detection** — *Fragile Mutable Table Approach:* Discovered only when an angry buyer emails support · *Immutable Double-Entry + CSV Audit Pattern:* Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s
+- **Balance Integrity Audit** — *Fragile Mutable Table Approach:* Manual spreadsheet spot-checks · *Immutable Double-Entry + CSV Audit Pattern:* SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id`
+
 
 To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack).
 

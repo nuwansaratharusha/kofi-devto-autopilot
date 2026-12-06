@@ -1,8 +1,11 @@
-# Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts
+# [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts
 
-**Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.**
+*Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis.*
 
-Hey builders — happy Wednesday! Today's issue of **Zero-Cost Production Reliability** breaks down **Zero-Cost Backend, SQLite WAL Queues & Cron Automation** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`106.47 ms` total verification runtime across `2` blocks).
+![Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg)
+*Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`106.47 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Implementing exact continuous-refill t
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **In-Memory Dict per Worker** | Zero shared state across OS processes | Limit leaks by `N × workers` |
-| **Fixed Minute Counter Table** | Simple `COUNT(*)`, allows 2x boundary bursts | Spiky downstream load |
-| **Continuous SQLite WAL Token Bucket** | Exact time-proportional refill (`min(cap, tok + dt*rate)`) | Shared, atomic, smooth rate control |
+- **In-Memory Dict per Worker** — *Failure Behavior Under Load / Crash:* Zero shared state across OS processes · *Production Guarantee:* Limit leaks by `N × workers`
+- **Fixed Minute Counter Table** — *Failure Behavior Under Load / Crash:* Simple `COUNT(*)`, allows 2x boundary bursts · *Production Guarantee:* Spiky downstream load
+- **Continuous SQLite WAL Token Bucket** — *Failure Behavior Under Load / Crash:* Exact time-proportional refill (`min(cap, tok + dt*rate)`) · *Production Guarantee:* Shared, atomic, smooth rate control
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -164,6 +166,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/).*

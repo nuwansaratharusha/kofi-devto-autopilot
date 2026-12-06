@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day15.jpg)
 *Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 15 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 15 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Boolean `is_captured` Columns Break on Partial Captures and Voids
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Tracking authorized funds, partial set
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Mutable `status` + `amount` Row** | Cannot represent partial capture + release cleanly | Over-capture race risk |
-| **Ad-Hoc Balance Counters** | Drifts on retries and partial voids | Fails audit reconciliation |
-| **Double-Entry Hold -> Capture/Release** | Asserts `remaining_hold >= capture_cents` inside `BEGIN IMMEDIATE` | Zero over-capture, exact conservation |
+- **Mutable `status` + `amount` Row** — *Failure Behavior Under Load / Crash:* Cannot represent partial capture + release cleanly · *Production Guarantee:* Over-capture race risk
+- **Ad-Hoc Balance Counters** — *Failure Behavior Under Load / Crash:* Drifts on retries and partial voids · *Production Guarantee:* Fails audit reconciliation
+- **Double-Entry Hold -> Capture/Release** — *Failure Behavior Under Load / Crash:* Asserts `remaining_hold >= capture_cents` inside `BEGIN IMMEDIATE` · *Production Guarantee:* Zero over-capture, exact conservation
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

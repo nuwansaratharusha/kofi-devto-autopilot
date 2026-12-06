@@ -22,12 +22,11 @@ In this teardown exploring *Isolating malformed background payloads so 1 failing
 
 ## Poison-Pill Defense Architecture
 
-| Queue Stage | Naive Queue Behavior | Priority + Backoff + DLQ Behavior |
-| :--- | :--- | :--- |
-| **Attempt 1 Fails (`priority=1`)** | Immediately eligible again at `priority=1`; blocks all `priority=10` work | `available_at` pushed `+4s`; worker immediately drains ready `priority=10` and `50` tasks |
-| **Attempt 2 Fails (`priority=1`)** | Continues tight retry loop | `available_at` pushed `+8s`; healthy throughput remains completely unaffected |
-| **Attempt 3 Reaches `max_attempts`** | Retries forever or drops row on `DELETE` | Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'` |
-| **Operator Deploys Fix** | Lost payload must be reconstructed from raw HTTP logs | Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly |
+- **Attempt 1 Fails (`priority=1`)** — *Naive Queue Behavior:* Immediately eligible again at `priority=1`; blocks all `priority=10` work · *Priority + Backoff + DLQ Behavior:* `available_at` pushed `+4s`; worker immediately drains ready `priority=10` and `50` tasks
+- **Attempt 2 Fails (`priority=1`)** — *Naive Queue Behavior:* Continues tight retry loop · *Priority + Backoff + DLQ Behavior:* `available_at` pushed `+8s`; healthy throughput remains completely unaffected
+- **Attempt 3 Reaches `max_attempts`** — *Naive Queue Behavior:* Retries forever or drops row on `DELETE` · *Priority + Backoff + DLQ Behavior:* Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'`
+- **Operator Deploys Fix** — *Naive Queue Behavior:* Lost payload must be reconstructed from raw HTTP logs · *Priority + Backoff + DLQ Behavior:* Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly
+
 
 Need a lightweight idempotent cron lock and HTTP retry guard first? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=complete-18day-python-reliability-code-pack) to protect scheduled scripts in 30 seconds.
 

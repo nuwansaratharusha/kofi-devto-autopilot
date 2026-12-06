@@ -1,8 +1,11 @@
-# Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
+# [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
 
-**Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.**
+*Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.*
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`97.21 ms` total verification runtime across `2` blocks).
+![Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg)
+*Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`97.21 ms` across `2` blocks).
 
 ---
 
@@ -20,11 +23,10 @@ In this empirical teardown—focused on *Empirical simulation comparing synchron
 
 ## Retry Strategy Comparison Matrix
 
-| Backoff Policy | Formula | Contention Behavior Under Burst Load | `Retry-After` Compliance |
-| :--- | :--- | :--- | :--- |
-| **Fixed Exponential** | `min(cap, base * 2^(n-1))` | Preserves worker synchronization; triggers repeated retry spikes at identical timestamps | None — ignores server cooldown hints |
-| **Equal Jitter** | `ceiling/2 + uniform(0, ceiling/2)` | Halves collision density but still clusters wakeups in the upper half of every window | Partial unless combined with header floor |
-| **Retry-After + Full Jitter** | `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` | Spreads retries across continuous time slots while respecting upstream penalty windows | Full — honors server floor plus anti-herd spread |
+- **Fixed Exponential** — *Formula:* `min(cap, base * 2^(n-1))` · *Contention Behavior Under Burst Load:* Preserves worker synchronization; triggers repeated retry spikes at identical timestamps · *`Retry-After` Compliance:* None — ignores server cooldown hints
+- **Equal Jitter** — *Formula:* `ceiling/2 + uniform(0, ceiling/2)` · *Contention Behavior Under Burst Load:* Halves collision density but still clusters wakeups in the upper half of every window · *`Retry-After` Compliance:* Partial unless combined with header floor
+- **Retry-After + Full Jitter** — *Formula:* `header_sec + uniform(10ms, 250ms)` else `uniform(0.05*c, c)` · *Contention Behavior Under Burst Load:* Spreads retries across continuous time slots while respecting upstream penalty windows · *`Retry-After` Compliance:* Full — honors server floor plus anti-herd spread
+
 
 If you want a ready-made `GuardedHttpClient` with `Retry-After` parsing, full jitter, and a `CLOSED -> OPEN -> HALF_OPEN` breaker + unit tests, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack).
 
@@ -188,6 +190,4 @@ Building production scrapers, webhook dispatchers, or AI tool pipelines on `$0` 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/).*

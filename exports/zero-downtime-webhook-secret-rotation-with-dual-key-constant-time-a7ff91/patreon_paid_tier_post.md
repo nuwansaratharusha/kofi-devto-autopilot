@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Accepting overlapping primary and reti
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Single `WEBHOOK_SECRET` String** | Drops webhooks during deploy skew | Manual CSV backfill required |
-| **Temporarily Disabling Signature Check** | Zero dropped events, wide open to forged `order.paid` POSTs! | Severe financial vulnerability |
-| **Dual-Key Ring (`current, retiring`)** | Verifies `hmac.compare_digest` across non-empty active keys + tags key ID | Zero downtime, full cryptographic safety |
+- **Single `WEBHOOK_SECRET` String** — *Failure Behavior Under Load / Crash:* Drops webhooks during deploy skew · *Production Guarantee:* Manual CSV backfill required
+- **Temporarily Disabling Signature Check** — *Failure Behavior Under Load / Crash:* Zero dropped events, wide open to forged `order.paid` POSTs! · *Production Guarantee:* Severe financial vulnerability
+- **Dual-Key Ring (`current, retiring`)** — *Failure Behavior Under Load / Crash:* Verifies `hmac.compare_digest` across non-empty active keys + tags key ID · *Production Guarantee:* Zero downtime, full cryptographic safety
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-downtime-webhook-secret-rotation-with-dual-&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

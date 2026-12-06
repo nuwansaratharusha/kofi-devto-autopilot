@@ -24,12 +24,11 @@ In this Friday financial-systems teardown—*Detecting missing webhooks and unba
 
 ## Append-Only Reconciliation Invariants
 
-| Accounting Event | Fragile Mutable Table Approach | Immutable Double-Entry + CSV Audit Pattern |
-| :--- | :--- | :--- |
-| **Standard `$14.00` Sale (`71¢` fee)** | `INSERT orders(amount=13.29)` | `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400` |
-| **Full Refund (Fee Returned)** | `DELETE FROM orders` or `SET amount=0` | Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71` |
-| **Dropped Webhook Detection** | Discovered only when an angry buyer emails support | Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s |
-| **Balance Integrity Audit** | Manual spreadsheet spot-checks | SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id` |
+- **Standard `$14.00` Sale (`71¢` fee)** — *Fragile Mutable Table Approach:* `INSERT orders(amount=13.29)` · *Immutable Double-Entry + CSV Audit Pattern:* `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400`
+- **Full Refund (Fee Returned)** — *Fragile Mutable Table Approach:* `DELETE FROM orders` or `SET amount=0` · *Immutable Double-Entry + CSV Audit Pattern:* Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71`
+- **Dropped Webhook Detection** — *Fragile Mutable Table Approach:* Discovered only when an angry buyer emails support · *Immutable Double-Entry + CSV Audit Pattern:* Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s
+- **Balance Integrity Audit** — *Fragile Mutable Table Approach:* Manual spreadsheet spot-checks · *Immutable Double-Entry + CSV Audit Pattern:* SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id`
+
 
 To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack).
 
@@ -219,13 +218,13 @@ Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite W
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day09&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit)
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day09&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack)
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day09&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack)
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day09&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 
 ---
 
-### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 21)
+### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 22)
 1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
@@ -247,3 +246,4 @@ Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite W
 19. **Day 19/30:** [What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f)
 20. **Day 20/30:** [Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db)
 21. **Day 21/30:** [How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce)
+22. **Day 22/30:** [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python](https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b)

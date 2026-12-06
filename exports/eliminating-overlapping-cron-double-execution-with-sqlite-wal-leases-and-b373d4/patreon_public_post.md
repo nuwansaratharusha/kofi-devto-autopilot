@@ -24,12 +24,11 @@ In this Wednesday reliability teardown—*How to stop overlapping GitHub Actions
 
 ## Cron Lease State Transitions
 
-| Incoming Trigger State | Existing Row Condition | Atomic `BEGIN IMMEDIATE` Action | Side-Effect Guarantee |
-| :--- | :--- | :--- | :--- |
-| **First Worker in Window** | No row for `exec_key` | `INSERT` `status='running'`, `lease_until = now + ttl` | Executes job (`acquired_fresh`) |
-| **Overlapping Trigger** | `status='running'` and `lease_until > now` | Immediate `COMMIT` & exit | Zero duplicate execution (`skipped_active_lease`) |
-| **Post-OOM Recovery Trigger** | `status='running'` and `lease_until <= now` | `UPDATE` owner, `attempts + 1`, extend `lease_until` | Safe crash takeover (`recovered_stale_lease`) |
-| **Late Retry / Re-Trigger** | `status='completed'` | Immediate `COMMIT` & exit | Permanent window idempotency (`skipped_completed`) |
+- **First Worker in Window** — *Existing Row Condition:* No row for `exec_key` · *Atomic `BEGIN IMMEDIATE` Action:* `INSERT` `status='running'`, `lease_until = now + ttl` · *Side-Effect Guarantee:* Executes job (`acquired_fresh`)
+- **Overlapping Trigger** — *Existing Row Condition:* `status='running'` and `lease_until > now` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Zero duplicate execution (`skipped_active_lease`)
+- **Post-OOM Recovery Trigger** — *Existing Row Condition:* `status='running'` and `lease_until <= now` · *Atomic `BEGIN IMMEDIATE` Action:* `UPDATE` owner, `attempts + 1`, extend `lease_until` · *Side-Effect Guarantee:* Safe crash takeover (`recovered_stale_lease`)
+- **Late Retry / Re-Trigger** — *Existing Row Condition:* `status='completed'` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Permanent window idempotency (`skipped_completed`)
+
 
 Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack).
 
@@ -195,13 +194,13 @@ When your workload outgrows single-window cron locks and needs priority queues, 
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day05&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=free-idempotent-cron-mini-kit)
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day05&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack)
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day05&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack)
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day05&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 
 ---
 
-### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 21)
+### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 22)
 1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
@@ -223,3 +222,4 @@ When your workload outgrows single-window cron locks and needs priority queues, 
 19. **Day 19/30:** [What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f)
 20. **Day 20/30:** [Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db)
 21. **Day 21/30:** [How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce)
+22. **Day 22/30:** [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python](https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b)

@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day10.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day10.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day10.jpg)
 *Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 10 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 10 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Total Request Timeouts Fail on Half-Dead SSE Token Streams
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Aborting mid-stream TCP stalls with mo
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Mid-Stream TCP Freeze** | Waits full 120s read timeout per worker | Enforces monotonic `max_idle_gap_sec = 1.5` between consecutive SSE frames |
-| **Half-Written JSON Frame** | Passes truncated string straight to parser | Buffers `data:` frames until `[DONE]` and validates balanced object schema |
-| **Stalled Primary Endpoint** | Retries sluggish primary 3 times in a row | Fails over immediately to secondary non-streaming route on watchdog abort |
+- **Mid-Stream TCP Freeze** — *Failure Behavior Under Load / Crash:* Waits full 120s read timeout per worker · *Production Guarantee:* Enforces monotonic `max_idle_gap_sec = 1.5` between consecutive SSE frames
+- **Half-Written JSON Frame** — *Failure Behavior Under Load / Crash:* Passes truncated string straight to parser · *Production Guarantee:* Buffers `data:` frames until `[DONE]` and validates balanced object schema
+- **Stalled Primary Endpoint** — *Failure Behavior Under Load / Crash:* Retries sluggish primary 3 times in a row · *Production Guarantee:* Fails over immediately to secondary non-streaming route on watchdog abort
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

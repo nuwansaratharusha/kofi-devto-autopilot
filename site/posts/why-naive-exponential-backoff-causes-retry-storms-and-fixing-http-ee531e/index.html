@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) — Faultless AI</title>
+  <title>[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) — Faultless AI</title>
   <meta name="description" content="Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) — Faultless AI" />
+  <meta property="og:title" content="[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) — Faultless AI" />
   <meta property="og:description" content="Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) — Faultless AI" />
+  <meta name="twitter:title" content="[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) — Faultless AI" />
   <meta name="twitter:description" content="Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg" />
-  <meta property="article:published_time" content="2026-11-20T00:26:48Z" />
+  <meta property="article:published_time" content="2026-11-19T09:00:00Z" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)", "description": "Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.", "datePublished": "2026-11-20T00:26:48Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 802, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)", "description": "Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.", "datePublished": "2026-11-19T09:00:00Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 802, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -60,12 +60,12 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</h1>
+            <h1 class="p-name">[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</h1>
             <p class="p-summary article-subtitle">Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why Retry-After-aware full jitter eliminates thundering-herd retry amplification in pure Python.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
               <span>·</span>
-              <time class="dt-published tabular" datetime="2026-11-20T00:26:48Z">Nov 20, 2026</time>
+              <time class="dt-published tabular" datetime="2026-11-19T09:00:00Z">Nov 20, 2026</time>
               <span>·</span>
               <span class="tabular">5 min read</span>
               <span class="badge badge-verified">Verified in Python 3.11</span>
@@ -73,7 +73,7 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="../../art_plates/day04.jpg" width="1200" height="675" alt="Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day04.jpg" width="1200" height="675" alt="[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)" />
               <figcaption>Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-how-deterministic-2-n-backoff-turns-brief-">How Deterministic <code>2^n</code> Backoff Turns Brief Rate Limits Into Multi-Minute Outages</h2>
@@ -82,7 +82,7 @@
 <ol><li><strong>Zero Desynchronization Across Workers:</strong> Fixed powers of two preserve phase alignment—if 60 coroutines collide at <code>t = 0.0s</code>, the 52 rejected coroutines collide again at <code>t = 0.5s</code>, <code>t = 1.5s</code>, and <code>t = 3.5s</code>, wasting upstream quota and burning local worker threads.</li><li><strong>Ignoring Upstream <code>Retry-After</code> Headers:</strong> Gateways like Forem (<code>DEV.to</code>), GitHub REST, OpenAI, and Stripe explicitly tell callers how many seconds the bucket needs to refill, yet naive wrappers blindly fire early retries that reset penalty windows.</li><li><strong>Thundering Herd Right at <code>Retry-After</code> Expiry:</strong> Even clients that parse <code>Retry-After: 1</code> will collide again at <code>t = 1.000s</code> unless they add a small positive jitter spread on top of the server-advised floor.</li></ol>
 <p>In this empirical teardown—focused on <em>Empirical simulation comparing synchronized retries against Retry-After-aware full jitter and sliding-window circuit breakers.</em> (ecosystem reference: <a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/" rel="noopener">AWS Architecture Blog</a>)—we simulate 60 concurrent clients contending for an 8-request-per-100ms upstream bottleneck and measure wasted <code>429</code> calls directly.</p>
 <h2 id="sec-2-retry-strategy-comparison-matrix">Retry Strategy Comparison Matrix</h2>
-<div class="table-scroll"><table><thead><tr><th scope="col">Backoff Policy</th><th scope="col">Formula</th><th scope="col">Contention Behavior Under Burst Load</th><th scope="col"><code>Retry-After</code> Compliance</th></tr></thead><tbody><tr><td><strong>Fixed Exponential</strong></td><td><code>min(cap, base * 2^(n-1))</code></td><td>Preserves worker synchronization; triggers repeated retry spikes at identical timestamps</td><td>None — ignores server cooldown hints</td></tr><tr><td><strong>Equal Jitter</strong></td><td><code>ceiling/2 + uniform(0, ceiling/2)</code></td><td>Halves collision density but still clusters wakeups in the upper half of every window</td><td>Partial unless combined with header floor</td></tr><tr><td><strong>Retry-After + Full Jitter</strong></td><td><code>header_sec + uniform(10ms, 250ms)</code> else <code>uniform(0.05*c, c)</code></td><td>Spreads retries across continuous time slots while respecting upstream penalty windows</td><td>Full — honors server floor plus anti-herd spread</td></tr></tbody></table></div>
+<ul><li><strong>Fixed Exponential</strong> — <em>Formula:</em> <code>min(cap, base * 2^(n-1))</code> · <em>Contention Behavior Under Burst Load:</em> Preserves worker synchronization; triggers repeated retry spikes at identical timestamps · <em><code>Retry-After</code> Compliance:</em> None — ignores server cooldown hints</li><li><strong>Equal Jitter</strong> — <em>Formula:</em> <code>ceiling/2 + uniform(0, ceiling/2)</code> · <em>Contention Behavior Under Burst Load:</em> Halves collision density but still clusters wakeups in the upper half of every window · <em><code>Retry-After</code> Compliance:</em> Partial unless combined with header floor</li><li><strong>Retry-After + Full Jitter</strong> — <em>Formula:</em> <code>header_sec + uniform(10ms, 250ms)</code> else <code>uniform(0.05*c, c)</code> · <em>Contention Behavior Under Burst Load:</em> Spreads retries across continuous time slots while respecting upstream penalty windows · <em><code>Retry-After</code> Compliance:</em> Full — honors server floor plus anti-herd spread</li></ul>
 <p>If you want a ready-made <code>GuardedHttpClient</code> with <code>Retry-After</code> parsing, full jitter, and a <code>CLOSED -&gt; OPEN -&gt; HALF_OPEN</code> breaker + unit tests, grab the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a>.</p>
 <h2 id="sec-3-runnable-60-worker-http-429-contention-ben">Runnable 60-Worker HTTP 429 Contention Benchmark</h2>
 <p>The pure-stdlib Python 3.11+ simulation below pits deterministic <code>naive_fixed</code> backoff against <code>retry_after_full_jitter</code> across 60 synchronized workers competing for an upstream gateway that admits at most 8 requests per 100-millisecond window:</p>

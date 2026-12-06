@@ -203,6 +203,19 @@ class TestPublishersAndCli(unittest.TestCase):
                 len({a["thumb_url"] for a in catalog["articles"]}),
                 len(catalog["articles"]),
             )
+            self.assertNotIn("<table", post_html)
+            substack_xml_raw = (cfg.site_dir / "substack_feed.xml").read_text(encoding="utf-8")
+            substack_tree = ET.fromstring(substack_xml_raw)
+            sub_items = substack_tree.findall("./channel/item")
+            self.assertEqual(len(sub_items), 2)
+            encoded_el = sub_items[0].find("{http://purl.org/rss/1.0/modules/content/}encoded")
+            self.assertIsNotNone(encoded_el)
+            assert encoded_el is not None and encoded_el.text is not None
+            self.assertNotIn("<table", encoded_el.text)
+            self.assertIn("<pre><code>", encoded_el.text)
+            studio_html = (cfg.site_dir / "studio.html").read_text(encoding="utf-8")
+            self.assertIn("Copy Rich Patreon Body", studio_html)
+            self.assertIn("substack_feed.xml", studio_html)
 
             # Boot localhost review server on ephemeral port and verify HTTP endpoints + traversal block
             server = ThreadingHTTPServer(("127.0.0.1", 0), create_dashboard_handler(cfg))

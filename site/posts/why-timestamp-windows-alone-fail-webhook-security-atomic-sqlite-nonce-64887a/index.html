@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) — Faultless AI</title>
+  <title>[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) — Faultless AI</title>
   <meta name="description" content="Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) — Faultless AI" />
+  <meta property="og:title" content="[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) — Faultless AI" />
   <meta property="og:description" content="Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) — Faultless AI" />
+  <meta name="twitter:title" content="[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) — Faultless AI" />
   <meta name="twitter:description" content="Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg" />
-  <meta property="article:published_time" content="2026-11-20T00:26:48Z" />
+  <meta property="article:published_time" content="2026-11-20T01:00:00Z" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)", "description": "Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.", "datePublished": "2026-11-20T00:26:48Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 840, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)", "description": "Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.", "datePublished": "2026-11-20T01:00:00Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 840, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -60,12 +60,12 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)</h1>
+            <h1 class="p-name">[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)</h1>
             <p class="p-summary article-subtitle">Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends—and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
               <span>·</span>
-              <time class="dt-published tabular" datetime="2026-11-20T00:26:48Z">Nov 20, 2026</time>
+              <time class="dt-published tabular" datetime="2026-11-20T01:00:00Z">Nov 20, 2026</time>
               <span>·</span>
               <span class="tabular">5 min read</span>
               <span class="badge badge-verified">Verified in Python 3.11</span>
@@ -73,7 +73,7 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="../../art_plates/day06.jpg" width="1200" height="675" alt="Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg" width="1200" height="675" alt="[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)" />
               <figcaption>Plate VI — Sunlit Botanical Conservatory · Gouache &amp; Oil · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-why-valid-hmac-signatures-300-second-times">Why Valid HMAC Signatures + 300-Second Timestamp Checks Still Allow Double-Fulfillment</h2>
@@ -81,7 +81,7 @@
 <ol><li><strong>Aggressive Gateway &amp; Proxy Retries:</strong> If your HTTP ingress times out at the load balancer just as your app finishes processing a webhook—or if an upstream webhook sender retries on transient TCP resets—two identical, cryptographically valid signed requests hit your worker pool seconds (or microseconds) apart.</li><li><strong>Parallel Race Conditions on <code>SELECT</code> Before <code>INSERT</code>:</strong> Checking <code>if nonce not in db</code> in application memory or inside a deferred SQLite transaction allows 8 Gunicorn/Uvicorn threads receiving the same captured <code>curl</code> replay simultaneously to <em>all</em> read <code>None</code> before the first <code>INSERT</code> commits—granting 8 license keys or 8 account credits for a single payment.</li><li><strong>Unbounded Nonce Table Growth:</strong> Teams that do add a <code>seen_nonces</code> table often forget TTL pruning, letting millions of historical nonces bloat indexes even though any request older than <code>300s</code> is already rejected at the timestamp gate before touching disk.</li></ol>
 <p>In this Friday security teardown—<em>Blocking captured-payload replay attacks inside the 300-second tolerance window using atomic WAL nonce tables.</em> (stdlib reference: <a href="https://docs.python.org/3/library/sqlite3.html" rel="noopener">Python 3 Standard Library Docs</a>)—we fire 16 concurrent threads carrying the exact same valid signed webhook against an atomic SQLite WAL <code>INSERT OR IGNORE</code> nonce guard and verify bounded TTL pruning.</p>
 <h2 id="sec-2-replay-defense-layering">Replay Defense Layering</h2>
-<div class="table-scroll"><table><thead><tr><th scope="col">Defense Layer</th><th scope="col">Attack / Bug Mitigated</th><th scope="col">What Still Slips Through Without Next Layer</th></tr></thead><tbody><tr><td><strong>1. Raw-Byte <code>hmac.compare_digest</code></strong></td><td>Payload tampering &amp; timing side-channel leaks</td><td>Any unmodified captured request replayed indefinitely</td></tr><tr><td><strong>2. Timestamp Window (<code>abs(now - ts) &lt;= 300</code>)</strong></td><td>Replays of old captured logs (<code>&gt; 5 min</code> old)</td><td>Intra-window replays and parallel retry storms inside the 300s window</td></tr><tr><td><strong>3. Atomic <code>BEGIN IMMEDIATE</code> Nonce <code>PRIMARY KEY</code></strong></td><td>Concurrent thread races &amp; intra-window replays</td><td>Table growth over months unless paired with TTL pruning</td></tr><tr><td><strong>4. Opportunistic <code>expires_at &lt;= now</code> Prune</strong></td><td>Unbounded index growth on disk</td><td>Bounded to <code>2 * window_sec</code> (10 minutes of active rows)</td></tr></tbody></table></div>
+<ul><li><strong>1. Raw-Byte <code>hmac.compare_digest</code></strong> — <em>Attack / Bug Mitigated:</em> Payload tampering &amp; timing side-channel leaks · <em>What Still Slips Through Without Next Layer:</em> Any unmodified captured request replayed indefinitely</li><li><strong>2. Timestamp Window (<code>abs(now - ts) &lt;= 300</code>)</strong> — <em>Attack / Bug Mitigated:</em> Replays of old captured logs (<code>&gt; 5 min</code> old) · <em>What Still Slips Through Without Next Layer:</em> Intra-window replays and parallel retry storms inside the 300s window</li><li><strong>3. Atomic <code>BEGIN IMMEDIATE</code> Nonce <code>PRIMARY KEY</code></strong> — <em>Attack / Bug Mitigated:</em> Concurrent thread races &amp; intra-window replays · <em>What Still Slips Through Without Next Layer:</em> Table growth over months unless paired with TTL pruning</li><li><strong>4. Opportunistic <code>expires_at &lt;= now</code> Prune</strong> — <em>Attack / Bug Mitigated:</em> Unbounded index growth on disk · <em>What Still Slips Through Without Next Layer:</em> Bounded to <code>2 * window_sec</code> (10 minutes of active rows)</li></ul>
 <p>Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a>.</p>
 <h2 id="sec-3-runnable-16-thread-parallel-webhook-replay">Runnable 16-Thread Parallel Webhook Replay Race Benchmark</h2>
 <p>The pure Python 3.11+ benchmark below launches 16 concurrent threads via <code>ThreadPoolExecutor</code> racing the exact same valid HMAC-signed payment webhook against a SQLite WAL database, then advances the clock past <code>2 * window_sec</code> (<code>702s</code>) to confirm expired nonces prune automatically:</p>

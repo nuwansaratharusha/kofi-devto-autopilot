@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg)
 *Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 03 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 03 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Three Subtle Bugs Hiding in Typical Payment Webhook Handlers
 
@@ -27,12 +27,11 @@ In this Friday reliability teardown—*Defending payment webhooks against timing
 
 ## Security & Accounting Invariants
 
-| Threat / Failure | Vulnerable Shortcut | Production Invariant |
-| :--- | :--- | :--- |
-| **Timing Side-Channel & Body Mutation** | `computed_hex == header_hex` on re-serialized JSON | Compute `HMAC-SHA256(secret, f"{ts}.{nonce}." + raw_bytes)` and compare via `hmac.compare_digest` |
-| **Intra-Window Replay (`< 300s`)** | Stateless timestamp check only | Insert `nonce` into `webhook_nonces(nonce PRIMARY KEY)` inside the *same* `BEGIN IMMEDIATE` transaction as the ledger write |
-| **Floating-Point Drift** | `REAL` / `FLOAT` dollar columns | Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`) |
-| **Unbalanced Mutations** | `UPDATE accounts SET balance = ...` | Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)` |
+- **Timing Side-Channel & Body Mutation** — *Vulnerable Shortcut:* `computed_hex == header_hex` on re-serialized JSON · *Production Invariant:* Compute `HMAC-SHA256(secret, f"{ts}.{nonce}." + raw_bytes)` and compare via `hmac.compare_digest`
+- **Intra-Window Replay (`< 300s`)** — *Vulnerable Shortcut:* Stateless timestamp check only · *Production Invariant:* Insert `nonce` into `webhook_nonces(nonce PRIMARY KEY)` inside the *same* `BEGIN IMMEDIATE` transaction as the ledger write
+- **Floating-Point Drift** — *Vulnerable Shortcut:* `REAL` / `FLOAT` dollar columns · *Production Invariant:* Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`)
+- **Unbalanced Mutations** — *Vulnerable Shortcut:* `UPDATE accounts SET balance = ...` · *Production Invariant:* Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)`
+
 
 Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=complete-18day-python-reliability-code-pack) to get started at zero cost.
 

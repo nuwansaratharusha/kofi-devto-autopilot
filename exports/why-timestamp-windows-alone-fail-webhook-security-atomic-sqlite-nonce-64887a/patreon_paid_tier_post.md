@@ -20,12 +20,11 @@ In this Friday security teardown—*Blocking captured-payload replay attacks ins
 
 ## Replay Defense Layering
 
-| Defense Layer | Attack / Bug Mitigated | What Still Slips Through Without Next Layer |
-| :--- | :--- | :--- |
-| **1. Raw-Byte `hmac.compare_digest`** | Payload tampering & timing side-channel leaks | Any unmodified captured request replayed indefinitely |
-| **2. Timestamp Window (`abs(now - ts) <= 300`)** | Replays of old captured logs (`> 5 min` old) | Intra-window replays and parallel retry storms inside the 300s window |
-| **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** | Concurrent thread races & intra-window replays | Table growth over months unless paired with TTL pruning |
-| **4. Opportunistic `expires_at <= now` Prune** | Unbounded index growth on disk | Bounded to `2 * window_sec` (10 minutes of active rows) |
+- **1. Raw-Byte `hmac.compare_digest`** — *Attack / Bug Mitigated:* Payload tampering & timing side-channel leaks · *What Still Slips Through Without Next Layer:* Any unmodified captured request replayed indefinitely
+- **2. Timestamp Window (`abs(now - ts) <= 300`)** — *Attack / Bug Mitigated:* Replays of old captured logs (`> 5 min` old) · *What Still Slips Through Without Next Layer:* Intra-window replays and parallel retry storms inside the 300s window
+- **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** — *Attack / Bug Mitigated:* Concurrent thread races & intra-window replays · *What Still Slips Through Without Next Layer:* Table growth over months unless paired with TTL pruning
+- **4. Opportunistic `expires_at <= now` Prune** — *Attack / Bug Mitigated:* Unbounded index growth on disk · *What Still Slips Through Without Next Layer:* Bounded to `2 * window_sec` (10 minutes of active rows)
+
 
 Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack).
 

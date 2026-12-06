@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Implementing exact continuous-refill t
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **In-Memory Dict per Worker** | Zero shared state across OS processes | Limit leaks by `N × workers` |
-| **Fixed Minute Counter Table** | Simple `COUNT(*)`, allows 2x boundary bursts | Spiky downstream load |
-| **Continuous SQLite WAL Token Bucket** | Exact time-proportional refill (`min(cap, tok + dt*rate)`) | Shared, atomic, smooth rate control |
+- **In-Memory Dict per Worker** — *Failure Behavior Under Load / Crash:* Zero shared state across OS processes · *Production Guarantee:* Limit leaks by `N × workers`
+- **Fixed Minute Counter Table** — *Failure Behavior Under Load / Crash:* Simple `COUNT(*)`, allows 2x boundary bursts · *Production Guarantee:* Spiky downstream load
+- **Continuous SQLite WAL Token Bucket** — *Failure Behavior Under Load / Crash:* Exact time-proportional refill (`min(cap, tok + dt*rate)`) · *Production Guarantee:* Shared, atomic, smooth rate control
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day06.jpg)
 *Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 06 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 06 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Valid HMAC Signatures + 300-Second Timestamp Checks Still Allow Double-Fulfillment
 
@@ -27,12 +27,11 @@ In this Friday security teardown—*Blocking captured-payload replay attacks ins
 
 ## Replay Defense Layering
 
-| Defense Layer | Attack / Bug Mitigated | What Still Slips Through Without Next Layer |
-| :--- | :--- | :--- |
-| **1. Raw-Byte `hmac.compare_digest`** | Payload tampering & timing side-channel leaks | Any unmodified captured request replayed indefinitely |
-| **2. Timestamp Window (`abs(now - ts) <= 300`)** | Replays of old captured logs (`> 5 min` old) | Intra-window replays and parallel retry storms inside the 300s window |
-| **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** | Concurrent thread races & intra-window replays | Table growth over months unless paired with TTL pruning |
-| **4. Opportunistic `expires_at <= now` Prune** | Unbounded index growth on disk | Bounded to `2 * window_sec` (10 minutes of active rows) |
+- **1. Raw-Byte `hmac.compare_digest`** — *Attack / Bug Mitigated:* Payload tampering & timing side-channel leaks · *What Still Slips Through Without Next Layer:* Any unmodified captured request replayed indefinitely
+- **2. Timestamp Window (`abs(now - ts) <= 300`)** — *Attack / Bug Mitigated:* Replays of old captured logs (`> 5 min` old) · *What Still Slips Through Without Next Layer:* Intra-window replays and parallel retry storms inside the 300s window
+- **3. Atomic `BEGIN IMMEDIATE` Nonce `PRIMARY KEY`** — *Attack / Bug Mitigated:* Concurrent thread races & intra-window replays · *What Still Slips Through Without Next Layer:* Table growth over months unless paired with TTL pruning
+- **4. Opportunistic `expires_at <= now` Prune** — *Attack / Bug Mitigated:* Unbounded index growth on disk · *What Still Slips Through Without Next Layer:* Bounded to `2 * window_sec` (10 minutes of active rows)
+
 
 Need an idempotent scheduled runner and HTTP circuit breaker alongside your webhook handlers? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack).
 

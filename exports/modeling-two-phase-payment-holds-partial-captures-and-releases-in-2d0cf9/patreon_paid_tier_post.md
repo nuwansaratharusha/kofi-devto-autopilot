@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Tracking authorized funds, partial set
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Mutable `status` + `amount` Row** | Cannot represent partial capture + release cleanly | Over-capture race risk |
-| **Ad-Hoc Balance Counters** | Drifts on retries and partial voids | Fails audit reconciliation |
-| **Double-Entry Hold -> Capture/Release** | Asserts `remaining_hold >= capture_cents` inside `BEGIN IMMEDIATE` | Zero over-capture, exact conservation |
+- **Mutable `status` + `amount` Row** — *Failure Behavior Under Load / Crash:* Cannot represent partial capture + release cleanly · *Production Guarantee:* Over-capture race risk
+- **Ad-Hoc Balance Counters** — *Failure Behavior Under Load / Crash:* Drifts on retries and partial voids · *Production Guarantee:* Fails audit reconciliation
+- **Double-Entry Hold -> Capture/Release** — *Failure Behavior Under Load / Crash:* Asserts `remaining_hold >= capture_cents` inside `BEGIN IMMEDIATE` · *Production Guarantee:* Zero over-capture, exact conservation
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=modeling-two-phase-payment-holds-partial-capture&slug=modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Aborting mid-stream TCP stalls with mo
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Mid-Stream TCP Freeze** | Waits full 120s read timeout per worker | Enforces monotonic `max_idle_gap_sec = 1.5` between consecutive SSE frames |
-| **Half-Written JSON Frame** | Passes truncated string straight to parser | Buffers `data:` frames until `[DONE]` and validates balanced object schema |
-| **Stalled Primary Endpoint** | Retries sluggish primary 3 times in a row | Fails over immediately to secondary non-streaming route on watchdog abort |
+- **Mid-Stream TCP Freeze** — *Failure Behavior Under Load / Crash:* Waits full 120s read timeout per worker · *Production Guarantee:* Enforces monotonic `max_idle_gap_sec = 1.5` between consecutive SSE frames
+- **Half-Written JSON Frame** — *Failure Behavior Under Load / Crash:* Passes truncated string straight to parser · *Production Guarantee:* Buffers `data:` frames until `[DONE]` and validates balanced object schema
+- **Stalled Primary Endpoint** — *Failure Behavior Under Load / Crash:* Retries sluggish primary 3 times in a row · *Production Guarantee:* Fails over immediately to secondary non-streaming route on watchdog abort
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

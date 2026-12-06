@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Per-User `SELECT` Then `UPDATE`** | Defeated by multi-account scripts & parallel race conditions | Surprise overnight LLM API invoices |
-| **Managed Enterprise Bot Firewalls** | $200+/mo fixed SaaS contracts before your first paying user | Breaks $0-overhead indie unit economics |
-| **Atomic SQLite Sybil + Spend Ledger** | Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction | Zero negative balances & instant Sybil containment |
+- **Per-User `SELECT` Then `UPDATE`** — *Failure Behavior Under Load / Crash:* Defeated by multi-account scripts & parallel race conditions · *Production Guarantee:* Surprise overnight LLM API invoices
+- **Managed Enterprise Bot Firewalls** — *Failure Behavior Under Load / Crash:* $200+/mo fixed SaaS contracts before your first paying user · *Production Guarantee:* Breaks $0-overhead indie unit economics
+- **Atomic SQLite Sybil + Spend Ledger** — *Failure Behavior Under Load / Crash:* Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction · *Production Guarantee:* Zero negative balances & instant Sybil containment
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

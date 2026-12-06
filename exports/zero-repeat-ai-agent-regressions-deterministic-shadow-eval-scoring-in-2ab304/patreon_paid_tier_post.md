@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **10-Row Static Notebook Eval** | Fast, misses real-world input distribution drift | High surprise regression risk |
-| **Immediate 50/50 Split Test** | Exposes 50% of live users to unverified candidate bugs | Customer-visible failures |
-| **Isolated Shadow Harness + Parity Gate** | 0% user impact; promotes only if parity `>= 98%` | Deterministic promotion criteria |
+- **10-Row Static Notebook Eval** — *Failure Behavior Under Load / Crash:* Fast, misses real-world input distribution drift · *Production Guarantee:* High surprise regression risk
+- **Immediate 50/50 Split Test** — *Failure Behavior Under Load / Crash:* Exposes 50% of live users to unverified candidate bugs · *Production Guarantee:* Customer-visible failures
+- **Isolated Shadow Harness + Parity Gate** — *Failure Behavior Under Load / Crash:* 0% user impact; promotes only if parity `>= 98%` · *Production Guarantee:* Deterministic promotion criteria
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

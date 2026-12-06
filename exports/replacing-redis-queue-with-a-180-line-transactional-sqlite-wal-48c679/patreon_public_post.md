@@ -26,12 +26,11 @@ In this teardown—*Benchmarking atomic BEGIN IMMEDIATE visibility-timeout lease
 
 ## Four SQLite Invariants That Make Disk Queues Production-Safe
 
-| Failure Scenario | Broken Pattern | Atomic SQLite WAL Pattern |
-| :--- | :--- | :--- |
-| **Duplicate Upstream Triggers** | Plain `INSERT` enqueues two copies of the same order webhook | Enforce `idempotency_key TEXT NOT NULL UNIQUE` with `INSERT OR IGNORE` inside `BEGIN IMMEDIATE` |
-| **Lock-Upgrade Deadlocks** | `SELECT` ready job first, then `UPDATE` status in Python's default transaction mode | Start every claim transaction with explicit `BEGIN IMMEDIATE` (`isolation_level=None`) so SQLite serializes writers cleanly via `busy_timeout` |
-| **Worker OOM / SIGKILL Mid-Job** | `DELETE FROM queue RETURNING *` permanently destroys in-flight work on crash | Set `status = 'leased'` with `lease_expires_at = now + lease_sec` so surviving workers reclaim expired leases automatically |
-| **Poison-Pill Infinite Loops** | Expired leases re-enter the queue indefinitely | Promote leased rows where `attempts >= max_attempts` straight to `dead_letter` before claiming the next ready item |
+- **Duplicate Upstream Triggers** — *Broken Pattern:* Plain `INSERT` enqueues two copies of the same order webhook · *Atomic SQLite WAL Pattern:* Enforce `idempotency_key TEXT NOT NULL UNIQUE` with `INSERT OR IGNORE` inside `BEGIN IMMEDIATE`
+- **Lock-Upgrade Deadlocks** — *Broken Pattern:* `SELECT` ready job first, then `UPDATE` status in Python's default transaction mode · *Atomic SQLite WAL Pattern:* Start every claim transaction with explicit `BEGIN IMMEDIATE` (`isolation_level=None`) so SQLite serializes writers cleanly via `busy_timeout`
+- **Worker OOM / SIGKILL Mid-Job** — *Broken Pattern:* `DELETE FROM queue RETURNING *` permanently destroys in-flight work on crash · *Atomic SQLite WAL Pattern:* Set `status = 'leased'` with `lease_expires_at = now + lease_sec` so surviving workers reclaim expired leases automatically
+- **Poison-Pill Infinite Loops** — *Broken Pattern:* Expired leases re-enter the queue indefinitely · *Atomic SQLite WAL Pattern:* Promote leased rows where `attempts >= max_attempts` straight to `dead_letter` before claiming the next ready item
+
 
 For single-command cron jobs where you only need atomic window deduplication (`hourly` / `daily`) and HTTP backoff without a full queue table, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=replacing-redis-queue-with-a-180-line-transactio&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=complete-18day-python-reliability-code-pack) and drop `idempotent_cron.py` directly into your scheduler.
 
@@ -235,13 +234,13 @@ If you want the full CLI wrapper (`enqueue`, `stats`, `requeue-dlq`), exponentia
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day02&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=free-idempotent-cron-mini-kit)
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day02&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=complete-18day-python-reliability-code-pack)
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day02&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=complete-18day-python-reliability-code-pack)
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day02&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 
 ---
 
-### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 21)
+### 📚 Ordered 30 Days of Zero-Cost Production Python & AI Reliability Index (Days 01 → 22)
 1. **Day 01/30:** [Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs](https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095)
 2. **Day 02/30:** [Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI](https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679)
 3. **Day 03/30:** [Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python](https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f)
@@ -263,3 +262,4 @@ If you want the full CLI wrapper (`enqueue`, `stats`, `requeue-dlq`), exponentia
 19. **Day 19/30:** [What SQLite Actually Does When 10 AI Agents Write Shared State at Once](https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f)
 20. **Day 20/30:** [Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control](https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db)
 21. **Day 21/30:** [How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox](https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce)
+22. **Day 22/30:** [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python](https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b)

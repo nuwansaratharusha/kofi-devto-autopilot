@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg)
 *Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 02 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 02 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Most Small-to-Midsize Backends Do Not Need Redis Just to Queue Jobs
 
@@ -29,12 +29,11 @@ In this teardown—*Benchmarking atomic BEGIN IMMEDIATE visibility-timeout lease
 
 ## Four SQLite Invariants That Make Disk Queues Production-Safe
 
-| Failure Scenario | Broken Pattern | Atomic SQLite WAL Pattern |
-| :--- | :--- | :--- |
-| **Duplicate Upstream Triggers** | Plain `INSERT` enqueues two copies of the same order webhook | Enforce `idempotency_key TEXT NOT NULL UNIQUE` with `INSERT OR IGNORE` inside `BEGIN IMMEDIATE` |
-| **Lock-Upgrade Deadlocks** | `SELECT` ready job first, then `UPDATE` status in Python's default transaction mode | Start every claim transaction with explicit `BEGIN IMMEDIATE` (`isolation_level=None`) so SQLite serializes writers cleanly via `busy_timeout` |
-| **Worker OOM / SIGKILL Mid-Job** | `DELETE FROM queue RETURNING *` permanently destroys in-flight work on crash | Set `status = 'leased'` with `lease_expires_at = now + lease_sec` so surviving workers reclaim expired leases automatically |
-| **Poison-Pill Infinite Loops** | Expired leases re-enter the queue indefinitely | Promote leased rows where `attempts >= max_attempts` straight to `dead_letter` before claiming the next ready item |
+- **Duplicate Upstream Triggers** — *Broken Pattern:* Plain `INSERT` enqueues two copies of the same order webhook · *Atomic SQLite WAL Pattern:* Enforce `idempotency_key TEXT NOT NULL UNIQUE` with `INSERT OR IGNORE` inside `BEGIN IMMEDIATE`
+- **Lock-Upgrade Deadlocks** — *Broken Pattern:* `SELECT` ready job first, then `UPDATE` status in Python's default transaction mode · *Atomic SQLite WAL Pattern:* Start every claim transaction with explicit `BEGIN IMMEDIATE` (`isolation_level=None`) so SQLite serializes writers cleanly via `busy_timeout`
+- **Worker OOM / SIGKILL Mid-Job** — *Broken Pattern:* `DELETE FROM queue RETURNING *` permanently destroys in-flight work on crash · *Atomic SQLite WAL Pattern:* Set `status = 'leased'` with `lease_expires_at = now + lease_sec` so surviving workers reclaim expired leases automatically
+- **Poison-Pill Infinite Loops** — *Broken Pattern:* Expired leases re-enter the queue indefinitely · *Atomic SQLite WAL Pattern:* Promote leased rows where `attempts >= max_attempts` straight to `dead_letter` before claiming the next ready item
+
 
 For single-command cron jobs where you only need atomic window deduplication (`hourly` / `daily`) and HTTP backoff without a full queue table, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=replacing-redis-queue-with-a-180-line-transactio&slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&sku=complete-18day-python-reliability-code-pack) and drop `idempotent_cron.py` directly into your scheduler.
 

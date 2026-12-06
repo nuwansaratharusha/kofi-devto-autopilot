@@ -15,6 +15,12 @@ from engine.models import PILLAR_META, ArticleRecord, series_day_denominator
 from engine.nasio_client import export_nasio_daily_pack, write_nasio_setup_guide
 from engine.patreon_client import export_patreon_bundle, write_patreon_setup_guide
 from engine.pinterest_client import PinterestClient
+from engine.rich_syndicator import (
+    flatten_markdown_tables_to_bullets,
+    formatted_day_title,
+    render_channel_rich_html,
+    rewrite_storefront_links_for_channel,
+)
 from engine.storefronts import append_storefront_utm
 from engine.whop_client import export_whop_daily_pack, write_whop_setup_guide
 
@@ -136,12 +142,14 @@ def export_article_bundle(
                 f"or browse the complete interactive archive at [{config.canonical_base_url}/]({config.canonical_base_url}/).\n\n"
             )
 
+    medium_body_flat = flatten_markdown_tables_to_bullets(medium_body)
+
     medium_md = f"""<!--
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `{article.canonical_url}` is live).
 2. Open https://medium.com/p/import and paste `{article.canonical_url}`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `{medium_heading}`, confirm preview image (`{art_meta["thumb_url"]}`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`{art_meta["thumb_url"]}`) and keep FREE / un-paywalled.
 -->
 
 # {medium_heading}
@@ -151,7 +159,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![{art_meta["plate_caption"]}]({art_meta["thumb_url"]})
 *{art_meta["plate_caption"]}*
 
-{medium_curriculum_block}{medium_body}
+{medium_curriculum_block}{medium_body_flat}
 
 ---
 
@@ -159,33 +167,30 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 """
     medium_path = bundle_dir / "medium_import.md"
     medium_path.write_text(medium_md, encoding="utf-8")
-
-    # 3. Substack Newsletter Edition
-    sub_body = _rewrite_markdown_store_utm(
-        article.markdown_body,
-        source="substack",
-        slug=article.slug,
-        configured_ls_url=config.lemonsqueezy_store_url,
+    medium_html_path = bundle_dir / "medium_post.html"
+    medium_html_path.write_text(
+        render_channel_rich_html(article, config, source="medium", series_articles=series_articles, include_h1=True),
+        encoding="utf-8",
     )
-    sub_free = _utm(
-        config.free_checkout_url,
-        source="substack",
-        slug=article.slug,
-        sku="free-idempotent-cron-mini-kit",
-        configured_ls_url=config.lemonsqueezy_store_url,
-    )
-    sub_paid = _utm(
-        config.paid_checkout_url,
-        source="substack",
-        slug=article.slug,
-        sku="production-agent-automation-kit",
-        configured_ls_url=config.lemonsqueezy_store_url,
-    )
-    substack_md = f"""# {article.title}
 
-**{article.subtitle}**
+    # 3. Substack Newsletter Edition (Table-free Markdown + Rich HTML + Full-Archive RSS `site/substack_feed.xml`)
+    sub_heading = formatted_day_title(article)
+    sub_body = flatten_markdown_tables_to_bullets(
+        rewrite_storefront_links_for_channel(
+            article.markdown_body,
+            config,
+            source="substack",
+            slug=article.slug,
+        )
+    )
+    substack_md = f"""# {sub_heading}
 
-Hey builders — happy {meta["weekday"]}! Today's issue of **{meta["series"]}** breaks down **{meta["label"]}** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`{article.verification.get("total_duration_ms", 0)} ms` total verification runtime across `{article.verification.get("code_blocks_tested", 2)}` blocks).
+*{article.subtitle}*
+
+![{art_meta["plate_caption"]}]({art_meta["thumb_url"]})
+*{art_meta["plate_caption"]}*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`{article.verification.get("total_duration_ms", 0)} ms` across `{article.verification.get("code_blocks_tested", 2)}` blocks).
 
 ---
 
@@ -193,12 +198,15 @@ Hey builders — happy {meta["weekday"]}! Today's issue of **{meta["series"]}** 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit]({sub_free})
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit]({sub_paid})
+*Originally published at [{article.canonical_url}]({article.canonical_url}).*
 """
     substack_path = bundle_dir / "substack_post.md"
     substack_path.write_text(substack_md, encoding="utf-8")
+    substack_html_path = bundle_dir / "substack_post.html"
+    substack_html_path.write_text(
+        render_channel_rich_html(article, config, source="substack", series_articles=series_articles, include_h1=False),
+        encoding="utf-8",
+    )
 
     # 4. Ko-fi Creator Feed Post (`https://ko-fi.com/tharushanuwansara`)
     kofi_free = _utm(

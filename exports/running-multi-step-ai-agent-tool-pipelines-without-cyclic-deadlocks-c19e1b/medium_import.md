@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Sequential Loop** | Simple, slow (`O(N)` sum of latencies) | Cannot detect missing forward refs early |
-| **Ad-Hoc Recursion** | Crashes with `RecursionError` on cycles | Partial side effects before failure |
-| **`graphlib.TopologicalSorter` Waves** | Rejects `CycleError` pre-flight; yields parallel ready sets | Zero third-party orchestration bloat |
+- **Sequential Loop** — *Failure Behavior Under Load / Crash:* Simple, slow (`O(N)` sum of latencies) · *Production Guarantee:* Cannot detect missing forward refs early
+- **Ad-Hoc Recursion** — *Failure Behavior Under Load / Crash:* Crashes with `RecursionError` on cycles · *Production Guarantee:* Partial side effects before failure
+- **`graphlib.TopologicalSorter` Waves** — *Failure Behavior Under Load / Crash:* Rejects `CycleError` pre-flight; yields parallel ready sets · *Production Guarantee:* Zero third-party orchestration bloat
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

@@ -18,6 +18,13 @@ from engine.config import AppConfig
 from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord
 from engine.pin_renderer import PIN_HEIGHT, PIN_WIDTH, generate_pin_assets
 from engine.pinterest_client import build_pinterest_pin_copy
+from engine.rich_syndicator import (
+    build_substack_rss_xml,
+    build_syndication_studio_html,
+    compute_monotonic_iso,
+    flatten_markdown_tables_to_bullets,
+    formatted_day_title,
+)
 from engine.storefronts import append_storefront_utm
 from products.builder import load_affiliate_partners
 
@@ -1449,7 +1456,7 @@ def _render_inline(text: str) -> str:
 
 def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, Any]]]:
     """Deterministic Markdown to semantic HTML5 converter returning `(html, toc_entries)`."""
-    cleaned = re.sub(r"<!--.*?-->", "", markdown_text, flags=re.DOTALL)
+    cleaned = flatten_markdown_tables_to_bullets(re.sub(r"<!--.*?-->", "", markdown_text, flags=re.DOTALL))
     lines = cleaned.splitlines()
     out: list[str] = []
     toc: list[dict[str, Any]] = []
@@ -1520,6 +1527,14 @@ def render_markdown_with_toc(markdown_text: str) -> tuple[str, list[dict[str, An
                 f'<div class="table-scroll"><table><thead><tr>{th_html}</tr></thead>'
                 f'<tbody>{"".join(trs_html)}</tbody></table></div>'
             )
+            continue
+
+        if stripped.startswith(">"):
+            quote_lines: list[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                quote_lines.append(lines[i].strip().lstrip(">").strip())
+                i += 1
+            out.append(f"<blockquote><p>{_render_inline(' '.join(quote_lines))}</p></blockquote>")
             continue
 
         if stripped.startswith("- ") or stripped.startswith("* "):
@@ -1990,12 +2005,20 @@ def _render_article_page(
                 fallback_day_num = idx_pos
                 break
 
-    safe_title_clean = _strip_backticks(article.title)
+    safe_title_clean = _strip_backticks(formatted_day_title(article))
     safe_sub_clean = _strip_backticks(article.subtitle)
     art_meta = get_article_art_metadata(article, config, fallback_day=fallback_day_num)
-    lead_img_src = html.escape(str(art_meta["thumb_rel_post"]), quote=True)
-    lead_caption = html.escape(_strip_backticks(str(art_meta["plate_caption"])))
     cover_og_url = str(art_meta["cover_url"])
+    lead_img_src = html.escape(
+        cover_og_url if config.canonical_base_url.lower().startswith("https://") else str(art_meta["thumb_rel_post"]),
+        quote=True,
+    )
+    lead_caption = html.escape(_strip_backticks(str(art_meta["plate_caption"])))
+    pub_iso = compute_monotonic_iso(
+        article,
+        start_date_iso=config.experiment_start_date,
+        fallback_index=fallback_day_num or 1,
+    )
 
     main_html = f"""    <div class="container">
       <div class="article-shell">
@@ -2743,6 +2766,12 @@ def build_static_site(
     pin_feed_path = site_dir / "pinterest_feed.xml"
     pin_feed_path.write_text(_build_pinterest_rss_xml(articles, config), encoding="utf-8")
 
+    substack_feed_path = site_dir / "substack_feed.xml"
+    substack_feed_path.write_text(build_substack_rss_xml(articles, config), encoding="utf-8")
+
+    studio_path = site_dir / "studio.html"
+    studio_path.write_text(build_syndication_studio_html(articles, config), encoding="utf-8")
+
     sitemap_path = site_dir / "sitemap.xml"
     sitemap_path.write_text(_build_sitemap_xml(articles, config), encoding="utf-8")
 
@@ -2753,6 +2782,8 @@ def build_static_site(
         "nojekyll": str(nojekyll_path),
         "feed_xml": str(feed_path),
         "pinterest_feed_xml": str(pin_feed_path),
+        "substack_feed_xml": str(substack_feed_path),
+        "studio_html": str(studio_path),
         "sitemap_xml": str(sitemap_path),
         "post_pages": post_paths,
         "pin_images": pin_paths,

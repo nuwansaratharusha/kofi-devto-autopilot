@@ -1,8 +1,11 @@
-# Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover
+# [Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover
 
-**Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.**
+*Eliminating duplicate invoice emails and overlapping GitHub Actions / crontab runs using atomic SQLite WAL execution windows and automatic stale-lease recovery.*
 
-Hey builders — happy Wednesday! Today's issue of **Zero-Cost Production Reliability** breaks down **Zero-Cost Backend, SQLite WAL Queues & Cron Automation** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`104.36 ms` total verification runtime across `2` blocks).
+![Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day05.jpg)
+*Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`104.36 ms` across `2` blocks).
 
 ---
 
@@ -18,12 +21,11 @@ In this Wednesday reliability teardown—*How to stop overlapping GitHub Actions
 
 ## Cron Lease State Transitions
 
-| Incoming Trigger State | Existing Row Condition | Atomic `BEGIN IMMEDIATE` Action | Side-Effect Guarantee |
-| :--- | :--- | :--- | :--- |
-| **First Worker in Window** | No row for `exec_key` | `INSERT` `status='running'`, `lease_until = now + ttl` | Executes job (`acquired_fresh`) |
-| **Overlapping Trigger** | `status='running'` and `lease_until > now` | Immediate `COMMIT` & exit | Zero duplicate execution (`skipped_active_lease`) |
-| **Post-OOM Recovery Trigger** | `status='running'` and `lease_until <= now` | `UPDATE` owner, `attempts + 1`, extend `lease_until` | Safe crash takeover (`recovered_stale_lease`) |
-| **Late Retry / Re-Trigger** | `status='completed'` | Immediate `COMMIT` & exit | Permanent window idempotency (`skipped_completed`) |
+- **First Worker in Window** — *Existing Row Condition:* No row for `exec_key` · *Atomic `BEGIN IMMEDIATE` Action:* `INSERT` `status='running'`, `lease_until = now + ttl` · *Side-Effect Guarantee:* Executes job (`acquired_fresh`)
+- **Overlapping Trigger** — *Existing Row Condition:* `status='running'` and `lease_until > now` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Zero duplicate execution (`skipped_active_lease`)
+- **Post-OOM Recovery Trigger** — *Existing Row Condition:* `status='running'` and `lease_until <= now` · *Atomic `BEGIN IMMEDIATE` Action:* `UPDATE` owner, `attempts + 1`, extend `lease_until` · *Side-Effect Guarantee:* Safe crash takeover (`recovered_stale_lease`)
+- **Late Retry / Re-Trigger** — *Existing Row Condition:* `status='completed'` · *Atomic `BEGIN IMMEDIATE` Action:* Immediate `COMMIT` & exit · *Side-Effect Guarantee:* Permanent window idempotency (`skipped_completed`)
+
 
 Want this exact `IdempotentCronRunner` packaged with CLI flags (`minutely`, `hourly`, `daily`), `GuardedHttpClient`, and unit tests? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=complete-18day-python-reliability-code-pack).
 
@@ -187,6 +189,4 @@ When your workload outgrows single-window cron locks and needs priority queues, 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=eliminating-overlapping-cron-double-execution-wi&slug=eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/).*

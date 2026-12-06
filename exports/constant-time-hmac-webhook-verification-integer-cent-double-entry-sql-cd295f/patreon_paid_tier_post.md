@@ -20,12 +20,11 @@ In this Friday reliability teardown—*Defending payment webhooks against timing
 
 ## Security & Accounting Invariants
 
-| Threat / Failure | Vulnerable Shortcut | Production Invariant |
-| :--- | :--- | :--- |
-| **Timing Side-Channel & Body Mutation** | `computed_hex == header_hex` on re-serialized JSON | Compute `HMAC-SHA256(secret, f"{ts}.{nonce}." + raw_bytes)` and compare via `hmac.compare_digest` |
-| **Intra-Window Replay (`< 300s`)** | Stateless timestamp check only | Insert `nonce` into `webhook_nonces(nonce PRIMARY KEY)` inside the *same* `BEGIN IMMEDIATE` transaction as the ledger write |
-| **Floating-Point Drift** | `REAL` / `FLOAT` dollar columns | Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`) |
-| **Unbalanced Mutations** | `UPDATE accounts SET balance = ...` | Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)` |
+- **Timing Side-Channel & Body Mutation** — *Vulnerable Shortcut:* `computed_hex == header_hex` on re-serialized JSON · *Production Invariant:* Compute `HMAC-SHA256(secret, f"{ts}.{nonce}." + raw_bytes)` and compare via `hmac.compare_digest`
+- **Intra-Window Replay (`< 300s`)** — *Vulnerable Shortcut:* Stateless timestamp check only · *Production Invariant:* Insert `nonce` into `webhook_nonces(nonce PRIMARY KEY)` inside the *same* `BEGIN IMMEDIATE` transaction as the ledger write
+- **Floating-Point Drift** — *Vulnerable Shortcut:* `REAL` / `FLOAT` dollar columns · *Production Invariant:* Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`)
+- **Unbalanced Mutations** — *Vulnerable Shortcut:* `UPDATE accounts SET balance = ...` · *Production Invariant:* Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)`
+
 
 Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=complete-18day-python-reliability-code-pack) to get started at zero cost.
 

@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day21.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day21.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XXI — Hillside Veranda Silk Weavers · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day21.jpg)
 *Plate XXI — Hillside Veranda Silk Weavers · Colored Pencil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 21 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 21 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Unguarded MCP Servers Let Hallucinated Tool Calls Escape Workspace Sandboxes
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Raw `json.loads` + `open(path)`** | Vulnerable to `../` traversal, symlink escapes & `bool`-as-`int` bugs | Zero workspace isolation or loop budget |
-| **Heavy Third-Party Validation Frameworks** | Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons | Slow cold-start on ephemeral local tool invocations |
-| **Stdlib `McpToolFirewall` (`resolve` + Budgets)** | Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets | Sub-millisecond enforcement with zero pip packages |
+- **Raw `json.loads` + `open(path)`** — *Failure Behavior Under Load / Crash:* Vulnerable to `../` traversal, symlink escapes & `bool`-as-`int` bugs · *Production Guarantee:* Zero workspace isolation or loop budget
+- **Heavy Third-Party Validation Frameworks** — *Failure Behavior Under Load / Crash:* Adds 15+ transitive dependencies to lightweight `stdio` MCP daemons · *Production Guarantee:* Slow cold-start on ephemeral local tool invocations
+- **Stdlib `McpToolFirewall` (`resolve` + Budgets)** — *Failure Behavior Under Load / Crash:* Rejects path escapes, enforces strict JSON-RPC types & caps tool budgets · *Production Guarantee:* Sub-millisecond enforcement with zero pip packages
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

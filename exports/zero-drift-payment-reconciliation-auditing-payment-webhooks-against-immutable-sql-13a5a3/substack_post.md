@@ -1,8 +1,11 @@
-# Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
+# [Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
 
-**Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.**
+*Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.*
 
-Hey builders — happy Friday! Today's issue of **Zero-Cost Production Reliability** breaks down **Idempotent Webhooks & Double-Entry Ledger Teardowns** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`135.55 ms` total verification runtime across `2` blocks).
+![Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day09.jpg)
+*Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`135.55 ms` across `2` blocks).
 
 ---
 
@@ -18,12 +21,11 @@ In this Friday financial-systems teardown—*Detecting missing webhooks and unba
 
 ## Append-Only Reconciliation Invariants
 
-| Accounting Event | Fragile Mutable Table Approach | Immutable Double-Entry + CSV Audit Pattern |
-| :--- | :--- | :--- |
-| **Standard `$14.00` Sale (`71¢` fee)** | `INSERT orders(amount=13.29)` | `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400` |
-| **Full Refund (Fee Returned)** | `DELETE FROM orders` or `SET amount=0` | Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71` |
-| **Dropped Webhook Detection** | Discovered only when an angry buyer emails support | Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s |
-| **Balance Integrity Audit** | Manual spreadsheet spot-checks | SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id` |
+- **Standard `$14.00` Sale (`71¢` fee)** — *Fragile Mutable Table Approach:* `INSERT orders(amount=13.29)` · *Immutable Double-Entry + CSV Audit Pattern:* `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400`
+- **Full Refund (Fee Returned)** — *Fragile Mutable Table Approach:* `DELETE FROM orders` or `SET amount=0` · *Immutable Double-Entry + CSV Audit Pattern:* Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71`
+- **Dropped Webhook Detection** — *Fragile Mutable Table Approach:* Discovered only when an angry buyer emails support · *Immutable Double-Entry + CSV Audit Pattern:* Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s
+- **Balance Integrity Audit** — *Fragile Mutable Table Approach:* Manual spreadsheet spot-checks · *Immutable Double-Entry + CSV Audit Pattern:* SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id`
+
 
 To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack).
 
@@ -211,6 +213,4 @@ Ready to drop production-tested financial ledgers, HMAC webhook guards, SQLite W
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/).*

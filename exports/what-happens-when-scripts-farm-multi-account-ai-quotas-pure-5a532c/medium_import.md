@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day17.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day17.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day17.jpg)
 *Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 17 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 17 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## What Happens When Automated Scripts Farm Free-Tier AI Accounts Against Your API
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Per-User `SELECT` Then `UPDATE`** | Defeated by multi-account scripts & parallel race conditions | Surprise overnight LLM API invoices |
-| **Managed Enterprise Bot Firewalls** | $200+/mo fixed SaaS contracts before your first paying user | Breaks $0-overhead indie unit economics |
-| **Atomic SQLite Sybil + Spend Ledger** | Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction | Zero negative balances & instant Sybil containment |
+- **Per-User `SELECT` Then `UPDATE`** — *Failure Behavior Under Load / Crash:* Defeated by multi-account scripts & parallel race conditions · *Production Guarantee:* Surprise overnight LLM API invoices
+- **Managed Enterprise Bot Firewalls** — *Failure Behavior Under Load / Crash:* $200+/mo fixed SaaS contracts before your first paying user · *Production Guarantee:* Breaks $0-overhead indie unit economics
+- **Atomic SQLite Sybil + Spend Ledger** — *Failure Behavior Under Load / Crash:* Enforces per-user, per-subnet `/24` & idempotency caps in 1 transaction · *Production Guarantee:* Zero negative balances & instant Sybil containment
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

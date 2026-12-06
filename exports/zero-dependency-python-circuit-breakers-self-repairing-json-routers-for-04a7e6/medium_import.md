@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg)
 *Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 01 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 01 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## The Production Failure Mode Nobody Catches in Local Demos
 
@@ -29,12 +29,11 @@ In this empirical teardown—*Benchmarking deterministic CLOSED -> OPEN -> HALF_
 
 Before adding a single retry loop, production reliability code needs four explicit invariants that hold without Redis, Celery, or heavyweight agent SDKs:
 
-| Invariant | Naive Implementation Flaw | Deterministic Fix |
-| :--- | :--- | :--- |
-| **Fast-Fail State Machine** | Every request pays a 10-second socket timeout during a provider outage | Track consecutive transport failures and trip `CLOSED -> OPEN` so callers fail over in `< 0.01 ms` |
-| **Half-Open Probe Recovery** | Permanently blacklists a recovered primary provider until process restart | Automatically transition `OPEN -> HALF_OPEN` once `cooldown_sec` elapses and promote back to `CLOSED` on the first clean probe |
-| **Strict Scalar Coercion** | `isinstance(True, int)` silently passes boolean hallucinations into numeric math | Reject booleans explicitly when `int` is required and extract fenced JSON deterministically |
-| **Bounded Repair Attempts** | Unbounded retry loops burn tens of thousands of tokens overnight | Cap repair retries per provider and enforce a hard cumulative token budget per job |
+- **Fast-Fail State Machine** — *Naive Implementation Flaw:* Every request pays a 10-second socket timeout during a provider outage · *Deterministic Fix:* Track consecutive transport failures and trip `CLOSED -> OPEN` so callers fail over in `< 0.01 ms`
+- **Half-Open Probe Recovery** — *Naive Implementation Flaw:* Permanently blacklists a recovered primary provider until process restart · *Deterministic Fix:* Automatically transition `OPEN -> HALF_OPEN` once `cooldown_sec` elapses and promote back to `CLOSED` on the first clean probe
+- **Strict Scalar Coercion** — *Naive Implementation Flaw:* `isinstance(True, int)` silently passes boolean hallucinations into numeric math · *Deterministic Fix:* Reject booleans explicitly when `int` is required and extract fenced JSON deterministically
+- **Bounded Repair Attempts** — *Naive Implementation Flaw:* Unbounded retry loops burn tens of thousands of tokens overnight · *Deterministic Fix:* Cap repair retries per provider and enforce a hard cumulative token budget per job
+
 
 If you want a drop-in HTTP `Retry-After` guard and idempotent cron runner ready for immediate use, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this walkthrough.
 

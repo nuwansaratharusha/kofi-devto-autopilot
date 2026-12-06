@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg)
 *Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 07 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 07 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight
 
@@ -27,12 +27,11 @@ In this teardown covering *Preventing runaway overnight API bills with strict sc
 
 ## Four Guardrails Every Tool-Calling Loop Needs
 
-| Risk Vector | Fragile Pattern | Deterministic Guardrail |
-| :--- | :--- | :--- |
-| **Cyclic Tool Loops** | Limiting only `max_output_tokens` per single completion | Track cumulative `tokens_used` and `cost_cents` across every attempt and raise `BudgetCeilingError` pre-call |
-| **Boolean Type Confusion** | `isinstance(payload["limit"], int)` | Explicitly reject `isinstance(val, bool) and expected_type is int` before accepting tool arguments |
-| **Malformed JSON Output** | Crashing the entire job on the first invalid field | Append a concise `REPAIR_JSON` hint for at most 1 local retry before escalating |
-| **Primary Gateway `502`/`503`** | Sleeping on the broken primary provider | Break out of the primary retry loop immediately on transport errors and route to `lean-secondary` |
+- **Cyclic Tool Loops** — *Fragile Pattern:* Limiting only `max_output_tokens` per single completion · *Deterministic Guardrail:* Track cumulative `tokens_used` and `cost_cents` across every attempt and raise `BudgetCeilingError` pre-call
+- **Boolean Type Confusion** — *Fragile Pattern:* `isinstance(payload["limit"], int)` · *Deterministic Guardrail:* Explicitly reject `isinstance(val, bool) and expected_type is int` before accepting tool arguments
+- **Malformed JSON Output** — *Fragile Pattern:* Crashing the entire job on the first invalid field · *Deterministic Guardrail:* Append a concise `REPAIR_JSON` hint for at most 1 local retry before escalating
+- **Primary Gateway `502`/`503`** — *Fragile Pattern:* Sleeping on the broken primary provider · *Deterministic Guardrail:* Break out of the primary retry loop immediately on transport errors and route to `lean-secondary`
+
 
 For a standalone HTTP `Retry-After` client and SQLite cron guard you can drop into any Python script at zero cost, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=complete-18day-python-reliability-code-pack).
 

@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day09.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day09.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day09.jpg)
 *Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 09 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 09 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Webhooks Are Best-Effort Notifications—Not Your Sole Source of Financial Truth
 
@@ -27,12 +27,11 @@ In this Friday financial-systems teardown—*Detecting missing webhooks and unba
 
 ## Append-Only Reconciliation Invariants
 
-| Accounting Event | Fragile Mutable Table Approach | Immutable Double-Entry + CSV Audit Pattern |
-| :--- | :--- | :--- |
-| **Standard `$14.00` Sale (`71¢` fee)** | `INSERT orders(amount=13.29)` | `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400` |
-| **Full Refund (Fee Returned)** | `DELETE FROM orders` or `SET amount=0` | Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71` |
-| **Dropped Webhook Detection** | Discovered only when an angry buyer emails support | Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s |
-| **Balance Integrity Audit** | Manual spreadsheet spot-checks | SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id` |
+- **Standard `$14.00` Sale (`71¢` fee)** — *Fragile Mutable Table Approach:* `INSERT orders(amount=13.29)` · *Immutable Double-Entry + CSV Audit Pattern:* `DEBIT cash_clearing 1329`, `DEBIT gateway_fees 71`, `CREDIT product_revenue 1400`
+- **Full Refund (Fee Returned)** — *Fragile Mutable Table Approach:* `DELETE FROM orders` or `SET amount=0` · *Immutable Double-Entry + CSV Audit Pattern:* Append new `'refund'` tx: `DEBIT product_revenue 1400`, `CREDIT cash_clearing 1329`, `CREDIT gateway_fees 71`
+- **Dropped Webhook Detection** — *Fragile Mutable Table Approach:* Discovered only when an angry buyer emails support · *Immutable Double-Entry + CSV Audit Pattern:* Scheduled `LEFT JOIN` from `processor_settlement_csv` to `ledger_tx` catches missing `gateway_event_id`s
+- **Balance Integrity Audit** — *Fragile Mutable Table Approach:* Manual spreadsheet spot-checks · *Immutable Double-Entry + CSV Audit Pattern:* SQL view `v_unbalanced_tx` asserts `SUM(DEBIT) == SUM(CREDIT)` across every `tx_id`
+
 
 To schedule your daily reconciliation script with atomic SQLite window locking so two cron containers never double-backfill settlements, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=zero-drift-payment-reconciliation-auditing-payme&slug=zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3&sku=complete-18day-python-reliability-code-pack).
 

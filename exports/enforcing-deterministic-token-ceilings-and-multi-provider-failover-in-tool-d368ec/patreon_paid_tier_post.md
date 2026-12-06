@@ -20,12 +20,11 @@ In this teardown covering *Preventing runaway overnight API bills with strict sc
 
 ## Four Guardrails Every Tool-Calling Loop Needs
 
-| Risk Vector | Fragile Pattern | Deterministic Guardrail |
-| :--- | :--- | :--- |
-| **Cyclic Tool Loops** | Limiting only `max_output_tokens` per single completion | Track cumulative `tokens_used` and `cost_cents` across every attempt and raise `BudgetCeilingError` pre-call |
-| **Boolean Type Confusion** | `isinstance(payload["limit"], int)` | Explicitly reject `isinstance(val, bool) and expected_type is int` before accepting tool arguments |
-| **Malformed JSON Output** | Crashing the entire job on the first invalid field | Append a concise `REPAIR_JSON` hint for at most 1 local retry before escalating |
-| **Primary Gateway `502`/`503`** | Sleeping on the broken primary provider | Break out of the primary retry loop immediately on transport errors and route to `lean-secondary` |
+- **Cyclic Tool Loops** — *Fragile Pattern:* Limiting only `max_output_tokens` per single completion · *Deterministic Guardrail:* Track cumulative `tokens_used` and `cost_cents` across every attempt and raise `BudgetCeilingError` pre-call
+- **Boolean Type Confusion** — *Fragile Pattern:* `isinstance(payload["limit"], int)` · *Deterministic Guardrail:* Explicitly reject `isinstance(val, bool) and expected_type is int` before accepting tool arguments
+- **Malformed JSON Output** — *Fragile Pattern:* Crashing the entire job on the first invalid field · *Deterministic Guardrail:* Append a concise `REPAIR_JSON` hint for at most 1 local retry before escalating
+- **Primary Gateway `502`/`503`** — *Fragile Pattern:* Sleeping on the broken primary provider · *Deterministic Guardrail:* Break out of the primary retry loop immediately on transport errors and route to `lean-secondary`
+
 
 For a standalone HTTP `Retry-After` client and SQLite cron guard you can drop into any Python script at zero cost, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=enforcing-deterministic-token-ceilings-and-multi&slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&sku=complete-18day-python-reliability-code-pack).
 

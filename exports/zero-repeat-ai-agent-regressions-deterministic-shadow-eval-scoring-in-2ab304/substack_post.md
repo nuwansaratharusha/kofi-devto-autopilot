@@ -1,8 +1,11 @@
-# Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python
+# [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python
 
-**Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.**
+*Replay-testing cheaper candidate models or rewritten prompts against production schemas in shadow mode before shifting live customer traffic.*
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`41.95 ms` total verification runtime across `2` blocks).
+![Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day18.jpg)
+*Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`41.95 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **10-Row Static Notebook Eval** | Fast, misses real-world input distribution drift | High surprise regression risk |
-| **Immediate 50/50 Split Test** | Exposes 50% of live users to unverified candidate bugs | Customer-visible failures |
-| **Isolated Shadow Harness + Parity Gate** | 0% user impact; promotes only if parity `>= 98%` | Deterministic promotion criteria |
+- **10-Row Static Notebook Eval** — *Failure Behavior Under Load / Crash:* Fast, misses real-world input distribution drift · *Production Guarantee:* High surprise regression risk
+- **Immediate 50/50 Split Test** — *Failure Behavior Under Load / Crash:* Exposes 50% of live users to unverified candidate bugs · *Production Guarantee:* Customer-visible failures
+- **Isolated Shadow Harness + Parity Gate** — *Failure Behavior Under Load / Crash:* 0% user impact; promotes only if parity `>= 98%` · *Production Guarantee:* Deterministic promotion criteria
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -153,6 +155,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/).*

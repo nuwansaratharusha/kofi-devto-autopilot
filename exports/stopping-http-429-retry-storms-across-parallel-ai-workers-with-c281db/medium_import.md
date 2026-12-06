@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XX — Oculus Rotunda Scholars · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg)
 *Plate XX — Oculus Rotunda Scholars · Oil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 20 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 20 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Static Concurrency Limits Are Always Either Too Slow or Too Aggressive
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Fixed High Concurrency (`24`)** | Constant `429` storms whenever upstream quota tightens | High retry waste |
-| **Fixed Conservative (`2`)** | Zero `429` errors, wastes 85% available throughput | Slow batch completion |
-| **AIMD (`+1` per window, `×0.5` on `429`)** | Converges smoothly just below real upstream ceiling | Self-tuning across shifting quotas |
+- **Fixed High Concurrency (`24`)** — *Failure Behavior Under Load / Crash:* Constant `429` storms whenever upstream quota tightens · *Production Guarantee:* High retry waste
+- **Fixed Conservative (`2`)** — *Failure Behavior Under Load / Crash:* Zero `429` errors, wastes 85% available throughput · *Production Guarantee:* Slow batch completion
+- **AIMD (`+1` per window, `×0.5` on `429`)** — *Failure Behavior Under Load / Crash:* Converges smoothly just below real upstream ceiling · *Production Guarantee:* Self-tuning across shifting quotas
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

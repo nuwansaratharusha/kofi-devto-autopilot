@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day14.jpg)
 *Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 14 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 14 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## The Dual-Write Trap Between Your Database and External APIs
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Committing domain state changes and ou
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Inline HTTP After `COMMIT`** | Fast happy path; drops events on network/process crash | Lost webhooks & emails |
-| **Inline HTTP Inside DB Transaction** | Holds SQLite write lock across 2s external network I/O! | Severe `database is locked` stalls |
-| **Transactional Outbox + Relay Worker** | Commits row + `outbox` insert in `< 1ms`; relays outside lock | At-least-once delivery + fast DB writes |
+- **Inline HTTP After `COMMIT`** — *Failure Behavior Under Load / Crash:* Fast happy path; drops events on network/process crash · *Production Guarantee:* Lost webhooks & emails
+- **Inline HTTP Inside DB Transaction** — *Failure Behavior Under Load / Crash:* Holds SQLite write lock across 2s external network I/O! · *Production Guarantee:* Severe `database is locked` stalls
+- **Transactional Outbox + Relay Worker** — *Failure Behavior Under Load / Crash:* Commits row + `outbox` insert in `< 1ms`; relays outside lock · *Production Guarantee:* At-least-once delivery + fast DB writes
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=eliminating-dual-write-split-brain-with-a-sqlite&slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

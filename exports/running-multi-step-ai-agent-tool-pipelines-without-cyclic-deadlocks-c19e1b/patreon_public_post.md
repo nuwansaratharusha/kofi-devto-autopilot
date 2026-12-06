@@ -28,11 +28,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Sequential Loop** | Simple, slow (`O(N)` sum of latencies) | Cannot detect missing forward refs early |
-| **Ad-Hoc Recursion** | Crashes with `RecursionError` on cycles | Partial side effects before failure |
-| **`graphlib.TopologicalSorter` Waves** | Rejects `CycleError` pre-flight; yields parallel ready sets | Zero third-party orchestration bloat |
+- **Sequential Loop** — *Failure Behavior Under Load / Crash:* Simple, slow (`O(N)` sum of latencies) · *Production Guarantee:* Cannot detect missing forward refs early
+- **Ad-Hoc Recursion** — *Failure Behavior Under Load / Crash:* Crashes with `RecursionError` on cycles · *Production Guarantee:* Partial side effects before failure
+- **`graphlib.TopologicalSorter` Waves** — *Failure Behavior Under Load / Crash:* Rejects `CycleError` pre-flight; yields parallel ready sets · *Production Guarantee:* Zero third-party orchestration bloat
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -185,7 +184,7 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ## Download Today's Runnable Kits
 1. **Free Starter Sample ($0+):** [Free Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day22&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=free-idempotent-cron-mini-kit)
-2. **Complete 18-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All 18 Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day22&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack)
+2. **Complete 21-Day Python & SQLite Code Pack ($6 · Instant `.py` Suite):** [All Verified `.py` Primitives + Unit Tests + Curriculum Cheat Sheet](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=public_post&utm_campaign=30d_day22&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack)
 3. **Full 15-File Production Kit ($14 Shop / Paid Members):** [Production AI Agent & Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=patreon&utm_medium=tier_post&utm_campaign=30d_day22&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=production-agent-automation-kit)
    *(Paid Patreon members can also download `production-agent-automation-kit.zip` directly from today's member attachment post on [https://www.patreon.com/NuwansaraT](https://www.patreon.com/NuwansaraT)!)*
 

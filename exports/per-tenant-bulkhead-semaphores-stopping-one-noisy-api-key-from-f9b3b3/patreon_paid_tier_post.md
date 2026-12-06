@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Partitioning worker concurrency with d
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Single Shared Queue** | 1 bursty tenant starves 100% of peers | High tail latency across all accounts |
-| **Hard Dedicated Pools** | Zero cross-talk, wastes idle RAM when quiet | Poor utilization for long-tail users |
-| **Bounded Non-Blocking Bulkhead** | Caps each tenant at `K` slots (`acquire(blocking=False)`) | 100% availability for well-behaved tenants |
+- **Single Shared Queue** — *Failure Behavior Under Load / Crash:* 1 bursty tenant starves 100% of peers · *Production Guarantee:* High tail latency across all accounts
+- **Hard Dedicated Pools** — *Failure Behavior Under Load / Crash:* Zero cross-talk, wastes idle RAM when quiet · *Production Guarantee:* Poor utilization for long-tail users
+- **Bounded Non-Blocking Bulkhead** — *Failure Behavior Under Load / Crash:* Caps each tenant at `K` slots (`acquire(blocking=False)`) · *Production Guarantee:* 100% availability for well-behaved tenants
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=per-tenant-bulkhead-semaphores-stopping-one-nois&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

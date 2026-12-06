@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day11.jpg)
 *Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 11 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 11 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Why Per-Process Memory Rate Limiters Break Under Multi-Worker Servers
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Implementing exact continuous-refill t
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **In-Memory Dict per Worker** | Zero shared state across OS processes | Limit leaks by `N × workers` |
-| **Fixed Minute Counter Table** | Simple `COUNT(*)`, allows 2x boundary bursts | Spiky downstream load |
-| **Continuous SQLite WAL Token Bucket** | Exact time-proportional refill (`min(cap, tok + dt*rate)`) | Shared, atomic, smooth rate control |
+- **In-Memory Dict per Worker** — *Failure Behavior Under Load / Crash:* Zero shared state across OS processes · *Production Guarantee:* Limit leaks by `N × workers`
+- **Fixed Minute Counter Table** — *Failure Behavior Under Load / Crash:* Simple `COUNT(*)`, allows 2x boundary bursts · *Production Guarantee:* Spiky downstream load
+- **Continuous SQLite WAL Token Bucket** — *Failure Behavior Under Load / Crash:* Exact time-proportional refill (`min(cap, tok + dt*rate)`) · *Production Guarantee:* Shared, atomic, smooth rate control
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

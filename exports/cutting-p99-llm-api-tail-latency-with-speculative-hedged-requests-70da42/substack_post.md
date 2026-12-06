@@ -1,8 +1,11 @@
-# Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps
+# [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps
 
-**Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.**
+*Eliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold—keeping extra call overhead under 6%.*
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`41.94 ms` total verification runtime across `2` blocks).
+![Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day13.jpg)
+*Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`41.94 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Firing bounded backup requests only wh
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **No Hedging (Wait for Timeout)** | 0% extra calls, terrible P99 (`> 2,400 ms`) | None needed |
-| **Immediate Duplicate Fan-Out** | 100% extra call cost on every request | Unacceptable 2x spend |
-| **P95-Delayed Speculative Hedge** | `~5%` extra calls; slashes P99 by `> 70%` | Cap hedges with a 10% sliding-window token bucket |
+- **No Hedging (Wait for Timeout)** — *Failure Behavior Under Load / Crash:* 0% extra calls, terrible P99 (`> 2,400 ms`) · *Production Guarantee:* None needed
+- **Immediate Duplicate Fan-Out** — *Failure Behavior Under Load / Crash:* 100% extra call cost on every request · *Production Guarantee:* Unacceptable 2x spend
+- **P95-Delayed Speculative Hedge** — *Failure Behavior Under Load / Crash:* `~5%` extra calls; slashes P99 by `> 70%` · *Production Guarantee:* Cap hedges with a 10% sliding-window token bucket
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -148,6 +150,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/).*

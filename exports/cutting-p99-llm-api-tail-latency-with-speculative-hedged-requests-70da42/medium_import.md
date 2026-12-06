@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day13.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day13.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day13.jpg)
 *Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 13 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 13 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## The P99 Tail Latency Tax in Chained Tool Workflows
 
@@ -31,11 +31,10 @@ In this empirical reliability teardown—*Firing bounded backup requests only wh
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **No Hedging (Wait for Timeout)** | 0% extra calls, terrible P99 (`> 2,400 ms`) | None needed |
-| **Immediate Duplicate Fan-Out** | 100% extra call cost on every request | Unacceptable 2x spend |
-| **P95-Delayed Speculative Hedge** | `~5%` extra calls; slashes P99 by `> 70%` | Cap hedges with a 10% sliding-window token bucket |
+- **No Hedging (Wait for Timeout)** — *Failure Behavior Under Load / Crash:* 0% extra calls, terrible P99 (`> 2,400 ms`) · *Production Guarantee:* None needed
+- **Immediate Duplicate Fan-Out** — *Failure Behavior Under Load / Crash:* 100% extra call cost on every request · *Production Guarantee:* Unacceptable 2x spend
+- **P95-Delayed Speculative Hedge** — *Failure Behavior Under Load / Crash:* `~5%` extra calls; slashes P99 by `> 70%` · *Production Guarantee:* Cap hedges with a 10% sliding-window token bucket
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

@@ -1,8 +1,11 @@
-# Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification
+# [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification
 
-**Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.**
+*Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.*
 
-Hey builders — happy Friday! Today's issue of **Zero-Cost Production Reliability** breaks down **Idempotent Webhooks & Double-Entry Ledger Teardowns** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`48.0 ms` total verification runtime across `2` blocks).
+![Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg)
+*Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`48.0 ms` across `2` blocks).
 
 ---
 
@@ -22,11 +25,10 @@ In this empirical reliability teardown—*Accepting overlapping primary and reti
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Single `WEBHOOK_SECRET` String** | Drops webhooks during deploy skew | Manual CSV backfill required |
-| **Temporarily Disabling Signature Check** | Zero dropped events, wide open to forged `order.paid` POSTs! | Severe financial vulnerability |
-| **Dual-Key Ring (`current, retiring`)** | Verifies `hmac.compare_digest` across non-empty active keys + tags key ID | Zero downtime, full cryptographic safety |
+- **Single `WEBHOOK_SECRET` String** — *Failure Behavior Under Load / Crash:* Drops webhooks during deploy skew · *Production Guarantee:* Manual CSV backfill required
+- **Temporarily Disabling Signature Check** — *Failure Behavior Under Load / Crash:* Zero dropped events, wide open to forged `order.paid` POSTs! · *Production Guarantee:* Severe financial vulnerability
+- **Dual-Key Ring (`current, retiring`)** — *Failure Behavior Under Load / Crash:* Verifies `hmac.compare_digest` across non-empty active keys + tags key ID · *Production Guarantee:* Zero downtime, full cryptographic safety
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-downtime-webhook-secret-rotation-with-dual-&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 
@@ -154,6 +156,4 @@ Building autonomous Python or TypeScript workflows, webhook processors, or SaaS 
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-downtime-webhook-secret-rotation-with-dual-&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-downtime-webhook-secret-rotation-with-dual-&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/).*

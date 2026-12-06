@@ -1,8 +1,11 @@
-# Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
+# [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
 
-**How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.**
+*How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.*
 
-Hey builders — happy Monday! Today's issue of **Zero-Cost Production Reliability** breaks down **Fault-Tolerant AI & API Guardrails** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`92.92 ms` total verification runtime across `2` blocks).
+![Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg)
+*Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`92.92 ms` across `2` blocks).
 
 ---
 
@@ -20,12 +23,11 @@ In this empirical teardown—*Benchmarking deterministic CLOSED -> OPEN -> HALF_
 
 Before adding a single retry loop, production reliability code needs four explicit invariants that hold without Redis, Celery, or heavyweight agent SDKs:
 
-| Invariant | Naive Implementation Flaw | Deterministic Fix |
-| :--- | :--- | :--- |
-| **Fast-Fail State Machine** | Every request pays a 10-second socket timeout during a provider outage | Track consecutive transport failures and trip `CLOSED -> OPEN` so callers fail over in `< 0.01 ms` |
-| **Half-Open Probe Recovery** | Permanently blacklists a recovered primary provider until process restart | Automatically transition `OPEN -> HALF_OPEN` once `cooldown_sec` elapses and promote back to `CLOSED` on the first clean probe |
-| **Strict Scalar Coercion** | `isinstance(True, int)` silently passes boolean hallucinations into numeric math | Reject booleans explicitly when `int` is required and extract fenced JSON deterministically |
-| **Bounded Repair Attempts** | Unbounded retry loops burn tens of thousands of tokens overnight | Cap repair retries per provider and enforce a hard cumulative token budget per job |
+- **Fast-Fail State Machine** — *Naive Implementation Flaw:* Every request pays a 10-second socket timeout during a provider outage · *Deterministic Fix:* Track consecutive transport failures and trip `CLOSED -> OPEN` so callers fail over in `< 0.01 ms`
+- **Half-Open Probe Recovery** — *Naive Implementation Flaw:* Permanently blacklists a recovered primary provider until process restart · *Deterministic Fix:* Automatically transition `OPEN -> HALF_OPEN` once `cooldown_sec` elapses and promote back to `CLOSED` on the first clean probe
+- **Strict Scalar Coercion** — *Naive Implementation Flaw:* `isinstance(True, int)` silently passes boolean hallucinations into numeric math · *Deterministic Fix:* Reject booleans explicitly when `int` is required and extract fenced JSON deterministically
+- **Bounded Repair Attempts** — *Naive Implementation Flaw:* Unbounded retry loops burn tens of thousands of tokens overnight · *Deterministic Fix:* Cap repair retries per provider and enforce a hard cumulative token budget per job
+
 
 If you want a drop-in HTTP `Retry-After` guard and idempotent cron runner ready for immediate use, grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this walkthrough.
 
@@ -202,6 +204,4 @@ If you are building autonomous workflows, scheduled scrapers, or SaaS backends w
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/).*

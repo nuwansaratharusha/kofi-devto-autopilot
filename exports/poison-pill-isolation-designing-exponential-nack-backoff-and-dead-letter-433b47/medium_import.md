@@ -2,8 +2,8 @@
 MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 1. Deploy `site/` to GitHub Pages (or ensure `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/` is live).
 2. Open https://medium.com/p/import and paste `https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/`.
-   Medium automatically imports the fine-art lead painting, `<link rel="canonical">`, and code blocks!
-3. Set display title to `[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite`, confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg`), and keep FREE / un-paywalled.
+   Medium automatically imports the `[Day NN/30]` title, fine-art lead painting, left-aligned structured bullets (zero broken tables!), `<link rel="canonical">`, and code blocks!
+3. Confirm preview image (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg`) and keep FREE / un-paywalled.
 -->
 
 # [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
@@ -13,7 +13,7 @@ MEDIUM SYNDICATION INSTRUCTIONS (60-Second Canonical Import):
 ![Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day08.jpg)
 *Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection*
 
-> **Ordered Python & AI Reliability Curriculum (Lesson 08 of 21):** Follow the sequential [Medium Reading List (Days 01 → 21)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
+> **Ordered Python & AI Reliability Curriculum (Lesson 08 of 22):** Follow the sequential [Medium Reading List (Days 01 → 22)](https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4) or browse the complete interactive archive at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/).
 
 ## Head-of-Line Blocking: How 2 Bad Payloads Paralyze Naive Background Workers
 
@@ -29,12 +29,11 @@ In this teardown exploring *Isolating malformed background payloads so 1 failing
 
 ## Poison-Pill Defense Architecture
 
-| Queue Stage | Naive Queue Behavior | Priority + Backoff + DLQ Behavior |
-| :--- | :--- | :--- |
-| **Attempt 1 Fails (`priority=1`)** | Immediately eligible again at `priority=1`; blocks all `priority=10` work | `available_at` pushed `+4s`; worker immediately drains ready `priority=10` and `50` tasks |
-| **Attempt 2 Fails (`priority=1`)** | Continues tight retry loop | `available_at` pushed `+8s`; healthy throughput remains completely unaffected |
-| **Attempt 3 Reaches `max_attempts`** | Retries forever or drops row on `DELETE` | Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'` |
-| **Operator Deploys Fix** | Lost payload must be reconstructed from raw HTTP logs | Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly |
+- **Attempt 1 Fails (`priority=1`)** — *Naive Queue Behavior:* Immediately eligible again at `priority=1`; blocks all `priority=10` work · *Priority + Backoff + DLQ Behavior:* `available_at` pushed `+4s`; worker immediately drains ready `priority=10` and `50` tasks
+- **Attempt 2 Fails (`priority=1`)** — *Naive Queue Behavior:* Continues tight retry loop · *Priority + Backoff + DLQ Behavior:* `available_at` pushed `+8s`; healthy throughput remains completely unaffected
+- **Attempt 3 Reaches `max_attempts`** — *Naive Queue Behavior:* Retries forever or drops row on `DELETE` · *Priority + Backoff + DLQ Behavior:* Moved to `status='dead_letter'` with `last_error='malformed_upstream_schema'`
+- **Operator Deploys Fix** — *Naive Queue Behavior:* Lost payload must be reconstructed from raw HTTP logs · *Priority + Backoff + DLQ Behavior:* Atomic `UPDATE ... WHERE status='dead_letter'` replays all quarantined payloads cleanly
+
 
 Need a lightweight idempotent cron lock and HTTP retry guard first? Grab the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=syndication&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=complete-18day-python-reliability-code-pack) to protect scheduled scripts in 30 seconds.
 

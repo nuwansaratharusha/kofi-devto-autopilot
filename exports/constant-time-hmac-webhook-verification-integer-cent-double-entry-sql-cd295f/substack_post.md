@@ -1,8 +1,11 @@
-# Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python
+# [Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python
 
-**How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.**
+*How to verify raw webhook bytes in constant time, block intra-window replay attacks with SQLite WAL nonces, and record zero-drift integer-cent journal postings.*
 
-Hey builders — happy Friday! Today's issue of **Zero-Cost Production Reliability** breaks down **Idempotent Webhooks & Double-Entry Ledger Teardowns** with a self-contained Python 3.11+ benchmark that we executed inside an isolated sandbox (`91.08 ms` total verification runtime across `2` blocks).
+![Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection](https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day03.jpg)
+*Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection*
+
+> **Ordered Python & AI Reliability Curriculum:** Every code snippet in this issue passed isolated `python3 -I` sandbox verification (`91.08 ms` across `2` blocks).
 
 ---
 
@@ -18,12 +21,11 @@ In this Friday reliability teardown—*Defending payment webhooks against timing
 
 ## Security & Accounting Invariants
 
-| Threat / Failure | Vulnerable Shortcut | Production Invariant |
-| :--- | :--- | :--- |
-| **Timing Side-Channel & Body Mutation** | `computed_hex == header_hex` on re-serialized JSON | Compute `HMAC-SHA256(secret, f"{ts}.{nonce}." + raw_bytes)` and compare via `hmac.compare_digest` |
-| **Intra-Window Replay (`< 300s`)** | Stateless timestamp check only | Insert `nonce` into `webhook_nonces(nonce PRIMARY KEY)` inside the *same* `BEGIN IMMEDIATE` transaction as the ledger write |
-| **Floating-Point Drift** | `REAL` / `FLOAT` dollar columns | Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`) |
-| **Unbalanced Mutations** | `UPDATE accounts SET balance = ...` | Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)` |
+- **Timing Side-Channel & Body Mutation** — *Vulnerable Shortcut:* `computed_hex == header_hex` on re-serialized JSON · *Production Invariant:* Compute `HMAC-SHA256(secret, f"{ts}.{nonce}." + raw_bytes)` and compare via `hmac.compare_digest`
+- **Intra-Window Replay (`< 300s`)** — *Vulnerable Shortcut:* Stateless timestamp check only · *Production Invariant:* Insert `nonce` into `webhook_nonces(nonce PRIMARY KEY)` inside the *same* `BEGIN IMMEDIATE` transaction as the ledger write
+- **Floating-Point Drift** — *Vulnerable Shortcut:* `REAL` / `FLOAT` dollar columns · *Production Invariant:* Store strictly positive integer minor units (`amount_cents INTEGER CHECK (amount_cents > 0)`)
+- **Unbalanced Mutations** — *Vulnerable Shortcut:* `UPDATE accounts SET balance = ...` · *Production Invariant:* Record immutable `DEBIT` and `CREDIT` postings per `tx_id` and assert `SUM(DEBIT) == SUM(CREDIT)`
+
 
 Need a lightweight idempotent cron runner and HTTP retry guard to pair with your reconciliation jobs? Download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=complete-18day-python-reliability-code-pack) to get started at zero cost.
 
@@ -231,6 +233,4 @@ To skip wiring boilerplate from scratch, grab the [Production AI Agent & Zero-Co
 
 ---
 
-### Grab the Tested `.zip` Toolkits
-- **Free ($0+ PWYW):** [Idempotent Cron & API Circuit-Breaker Mini-Kit](https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=free-idempotent-cron-mini-kit)
-- **Full Starter Kit ($14 USD, MIT Commercial License):** [Production AI Agent & Zero-Cost Backend Reliability Starter Kit](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=substack&utm_medium=syndication&utm_campaign=constant-time-hmac-webhook-verification-integer-&slug=constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f&sku=production-agent-automation-kit)
+*Originally published at [https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/).*

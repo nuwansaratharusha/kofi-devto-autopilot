@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control — Faultless AI</title>
+  <title>[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control — Faultless AI</title>
   <meta name="description" content="Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control — Faultless AI" />
+  <meta property="og:title" content="[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control — Faultless AI" />
   <meta property="og:description" content="Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control — Faultless AI" />
+  <meta name="twitter:title" content="[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control — Faultless AI" />
   <meta name="twitter:description" content="Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg" />
-  <meta property="article:published_time" content="2026-12-05T19:58:27Z" />
+  <meta property="article:published_time" content="2026-11-24T17:00:00Z" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control", "description": "Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.", "datePublished": "2026-12-05T19:58:27Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 803, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control", "description": "Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.", "datePublished": "2026-11-24T17:00:00Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 803, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -60,12 +60,12 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control</h1>
+            <h1 class="p-name">[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control</h1>
             <p class="p-summary article-subtitle">Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
               <span>·</span>
-              <time class="dt-published tabular" datetime="2026-12-05T19:58:27Z">Dec 5, 2026</time>
+              <time class="dt-published tabular" datetime="2026-11-24T17:00:00Z">Dec 5, 2026</time>
               <span>·</span>
               <span class="tabular">5 min read</span>
               <span class="badge badge-verified">Verified in Python 3.11</span>
@@ -73,7 +73,7 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="../../art_plates/day20.jpg" width="1200" height="675" alt="Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day20.jpg" width="1200" height="675" alt="[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control" />
               <figcaption>Plate XX — Oculus Rotunda Scholars · Oil &amp; Gouache · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-static-concurrency-limits-are-always-eithe">Static Concurrency Limits Are Always Either Too Slow or Too Aggressive</h2>
@@ -83,7 +83,7 @@
 <p>In this empirical reliability teardown—<em>Inspired by trending community debate on One Unprotected AI Endpoint Can Drain Your Startup&#x27;s API Budget Overnight (53 reactions, 44 comments)</em> (upstream reference: <a href="https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj" rel="noopener">DEV Community Trending Engineering Discussion</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>
 <h2 id="sec-2-architecture-invariant-trade-off-matrix">Architecture &amp; Invariant Trade-Off Matrix</h2>
 <p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">Approach</th><th scope="col">Failure Behavior Under Load / Crash</th><th scope="col">Production Guarantee</th></tr></thead><tbody><tr><td><strong>Fixed High Concurrency (<code>24</code>)</strong></td><td>Constant <code>429</code> storms whenever upstream quota tightens</td><td>High retry waste</td></tr><tr><td><strong>Fixed Conservative (<code>2</code>)</strong></td><td>Zero <code>429</code> errors, wastes 85% available throughput</td><td>Slow batch completion</td></tr><tr><td><strong>AIMD (<code>+1</code> per window, <code>×0.5</code> on <code>429</code>)</strong></td><td>Converges smoothly just below real upstream ceiling</td><td>Self-tuning across shifting quotas</td></tr></tbody></table></div>
+<ul><li><strong>Fixed High Concurrency (<code>24</code>)</strong> — <em>Failure Behavior Under Load / Crash:</em> Constant <code>429</code> storms whenever upstream quota tightens · <em>Production Guarantee:</em> High retry waste</li><li><strong>Fixed Conservative (<code>2</code>)</strong> — <em>Failure Behavior Under Load / Crash:</em> Zero <code>429</code> errors, wastes 85% available throughput · <em>Production Guarantee:</em> Slow batch completion</li><li><strong>AIMD (<code>+1</code> per window, <code>×0.5</code> on <code>429</code>)</strong> — <em>Failure Behavior Under Load / Crash:</em> Converges smoothly just below real upstream ceiling · <em>Production Guarantee:</em> Self-tuning across shifting quotas</li></ul>
 <p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a> and run its unit tests locally alongside this lesson.</p>
 <h2 id="sec-3-self-contained-python-3-11-implementation-">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>
 <p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>

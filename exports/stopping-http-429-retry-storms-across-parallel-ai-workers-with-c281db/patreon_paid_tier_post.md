@@ -24,11 +24,10 @@ In this empirical reliability teardown—*Inspired by trending community debate 
 
 Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:
 
-| Approach | Failure Behavior Under Load / Crash | Production Guarantee |
-| :--- | :--- | :--- |
-| **Fixed High Concurrency (`24`)** | Constant `429` storms whenever upstream quota tightens | High retry waste |
-| **Fixed Conservative (`2`)** | Zero `429` errors, wastes 85% available throughput | Slow batch completion |
-| **AIMD (`+1` per window, `×0.5` on `429`)** | Converges smoothly just below real upstream ceiling | Self-tuning across shifting quotas |
+- **Fixed High Concurrency (`24`)** — *Failure Behavior Under Load / Crash:* Constant `429` storms whenever upstream quota tightens · *Production Guarantee:* High retry waste
+- **Fixed Conservative (`2`)** — *Failure Behavior Under Load / Crash:* Zero `429` errors, wastes 85% available throughput · *Production Guarantee:* Slow batch completion
+- **AIMD (`+1` per window, `×0.5` on `429`)** — *Failure Behavior Under Load / Crash:* Converges smoothly just below real upstream ceiling · *Production Guarantee:* Self-tuning across shifting quotas
+
 
 If you want drop-in scheduling locks (`IdempotentCronRunner`) and HTTP `Retry-After` circuit breakers ready to protect your existing scripts today at zero cost, download the [Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=tutorial&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack) and run its unit tests locally alongside this lesson.
 

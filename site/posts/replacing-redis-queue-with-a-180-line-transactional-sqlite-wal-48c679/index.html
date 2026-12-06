@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI — Faultless AI</title>
+  <title>[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI — Faultless AI</title>
   <meta name="description" content="Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI — Faultless AI" />
+  <meta property="og:title" content="[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI — Faultless AI" />
   <meta property="og:description" content="Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI — Faultless AI" />
+  <meta name="twitter:title" content="[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI — Faultless AI" />
   <meta name="twitter:description" content="Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg" />
-  <meta property="article:published_time" content="2026-11-19T23:41:45Z" />
+  <meta property="article:published_time" content="2026-11-18T17:00:00Z" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker \u0026 Dead-Letter CLI", "description": "Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.", "datePublished": "2026-11-19T23:41:45Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 821, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker \u0026 Dead-Letter CLI", "description": "Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.", "datePublished": "2026-11-18T17:00:00Z", "dateModified": "2026-12-06T05:37:34Z", "wordCount": 821, "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg"}</script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
@@ -60,12 +60,12 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</h1>
+            <h1 class="p-name">[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</h1>
             <p class="p-summary article-subtitle">Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
               <span>·</span>
-              <time class="dt-published tabular" datetime="2026-11-19T23:41:45Z">Nov 19, 2026</time>
+              <time class="dt-published tabular" datetime="2026-11-18T17:00:00Z">Nov 19, 2026</time>
               <span>·</span>
               <span class="tabular">5 min read</span>
               <span class="badge badge-verified">Verified in Python 3.11</span>
@@ -73,7 +73,7 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="../../art_plates/day02.jpg" width="1200" height="675" alt="Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day02.jpg" width="1200" height="675" alt="[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI" />
               <figcaption>Plate II — Parallel Canal Artisans · Colored Pencil &amp; Gouache · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-why-most-small-to-midsize-backends-do-not-">Why Most Small-to-Midsize Backends Do Not Need Redis Just to Queue Jobs</h2>
@@ -82,7 +82,7 @@
 <ol><li>Leaving SQLite in legacy rollback-journal mode instead of enabling <code>PRAGMA journal_mode=WAL;</code> and <code>PRAGMA busy_timeout=5000;</code>.</li><li>Opening an implicit deferred <code>SELECT</code> transaction and attempting an <code>UPDATE</code> halfway through, triggering an instant deadlock between two workers competing to upgrade from a shared read lock to a reserved write lock.</li><li>Retrying a malformed (&quot;poison-pill&quot;) job forever at the head of the queue until healthy jobs starve behind it.</li></ol>
 <p>In this teardown—<em>Benchmarking atomic BEGIN IMMEDIATE visibility-timeout leases, crash recovery, and dead-letter replay on a single $0 disk volume.</em> (technical reference: <a href="https://www.sqlite.org/wal.html" rel="noopener">SQLite Official Specification</a>)—we write and benchmark a complete transactional SQLite WAL queue in pure Python 3.11+ that processes 400 burst events, suppresses duplicate retries atomically, and isolates a simulated crashing worker into a <code>dead_letter</code> state without losing a single healthy job.</p>
 <h2 id="sec-2-four-sqlite-invariants-that-make-disk-queu">Four SQLite Invariants That Make Disk Queues Production-Safe</h2>
-<div class="table-scroll"><table><thead><tr><th scope="col">Failure Scenario</th><th scope="col">Broken Pattern</th><th scope="col">Atomic SQLite WAL Pattern</th></tr></thead><tbody><tr><td><strong>Duplicate Upstream Triggers</strong></td><td>Plain <code>INSERT</code> enqueues two copies of the same order webhook</td><td>Enforce <code>idempotency_key TEXT NOT NULL UNIQUE</code> with <code>INSERT OR IGNORE</code> inside <code>BEGIN IMMEDIATE</code></td></tr><tr><td><strong>Lock-Upgrade Deadlocks</strong></td><td><code>SELECT</code> ready job first, then <code>UPDATE</code> status in Python&#x27;s default transaction mode</td><td>Start every claim transaction with explicit <code>BEGIN IMMEDIATE</code> (<code>isolation_level=None</code>) so SQLite serializes writers cleanly via <code>busy_timeout</code></td></tr><tr><td><strong>Worker OOM / SIGKILL Mid-Job</strong></td><td><code>DELETE FROM queue RETURNING *</code> permanently destroys in-flight work on crash</td><td>Set <code>status = &#x27;leased&#x27;</code> with <code>lease_expires_at = now + lease_sec</code> so surviving workers reclaim expired leases automatically</td></tr><tr><td><strong>Poison-Pill Infinite Loops</strong></td><td>Expired leases re-enter the queue indefinitely</td><td>Promote leased rows where <code>attempts &gt;= max_attempts</code> straight to <code>dead_letter</code> before claiming the next ready item</td></tr></tbody></table></div>
+<ul><li><strong>Duplicate Upstream Triggers</strong> — <em>Broken Pattern:</em> Plain <code>INSERT</code> enqueues two copies of the same order webhook · <em>Atomic SQLite WAL Pattern:</em> Enforce <code>idempotency_key TEXT NOT NULL UNIQUE</code> with <code>INSERT OR IGNORE</code> inside <code>BEGIN IMMEDIATE</code></li><li><strong>Lock-Upgrade Deadlocks</strong> — <em>Broken Pattern:</em> <code>SELECT</code> ready job first, then <code>UPDATE</code> status in Python&#x27;s default transaction mode · <em>Atomic SQLite WAL Pattern:</em> Start every claim transaction with explicit <code>BEGIN IMMEDIATE</code> (<code>isolation_level=None</code>) so SQLite serializes writers cleanly via <code>busy_timeout</code></li><li><strong>Worker OOM / SIGKILL Mid-Job</strong> — <em>Broken Pattern:</em> <code>DELETE FROM queue RETURNING *</code> permanently destroys in-flight work on crash · <em>Atomic SQLite WAL Pattern:</em> Set <code>status = &#x27;leased&#x27;</code> with <code>lease_expires_at = now + lease_sec</code> so surviving workers reclaim expired leases automatically</li><li><strong>Poison-Pill Infinite Loops</strong> — <em>Broken Pattern:</em> Expired leases re-enter the queue indefinitely · <em>Atomic SQLite WAL Pattern:</em> Promote leased rows where <code>attempts &gt;= max_attempts</code> straight to <code>dead_letter</code> before claiming the next ready item</li></ul>
 <p>For single-command cron jobs where you only need atomic window deduplication (<code>hourly</code> / <code>daily</code>) and HTTP backoff without a full queue table, download the <a href="https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679&amp;sku=complete-18day-python-reliability-code-pack" rel="noopener">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a> and drop <code>idempotent_cron.py</code> directly into your scheduler.</p>
 <h2 id="sec-3-runnable-sqlite-wal-queue-crash-recovery-b">Runnable SQLite WAL Queue &amp; Crash-Recovery Benchmark</h2>
 <p>The standalone script below initializes a fresh SQLite WAL database, enqueues 400 burst events (with every 5th event simulating a duplicate retry key), simulates a worker repeatedly crashing on <code>job_0</code> until its visibility lease expires 3 times, and measures end-to-end throughput:</p>
