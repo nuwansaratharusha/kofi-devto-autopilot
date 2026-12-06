@@ -19,6 +19,7 @@ import shutil
 from typing import Any, Mapping, Optional
 
 from engine.config import AppConfig
+from engine.daily_budget import persist_daily_budget_checkpoint
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.experiment import COLOMBO_TZ, build_experiment_report, colombo_today_iso
 from engine.exporter import load_bundle_texts
@@ -703,6 +704,9 @@ def build_insights_payload(
 
     slot_info = _next_colombo_slot_info()
     disk_info = _disk_health_info(config.project_root)
+    daily_budget = persist_daily_budget_checkpoint(eff_db, config)
+    active_cyc = daily_budget["active_cycle"]
+    runway_stat = daily_budget["runway"]
 
     return {
         "generated_at": utc_now_iso(),
@@ -721,6 +725,12 @@ def build_insights_payload(
             "gross_usd": round(int(exp_report["totals"]["gross_cents"]) / 100.0, 2),
             "paid_orders": int(exp_report["totals"]["paid_orders"]),
             "free_downloads": int(exp_report["totals"]["free_downloads"]),
+            "daily_target_usd": float(daily_budget["target_usd"]),
+            "daily_active_net_usd": float(active_cyc["net_usd"]),
+            "daily_remaining_usd": float(active_cyc["remaining_usd"]),
+            "daily_days_funded": float(runway_stat["days_funded"]),
+            "daily_streak_days": int(runway_stat["streak_days"]),
+            "daily_countdown": str(active_cyc["countdown_hms"]),
             "verified_articles": total_verified_n,
             "target_articles": max(30, series_day_denominator(total_verified_n or 1)),
             "devto_live": devto_live_n,
@@ -732,6 +742,7 @@ def build_insights_payload(
             "connected_platforms": sum(1 for p in platforms_list if p["connected"]),
             "total_platforms": len(platforms_list),
         },
+        "daily_budget": daily_budget,
         "platforms": platforms_list,
         "medium": medium_meta,
         "timeseries": {
@@ -741,6 +752,7 @@ def build_insights_payload(
         "products": products,
         "checkout_urls": {
             "free": config.free_checkout_url,
+            "micro": config.micro_checkout_url,
             "impulse": config.impulse_checkout_url,
             "paid": config.paid_checkout_url,
             "challenge": config.challenge_checkout_url,
@@ -750,7 +762,7 @@ def build_insights_payload(
         "orders": [o.to_dict() for o in reversed(orders[-20:])],
         "automation": {
             **slot_info,
-            "cron_schedule": "09:00 & 19:00 Asia/Colombo (Local) + 09:00 & 18:30 IST (GitHub Actions)",
+            "cron_schedule": "08:30, 14:30, 20:30 IST (Content) + 15:30 IST ($1.00 Daily Target Checkpoint)",
             "recent_runs": publish_runs[:8],
             "disk": disk_info,
         },
@@ -2016,12 +2028,49 @@ DASHBOARD_INTERACTIVE_JS = r"""
       'kpi-net-usd': '$' + Number(k.net_usd || 0).toFixed(2),
       'kpi-curriculum': k.verified_articles + ' / ' + k.target_articles
     };
+    if (nextInsights.daily_budget) {
+      var db = nextInsights.daily_budget;
+      var ac = db.active_cycle || {};
+      var rw = db.runway || {};
+      mapIds['kpi-net-sub'] = 'Today 3:30p: $' + Number(ac.net_usd || 0).toFixed(2) + '/$' + Number(db.target_usd || 1).toFixed(2) + ' · Runway: ' + Number(rw.days_funded || 0).toFixed(2) + 'd';
+      mapIds['daily-active-net'] = '$' + Number(ac.net_usd || 0).toFixed(2) + ' / $' + Number(db.target_usd || 1).toFixed(2);
+      mapIds['daily-runway-days'] = Number(rw.days_funded || 0).toFixed(2) + ' Days Funded ($' + Number(rw.cumulative_net_usd || 0).toFixed(2) + ' net)';
+      var af = document.getElementById('daily-active-fill');
+      if (af) af.style.width = Math.min(100, Math.max(0, Number(ac.progress_pct || 0))).toFixed(1) + '%';
+      var rf = document.getElementById('daily-runway-fill');
+      if (rf) rf.style.width = Math.min(100, Math.max(0, Number(rw.progress_pct || 0))).toFixed(1) + '%';
+    }
     for (var id in mapIds) {
       var el = document.getElementById(id);
       if (el) el.textContent = String(mapIds[id]);
     }
     renderChart();
   }
+
+  // Live 1-second ticking countdown to daily 3:30 PM Asia/Colombo cutoff
+  function updateDailyCutoffCountdown() {
+    var nodes = document.querySelectorAll('[data-cutoff-epoch-ms]');
+    if (!nodes.length) return;
+    var nowMs = Date.now();
+    nodes.forEach(function (node) {
+      var targetMs = Number(node.getAttribute('data-cutoff-epoch-ms') || 0);
+      if (!targetMs) return;
+      while (nowMs >= targetMs) {
+        targetMs += 86400000;
+        node.setAttribute('data-cutoff-epoch-ms', String(targetMs));
+      }
+      var diffSec = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
+      var hrs = Math.floor(diffSec / 3600);
+      var mins = Math.floor((diffSec % 3600) / 60);
+      var secs = diffSec % 60;
+      var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+      var prefix = node.getAttribute('data-countdown-prefix') || 'Closes in ';
+      var suffix = node.getAttribute('data-countdown-suffix') || ' (3:30 PM IST)';
+      node.textContent = prefix + pad(hrs) + 'h ' + pad(mins) + 'm ' + pad(secs) + 's' + suffix;
+    });
+  }
+  updateDailyCutoffCountdown();
+  setInterval(updateDailyCutoffCountdown, 1000);
 
   // Live Sync All Platforms Button
   var syncBtn = document.getElementById('sync-all-btn');
@@ -2279,6 +2328,7 @@ def render_insights_dashboard_html(
             </div>
             <div class="cta-row">
               <a class="btn btn-primary" href="{html.escape(config.impulse_checkout_url, quote=True)}" target="_blank" rel="noopener">$6 Code Pack Checkout ↗</a>
+              <a class="btn" href="{html.escape(config.micro_checkout_url, quote=True)}" target="_blank" rel="noopener">$2 Supporter Tip ↗</a>
               <a class="btn" href="{html.escape(config.whop_store_url or config.paid_checkout_url, quote=True)}" target="_blank" rel="noopener">Whop Hub ↗</a>
             </div>
           </div>"""
@@ -2580,9 +2630,94 @@ def render_insights_dashboard_html(
     pending_pat_count = sum(1 for c in curriculum_items if not c["patreon_post_id"])
     shown_initial = min(8, len(curriculum_items))
 
+    db_budget = data.get("daily_budget") or persist_daily_budget_checkpoint(PipelineDatabase(config.db_path), config)
+    ac_cyc = db_budget["active_cycle"]
+    rw_stat = db_budget["runway"]
+    wb_bridge = db_budget["whop_10d_bridge"]
+    surplus_label = (
+        f"+${rw_stat['surplus_usd']:.2f} surplus"
+        if float(rw_stat["surplus_usd"]) >= 0
+        else f"${abs(float(rw_stat['surplus_usd'])):.2f} needed today"
+    )
+    active_rem_label = (
+        "Today's $1.00 net target cleared!"
+        if ac_cyc["met_directly"]
+        else f"${ac_cyc['remaining_usd']:.2f} net needed before {ac_cyc['window_end_label']}"
+    )
+    cycle_rows_html: list[str] = []
+    for cyc in db_budget.get("cycles", []):
+        bal_u = float(cyc["ending_balance_usd"])
+        bal_str = f"+${bal_u:.2f}" if bal_u >= 0 else f"-${abs(bal_u):.2f}"
+        cyc_tag = f"Cycle #{cyc['cycle_num']}" + (" (Active)" if cyc["is_active"] else "")
+        cycle_rows_html.append(
+            f"<tr>"
+            f'<td class="tabular"><strong>{html.escape(cyc_tag)}</strong></td>'
+            f'<td class="tabular">{html.escape(str(cyc["window_label"]))}</td>'
+            f'<td class="tabular">{int(cyc["paid_orders"])}</td>'
+            f'<td class="tabular">${float(cyc["gross_usd"]):.2f}</td>'
+            f'<td class="tabular">${float(cyc["fee_usd"]):.2f}</td>'
+            f'<td class="tabular"><strong>${float(cyc["net_usd"]):.2f}</strong></td>'
+            f'<td class="tabular">${float(cyc["target_usd"]):.2f}</td>'
+            f'<td class="tabular">{html.escape(bal_str)}</td>'
+            f'<td><span class="badge {html.escape(str(cyc["badge_class"]), quote=True)}">{html.escape(str(cyc["verdict"]))}</span></td>'
+            f"</tr>"
+        )
+
+    daily_banner_html = f"""        <section id="daily-target-banner" class="cf-band" aria-labelledby="daily-target-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <div class="meta-row" style="margin-bottom:0.35rem;">
+                  <span class="badge badge-verified">DAILY ${db_budget["target_usd"]:.2f} NET TARGET · CYCLE #{ac_cyc["cycle_num"]}</span>
+                  <span class="badge tabular">3:30 PM → 3:30 PM ASIA/COLOMBO</span>
+                  <span id="daily-target-countdown" class="badge {html.escape(ac_cyc['badge_class'], quote=True)} tabular" data-cutoff-epoch-ms="{ac_cyc['cutoff_epoch_ms']}" data-countdown-prefix="Closes in " data-countdown-suffix=" (3:30 PM IST)">Closes in {html.escape(ac_cyc["countdown_hms"])} (3:30 PM IST)</span>
+                </div>
+                <h2 id="daily-target-heading" class="cf-panel-title">Daily ${db_budget["target_usd"]:.2f} Net Budget Target ({html.escape(ac_cyc["window_label"])})</h2>
+                <p class="cf-panel-subtitle">Every 24-hour cycle (3:30 PM → 3:30 PM IST) targets <strong>${db_budget["target_usd"]:.2f} net USD</strong>. One <strong>$6 Code Pack</strong> (~$5.36 net) funds <strong>5.36 days</strong>; one <strong>$2 Supporter Tip</strong> (~$1.59 net) clears <strong>1.59 days</strong>.</p>
+              </div>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="{html.escape(config.impulse_checkout_url, quote=True)}" target="_blank" rel="noopener">$6 Code Pack (Funds 5.36d) ↗</a>
+                <a class="btn" href="{html.escape(config.micro_checkout_url, quote=True)}" target="_blank" rel="noopener">$2 Supporter Tip (Nets $1.59) ↗</a>
+                <a class="btn" href="{_nav_href('revenue')}" data-nav-page="revenue">Open 3:30 PM Ledger →</a>
+              </div>
+            </div>
+
+            <div class="cf-two-col" style="margin-top:0.85rem;">
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge {html.escape(ac_cyc['badge_class'], quote=True)}">{html.escape(ac_cyc["verdict"])}</span>
+                    <span id="daily-active-net" class="badge tabular">${ac_cyc["net_usd"]:.2f} / ${db_budget["target_usd"]:.2f}</span>
+                  </div>
+                  <h3>Active 24h Window ({html.escape(ac_cyc["window_label"])})</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Active 24h $1.00 net target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ac_cyc['progress_pct']))}">
+                    <div id="daily-active-fill" class="meter-fill" style="width:{min(100.0, max(0.0, float(ac_cyc['progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">{html.escape(active_rem_label)} · Paid orders in window: <strong>{ac_cyc["paid_orders"]}</strong></p>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge badge-verified">STREAK: {rw_stat["streak_days"]}D</span>
+                    <span id="daily-runway-days" class="badge tabular">{rw_stat["days_funded"]:.2f} Days Funded (${rw_stat["cumulative_net_usd"]:.2f} net)</span>
+                  </div>
+                  <h3>Cumulative $1/Day Runway Bank (Since Dec 06 · 3:30 PM IST)</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Cumulative daily $1.00 runway progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(rw_stat['progress_pct']))}">
+                    <div id="daily-runway-fill" class="meter-fill" style="width:{min(100.0, max(0.0, float(rw_stat['progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Required through Cycle #{ac_cyc["cycle_num"]}: <strong>${rw_stat["required_through_today_usd"]:.2f}</strong> · Balance: <strong>{html.escape(surplus_label)}</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>"""
+
     # --- PAGE 1: OVERVIEW ---
     overview_section_html = f"""      <section id="page-overview" class="cf-page-view" data-page-view="overview"{'' if eff_page == 'overview' else ' hidden'}>
 {_masthead("overview")}
+
+{daily_banner_html}
 
         <section class="cf-band" aria-label="Executive Telemetry Summary">
           <div class="cf-kpi-panel">
@@ -2597,9 +2732,9 @@ def render_insights_dashboard_html(
               <span id="kpi-ctr-sub" class="cf-kpi-sub">{kpis["ctr_pct"]}% CTR · {kpis["total_reactions"]} reacts · {kpis["total_comments"]} comments</span>
             </div>
             <div class="cf-kpi-cell">
-              <span class="cf-kpi-kicker">Net Storefront Revenue</span>
+              <span class="cf-kpi-kicker">Net Revenue ($1/Day Goal)</span>
               <span id="kpi-net-usd" class="cf-kpi-number">${kpis["net_usd"]:.2f}</span>
-              <span class="cf-kpi-sub">{kpis["paid_orders"]} paid · {kpis["free_downloads"]} free leads</span>
+              <span id="kpi-net-sub" class="cf-kpi-sub">Today 3:30p: ${ac_cyc["net_usd"]:.2f}/${db_budget["target_usd"]:.2f} · Runway: {rw_stat["days_funded"]:.2f}d</span>
             </div>
             <div class="cf-kpi-cell">
               <span class="cf-kpi-kicker">Ordered Curriculum</span>
@@ -2897,6 +3032,104 @@ def render_insights_dashboard_html(
     # --- PAGE 4: REVENUE & SKUS ---
     revenue_section_html = f"""      <section id="page-revenue" class="cf-page-view" data-page-view="revenue"{'' if eff_page == 'revenue' else ' hidden'}>
 {_masthead("revenue")}
+
+        <section class="cf-band" aria-labelledby="daily-budget-ledger-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <span class="topic-label" style="margin-bottom:0.15rem;">3:30 PM → 3:30 PM Asia/Colombo · Daily $1.00 Net Target</span>
+                <h2 id="daily-budget-ledger-heading" class="cf-panel-title">Daily $1.00 Net Budget Ledger &amp; 3:30 PM Cycle History</h2>
+                <p class="cf-panel-subtitle">Strict 24-hour window cutoff at 3:30 PM IST paired with cumulative $1/day runway carryover so multi-dollar digital checkouts automatically bank multi-day streaks.</p>
+              </div>
+              <div class="cta-row">
+                <span class="badge {html.escape(ac_cyc['badge_class'], quote=True)} tabular" data-cutoff-epoch-ms="{ac_cyc['cutoff_epoch_ms']}" data-countdown-prefix="Cycle #{ac_cyc['cycle_num']} closes in " data-countdown-suffix=" (3:30 PM IST)">Cycle #{ac_cyc["cycle_num"]} closes in {html.escape(ac_cyc["countdown_hms"])} (3:30 PM IST)</span>
+              </div>
+            </div>
+
+            <div class="cf-meter-grid">
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge {html.escape(ac_cyc['badge_class'], quote=True)}">CYCLE #{ac_cyc["cycle_num"]} · {html.escape(ac_cyc["verdict"])}</span>
+                    <span class="badge tabular">${ac_cyc["net_usd"]:.2f} / ${db_budget["target_usd"]:.2f}</span>
+                  </div>
+                  <h3>Active 24h Window ({html.escape(ac_cyc["window_label"])})</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Revenue page active 24h $1.00 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ac_cyc['progress_pct']))}">
+                    <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ac_cyc['progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">{html.escape(active_rem_label)}</p>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge badge-verified">CUMULATIVE RUNWAY</span>
+                    <span class="badge tabular">{rw_stat["days_funded"]:.2f} Days Funded</span>
+                  </div>
+                  <h3>Banked Net vs Required (${rw_stat["cumulative_net_usd"]:.2f} / ${rw_stat["required_through_today_usd"]:.2f})</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Revenue page cumulative runway progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(rw_stat['progress_pct']))}">
+                    <div class="meter-fill" style="width:{min(100.0, max(0.0, float(rw_stat['progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Streak: <strong>{rw_stat["streak_days"]}d</strong> · Balance: <strong>{html.escape(surplus_label)}</strong></p>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge badge-verified">10-DAY WHOP $10 CASHOUT BRIDGE</span>
+                    <span class="badge tabular">${wb_bridge["banked_net_usd"]:.2f} / $10.00</span>
+                  </div>
+                  <h3>10 Days × $1.00/Day → Instant Payoneer Withdrawal</h3>
+                  <div class="meter-track" role="progressbar" aria-label="10-day Whop $10 cashout bridge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(wb_bridge['progress_pct']))}">
+                    <div class="meter-fill" style="width:{min(100.0, max(0.0, float(wb_bridge['progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Remaining to $10 Whop minimum payout: <strong>${wb_bridge["remaining_usd"]:.2f} USD</strong></p>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge">SKU → DAILY RUNWAY MULTIPLIER</span>
+                    <span class="badge tabular">NET AFTER FEES</span>
+                  </div>
+                  <h3>1 Checkout Funds Multiple $1.00 Days</h3>
+                  <p class="tabular" style="margin:0;font-size:0.83rem;color:var(--text-muted);line-height:1.55;">
+                    <strong>$2 Tip</strong> = $1.59 net (<strong>1.59d</strong>) ·
+                    <strong>$5 Patreon</strong> = $4.35 net (<strong>4.35d</strong>) ·
+                    <strong>$6 Pack</strong> = $5.36 net (<strong>5.36d</strong>) ·
+                    <strong>$14 Kit</strong> = $12.90 net (<strong>12.90d</strong>) ·
+                    <strong>$15 Challenge</strong> = $13.85 net (<strong>13.85d</strong>)
+                  </p>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="{html.escape(config.impulse_checkout_url, quote=True)}" target="_blank" rel="noopener">$6 Code Pack ↗</a>
+                  <a class="btn" href="{html.escape(config.micro_checkout_url, quote=True)}" target="_blank" rel="noopener">$2 Supporter Tip ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-scroll" style="margin-top:1.1rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Cycle</th>
+                    <th scope="col">24h Window (Asia/Colombo)</th>
+                    <th scope="col">Paid Orders</th>
+                    <th scope="col">Gross USD</th>
+                    <th scope="col">Fees</th>
+                    <th scope="col">Net USD</th>
+                    <th scope="col">Daily Goal</th>
+                    <th scope="col">Runway Balance</th>
+                    <th scope="col">Verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {"".join(cycle_rows_html)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
         <section class="cf-band" aria-labelledby="scoreboard-heading">
           <div class="cf-panel">

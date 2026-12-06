@@ -206,6 +206,14 @@ class TestInsightsDashboardEndToEnd(unittest.TestCase):
                 self.assertTrue(res_ord["ok"])
                 self.assertGreater(res_ord["insights"]["kpis"]["net_usd"], 5.0)
                 self.assertEqual(res_ord["insights"]["kpis"]["paid_orders"], 1)
+                self.assertEqual(res_ord["insights"]["kpis"]["daily_target_usd"], 1.0)
+                self.assertGreater(res_ord["insights"]["daily_budget"]["runway"]["days_funded"], 5.0)
+
+                # Verify /api/daily-target JSON endpoint
+                st_dt, res_dt = _request_json(f"http://127.0.0.1:{port}/api/daily-target")
+                self.assertEqual(st_dt, 200)
+                self.assertEqual(res_dt["target_usd"], 1.0)
+                self.assertEqual(res_dt["cutoff_label"], "3:30 PM Asia/Colombo")
 
                 # Trigger /api/actions/sync and confirm snapshot & articles stay intact
                 st_sync, res_sync = _request_json(

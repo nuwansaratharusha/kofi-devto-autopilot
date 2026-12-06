@@ -685,7 +685,7 @@
             <h1 class="cf-page-title">Platform Insights, Top Articles &amp; Channel Verdicts</h1>
             <p class="cf-page-subtitle">Live distribution across DEV.to, Whop, Medium (@nuwansarat), Patreon, Web Hub, Substack, Pinterest, and Blogger.</p>
           </div>
-          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 15:14 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 3h 45m)</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 16:03 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 2h 56m)</div>
         </div>
 
         <section id="platforms-breakdown" class="cf-band" aria-label="Platform and Content Performance Breakdown">
@@ -1640,12 +1640,49 @@
       'kpi-net-usd': '$' + Number(k.net_usd || 0).toFixed(2),
       'kpi-curriculum': k.verified_articles + ' / ' + k.target_articles
     };
+    if (nextInsights.daily_budget) {
+      var db = nextInsights.daily_budget;
+      var ac = db.active_cycle || {};
+      var rw = db.runway || {};
+      mapIds['kpi-net-sub'] = 'Today 3:30p: $' + Number(ac.net_usd || 0).toFixed(2) + '/$' + Number(db.target_usd || 1).toFixed(2) + ' · Runway: ' + Number(rw.days_funded || 0).toFixed(2) + 'd';
+      mapIds['daily-active-net'] = '$' + Number(ac.net_usd || 0).toFixed(2) + ' / $' + Number(db.target_usd || 1).toFixed(2);
+      mapIds['daily-runway-days'] = Number(rw.days_funded || 0).toFixed(2) + ' Days Funded ($' + Number(rw.cumulative_net_usd || 0).toFixed(2) + ' net)';
+      var af = document.getElementById('daily-active-fill');
+      if (af) af.style.width = Math.min(100, Math.max(0, Number(ac.progress_pct || 0))).toFixed(1) + '%';
+      var rf = document.getElementById('daily-runway-fill');
+      if (rf) rf.style.width = Math.min(100, Math.max(0, Number(rw.progress_pct || 0))).toFixed(1) + '%';
+    }
     for (var id in mapIds) {
       var el = document.getElementById(id);
       if (el) el.textContent = String(mapIds[id]);
     }
     renderChart();
   }
+
+  // Live 1-second ticking countdown to daily 3:30 PM Asia/Colombo cutoff
+  function updateDailyCutoffCountdown() {
+    var nodes = document.querySelectorAll('[data-cutoff-epoch-ms]');
+    if (!nodes.length) return;
+    var nowMs = Date.now();
+    nodes.forEach(function (node) {
+      var targetMs = Number(node.getAttribute('data-cutoff-epoch-ms') || 0);
+      if (!targetMs) return;
+      while (nowMs >= targetMs) {
+        targetMs += 86400000;
+        node.setAttribute('data-cutoff-epoch-ms', String(targetMs));
+      }
+      var diffSec = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
+      var hrs = Math.floor(diffSec / 3600);
+      var mins = Math.floor((diffSec % 3600) / 60);
+      var secs = diffSec % 60;
+      var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+      var prefix = node.getAttribute('data-countdown-prefix') || 'Closes in ';
+      var suffix = node.getAttribute('data-countdown-suffix') || ' (3:30 PM IST)';
+      node.textContent = prefix + pad(hrs) + 'h ' + pad(mins) + 'm ' + pad(secs) + 's' + suffix;
+    });
+  }
+  updateDailyCutoffCountdown();
+  setInterval(updateDailyCutoffCountdown, 1000);
 
   // Live Sync All Platforms Button
   var syncBtn = document.getElementById('sync-all-btn');

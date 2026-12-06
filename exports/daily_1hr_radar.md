@@ -1,7 +1,7 @@
 # Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-06 · Sunday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
-- **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$5.00` remaining)
+- **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$1.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note & Medium Publication

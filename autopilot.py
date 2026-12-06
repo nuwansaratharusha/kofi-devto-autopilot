@@ -21,6 +21,7 @@ from engine.analytics import sync_all_analytics
 from engine.blogger_client import BloggerClient, run_blogger_pkce_loopback
 from engine.composer import compose_article, refresh_article_storefront_links
 from engine.config import AppConfig, _clean_public_whop_url
+from engine.daily_budget import persist_daily_budget_checkpoint
 from engine.dashboard import (
     build_insights_payload,
     persist_medium_article_state,
@@ -893,8 +894,17 @@ def cmd_setup_whop(
     all_verified = db.list_articles(verified_only=True)
     pinned_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
     affiliate_post_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
+    supporter_tip_res: dict[str, Any] = {"status": "dry_run", "operation": "skipped_no_credentials"}
     if whop.has_live_credentials():
         eff_whop = WhopClient(eff_cfg)
+        try:
+            supporter_tip_res = eff_whop.ensure_supporter_tip_plan()
+            tip_url = _clean_public_whop_url(str(supporter_tip_res.get("checkout_url") or ""))
+            if tip_url and tip_url != eff_cfg.whop_micro_checkout_url:
+                eff_cfg = AppConfig(**{**eff_cfg.__dict__, "whop_micro_checkout_url": tip_url})
+                eff_whop = WhopClient(eff_cfg)
+        except WhopApiError as exc:
+            supporter_tip_res = {"status": "error_non_fatal", "error": str(exc)}
         try:
             pinned_res = eff_whop.ensure_pinned_showcase_post(
                 provisioned_catalog=prov_res,
@@ -928,6 +938,7 @@ def cmd_setup_whop(
     )
     out = {
         **prov_res,
+        "supporter_tip_plan": supporter_tip_res,
         "pinned_showcase": pinned_res,
         "affiliate_stack_post": affiliate_post_res,
         "articles_cta_refreshed": refreshed_count,
@@ -1060,6 +1071,61 @@ def cmd_log_metrics(
             f"Logged {rec.channel} metrics for '{rec.slug}': views={rec.views}, clicks={rec.clicks} "
             f"-> Verdict: {out['channel_verdict']}"
         )
+    return out
+
+
+def cmd_check_daily_target(
+    config: AppConfig,
+    *,
+    as_json: bool = False,
+) -> dict[str, Any]:
+    """Evaluate and persist the 3:30 PM -> 3:30 PM Asia/Colombo $1.00 net daily budget ledger."""
+    db = PipelineDatabase(config.db_path)
+    res = persist_daily_budget_checkpoint(db, config)
+    write_static_dashboard(config, db=db)
+    if as_json:
+        print(json.dumps(res, indent=2))
+    else:
+        ac = res["active_cycle"]
+        rw = res["runway"]
+        print(
+            f"Daily ${res['target_usd']:.2f} Net Target · Cycle #{ac['cycle_num']} "
+            f"({ac['window_label']}) -> ${ac['net_usd']:.2f} / ${res['target_usd']:.2f} [{ac['verdict']}] "
+            f"| Runway: {rw['days_funded']:.2f}d (${rw['cumulative_net_usd']:.2f} net, {rw['streak_days']}d streak) "
+            f"| Closes in {ac['countdown_hms']}"
+        )
+    return res
+
+
+def cmd_build_site(
+    config: AppConfig,
+    *,
+    as_json: bool = False,
+) -> dict[str, Any]:
+    """Rebuild static editorial hub, Studio, RSS feeds, and 5-page dashboard HTML files."""
+    db = PipelineDatabase(config.db_path)
+    exp_artifacts = write_experiment_artifacts(db, config)
+    product_info = _load_or_build_products(config, force_rebuild=False)
+    all_verified = db.list_articles(verified_only=True)
+    site_res = build_static_site(
+        all_verified,
+        product_info["products"],
+        config,
+        experiment_report=exp_artifacts["report"],
+    )
+    budget_res = persist_daily_budget_checkpoint(db, config)
+    out = {
+        **site_res,
+        "daily_budget": {
+            "target_usd": budget_res["target_usd"],
+            "active_cycle": budget_res["active_cycle"],
+            "runway": budget_res["runway"],
+        },
+    }
+    if as_json:
+        print(json.dumps(out, indent=2))
+    else:
+        print(f"Rebuilt static hub & 5-page dashboard ({len(all_verified)} verified articles) -> {config.site_dir}")
     return out
 
 
@@ -1808,6 +1874,17 @@ def create_dashboard_handler(config: AppConfig) -> type[BaseHTTPRequestHandler]:
                 self._send_bytes(HTTPStatus.OK, "application/json; charset=utf-8", body)
                 return
 
+            if route == "/api/daily-target":
+                db = PipelineDatabase(config.db_path)
+                body = json.dumps(persist_daily_budget_checkpoint(db, config), indent=2).encode("utf-8")
+                self._send_bytes(
+                    HTTPStatus.OK,
+                    "application/json; charset=utf-8",
+                    body,
+                    {"Cache-Control": "no-store"},
+                )
+                return
+
             if route.startswith("/dist/"):
                 rel = route[len("/dist/") :].lstrip("/")
                 target = (config.dist_dir / rel).resolve()
@@ -2236,6 +2313,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--as-of", default=None, help="Evaluation date YYYY-MM-DD (default: today in Asia/Colombo)")
     p_rep.add_argument("--json", action="store_true", help="Emit JSON output")
 
+    p_daily_target = sub.add_parser(
+        "check-daily-target",
+        help="Evaluate & persist the daily 3:30 PM -> 3:30 PM Asia/Colombo $1.00 net budget target",
+    )
+    p_daily_target.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    p_build_site = sub.add_parser(
+        "build-site",
+        help="Rebuild static editorial hub, Rich Studio, Substack RSS & 5-page analytics dashboard",
+    )
+    p_build_site.add_argument("--json", action="store_true", help="Emit JSON output")
+
     p_auth = sub.add_parser("auth-blogger", help="Run loopback PKCE OAuth2 consent for Google Blogger API v3")
     p_auth.add_argument("--timeout", type=float, default=120.0, help="Loopback callback timeout in seconds (default: 120)")
     p_auth.add_argument("--no-browser", action="store_true", help="Print OAuth URL without calling webbrowser.open")
@@ -2360,6 +2449,12 @@ def main(argv: Optional[list[str]] = None) -> int:
             return 0
         if args.command == "report-30d":
             cmd_report_30d(config, as_of=args.as_of, as_json=args.json)
+            return 0
+        if args.command == "check-daily-target":
+            cmd_check_daily_target(config, as_json=args.json)
+            return 0
+        if args.command == "build-site":
+            cmd_build_site(config, as_json=args.json)
             return 0
         if args.command == "auth-blogger":
             cmd_auth_blogger(

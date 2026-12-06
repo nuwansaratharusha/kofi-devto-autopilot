@@ -452,6 +452,8 @@ def _extract_product_and_sku(
     if not raw_sku and allow_defaults:
         if gross_cents == 0:
             raw_sku = "free-idempotent-cron-mini-kit"
+        elif gross_cents in {100, 199, 200, 299, 300}:
+            raw_sku = "daily-dispatch-supporter-tip"
         elif gross_cents in {500, 599, 600}:
             raw_sku = "complete-18day-python-reliability-code-pack"
         elif gross_cents == 1400:
@@ -473,6 +475,8 @@ def _extract_product_and_sku(
     if not raw_name and allow_defaults:
         if gross_cents == 0:
             raw_name = "Whop Free Member · Idempotent Cron Mini-Kit" if is_membership else "Free Idempotent Cron Mini-Kit"
+        elif raw_sku == "daily-dispatch-supporter-tip":
+            raw_name = "Fuel Daily Dispatch ($2 Supporter Tip)"
         elif raw_sku == "complete-18day-python-reliability-code-pack":
             raw_name = "Complete 18-Day Python & SQLite Reliability Code Pack"
         elif raw_sku in CHALLENGE_SKU_ALIASES:
@@ -1810,7 +1814,15 @@ class WhopClient:
             )
 
         forum_exp_id, chat_exp_id = self.discover_forum_and_chat_experiences()
-        live_summary = {
+        existing_tip: Optional[dict[str, Any]] = None
+        if manifest_path.is_file():
+            try:
+                prev_obj = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if isinstance(prev_obj, Mapping) and isinstance(prev_obj.get("supporter_tip_plan"), Mapping):
+                    existing_tip = dict(prev_obj["supporter_tip_plan"])
+            except (OSError, ValueError, TypeError):
+                existing_tip = None
+        live_summary: dict[str, Any] = {
             "status": "provisioned",
             "synced_at": utc_now_iso(),
             "company_id": self.company_id or DEFAULT_WHOP_COMPANY_ID,
@@ -1819,8 +1831,75 @@ class WhopClient:
             "products_provisioned": provisioned,
             "manifest_path": str(manifest_path),
         }
+        if existing_tip:
+            live_summary["supporter_tip_plan"] = existing_tip
         manifest_path.write_text(json.dumps(live_summary, indent=2) + "\n", encoding="utf-8")
         return live_summary
+
+    def ensure_supporter_tip_plan(self, *, product_id: str = "") -> dict[str, Any]:
+        """Idempotently provision the $2.00 One-Time Supporter Tip Plan (nets ~$1.59 >= $1.00 daily goal)."""
+        out_dir = (self.config.exports_dir / "storefront") if self.config else Path("exports/storefront")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        manifest_path = out_dir / "whop_provisioned_catalog.json"
+        if not self.has_live_credentials():
+            return {
+                "status": "dry_run",
+                "sku": "daily-dispatch-supporter-tip",
+                "price_usd": 2,
+                "reason": "WHOP_API_KEY not configured.",
+            }
+        eff_pid = product_id.strip()
+        manifest_obj: dict[str, Any] = {}
+        if manifest_path.is_file():
+            try:
+                loaded = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, Mapping):
+                    manifest_obj = dict(loaded)
+            except (OSError, ValueError, TypeError):
+                manifest_obj = {}
+        if not eff_pid:
+            for item in manifest_obj.get("products_provisioned") or []:
+                if isinstance(item, Mapping) and str(item.get("sku") or "") == "free-idempotent-cron-mini-kit":
+                    eff_pid = str(item.get("product_id") or "").strip()
+                    break
+        if not eff_pid:
+            return {
+                "status": "skipped",
+                "sku": "daily-dispatch-supporter-tip",
+                "price_usd": 2,
+                "reason": "Free Mini-Kit product_id not found yet.",
+            }
+        plan_res = self.create_plan(
+            product_id=eff_pid,
+            price_usd=2,
+            sku="daily-dispatch-supporter-tip",
+            title="Fuel Daily Dispatch ($2 Tip)",
+            plan_type="one_time",
+        )
+        plan_obj = plan_res.get("plan") or {}
+        plan_id = str(plan_obj.get("id") or "").strip()
+        checkout_url = str(
+            plan_obj.get("direct_link")
+            or plan_obj.get("purchase_url")
+            or plan_obj.get("checkout_url")
+            or (f"https://whop.com/checkout/{plan_id}/" if plan_id else "")
+        ).strip()
+        if checkout_url.lower().startswith("https://whop.com/checkout/"):
+            checkout_url = checkout_url.rstrip("/") + "/"
+        tip_summary = {
+            "sku": "daily-dispatch-supporter-tip",
+            "title": "Fuel Daily Dispatch ($2 Tip)",
+            "price_usd": 2,
+            "est_net_usd": 1.59,
+            "product_id": eff_pid,
+            "plan_id": plan_id,
+            "plan_operation": plan_res.get("operation", "created"),
+            "checkout_url": checkout_url,
+        }
+        if manifest_obj:
+            manifest_obj["supporter_tip_plan"] = tip_summary
+            manifest_path.write_text(json.dumps(manifest_obj, indent=2) + "\n", encoding="utf-8")
+        return {"status": "provisioned", **tip_summary}
 
     def list_forum_posts(
         self,

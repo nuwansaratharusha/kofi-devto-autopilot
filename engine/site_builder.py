@@ -2332,6 +2332,12 @@ def _render_index_page(
         medium="scoreboard",
         sku="free-idempotent-cron-mini-kit",
     )
+    meter_micro_url = _canonical_store_url(
+        config.micro_checkout_url,
+        config,
+        medium="scoreboard",
+        sku="daily-dispatch-supporter-tip",
+    )
 
     if config.is_legacy_nasio_mode:
         sf1_card_html = f"""            <div class="card">
@@ -2362,7 +2368,8 @@ def _render_index_page(
                 </div>
               </div>
               <div class="cta-row">
-                <a class="btn" href="{html.escape(meter_primary_url, quote=True)}" rel="noopener">Open Whop Challenge</a>
+                <a class="btn btn-primary" href="{html.escape(meter_primary_url, quote=True)}" rel="noopener">Open Whop Challenge</a>
+                <a class="btn" href="{html.escape(meter_micro_url, quote=True)}" rel="noopener">Fuel Daily $1 Goal ($2 Tip)</a>
               </div>
             </div>"""
 

@@ -90,6 +90,7 @@ class AppConfig:
     whop_company_id: str = ""
     whop_store_url: str = ""
     whop_free_checkout_url: str = ""
+    whop_micro_checkout_url: str = ""
     whop_impulse_checkout_url: str = ""
     whop_paid_checkout_url: str = ""
     whop_challenge_checkout_url: str = ""
@@ -103,6 +104,10 @@ class AppConfig:
     substack_publication_url: str = ""
     experiment_start_date: str = "2026-11-18"
     experiment_end_date: str = "2026-12-18"
+    daily_budget_start_iso: str = "2026-12-06T15:30:00+05:30"
+    daily_budget_target_cents: int = 100
+    daily_budget_cutoff_hour: int = 15
+    daily_budget_cutoff_minute: int = 30
 
     @property
     def whop_dashboard_url(self) -> str:
@@ -140,6 +145,10 @@ class AppConfig:
             or self.mirror_store_url
             or self.kofi_profile_url
         )
+
+    @property
+    def micro_checkout_url(self) -> str:
+        return self.whop_micro_checkout_url or self.impulse_checkout_url
 
     @property
     def impulse_checkout_url(self) -> str:
@@ -219,10 +228,13 @@ class AppConfig:
         else:
             whop_store = raw_whop_store
         whop_free_url = _clean_public_whop_url(env_map.get("WHOP_FREE_CHECKOUT_URL", ""))
+        whop_micro_url = _clean_public_whop_url(env_map.get("WHOP_MICRO_CHECKOUT_URL", ""))
         whop_impulse_url = _clean_public_whop_url(env_map.get("WHOP_IMPULSE_CHECKOUT_URL", ""))
         whop_paid_url = _clean_public_whop_url(env_map.get("WHOP_PAID_CHECKOUT_URL", ""))
         whop_challenge_url = _clean_public_whop_url(env_map.get("WHOP_CHALLENGE_CHECKOUT_URL", ""))
-        if whop_store and not (whop_free_url and whop_impulse_url and whop_paid_url and whop_challenge_url):
+        if whop_store and not (
+            whop_free_url and whop_micro_url and whop_impulse_url and whop_paid_url and whop_challenge_url
+        ):
             prov_manifest = root / "exports" / "storefront" / "whop_provisioned_catalog.json"
             if prov_manifest.is_file():
                 try:
@@ -232,6 +244,9 @@ class AppConfig:
                 if isinstance(raw_prov, Mapping) and raw_prov.get("status") == "provisioned":
                     m_cid = str(raw_prov.get("company_id") or "").strip()
                     if not raw_whop_cid or not m_cid or m_cid == raw_whop_cid:
+                        tip_obj = raw_prov.get("supporter_tip_plan")
+                        if isinstance(tip_obj, Mapping) and not whop_micro_url:
+                            whop_micro_url = _clean_public_whop_url(str(tip_obj.get("checkout_url") or ""))
                         for item in raw_prov.get("products_provisioned") or []:
                             if not isinstance(item, Mapping):
                                 continue
@@ -286,6 +301,17 @@ class AppConfig:
         raw_substack_default = DEFAULT_SUBSTACK_PUBLICATION_URL if environ is None else ""
         substack_pub_url = env_map.get("SUBSTACK_PUBLICATION_URL", raw_substack_default).strip().rstrip("/")
 
+        raw_budget_cents = env_map.get("DAILY_BUDGET_TARGET_CENTS", "100").strip()
+        budget_cents = int(raw_budget_cents) if raw_budget_cents.isdigit() and int(raw_budget_cents) > 0 else 100
+        raw_cut_hr = env_map.get("DAILY_BUDGET_CUTOFF_HOUR", "15").strip()
+        cut_hr = int(raw_cut_hr) if raw_cut_hr.isdigit() and 0 <= int(raw_cut_hr) <= 23 else 15
+        raw_cut_min = env_map.get("DAILY_BUDGET_CUTOFF_MINUTE", "30").strip()
+        cut_min = int(raw_cut_min) if raw_cut_min.isdigit() and 0 <= int(raw_cut_min) <= 59 else 30
+        budget_start_iso = (
+            env_map.get("DAILY_BUDGET_START_ISO", "2026-12-06T15:30:00+05:30").strip()
+            or "2026-12-06T15:30:00+05:30"
+        )
+
         return cls(
             project_root=root,
             db_path=db_path or (root / "state" / "pipeline.db"),
@@ -323,6 +349,7 @@ class AppConfig:
             whop_company_id=raw_whop_cid,
             whop_store_url=whop_store,
             whop_free_checkout_url=whop_free_url,
+            whop_micro_checkout_url=whop_micro_url,
             whop_impulse_checkout_url=whop_impulse_url,
             whop_paid_checkout_url=whop_paid_url,
             whop_challenge_checkout_url=whop_challenge_url,
@@ -336,4 +363,8 @@ class AppConfig:
             substack_publication_url=substack_pub_url,
             experiment_start_date=env_map.get("EXPERIMENT_START_DATE", "2026-11-18").strip() or "2026-11-18",
             experiment_end_date=env_map.get("EXPERIMENT_END_DATE", "2026-12-18").strip() or "2026-12-18",
+            daily_budget_start_iso=budget_start_iso,
+            daily_budget_target_cents=budget_cents,
+            daily_budget_cutoff_hour=cut_hr,
+            daily_budget_cutoff_minute=cut_min,
         )

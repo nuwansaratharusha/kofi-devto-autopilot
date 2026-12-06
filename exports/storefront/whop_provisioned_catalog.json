@@ -54,5 +54,15 @@
       "zip_filename": "complete-18day-python-reliability-code-pack.zip"
     }
   ],
-  "manifest_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/storefront/whop_provisioned_catalog.json"
+  "manifest_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/storefront/whop_provisioned_catalog.json",
+  "supporter_tip_plan": {
+    "sku": "daily-dispatch-supporter-tip",
+    "title": "Fuel Daily Dispatch ($2 Tip)",
+    "price_usd": 2,
+    "est_net_usd": 1.59,
+    "product_id": "prod_fEsWrzt3p4GWs",
+    "plan_id": "plan_CAcJaGu00Zr9N",
+    "plan_operation": "created",
+    "checkout_url": "https://whop.com/checkout/plan_CAcJaGu00Zr9N/"
+  }
 }

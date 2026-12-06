@@ -305,13 +305,18 @@ def generate_daily_growth_radar(
     latest_art = articles[-1] if articles else None
     rotation = WEEKDAY_COMMUNITY_ROTATION.get(weekday_idx, WEEKDAY_COMMUNITY_ROTATION[0])
 
-    # Pull live revenue & view totals from SQLite
+    # Pull live revenue & view totals from SQLite + 3:30 PM Daily $1.00 Budget Window
+    from engine.daily_budget import compute_daily_budget_status
+
     orders = db.list_store_orders()
+    budget_stat = compute_daily_budget_status(orders, config)
+    active_cyc = budget_stat["active_cycle"]
+    runway_stat = budget_stat["runway"]
     net_cents = sum(int(o.net_cents) for o in orders if not o.refunded and int(o.gross_cents) > 0)
     paid_orders_n = sum(1 for o in orders if not o.refunded and int(o.gross_cents) > 0)
     free_leads_n = sum(1 for o in orders if not o.refunded and int(o.gross_cents) == 0)
     net_usd = round(net_cents / 100.0, 2)
-    rem_24h = round(max(0.0, 5.0 - net_usd), 2)
+    rem_24h = float(active_cyc["remaining_usd"])
     rem_30d = round(max(0.0, 100.0 - net_usd), 2)
 
     threads = discover_live_developer_threads(offline=offline, fetcher=fetcher, max_items=5)
@@ -471,9 +476,9 @@ def generate_daily_growth_radar(
         <div class="kpi-sub">{paid_orders_n} paid orders · {free_leads_n} Whop free leads</div>
       </div>
       <div class="kpi">
-        <div class="kpi-lbl">24-Hour $5+ Target</div>
-        <div class="kpi-val">1 × $6 Pack</div>
-        <div class="kpi-sub">= ~$5.36 net USD (${rem_24h:.2f} to go)</div>
+        <div class="kpi-lbl">Daily $1.00 Target (3:30 PM IST)</div>
+        <div class="kpi-val">${active_cyc["net_usd"]:.2f} / $1.00</div>
+        <div class="kpi-sub">Runway: {runway_stat["days_funded"]:.2f}d · ${rem_24h:.2f} left ({active_cyc["countdown_short"]})</div>
       </div>
       <div class="kpi">
         <div class="kpi-lbl">30-Day $100+ Net Target</div>
@@ -575,6 +580,9 @@ def generate_daily_growth_radar(
         "radar_html": str(site_radar_path),
         "radar_md": str(md_path),
         "net_usd": net_usd,
-        "target_24h_usd": 5.0,
+        "target_24h_usd": 1.0,
+        "daily_cutoff": "15:30 Asia/Colombo",
+        "daily_active_net_usd": float(active_cyc["net_usd"]),
+        "daily_days_funded": float(runway_stat["days_funded"]),
         "target_30d_net_usd": 105.2,
     }
