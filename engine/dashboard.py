@@ -169,16 +169,16 @@ def hydrate_medium_state(config: AppConfig, db: PipelineDatabase) -> dict[str, A
             m_pub = str(info.get("medium_publication") or "").strip() or None
             m_st = str(info.get("medium_status") or "").strip() or None
             changed = False
-            if m_id and not art.medium_post_id:
+            if m_id and art.medium_post_id != m_id:
                 art.medium_post_id = m_id
                 changed = True
-            if m_url and not art.medium_url:
+            if m_url and art.medium_url != m_url:
                 art.medium_url = m_url
                 changed = True
-            if m_pub and not art.medium_publication:
+            if m_pub and art.medium_publication != m_pub:
                 art.medium_publication = m_pub
                 changed = True
-            if m_st and not art.medium_status:
+            if m_st and art.medium_status != m_st:
                 art.medium_status = m_st
                 changed = True
             if changed:

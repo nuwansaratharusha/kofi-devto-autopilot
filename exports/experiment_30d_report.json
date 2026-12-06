@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T09:03:21Z",
+  "generated_at": "2026-12-06T09:44:49Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -138,7 +138,7 @@
     "patreon": {
       "channel": "patreon",
       "posts_prepared": 23,
-      "posts_remote_id_logged": 4,
+      "posts_remote_id_logged": 23,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -234,7 +234,7 @@
     "medium": {
       "channel": "medium",
       "posts_prepared": 23,
-      "posts_remote_id_logged": 6,
+      "posts_remote_id_logged": 7,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -341,7 +341,7 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 23,
-        "posts_remote_id_logged": 4,
+        "posts_remote_id_logged": 23,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -397,7 +397,7 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 23,
-        "posts_remote_id_logged": 6,
+        "posts_remote_id_logged": 7,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
