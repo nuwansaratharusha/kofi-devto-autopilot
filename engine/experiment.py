@@ -86,6 +86,8 @@ def normalize_utm_channel(raw_source: str) -> str:
         return "medium"
     if low in {"substack", "substack_notes"}:
         return "substack"
+    if low in {"x", "twitter", "x.com", "twitter.com", "x_thread", "x_post"}:
+        return "x"
     if low in {"canonical_site", "site", "github_pages", "rss", "blog"}:
         return "canonical_site"
     return "unattributed"
@@ -245,6 +247,12 @@ def build_experiment_report(
         or any(getattr(a, "substack_url", None) for a in articles)
     ):
         channels_to_report.append("substack")
+    if (
+        any(m.channel == "x" for m in metrics)
+        or any(normalize_utm_channel(o.utm_source) == "x" for o in all_orders)
+        or bool(getattr(config, "x_profile_url", ""))
+    ):
+        channels_to_report.append("x")
     if has_nasio_activity:
         channels_to_report.append("nasio")
 
@@ -310,6 +318,13 @@ def build_experiment_report(
             live_remote = sum(
                 1 for a in articles if getattr(a, "substack_url", None) or getattr(a, "substack_post_id", None)
             ) or sum(1 for m in metrics if m.channel == "substack" and (m.views > 0 or m.clicks > 0))
+        elif ch == "x":
+            posts_count = sum(
+                1
+                for a in articles
+                if (config.exports_dir / a.slug / "listing_packets.json").is_file()
+            ) or len(articles)
+            live_remote = sum(1 for m in metrics if m.channel == "x" and (m.views > 0 or m.clicks > 0))
         else:
             posts_count = len(articles)
             live_remote = len(articles)
@@ -440,6 +455,7 @@ def build_experiment_report(
         "canonical_site": [],
         "medium": [],
         "substack": [],
+        "x": [],
         "nasio": [k for k, present in (("NASIO_STORE_URL", bool(config.nasio_store_url)),) if not present],
     }
 
@@ -459,6 +475,10 @@ def build_experiment_report(
             if ch == "patreon" and config.patreon_creator_access_token:
                 root_cause = (
                     "Patreon API v2 sync is live, but 0 public/tier posts on Patreon match [Day N/30] yet."
+                )
+            elif ch == "x":
+                root_cause = (
+                    "X (x.com) 2-post thread packets ready in Studio; post pinned thread & log impressions via log-metrics --channel x."
                 )
             elif missing:
                 root_cause = f"Running in dry_run mode (missing {', '.join(missing)})."

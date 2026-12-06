@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-repeat-ai-agent-regressions-deterministic-s&slug=zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python. Verified 2 python3 -I blocks in 42 ms,...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/
+
+2/2 Replay-testing cheaper candidate models or rewritten prompts against production schemas in...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day18&slug=zero-repeat-ai-agent-reg&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

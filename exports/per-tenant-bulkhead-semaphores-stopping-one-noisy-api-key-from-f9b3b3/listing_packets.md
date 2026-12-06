@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=per-tenant-bulkhead-semaphores-stopping-one-nois&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools. Verified 2 python3 -I blocks in 111...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/
+
+2/2 Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day16&slug=per-tenant-bulkhead-sema&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

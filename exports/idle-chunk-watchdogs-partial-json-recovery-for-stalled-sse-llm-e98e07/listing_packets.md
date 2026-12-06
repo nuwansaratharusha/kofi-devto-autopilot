@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python. Verified 2 python3 -I blocks in 93 ms,...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/
+
+2/2 Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day10&slug=idle-chunk-watchdogs-par&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

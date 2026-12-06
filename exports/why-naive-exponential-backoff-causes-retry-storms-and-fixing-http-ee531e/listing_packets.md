@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=why-naive-exponential-backoff-causes-retry-storm&slug=why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python). Verified 2...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/
+
+2/2 Simulating 60 synchronized API workers hitting HTTP 429 at once—and proving why...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day04&slug=why-naive-exponential-ba&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

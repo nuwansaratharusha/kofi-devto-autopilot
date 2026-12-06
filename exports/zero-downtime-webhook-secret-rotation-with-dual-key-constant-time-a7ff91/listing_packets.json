@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification\n\nRotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time \u2014 Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-downtime-webhook-secret-rotation-with-dual-&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-downtime-webhook-secret-rotation-with-dual-&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/",
+      "single_post": "[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification \u2014 verified 2 python3 -I checks in 48 ms...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/",
+      "thread_post_1": "1/2 [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification. Verified 2 python3 -I blocks in 48...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/",
+      "thread_post_2": "2/2 Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day12&slug=zero-downtime-webhook-se&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 276,
+        "thread_post_1": 276,
+        "thread_post_2": 278
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification. Verified 2 python3 -I blocks in 48...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/\n\n2/2 Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day12&slug=zero-downtime-webhook-se&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

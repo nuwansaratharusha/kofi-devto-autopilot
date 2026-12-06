@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox\n\nBlocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 21/30) in 30 Days of Ze\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=how-to-stop-hallucinated-mcp-tool-calls-from-esc&slug=how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/",
+      "single_post": "[Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox \u2014 verified 2 python3 -I checks in 63 ms (0 pip deps).\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/",
+      "thread_post_1": "1/2 [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox. Verified 2 python3 -I blocks in 63 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/",
+      "thread_post_2": "2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day21&slug=how-to-stop-hallucinated&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 270,
+        "thread_post_1": 268,
+        "thread_post_2": 276
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox. Verified 2 python3 -I blocks in 63 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/\n\n2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day21&slug=how-to-stop-hallucinated&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

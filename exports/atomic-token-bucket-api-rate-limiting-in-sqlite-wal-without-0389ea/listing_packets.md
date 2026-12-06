@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts. Verified 2 python3 -I blocks in 106 ms, zero...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/
+
+2/2 Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day11&slug=atomic-token-bucket-api-&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

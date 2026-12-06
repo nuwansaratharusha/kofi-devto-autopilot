@@ -337,14 +337,18 @@ def persist_daily_budget_checkpoint(
     *,
     now_utc: Optional[datetime] = None,
 ) -> dict[str, Any]:
-    """Compute and persist the Daily $1.00 Budget Target ledger to state/ and exports/."""
+    """Compute and persist the Daily $1.00 Budget Target ledger + 24h reach forecast to state/ and exports/."""
+    from engine.reach_forecast import compute_24h_reach_forecast
+
     orders = db.list_store_orders()
     status = compute_daily_budget_status(orders, config, now_utc=now_utc)
+    reach_forecast = compute_24h_reach_forecast(db, config, now_utc=now_utc, daily_budget=status)
     state_path = config.project_root / "state" / "daily_budget_target.json"
     export_path = config.exports_dir / "reports" / "daily_budget_target.json"
     payload = {
         "updated_at": utc_now_iso(),
         **status,
+        "reach_forecast": reach_forecast,
     }
     for path in (state_path, export_path):
         try:

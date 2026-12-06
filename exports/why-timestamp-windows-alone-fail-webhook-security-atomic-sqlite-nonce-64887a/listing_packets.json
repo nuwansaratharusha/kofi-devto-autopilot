@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)\n\nProving why 5-minute HMAC timestamp checks still allow parallel replay double-spends\u2014and blocking 15 concurrent replay threads atomically with bounded SQLite WAL nonce tables. This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 06/30) in 30 Da\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=why-timestamp-windows-alone-fail-webhook-securit&slug=why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/",
+      "single_post": "[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) \u2014 verified 2 python3 -I...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/",
+      "thread_post_1": "1/2 [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load). Verified 2 python3...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/",
+      "thread_post_2": "2/2 Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends\u2014and...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day06&slug=why-timestamp-windows-al&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 277,
+        "thread_post_1": 277,
+        "thread_post_2": 272
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load). Verified 2 python3...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/\n\n2/2 Proving why 5-minute HMAC timestamp checks still allow parallel replay double-spends\u2014and...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day06&slug=why-timestamp-windows-al&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

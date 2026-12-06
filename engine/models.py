@@ -42,6 +42,7 @@ VALID_CHANNELS = (
     "pinterest",
     "medium",
     "substack",
+    "x",
     "nasio",
 )
 
@@ -190,7 +191,7 @@ class StoreOrderRecord:
 @dataclass(frozen=True)
 class ChannelMetricRecord:
     slug: str
-    channel: str  # "blogger" | "pinterest" | "devto" | "canonical_site" | "whop" | "patreon" | "medium"
+    channel: str  # "blogger" | "pinterest" | "devto" | "canonical_site" | "whop" | "patreon" | "medium" | "substack" | "x" | "nasio"
     views: int = 0
     clicks: int = 0
     updated_at: str = ""

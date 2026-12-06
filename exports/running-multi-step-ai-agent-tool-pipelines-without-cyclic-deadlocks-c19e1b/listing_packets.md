@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python. Verified 2 python3 -I blocks in 96 ms,...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/
+
+2/2 Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day22&slug=running-multi-step-ai-ag&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

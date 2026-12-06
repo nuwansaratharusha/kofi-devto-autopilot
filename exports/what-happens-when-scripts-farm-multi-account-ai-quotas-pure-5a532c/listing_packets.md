@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails). Verified 2 python3 -I blocks in 169 ms, zero...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/
+
+2/2 How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day17&slug=what-happens-when-script&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

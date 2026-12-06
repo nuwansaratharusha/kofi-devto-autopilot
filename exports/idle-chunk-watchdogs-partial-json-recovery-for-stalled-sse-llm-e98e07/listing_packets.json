@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python\n\nDetecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes\u2014and recovering valid partial payloads cleanly \u2014 Streaming Server-Sent Events (text/event-stream) from an LLM or realtime webhook relay changes the failure geometry completely. \n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=idle-chunk-watchdogs-partial-json-recovery-for-s&slug=idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/",
+      "single_post": "[Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python \u2014 verified 2 python3 -I checks in 93 ms (0...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/",
+      "thread_post_1": "1/2 [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python. Verified 2 python3 -I blocks in 93 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/",
+      "thread_post_2": "2/2 Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day10&slug=idle-chunk-watchdogs-par&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 275,
+        "thread_post_1": 276,
+        "thread_post_2": 275
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python. Verified 2 python3 -I blocks in 93 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/\n\n2/2 Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day10&slug=idle-chunk-watchdogs-par&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

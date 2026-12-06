@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 from engine.config import AppConfig
 from engine.devto_client import sanitize_devto_tags
 from engine.models import PILLAR_META, ArticleRecord, series_day_denominator
-from engine.rich_syndicator import formatted_day_title
+from engine.rich_syndicator import build_x_thread_copy, formatted_day_title
 from engine.storefronts import append_storefront_utm
 from engine.verifier import STOREFRONT_DOMAIN_SUFFIXES, STOREFRONT_HOSTS
 
@@ -269,7 +269,14 @@ def build_article_distribution_packets(
             lines.append(f"- Runnable Python & SQLite Code Pack ($6/$14 MIT): {paid_url}")
         return "\n".join(lines)
 
-    # 1. Configured Channels (strictly 6 required channels)
+    # 1. Configured Channels (7 channels incl. X / x.com)
+    x_pkt = build_x_thread_copy(
+        article,
+        config,
+        max_chars=280,
+        base_url=base,
+        seo_geo_payload=seo_geo_payload,
+    )
     hub_free, hub_paid = _cta_pair("canonical_site", "distribution_packet")
     hub_copy = (
         f"{day_title}\n\n{summary}\n\n"
@@ -405,6 +412,24 @@ def build_article_distribution_packets(
             "storefront_links": assert_packet_link_cap(
                 "channels.medium",
                 [medium_copy],
+                [art_url],
+                storefront_hosts,
+            ),
+        },
+        "x": {
+            "channel": "x",
+            "title": day_title,
+            "x_profile_url": x_pkt["x_profile_url"],
+            "canonical_url": art_url,
+            "single_post": x_pkt["single_post"],
+            "thread_post_1": x_pkt["thread_post_1"],
+            "thread_post_2": x_pkt["thread_post_2"],
+            "char_counts": x_pkt["char_counts"],
+            "hashtag_count": x_pkt["hashtag_count"],
+            "copy": x_pkt["copy"],
+            "storefront_links": assert_packet_link_cap(
+                "channels.x",
+                [x_pkt["single_post"], x_pkt["thread_post_1"], x_pkt["thread_post_2"], x_pkt["copy"]],
                 [art_url],
                 storefront_hosts,
             ),

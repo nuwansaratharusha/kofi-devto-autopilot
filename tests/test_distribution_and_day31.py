@@ -278,7 +278,7 @@ class DistributionAndDay31Tests(unittest.TestCase):
 
                 self.assertEqual(
                     set(packets["channels"].keys()),
-                    {"canonical_web_hub", "whop_forum", "devto", "substack", "patreon", "medium"},
+                    {"canonical_web_hub", "whop_forum", "devto", "substack", "patreon", "medium", "x"},
                 )
                 for ch in packets["channels"].values():
                     self.assertLessEqual(ch["storefront_links"], 2)

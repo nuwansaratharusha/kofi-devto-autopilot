@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts\n\nEnforcing exact burst-and-refill API rate limits across multi-worker Python processes using a 40-line SQLite WAL token bucket instead of Redis \u2014 Storing token buckets in a Python dictionary works in a single-process dev server and immediately multiplies your effective rate limit \n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=atomic-token-bucket-api-rate-limiting-in-sqlite-&slug=atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/",
+      "single_post": "[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts \u2014 verified 2 python3 -I checks in 106 ms (0 pip deps).\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/",
+      "thread_post_1": "1/2 [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts. Verified 2 python3 -I blocks in 106 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/",
+      "thread_post_2": "2/2 Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day11&slug=atomic-token-bucket-api-&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 276,
+        "thread_post_1": 274,
+        "thread_post_2": 277
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts. Verified 2 python3 -I blocks in 106 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/\n\n2/2 Enforcing exact burst-and-refill API rate limits across multi-worker Python processes using a...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day11&slug=atomic-token-bucket-api-&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

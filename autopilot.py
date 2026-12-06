@@ -1129,12 +1129,24 @@ def cmd_check_daily_target(
     else:
         ac = res["active_cycle"]
         rw = res["runway"]
+        rf = res.get("reach_forecast") or {}
+        rf_tot = rf.get("totals") or {}
+        rf_imp = rf_tot.get("impressions") or {}
+        rf_fol = rf_tot.get("new_followers") or {}
+        rf_prob = ((rf.get("conversion_math") or {}).get("hit_1usd_probability_pct") or {})
         print(
             f"Daily ${res['target_usd']:.2f} Net Target · Cycle #{ac['cycle_num']} "
             f"({ac['window_label']}) -> ${ac['net_usd']:.2f} / ${res['target_usd']:.2f} [{ac['verdict']}] "
             f"| Runway: {rw['days_funded']:.2f}d (${rw['cumulative_net_usd']:.2f} net, {rw['streak_days']}d streak) "
             f"| Closes in {ac['countdown_hms']}"
         )
+        if rf:
+            print(
+                f"24h Forecast ({rf.get('hours_remaining', 0):.1f}h left): "
+                f"{rf_imp.get('conservative', 0)}-{rf_imp.get('upside', 0)} views (base {rf_imp.get('base', 0)}) | "
+                f"+{rf_fol.get('conservative', 0)}-{rf_fol.get('upside', 0)} followers (base +{rf_fol.get('base', 0)}) | "
+                f"$1.00 hit odds: {rf_prob.get('base', 0.0):.1f}% ({rf_prob.get('conservative', 0.0):.1f}%-{rf_prob.get('upside', 0.0):.1f}%)"
+            )
     return res
 
 

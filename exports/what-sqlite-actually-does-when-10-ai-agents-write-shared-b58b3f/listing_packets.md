@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=what-sqlite-actually-does-when-10-ai-agents-writ&slug=what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once. Verified 2 python3 -I blocks in 178 ms, zero third-party...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/
+
+2/2 What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day19&slug=what-sqlite-actually-doe&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs\n\nHow to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code \u2014 Most AI workflows and external API integrations pass every local happy-path check and fail violently during their first\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-dependency-python-circuit-breakers-self-rep&slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/",
+      "single_post": "[Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs \u2014 verified 2 python3 -I...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/",
+      "thread_post_1": "1/2 [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs. Verified 2 python3...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/",
+      "thread_post_2": "2/2 How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day01&slug=zero-dependency-python-c&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 276,
+        "thread_post_1": 276,
+        "thread_post_2": 277
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs. Verified 2 python3...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/\n\n2/2 How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day01&slug=zero-dependency-python-c&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

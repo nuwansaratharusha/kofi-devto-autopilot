@@ -10,6 +10,7 @@ from typing import Mapping, Optional
 
 
 DEFAULT_SUBSTACK_PUBLICATION_URL = "https://faultlessai.substack.com"
+DEFAULT_X_PROFILE_URL = "https://x.com"
 
 
 def _clean_public_whop_url(raw_val: str) -> str:
@@ -102,6 +103,7 @@ class AppConfig:
     nasio_store_url: str = ""
     nasio_webhook_secret: str = ""
     substack_publication_url: str = ""
+    x_profile_url: str = ""
     experiment_start_date: str = "2026-11-18"
     experiment_end_date: str = "2026-12-18"
     daily_budget_start_iso: str = "2026-12-06T15:30:00+05:30"
@@ -301,6 +303,11 @@ class AppConfig:
         raw_substack_default = DEFAULT_SUBSTACK_PUBLICATION_URL if environ is None else ""
         substack_pub_url = env_map.get("SUBSTACK_PUBLICATION_URL", raw_substack_default).strip().rstrip("/")
 
+        raw_x_url = env_map.get("X_PROFILE_URL", DEFAULT_X_PROFILE_URL).strip().rstrip("/")
+        if raw_x_url and not raw_x_url.startswith(("http://", "https://")):
+            raw_x_url = f"https://x.com/{raw_x_url.lstrip('@')}"
+        x_profile_url = raw_x_url or DEFAULT_X_PROFILE_URL
+
         raw_budget_cents = env_map.get("DAILY_BUDGET_TARGET_CENTS", "100").strip()
         budget_cents = int(raw_budget_cents) if raw_budget_cents.isdigit() and int(raw_budget_cents) > 0 else 100
         raw_cut_hr = env_map.get("DAILY_BUDGET_CUTOFF_HOUR", "15").strip()
@@ -361,6 +368,7 @@ class AppConfig:
             nasio_store_url=nasio_store,
             nasio_webhook_secret=env_map.get("NASIO_WEBHOOK_SECRET", "").strip(),
             substack_publication_url=substack_pub_url,
+            x_profile_url=x_profile_url,
             experiment_start_date=env_map.get("EXPERIMENT_START_DATE", "2026-11-18").strip() or "2026-11-18",
             experiment_end_date=env_map.get("EXPERIMENT_END_DATE", "2026-12-18").strip() or "2026-12-18",
             daily_budget_start_iso=budget_start_iso,

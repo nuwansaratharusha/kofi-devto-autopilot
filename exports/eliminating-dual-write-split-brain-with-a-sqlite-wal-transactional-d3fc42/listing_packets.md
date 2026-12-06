@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=eliminating-dual-write-split-brain-with-a-sqlite&slug=eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay. Verified 2 python3 -I blocks in 77 ms,...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/
+
+2/2 Preventing silent lost notifications when HTTP calls fail mid-request by committing business...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day14&slug=eliminating-dual-write-s&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

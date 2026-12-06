@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)\n\nHow to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers. This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 17/30) in \n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=what-happens-when-scripts-farm-multi-account-ai-&slug=what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/",
+      "single_post": "[Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails) \u2014 verified 2 python3 -I checks in 169 ms (0 pip deps).\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/",
+      "thread_post_1": "1/2 [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails). Verified 2 python3 -I blocks in 169 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/",
+      "thread_post_2": "2/2 How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day17&slug=what-happens-when-script&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 278,
+        "thread_post_1": 276,
+        "thread_post_2": 275
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails). Verified 2 python3 -I blocks in 169 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/\n\n2/2 How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day17&slug=what-happens-when-script&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

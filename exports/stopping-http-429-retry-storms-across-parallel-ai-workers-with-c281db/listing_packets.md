@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Verified 2 python3 -I blocks in 55 ms, zero...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/
+
+2/2 Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day20&slug=stopping-http-429-retry-&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

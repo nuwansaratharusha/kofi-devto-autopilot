@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-penny-lost-revenue-splits-largest-remainder&slug=zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python. Verified 2 python3 -I blocks...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/
+
+2/2 Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day24&slug=zero-penny-lost-revenue-&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

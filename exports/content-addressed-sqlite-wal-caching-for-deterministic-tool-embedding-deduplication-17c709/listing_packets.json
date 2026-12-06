@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication\n\nCutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables \u2014 Batch classification pipelines, syndication taggers, and embedding indexers frequently evaluate identical inputs across re-runs. Yet hashi\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=content-addressed-sqlite-wal-caching-for-determi&slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=content-addressed-sqlite-wal-caching-for-determi&slug=content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/",
+      "single_post": "[Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication \u2014 verified 2 python3...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/",
+      "thread_post_1": "1/2 [Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication. Verified 2...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/",
+      "thread_post_2": "2/2 Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day25&slug=content-addressed-sqlite&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 277,
+        "thread_post_1": 272,
+        "thread_post_2": 272
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication. Verified 2...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/\n\n2/2 Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day25&slug=content-addressed-sqlite&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

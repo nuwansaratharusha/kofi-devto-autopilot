@@ -71,6 +71,17 @@ Import via https://medium.com/p/import from canonical URL: https://nuwansarathar
 - Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=complete-18day-python-reliability-code-pack
 ```
 
+### `x` (storefront links: 1/2)
+```text
+1/2 [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps. Verified 2 python3 -I blocks in 42...
+
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/
+
+2/2 Eliminating P99 upstream latency spikes by launching speculative backup requests only after...
+
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day13&slug=cutting-p99-llm-api-tail&sku=complete-18day-python-reliability-code-pack
+```
+
 ## 2. Search & AI Discovery Signals
 
 - **Sitemap:** https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml

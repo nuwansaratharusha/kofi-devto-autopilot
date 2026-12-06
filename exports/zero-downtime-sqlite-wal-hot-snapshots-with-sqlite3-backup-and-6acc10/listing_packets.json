@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check\n\nWhy copying live SQLite files with cp or tar corrupts databases\u2014and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check \u2014 Running cp pipeline.db backup.db on a live WAL database while writers are active copies database pages at inconsistent points i\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-downtime-sqlite-wal-hot-snapshots-with-sqli&slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=zero-downtime-sqlite-wal-hot-snapshots-with-sqli&slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/",
+      "single_post": "[Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check \u2014 verified 2 python3 -I checks in 136 ms (0...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/",
+      "thread_post_1": "1/2 [Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check. Verified 2 python3 -I blocks in 136 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/",
+      "thread_post_2": "2/2 Why copying live SQLite files with cp or tar corrupts databases\u2014and automating consistent...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day23&slug=zero-downtime-sqlite-wal&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 275,
+        "thread_post_1": 276,
+        "thread_post_2": 273
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check. Verified 2 python3 -I blocks in 136 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/\n\n2/2 Why copying live SQLite files with cp or tar corrupts databases\u2014and automating consistent...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day23&slug=zero-downtime-sqlite-wal&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

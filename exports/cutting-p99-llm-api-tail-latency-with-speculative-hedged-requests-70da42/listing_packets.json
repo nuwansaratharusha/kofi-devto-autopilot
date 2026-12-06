@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps\n\nEliminating P99 upstream latency spikes by launching speculative backup requests only after the P95 delay threshold\u2014keeping extra call overhead under 6% \u2014 When an API route chains four sequential upstream calls, even a respectable 95% fast-response rate degrades rapidly: the prob\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=cutting-p99-llm-api-tail-latency-with-speculativ&slug=cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/",
+      "single_post": "[Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps \u2014 verified 2 python3 -I checks in 42 ms (0...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/",
+      "thread_post_1": "1/2 [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps. Verified 2 python3 -I blocks in 42...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/",
+      "thread_post_2": "2/2 Eliminating P99 upstream latency spikes by launching speculative backup requests only after...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day13&slug=cutting-p99-llm-api-tail&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 278,
+        "thread_post_1": 275,
+        "thread_post_2": 275
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps. Verified 2 python3 -I blocks in 42...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/\n\n2/2 Eliminating P99 upstream latency spikes by launching speculative backup requests only after...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day13&slug=cutting-p99-llm-api-tail&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

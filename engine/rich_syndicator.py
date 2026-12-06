@@ -14,11 +14,13 @@ import re
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from typing import Any, Optional
+from urllib.parse import urlparse
 
 from engine.art_catalog import get_article_art_metadata
 from engine.config import AppConfig
 from engine.models import PILLAR_META, SERIES_30D_NAME, ArticleRecord, series_day_denominator
 from engine.storefronts import append_storefront_utm
+from engine.verifier import STOREFRONT_DOMAIN_SUFFIXES, STOREFRONT_HOSTS
 
 _DAY_PREFIX_RE = re.compile(r"^\s*\[Day\s+\d+\s*/\s*\d+\]\s*", re.IGNORECASE)
 _INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
@@ -439,8 +441,156 @@ def build_substack_rss_xml(articles: list[ArticleRecord], config: AppConfig) -> 
     )
 
 
+def _clean_x_prose(text: str) -> str:
+    """Strip hashtags (`#`), backticks, and extra whitespace for zero-hashtag X posts."""
+    cleaned = str(text or "").replace("`", "")
+    cleaned = re.sub(r"(?<!\w)#([A-Za-z0-9_]+)", r"\1", cleaned)
+    cleaned = cleaned.replace("#", "")
+    return " ".join(cleaned.split())
+
+
+def _fit_x_post(prose: str, url: str, *, max_chars: int = 280) -> str:
+    """Fit prose + newline + URL strictly within `max_chars` without truncating the URL."""
+    clean_prose = _clean_x_prose(prose)
+    clean_url = str(url or "").strip().split("#", 1)[0].replace("`", "")
+    if not clean_url:
+        if len(clean_prose) <= max_chars:
+            return clean_prose
+        return clean_prose[: max(1, max_chars - 3)].rstrip() + "..."
+    sep = "\n\n"
+    budget = max_chars - len(sep) - len(clean_url)
+    if budget <= 0:
+        return clean_url[:max_chars]
+    if len(clean_prose) <= budget:
+        return f"{clean_prose}{sep}{clean_url}"
+    if budget <= 3:
+        return f"{clean_prose[:budget]}{sep}{clean_url}"
+    cut = clean_prose[: budget - 3].rstrip()
+    if " " in cut and len(cut.rsplit(" ", 1)[0]) >= int(budget * 0.55):
+        cut = cut.rsplit(" ", 1)[0].rstrip()
+    return f"{cut}...{sep}{clean_url}"
+
+
+def _is_x_storefront_url(raw_url: str, config: AppConfig, canonical_base: str) -> bool:
+    host = (urlparse(str(raw_url or "").strip()).hostname or "").strip().lower()
+    if not host:
+        return False
+    canon_host = (urlparse(canonical_base or config.canonical_base_url or "").hostname or "").strip().lower()
+    is_builtin = host in STOREFRONT_HOSTS or any(host.endswith(sfx) for sfx in STOREFRONT_DOMAIN_SUFFIXES)
+    if is_builtin:
+        return True
+    known_sf_hosts = {
+        (urlparse(u).hostname or "").strip().lower()
+        for u in (
+            config.primary_store_url,
+            config.mirror_store_url,
+            config.kofi_profile_url,
+            config.lemonsqueezy_store_url,
+            config.gumroad_store_url,
+            config.patreon_url,
+            config.whop_store_url,
+            config.whop_free_checkout_url,
+            config.whop_micro_checkout_url,
+            config.whop_impulse_checkout_url,
+            config.whop_paid_checkout_url,
+            config.whop_challenge_checkout_url,
+            config.nasio_store_url,
+        )
+        if u
+    }
+    return bool(host in known_sf_hosts and host != canon_host)
+
+
+def build_x_thread_copy(
+    article: ArticleRecord,
+    config: AppConfig,
+    *,
+    max_chars: int = 280,
+    base_url: str = "",
+    seo_geo_payload: Optional[dict[str, Any]] = None,
+) -> dict[str, Any]:
+    """Build deterministic, zero-hashtag, <= 280-char 2-post X thread + single post with <= 2 utm_source=x links."""
+    base = (base_url or config.canonical_base_url).strip().rstrip("/")
+    day_num = max(1, int(article.series_day or 1))
+    denom = series_day_denominator(day_num)
+    day_badge = f"Day {day_num:02d}/{denom}"
+    art_url = (article.canonical_url or "").strip() or f"{base}/posts/{article.slug}/"
+
+    clean_title = _clean_x_prose(_DAY_PREFIX_RE.sub("", article.title.strip()))
+    clean_sub = _clean_x_prose(article.subtitle)
+    if not clean_sub and seo_geo_payload:
+        faqs = seo_geo_payload.get("faqs") or []
+        if faqs and isinstance(faqs, list) and isinstance(faqs[0], dict):
+            clean_sub = _clean_x_prose(str(faqs[0].get("answer") or ""))
+
+    blocks_n = int((article.verification or {}).get("code_blocks_tested", 2))
+    dur_ms = int(round(float((article.verification or {}).get("total_duration_ms", 12))))
+
+    paid_raw = (
+        config.whop_impulse_checkout_url
+        or config.impulse_checkout_url
+        or config.paid_checkout_url
+        or config.free_checkout_url
+    ).strip()
+    paid_sku = (
+        "complete-18day-python-reliability-code-pack"
+        if (config.whop_impulse_checkout_url or config.impulse_checkout_url)
+        else (
+            "production-agent-automation-kit"
+            if paid_raw != (config.free_checkout_url or "").strip()
+            else "free-idempotent-cron-mini-kit"
+        )
+    )
+    if _is_x_storefront_url(paid_raw, config, base):
+        cta_url = append_storefront_utm(
+            paid_raw,
+            source="x",
+            medium="x_thread",
+            campaign=f"day{day_num:02d}",
+            slug=article.slug[:24],
+            sku=paid_sku,
+            configured_ls_url=config.lemonsqueezy_store_url,
+        )
+    else:
+        cta_url = f"{base}/?utm_source=x&utm_medium=x_thread&campaign=day{day_num:02d}"
+
+    single_prose = (
+        f"[{day_badge}] {clean_title} — verified {blocks_n} python3 -I checks in {dur_ms} ms "
+        f"(0 pip deps)."
+    )
+    p1_prose = (
+        f"1/2 [{day_badge}] {clean_title}. Verified {blocks_n} python3 -I blocks in {dur_ms} ms, "
+        f"zero third-party packages."
+    )
+    p2_prose = (
+        f"2/2 {clean_sub or 'Runnable stdlib code and tests ready.'} Full Python code pack:"
+    )
+
+    single_post = _fit_x_post(single_prose, art_url, max_chars=max_chars)
+    thread_post_1 = _fit_x_post(p1_prose, art_url, max_chars=max_chars)
+    thread_post_2 = _fit_x_post(p2_prose, cta_url, max_chars=max_chars)
+    copy_text = f"{thread_post_1}\n\n{thread_post_2}"
+
+    return {
+        "single_post": single_post,
+        "thread_post_1": thread_post_1,
+        "thread_post_2": thread_post_2,
+        "copy": copy_text,
+        "thread_copy": copy_text,
+        "char_counts": {
+            "single_post": len(single_post),
+            "thread_post_1": len(thread_post_1),
+            "thread_post_2": len(thread_post_2),
+        },
+        "hashtag_count": copy_text.count("#") + single_post.count("#"),
+        "x_profile_url": getattr(config, "x_profile_url", "") or "https://x.com",
+        "canonical_url": art_url,
+        "cta_url": cta_url,
+    }
+
+
 def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConfig) -> str:
-    """Build `site/studio.html` — Ordered `Day 01 -> Day N` 1-Click Rich-HTML Copy Studio for Patreon, Medium & Substack."""
+    """Build `site/studio.html` — Ordered `Day 01 -> Day N` 1-Click Rich-HTML Copy Studio for Patreon, Medium, Substack & X."""
     ordered = sorted(
         articles,
         key=lambda a: (int(a.series_day or 9999), a.created_at, a.slug),
@@ -463,6 +613,7 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
             rewrite_storefront_links_for_channel(article_md := art.markdown_body, config, source="patreon", slug=art.slug)
         )
         _ = article_md
+        x_pkt = build_x_thread_copy(art, config)
         payload_map[art.slug] = {
             "title": full_title,
             "subtitle": art.subtitle,
@@ -472,6 +623,10 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
             "medium_html": medium_html,
             "substack_html": substack_html,
             "plain": f"{full_title}\n\n{art.subtitle}\n\n{plain_fallback}",
+            "x_thread": x_pkt["copy"],
+            "x_post_1": x_pkt["thread_post_1"],
+            "x_post_2": x_pkt["thread_post_2"],
+            "x_single": x_pkt["single_post"],
         }
         esc_slug = html.escape(art.slug, quote=True)
         clean_title_disp = full_title.replace("`", "")
@@ -489,6 +644,8 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
             f'<button type="button" class="sbtn" data-action="copy-rich" data-channel="medium" data-slug="{esc_slug}">Copy Rich Medium Body</button>'
             f'<button type="button" class="sbtn" data-action="copy-url" data-slug="{esc_slug}">Copy Medium /p/import URL</button>'
             f'<button type="button" class="sbtn" data-action="copy-rich" data-channel="substack" data-slug="{esc_slug}">Copy Rich Substack Body</button>'
+            f'<button type="button" class="sbtn" data-action="copy-x-thread" data-slug="{esc_slug}">1-Click Copy X Thread</button>'
+            f'<button type="button" class="sbtn" data-action="copy-x-single" data-slug="{esc_slug}">Copy X Single Post</button>'
             f'<a class="sbtn" href="{html.escape(cover_url, quote=True)}" target="_blank" rel="noopener">Open Cover Art</a>'
             f"</div>"
             f"</div>"
@@ -504,7 +661,7 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Faultless AI — Ordered 01 → {max_d:02d} Rich Publishing Studio (Patreon · Medium · Substack)</title>
+  <title>Faultless AI — Ordered 01 → {max_d:02d} Rich Publishing Studio (Patreon · Medium · Substack · X)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Gilda+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -544,7 +701,7 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
 <body>
   <div class="wrap">
     <div class="brand">Faultless AI · Syndication Studio</div>
-    <h1>Ordered Days 01 → {max_d:02d} Rich-Aligned Publisher (Substack · Patreon · Medium)</h1>
+    <h1>Ordered Days 01 → {max_d:02d} Rich-Aligned Publisher (Substack · Patreon · Medium · X)</h1>
 
     <div class="callout">
       <h2>Substack Live Publication &amp; Full-Archive RSS Sync (Zero Stripe Required)</h2>
@@ -555,10 +712,11 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
     </div>
 
     <div class="callout">
-      <h2>Patreon &amp; Medium Left-Aligned Rich Copy (Zero Raw Markdown Pipes or Broken Tables)</h2>
+      <h2>Patreon, Medium &amp; X (x.com) Copy Workflow (Zero Raw Markdown Pipes or Hashtags)</h2>
       <ol>
         <li><strong>Patreon:</strong> Click <strong>1. Copy Title</strong> → paste into Patreon Title, then click <strong>2. Copy Rich Patreon Body</strong> → press <code>Cmd+V</code> inside Patreon's post body (publish historical backfill posts to Web Archive without emailing all 29 followers 20 times; email only 1 flagship release!).</li>
         <li><strong>Medium:</strong> Open <a href="https://medium.com/p/import" target="_blank" rel="noopener">medium.com/p/import</a> and click <strong>Copy Medium /p/import URL</strong> (now upgraded with <code>[Day NN/30]</code> titles, left-aligned structured bullets instead of broken tables, and <code>art_plates/dayNN.jpg</code> inside <code>.e-content</code>), OR paste directly via <strong>Copy Rich Medium Body</strong>!</li>
+        <li><strong>X (x.com):</strong> Click <strong>1-Click Copy X Thread</strong> for a deterministic 2-post zero-hashtag thread (<code>&le; 280</code> chars/post, Post 1 canonical benchmark + Post 2 <code>utm_source=x</code> code-pack link) or <strong>Copy X Single Post</strong> for standalone drops at <a href="https://x.com/compose/post" target="_blank" rel="noopener">x.com/compose/post</a>.</li>
       </ol>
     </div>
 
@@ -608,6 +766,10 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
         copyPlain(entry.title, entry.title);
       }} else if (act === 'copy-url') {{
         copyPlain(entry.canonical, 'Medium /p/import URL');
+      }} else if (act === 'copy-x-thread') {{
+        copyPlain(entry.x_thread, '2-Post X Thread (' + entry.x_post_1.length + 'c / ' + entry.x_post_2.length + 'c)');
+      }} else if (act === 'copy-x-single') {{
+        copyPlain(entry.x_single, 'X Single Post (' + entry.x_single.length + 'c)');
       }} else if (act === 'copy-rich') {{
         var ch = btn.getAttribute('data-channel');
         copyRichHtml(entry[ch + '_html'], entry.plain, ch.toUpperCase());

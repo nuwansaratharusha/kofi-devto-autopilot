@@ -1461,7 +1461,7 @@ class TestE2ETier1GroupEDistributionAndSkills(unittest.TestCase):
             _, cfg = _create_isolated_workspace(tmp, name="dist_ch")
             art = self._sample_art(cfg)
             packets = build_article_distribution_packets(art, cfg, cfg.canonical_base_url)
-            expected = {"canonical_web_hub", "whop_forum", "devto", "substack", "patreon", "medium"}
+            expected = {"canonical_web_hub", "whop_forum", "devto", "substack", "patreon", "medium", "x"}
             self.assertEqual(set(packets["channels"].keys()), expected)
             for name, ch in packets["channels"].items():
                 self.assertEqual(ch["canonical_url"], art.canonical_url, name)
@@ -2295,7 +2295,7 @@ class TestE2ETier2Boundaries(unittest.TestCase):
                 series_day=25,
             )
             packets = build_article_distribution_packets(art, cfg, cfg.canonical_base_url)
-            self.assertEqual(len(packets["channels"]), 6)
+            self.assertEqual(len(packets["channels"]), 7)
             self.assertLessEqual(packets["max_storefront_links_observed"], 2)
 
     def test_t2_f9_03_distribution_packets_sanitize_raw_backticks_and_long_titles(self) -> None:
@@ -3339,7 +3339,7 @@ class TestE2ETier4RealWorldScenarios(unittest.TestCase):
             daily = cmd_run_daily(cfg, date_str="2026-12-06", offline=True, advance_series=True)
             slug = daily["article"]["slug"]
             pkts = json.loads(Path(daily["articles_batch"][0]["listing_packets_json"]).read_text(encoding="utf-8"))
-            self.assertEqual(len(pkts["channels"]), 6)
+            self.assertEqual(len(pkts["channels"]), 7)
             self.assertEqual(len(pkts["discovery_signals"]), 5)
             self.assertEqual(len(pkts["publications_and_radar"]["publications"]), 5)
             self.assertEqual(len(pkts["publications_and_radar"]["radar_threads"]), 6)

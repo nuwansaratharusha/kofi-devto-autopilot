@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas \u2014 Cloud AI providers dynamically adjust per-minute token and request quotas based on cluster load and account tier. Hardcod\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=stopping-http-429-retry-storms-across-parallel-a&slug=stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "single_post": "[Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control \u2014 verified 2 python3 -I checks in 55 ms (0 pip deps).\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "thread_post_1": "1/2 [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Verified 2 python3 -I blocks in 55 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/",
+      "thread_post_2": "2/2 Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day20&slug=stopping-http-429-retry-&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 276,
+        "thread_post_1": 274,
+        "thread_post_2": 274
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control. Verified 2 python3 -I blocks in 55 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/\n\n2/2 Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day20&slug=stopping-http-429-retry-&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

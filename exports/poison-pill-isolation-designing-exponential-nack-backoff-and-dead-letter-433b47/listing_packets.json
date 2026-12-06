@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite\n\nHow to prevent two malformed high-priority webhooks from starving 150 healthy background jobs\u2014and replay quarantined dead-letter payloads cleanly after deploying a hotfix. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 08/30) in 30 Day\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=poison-pill-isolation-designing-exponential-nack&slug=poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/",
+      "single_post": "[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite \u2014 verified 2 python3 -I...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/",
+      "thread_post_1": "1/2 [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite. Verified 2 python3 -I...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/",
+      "thread_post_2": "2/2 How to prevent two malformed high-priority webhooks from starving 150 healthy background...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day08&slug=poison-pill-isolation-de&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 274,
+        "thread_post_1": 277,
+        "thread_post_2": 272
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite. Verified 2 python3 -I...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/\n\n2/2 How to prevent two malformed high-priority webhooks from starving 150 healthy background...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day08&slug=poison-pill-isolation-de&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

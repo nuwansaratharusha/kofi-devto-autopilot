@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools\n\nPartitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway integration cannot starve every other customer \u2014 Global concurrency pools (ThreadPoolExecutor(max_workers=32)) treat all incoming work equally until one tenant launches a 500-request batch\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=per-tenant-bulkhead-semaphores-stopping-one-nois&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=per-tenant-bulkhead-semaphores-stopping-one-nois&slug=per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/",
+      "single_post": "[Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools \u2014 verified 2 python3 -I checks in 111 ms...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/",
+      "thread_post_1": "1/2 [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools. Verified 2 python3 -I blocks in 111...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/",
+      "thread_post_2": "2/2 Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day16&slug=per-tenant-bulkhead-sema&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 276,
+        "thread_post_1": 276,
+        "thread_post_2": 275
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools. Verified 2 python3 -I blocks in 111...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/\n\n2/2 Partitioning shared worker pools with non-blocking per-tenant bulkheads so a single runaway...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day16&slug=per-tenant-bulkhead-sema&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {

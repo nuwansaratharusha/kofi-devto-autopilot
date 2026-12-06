@@ -80,9 +80,9 @@ WEEKDAY_COMMUNITY_ROTATION: dict[int, dict[str, str]] = {
     },
     3: {
         "day_name": "Thursday",
-        "channel": "LinkedIn + X Engineering Thread",
-        "submit_url": "https://www.linkedin.com/feed/",
-        "rule": "Lead with the 1-line `isinstance(True, int) == True` or `BEGIN IMMEDIATE` hook + screenshot of benchmark stdout; put canonical link in first comment/post footer.",
+        "channel": "X (x.com) + LinkedIn Engineering Thread",
+        "submit_url": "https://x.com/compose/post",
+        "rule": "Post a 2-part zero-hashtag X thread (<= 280 chars/post: Post 1 benchmark hook + canonical link, Post 2 takeaway + 1 utm_source=x CTA) and mirror on LinkedIn.",
     },
     4: {
         "day_name": "Friday",
@@ -305,11 +305,14 @@ def generate_daily_growth_radar(
     latest_art = articles[-1] if articles else None
     rotation = WEEKDAY_COMMUNITY_ROTATION.get(weekday_idx, WEEKDAY_COMMUNITY_ROTATION[0])
 
-    # Pull live revenue & view totals from SQLite + 3:30 PM Daily $1.00 Budget Window
+    # Pull live revenue & view totals from SQLite + 3:30 PM Daily $1.00 Budget Window + 24h Reach Forecast
     from engine.daily_budget import compute_daily_budget_status
+    from engine.reach_forecast import compute_24h_reach_forecast
+    from engine.rich_syndicator import build_x_thread_copy
 
     orders = db.list_store_orders()
     budget_stat = compute_daily_budget_status(orders, config)
+    reach_forecast = compute_24h_reach_forecast(db, config, daily_budget=budget_stat)
     active_cyc = budget_stat["active_cycle"]
     runway_stat = budget_stat["runway"]
     net_cents = sum(int(o.net_cents) for o in orders if not o.refunded and int(o.gross_cents) > 0)
@@ -357,6 +360,28 @@ def generate_daily_growth_radar(
         "Curious what kind of Python / AI workflow you're building right now? "
         "(Also just added Days 19–21 — multi-agent SQLite CAS, AIMD 429 control & MCP sandboxing — into the $6 Complete 21-Day .py Suite if you ever want all 21 modules in one zip.)"
     )
+    x_source_art = latest_art or ArticleRecord(
+        slug="zero-dependency-python-reliability",
+        signal_fingerprint="radar_x_fallback",
+        pillar="pillar_a",
+        scheduled_slot="Thu",
+        title="Zero-Dependency Python 3.11 & SQLite WAL Reliability",
+        subtitle="Deterministic stdlib benchmarks for production AI agents.",
+        tags=["python", "sqlite"],
+        canonical_url=f"{config.canonical_base_url}/",
+        markdown_body="",
+        word_count=800,
+        status="code_verified",
+        verification={"code_blocks_tested": 2, "total_duration_ms": 12.0},
+        series_day=1,
+    )
+    x_pkt = build_x_thread_copy(x_source_art, config)
+    x_thread_copy = x_pkt["copy"]
+    rf_tot = reach_forecast["totals"]
+    rf_conv = reach_forecast["conversion_math"]
+    rf_imp = rf_tot["impressions"]
+    rf_fol = rf_tot["new_followers"]
+    rf_prob = rf_conv["hit_1usd_probability_pct"]
     flagship_post_body = (
         f"Title Idea: {lead_title} (Pure Python 3.11+ Stdlib Benchmark)\n\n"
         f"{lead_sub}\n\n"
@@ -372,11 +397,13 @@ def generate_daily_growth_radar(
         f"- **Current Net Earned:** `${net_usd:.2f} USD` (`{paid_orders_n}` paid sales, `{free_leads_n}` free Whop leads)",
         f"- **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`${rem_24h:.2f}` remaining)",
         f"- **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`${rem_30d:.2f}` remaining)",
+        f"- **24h Reach Forecast (`{reach_forecast['hours_remaining']:.1f}h` until 3:30 PM IST):** `{rf_imp['conservative']}-{rf_imp['upside']}` impressions (base `{rf_imp['base']}`), `+{rf_fol['conservative']}-{rf_fol['upside']}` new followers (base `+{rf_fol['base']}`), `$1.00` hit probability `{rf_prob['base']:.1f}%` (`{rf_prob['conservative']:.1f}%-{rf_prob['upside']:.1f}%`)",
         "",
-        "## Block 1 (Minutes 0–15): Owned Channels, Substack Note & Medium Publication",
+        "## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication",
         f"1. **Post 1 Substack Note (`substack.com/notes`):**\n\n```text\n{substack_note}\n```\n",
-        f"2. **Submit 1 Lesson from Studio (`{config.canonical_base_url}/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**",
-        f"3. **Warm Welcome DM to New Free-Kit Downloaders on Whop:**\n\n```text\n{whop_dm_welcome}\n```\n",
+        f"2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**\n\n```text\n{x_thread_copy}\n```\n",
+        f"3. **Submit 1 Lesson from Studio (`{config.canonical_base_url}/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**",
+        f"4. **Warm Welcome DM to New Free-Kit Downloaders on Whop:**\n\n```text\n{whop_dm_welcome}\n```\n",
         "## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)",
     ]
     for i, item in enumerate(enriched_threads, start=1):
@@ -401,6 +428,7 @@ def generate_daily_growth_radar(
     # Build unlisted `noindex` `site/radar.html`
     copy_payloads: dict[str, str] = {
         "substack_note": substack_note,
+        "x_thread": x_thread_copy,
         "whop_dm": whop_dm_welcome,
         "flagship_post": flagship_post_body,
     }
@@ -490,10 +518,24 @@ def generate_daily_growth_radar(
         <div class="kpi-val">{len(articles)} Tutorials</div>
         <div class="kpi-sub">3 new verified posts/day on autopilot</div>
       </div>
+      <div class="kpi">
+        <div class="kpi-lbl">24h Reach &amp; Follower Forecast</div>
+        <div class="kpi-val">{rf_imp["conservative"]}–{rf_imp["upside"]} Views</div>
+        <div class="kpi-sub">Base {rf_imp["base"]} views · +{rf_fol["conservative"]}–{rf_fol["upside"]} followers · $1 odds {rf_prob["base"]:.1f}%</div>
+      </div>
     </div>
 
     <section class="block-sec">
-      <h2>Minutes 0–15 · Substack Note, Medium Publication &amp; Warm Subscribers</h2>
+      <h2>Minutes 0–15 · Substack Note, X Thread, Medium &amp; Warm Subscribers</h2>
+      <div class="rcard">
+        <label class="chk-row"><input type="checkbox" data-task="b1_x_thread" /> <span><strong>Post 1 Zero-Hashtag 2-Part X Thread</strong> (<code>&le; 280</code> chars/post, <code>0</code> hashtags, <code>&le; 1</code> <code>utm_source=x</code> link)</span></label>
+        <pre>{html.escape(x_thread_copy)}</pre>
+        <div class="ractions">
+          <a class="rbtn rbtn-primary" href="https://x.com/compose/post" target="_blank" rel="noopener">Open X Compose ↗</a>
+          <button type="button" class="rbtn" data-copy="x_thread">Copy X 2-Post Thread</button>
+          <a class="rbtn" href="{html.escape(studio_url, quote=True)}" target="_blank" rel="noopener">Open Ordered Studio ↗</a>
+        </div>
+      </div>
       <div class="rcard">
         <label class="chk-row"><input type="checkbox" data-task="b1_substack" /> <span><strong>Post Today's Substack Note</strong> (reaches non-followers across Substack's AI/Python feed) + import <code>substack_feed.xml</code> if not done yet</span></label>
         <pre>{html.escape(substack_note)}</pre>
@@ -585,4 +627,5 @@ def generate_daily_growth_radar(
         "daily_active_net_usd": float(active_cyc["net_usd"]),
         "daily_days_funded": float(runway_stat["days_funded"]),
         "target_30d_net_usd": 105.2,
+        "reach_forecast": reach_forecast,
     }

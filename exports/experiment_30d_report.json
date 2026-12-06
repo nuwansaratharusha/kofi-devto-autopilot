@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:50:02Z",
+  "generated_at": "2026-12-06T17:35:11Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -138,7 +138,7 @@
     "patreon": {
       "channel": "patreon",
       "posts_prepared": 25,
-      "posts_remote_id_logged": 23,
+      "posts_remote_id_logged": 25,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -252,7 +252,7 @@
     "substack": {
       "channel": "substack",
       "posts_prepared": 25,
-      "posts_remote_id_logged": 22,
+      "posts_remote_id_logged": 25,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -266,6 +266,24 @@
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
       "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+    },
+    "x": {
+      "channel": "x",
+      "posts_prepared": 25,
+      "posts_remote_id_logged": 1,
+      "views": 1,
+      "clicks": 0,
+      "ctr_pct": 0.0,
+      "free_downloads": 0,
+      "paid_orders": 0,
+      "net_cents": 0,
+      "net_usd": 0.0,
+      "conversion_rate_pct": 0.0,
+      "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
+      "action_note": "Low reach & zero conversions (1 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "readiness": "LIVE_ACTIVE",
+      "missing_env_keys": [],
+      "diagnostic_note": "Low reach & zero conversions (1 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "pillars": {
@@ -273,15 +291,15 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 11,
-      "views": 81,
+      "views": 82,
       "clicks": 4,
-      "ctr_pct": 4.94,
+      "ctr_pct": 4.88,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (81 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (82 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -323,7 +341,8 @@
       "devto",
       "canonical_site",
       "medium",
-      "substack"
+      "substack",
+      "x"
     ],
     "channel_readiness": {
       "whop": {
@@ -341,7 +360,7 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 25,
-        "posts_remote_id_logged": 23,
+        "posts_remote_id_logged": 25,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -407,10 +426,20 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 25,
-        "posts_remote_id_logged": 22,
+        "posts_remote_id_logged": 25,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      },
+      "x": {
+        "channel": "x",
+        "readiness": "LIVE_ACTIVE",
+        "missing_env_keys": [],
+        "posts_prepared": 25,
+        "posts_remote_id_logged": 1,
+        "views": 1,
+        "clicks": 0,
+        "diagnostic_note": "Low reach & zero conversions (1 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       }
     },
     "recommended_actions": [
@@ -539,8 +568,8 @@
       {
         "tag": "sqlite",
         "articles": 8,
-        "total_views": 72,
-        "avg_views_per_article": 9.0
+        "total_views": 73,
+        "avg_views_per_article": 9.12
       },
       {
         "tag": "agents",
@@ -557,8 +586,8 @@
       {
         "tag": "python",
         "articles": 25,
-        "total_views": 185,
-        "avg_views_per_article": 7.4
+        "total_views": 186,
+        "avg_views_per_article": 7.44
       }
     ],
     "underperforming_tags": [

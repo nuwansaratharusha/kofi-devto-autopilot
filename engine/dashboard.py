@@ -31,6 +31,7 @@ from engine.exporter import load_bundle_texts
 from engine.models import PILLAR_META, SERIES_30D_NAME, series_day_denominator
 from engine.nasio_client import write_nasio_setup_guide
 from engine.patreon_client import write_patreon_setup_guide
+from engine.reach_forecast import compute_24h_reach_forecast
 from engine.seo_geo import AI_CRAWLERS, REQUIRED_JSONLD_TYPES, audit_site_seo_geo
 from engine.site_builder import SITE_STYLESHEET
 from engine.trend_research import research_market_trends
@@ -86,7 +87,7 @@ DASHBOARD_PAGE_META: dict[str, dict[str, str]] = {
         "static_href": "./dashboard-platforms.html",
         "breadcrumb": "Platforms",
         "heading": "Platform Insights, Top Articles & Channel Verdicts",
-        "subtitle": "Live distribution across DEV.to, Whop, Medium (@nuwansarat), Patreon, Web Hub, Substack, Pinterest, and Blogger.",
+        "subtitle": "Live distribution across DEV.to, Whop, Medium (@nuwansarat), Patreon, Web Hub, Substack, X (x.com), Pinterest, and Blogger.",
     },
     "actions": {
         "nav_label": "Action Desk",
@@ -456,7 +457,7 @@ def _build_trends_and_listing_readiness(
     return {
         "pillars": pillars_out,
         "listing_readiness": {
-            "configured_channels": 6,
+            "configured_channels": 7,
             "publications_count": len(PUBLICATIONS),
             "radar_communities_count": len(RADAR_COMMUNITIES),
             "max_storefront_links": MAX_STOREFRONT_LINKS_PER_ARTICLE,
@@ -623,6 +624,7 @@ def build_insights_payload(
         web_m = metrics_by_slug_ch.get((art.slug, "canonical_site"))
         pin_m = metrics_by_slug_ch.get((art.slug, "pinterest"))
         blg_m = metrics_by_slug_ch.get((art.slug, "blogger"))
+        x_m = metrics_by_slug_ch.get((art.slug, "x"))
 
         dev_v = int(dev_m.views) if dev_m else 0
         dev_r = int(dev_m.reactions) if dev_m else 0
@@ -638,11 +640,14 @@ def build_insights_payload(
         web_v = int(web_m.views) if web_m else 0
         pin_v = int(pin_m.views) if pin_m else 0
         blg_v = int(blg_m.views) if blg_m else 0
+        x_v = int(x_m.views) if x_m else 0
+        x_r = int(x_m.reactions) if x_m else 0
+        x_c = int(x_m.comments) if x_m else 0
 
-        tot_v = dev_v + wh_v + pt_v + med_v + sub_v + web_v + pin_v + blg_v
+        tot_v = dev_v + wh_v + pt_v + med_v + sub_v + web_v + pin_v + blg_v + x_v
         tot_clicks = sum(
             int(x.clicks)
-            for x in (dev_m, wh_m, pt_m, med_m, sub_m, web_m, pin_m, blg_m)
+            for x in (dev_m, wh_m, pt_m, med_m, sub_m, web_m, pin_m, blg_m, x_m)
             if x is not None
         )
         tot_eng = (
@@ -652,6 +657,8 @@ def build_insights_payload(
             + wh_c
             + sub_r
             + sub_c
+            + x_r
+            + x_c
             + (int(pt_m.reactions + pt_m.comments) if pt_m else 0)
         )
         dur_ms = float(art.verification.get("total_duration_ms", 0.0) or 0.0)
@@ -701,6 +708,7 @@ def build_insights_payload(
                 "substack_views": sub_v,
                 "substack_reactions": sub_r,
                 "substack_comments": sub_c,
+                "x_views": x_v,
                 "clicks": tot_clicks,
                 "engagement": max(tot_eng, tot_clicks),
             }
@@ -734,6 +742,7 @@ def build_insights_payload(
     pins_ready_n = sum(
         1 for a in verified_articles if (config.site_dir / "pins" / f"{a.slug}.png").is_file() or a.pinterest_pin_id
     )
+    x_live_n = sum(1 for m in metrics if m.channel == "x" and (m.views > 0 or m.clicks > 0))
 
     platforms_list: list[dict[str, Any]] = [
         {
@@ -856,6 +865,21 @@ def build_insights_payload(
             "external_url": f"{config.canonical_base_url}/",
             "accent": "#64748b",
         },
+        {
+            "key": "x",
+            "name": "X (x.com · 2-Post Technical Threads)",
+            "mode": "LIVE THREADS" if x_live_n > 0 else "THREAD PACK READY",
+            "connected": bool(getattr(config, "x_profile_url", "")),
+            "live_count": x_live_n,
+            "prepared_count": total_verified_n,
+            "views": ch_rollups["x"]["views"],
+            "reactions": ch_rollups["x"]["reactions"],
+            "comments": ch_rollups["x"]["comments"],
+            "clicks": ch_rollups["x"]["clicks"],
+            "net_usd": float((exp_report["channels"].get("x") or {}).get("net_usd", 0.0)),
+            "external_url": getattr(config, "x_profile_url", "") or "https://x.com",
+            "accent": "#171717",
+        },
     ]
 
     max_plat_views = max([p["views"] for p in platforms_list] + [1])
@@ -884,6 +908,11 @@ def build_insights_payload(
     slot_info = _next_colombo_slot_info()
     disk_info = _disk_health_info(config.project_root)
     daily_budget = persist_daily_budget_checkpoint(eff_db, config)
+    reach_forecast = daily_budget.get("reach_forecast") or compute_24h_reach_forecast(
+        eff_db,
+        config,
+        daily_budget=daily_budget,
+    )
     active_cyc = daily_budget["active_cycle"]
     runway_stat = daily_budget["runway"]
     seo_geo_health = _build_seo_geo_health(config, verified_articles)
@@ -929,6 +958,7 @@ def build_insights_payload(
             "total_platforms": len(platforms_list),
         },
         "daily_budget": daily_budget,
+        "reach_forecast": reach_forecast,
         "seo_geo": seo_geo_health,
         "trends_and_listing": trends_and_listing,
         "platforms": platforms_list,
@@ -3046,6 +3076,141 @@ def render_insights_dashboard_html(
     shown_initial = min(8, len(curriculum_items))
 
     db_budget = data.get("daily_budget") or persist_daily_budget_checkpoint(PipelineDatabase(config.db_path), config)
+    rf_data = data.get("reach_forecast") or db_budget.get("reach_forecast") or compute_24h_reach_forecast(
+        db,
+        config,
+        daily_budget=db_budget,
+    )
+    rf_totals = rf_data.get("totals") or {}
+    rf_imp = rf_totals.get("impressions") or {"conservative": 0, "base": 0, "upside": 0}
+    rf_clk = rf_totals.get("clicks") or {"conservative": 0, "base": 0, "upside": 0}
+    rf_fol = rf_totals.get("new_followers") or {"conservative": 0, "base": 0, "upside": 0}
+    rf_conv = rf_data.get("conversion_math") or {}
+    rf_prob = rf_conv.get("hit_1usd_probability_pct") or {"conservative": 0.0, "base": 0.0, "upside": 0.0}
+    rf_req_v = rf_conv.get("required_views_at_observed_ctr") or {"conservative": 0, "base": 0, "upside": 0}
+    rf_req_c = rf_conv.get("required_clicks_for_1_sale") or {"conservative": 100, "base": 50, "upside": 29}
+    rf_obs = rf_data.get("observed_baseline") or {}
+    rf_hours = float(rf_data.get("hours_remaining", 24.0))
+    rf_assess = str(rf_conv.get("honest_assessment") or "").replace("`", "")
+    rf_channel_rows_html: list[str] = []
+    for rfc in rf_data.get("channels") or []:
+        c_imp = rfc.get("impressions") or {}
+        c_clk = rfc.get("clicks") or {}
+        c_fol = rfc.get("new_followers") or {}
+        c_rat = str(rfc.get("rationale") or "").replace("`", "")
+        rf_channel_rows_html.append(
+            f"<tr>"
+            f"<td><strong>{html.escape(str(rfc.get('label') or rfc.get('channel') or ''))}</strong>"
+            f'<div style="font-size:0.76rem;color:var(--text-muted);">{html.escape(c_rat)}</div></td>'
+            f'<td class="tabular">{int(rfc.get("assets_live", 0))}</td>'
+            f'<td class="tabular">{int(c_imp.get("conservative", 0))} / <strong>{int(c_imp.get("base", 0))}</strong> / {int(c_imp.get("upside", 0))}</td>'
+            f'<td class="tabular">{int(c_clk.get("conservative", 0))} / <strong>{int(c_clk.get("base", 0))}</strong> / {int(c_clk.get("upside", 0))}</td>'
+            f'<td class="tabular">+{int(c_fol.get("conservative", 0))} / <strong>+{int(c_fol.get("base", 0))}</strong> / +{int(c_fol.get("upside", 0))}</td>'
+            f"</tr>"
+        )
+    rf_warm_paths_html = "".join(
+        f"<li>{html.escape(str(wp).replace('`', ''))}</li>"
+        for wp in (rf_conv.get("warm_conversion_paths") or [])
+    )
+
+    reach_forecast_overview_html = f"""        <section id="reach-forecast-band" class="cf-band" aria-labelledby="reach-forecast-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <div class="meta-row" style="margin-bottom:0.3rem;">
+                  <span class="badge badge-verified tabular">24H REACH &amp; FOLLOWER FORECAST</span>
+                  <span class="badge tabular">{rf_hours:.1f}h UNTIL 3:30 PM IST CUTOFF</span>
+                  <span class="badge tabular">BASELINE: {int(rf_obs.get("total_views", 0))} VIEWS · {float(rf_obs.get("observed_ctr_pct", 0.0)):.2f}% CTR · {int(rf_obs.get("patreon_followers_baseline", 29))} PATREON FOLLOWERS</span>
+                </div>
+                <h2 id="reach-forecast-heading" class="cf-panel-title">Expected 24h Reach, Follower Growth &amp; $1.00 Conversion Math</h2>
+                <p class="cf-panel-subtitle">{html.escape(rf_assess)}</p>
+              </div>
+              <div class="cta-row">
+                <a class="btn" href="{_nav_href('platforms')}" data-nav-page="platforms">Channel Breakdown →</a>
+                <a class="btn" href="{_nav_href('revenue')}" data-nav-page="revenue">Conversion Math →</a>
+              </div>
+            </div>
+            <div class="cf-kpi-panel" style="margin-top:0.8rem;">
+              <div class="cf-kpi-cell">
+                <span class="cf-kpi-kicker">Expected Views (Cons / Base / Up)</span>
+                <span class="cf-kpi-number tabular">{rf_imp["conservative"]} – {rf_imp["upside"]}</span>
+                <span class="cf-kpi-sub">Base projection: <strong>{rf_imp["base"]}</strong> across 7 channels</span>
+              </div>
+              <div class="cf-kpi-cell">
+                <span class="cf-kpi-kicker">Expected Clicks</span>
+                <span class="cf-kpi-number tabular">{rf_clk["conservative"]} – {rf_clk["upside"]}</span>
+                <span class="cf-kpi-sub">Base: <strong>{rf_clk["base"]}</strong> outbound/storefront clicks</span>
+              </div>
+              <div class="cf-kpi-cell">
+                <span class="cf-kpi-kicker">Expected New Followers</span>
+                <span class="cf-kpi-number tabular">+{rf_fol["conservative"]} – +{rf_fol["upside"]}</span>
+                <span class="cf-kpi-sub">Base: <strong>+{rf_fol["base"]}</strong> net new followers/subs</span>
+              </div>
+              <div class="cf-kpi-cell">
+                <span class="cf-kpi-kicker">$1.00 Hit Probability</span>
+                <span class="cf-kpi-number tabular">{rf_prob["base"]:.1f}%</span>
+                <span class="cf-kpi-sub">Range: {rf_prob["conservative"]:.1f}% – {rf_prob["upside"]:.1f}% (needs ~{rf_req_v["base"]:,} cold views or 1 warm sale)</span>
+              </div>
+            </div>
+          </div>
+        </section>"""
+
+    reach_forecast_platforms_html = f"""        <section id="platforms-reach-forecast" class="cf-band" aria-labelledby="platforms-forecast-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <span class="topic-label" style="margin-bottom:0.15rem;">Deterministic 24h Projection ({rf_hours:.1f}h Remaining)</span>
+                <h2 id="platforms-forecast-heading" class="cf-panel-title">24h Reach &amp; Follower Forecast by Channel (Cons / Base / Upside)</h2>
+              </div>
+              <span class="badge badge-verified tabular">Total Base: {rf_imp["base"]} views · {rf_clk["base"]} clicks · +{rf_fol["base"]} followers</span>
+            </div>
+            <div class="table-scroll" style="margin-top:0.75rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Channel</th>
+                    <th scope="col">Assets</th>
+                    <th scope="col">Impressions (Cons / Base / Up)</th>
+                    <th scope="col">Clicks (Cons / Base / Up)</th>
+                    <th scope="col">New Followers (Cons / Base / Up)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {"".join(rf_channel_rows_html)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>"""
+
+    reach_forecast_revenue_html = f"""        <section id="revenue-reach-forecast" class="cf-band" aria-labelledby="revenue-forecast-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <span class="topic-label" style="margin-bottom:0.15rem;">Traffic-to-$1.00-Net Conversion Math</span>
+                <h2 id="revenue-forecast-heading" class="cf-panel-title">24h Reach Forecast &amp; Required Traffic to Clear $1.00 Net</h2>
+                <p class="cf-panel-subtitle">{html.escape(rf_assess)}</p>
+              </div>
+              <span class="badge badge-verified tabular">$1.00 Hit Odds: {rf_prob["conservative"]:.1f}% / {rf_prob["base"]:.1f}% / {rf_prob["upside"]:.1f}%</span>
+            </div>
+            <div class="cf-two-col" style="margin-top:0.85rem;">
+              <div class="card">
+                <h3>Cold Funnel Math ({float(rf_obs.get("observed_ctr_pct", 0.0)):.2f}% Observed CTR)</h3>
+                <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+                  Required clicks for 1 cold sale: <strong>{rf_req_c["upside"]}</strong> (upside 3.5% CVR) · <strong>{rf_req_c["base"]}</strong> (base 2.0% CVR) · <strong>{rf_req_c["conservative"]}</strong> (1.0% CVR).<br />
+                  Required views at observed CTR: <strong>{rf_req_v["upside"]:,}</strong> – <strong>{rf_req_v["conservative"]:,}</strong> views (base <strong>{rf_req_v["base"]:,}</strong>).
+                </p>
+              </div>
+              <div class="card">
+                <h3>Highest-Leverage Paths Before 3:30 PM IST</h3>
+                <ul style="margin:0;padding-left:1.15rem;font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+                  {rf_warm_paths_html}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>"""
+
     ac_cyc = db_budget["active_cycle"]
     rw_stat = db_budget["runway"]
     wb_bridge = db_budget["whop_10d_bridge"]
@@ -3180,6 +3345,8 @@ def render_insights_dashboard_html(
 
 {daily_banner_html}
 
+{reach_forecast_overview_html}
+
         <section class="cf-band" aria-label="Executive Telemetry Summary">
           <div class="cf-kpi-panel">
             <div class="cf-kpi-cell">
@@ -3304,7 +3471,7 @@ def render_insights_dashboard_html(
 {chr(10).join(pillar_rows_html)}
               </ul>
               <div class="meta-row" style="margin-top:0.75rem;">
-                <span class="badge tabular">{int(listing_r.get("configured_channels", 6))} Channels</span>
+                <span class="badge tabular">{int(listing_r.get("configured_channels", 7))} Channels</span>
                 <span class="badge tabular">{int(listing_r.get("publications_count", 5))} Tech Pubs</span>
                 <span class="badge tabular">{int(listing_r.get("radar_communities_count", 6))} Dev Communities</span>
                 <span class="badge badge-verified tabular">&le; {int(listing_r.get("max_storefront_links", 2))} Storefront Links/Post</span>
@@ -3376,6 +3543,8 @@ def render_insights_dashboard_html(
           </div>
         </section>
 
+{reach_forecast_platforms_html}
+
         <section class="cf-band" aria-labelledby="channel-verdicts-heading">
           <div class="cf-panel">
             <div class="cf-panel-head">
@@ -3444,6 +3613,7 @@ def render_insights_dashboard_html(
                     <option value="devto">DEV.to</option>
                     <option value="whop">Whop Forum</option>
                     <option value="patreon">Patreon</option>
+                    <option value="x">X (x.com)</option>
                   </select>
                 </div>
                 <div class="cf-field">
@@ -3632,6 +3802,8 @@ def render_insights_dashboard_html(
             </div>
           </div>
         </section>
+
+{reach_forecast_revenue_html}
 
         <section class="cf-band" aria-labelledby="scoreboard-heading">
           <div class="cf-panel">

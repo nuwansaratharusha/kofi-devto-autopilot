@@ -69,6 +69,23 @@
       "unmetered": true,
       "copy": "[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python\n\nValidating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 22/30) in 30 Days of Zero-Cost Production Pyt\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=running-multi-step-ai-agent-tool-pipelines-witho&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack",
       "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/",
+      "single_post": "[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python \u2014 verified 2 python3 -I checks in 96 ms (0...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/",
+      "thread_post_1": "1/2 [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python. Verified 2 python3 -I blocks in 96 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/",
+      "thread_post_2": "2/2 Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day22&slug=running-multi-step-ai-ag&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 275,
+        "thread_post_1": 276,
+        "thread_post_2": 277
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python. Verified 2 python3 -I blocks in 96 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/\n\n2/2 Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day22&slug=running-multi-step-ai-ag&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
     }
   },
   "discovery_signals": {
