@@ -724,6 +724,12 @@ DASHBOARD_EXTRA_CSS = """
   .btn, .nav-link, .ed-desk-tab {
     transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease, border-color 140ms ease;
   }
+  a.badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+  }
   .btn:active, .nav-link:active, .ed-desk-tab:active {
     transform: scale(0.98);
   }
@@ -1460,10 +1466,16 @@ DASHBOARD_INTERACTIVE_JS = r"""
       showPoint(idx);
     });
     hitRect.addEventListener('pointerleave', function () {
+      chartState.activeIndex = -1;
       crossG.setAttribute('visibility', 'hidden');
       if (tooltip) tooltip.hidden = true;
     });
     svg.appendChild(hitRect);
+    if (chartState.activeIndex >= 0 && chartState.activeIndex < pts.length) {
+      showPoint(chartState.activeIndex);
+    } else if (tooltip) {
+      tooltip.hidden = true;
+    }
   }
 
   // Keyboard accessible chart scrubbing
@@ -1481,7 +1493,14 @@ DASHBOARD_INTERACTIVE_JS = r"""
         renderChart();
         var p = pts[next];
         announce((p.day_badge || p.date || '') + ': ' + (p.views || 0) + ' views, ' + (p.clicks || 0) + ' clicks.');
+      } else if (ev.key === 'Escape') {
+        chartState.activeIndex = -1;
+        renderChart();
       }
+    });
+    stageEl.addEventListener('blur', function () {
+      chartState.activeIndex = -1;
+      renderChart();
     });
   }
 
@@ -2046,7 +2065,7 @@ def render_insights_dashboard_html(
     mode_pill_txt = "STATIC SNAPSHOT" if static_mode else "LIVE TELEMETRY"
     disk = data["automation"]["disk"]
     style_head_html = (
-        f'  <link rel="stylesheet" href="./assets/style.css" />\n  <style>\n{DASHBOARD_EXTRA_CSS}\n  </style>'
+        f'  <link rel="stylesheet" href="./style.css" />\n  <style>\n{DASHBOARD_EXTRA_CSS}\n  </style>'
         if static_mode
         else f"  <style>\n{SITE_STYLESHEET}\n{DASHBOARD_EXTRA_CSS}\n  </style>"
     )

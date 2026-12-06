@@ -91,6 +91,8 @@ class TestInsightsDashboardEndToEnd(unittest.TestCase):
             self.assertIn("Gilda+Display", static_text)
             self.assertIn('id="cf-main-svg"', static_text)
             self.assertIn('content="noindex, nofollow"', static_text)
+            self.assertIn('href="./style.css"', static_text)
+            self.assertTrue((cfg.site_dir / "style.css").is_file())
 
             # Boot localhost dashboard server and test /dashboard, /api/insights, CSRF & /api/actions/*
             server = ThreadingHTTPServer(("127.0.0.1", 0), create_dashboard_handler(cfg))
