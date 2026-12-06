@@ -1,6 +1,6 @@
 {
   "status": "provisioned",
-  "synced_at": "2026-12-05T19:01:21Z",
+  "synced_at": "2026-12-06T03:02:30Z",
   "company_id": "biz_Af4z3lgivbct7t",
   "forum_experience_id": "exp_PZIkF3VfAuEVXy,exp_vnkaw8jVVwdlhz",
   "chat_experience_id": "exp_9vBHP5tAgRVzDk",
@@ -43,7 +43,7 @@
     },
     {
       "sku": "complete-18day-python-reliability-code-pack",
-      "title": "Complete 18-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
+      "title": "Complete 21-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
       "price_usd": 6,
       "product_id": "prod_KhJL339Xv3lcN",
       "product_operation": "reused",

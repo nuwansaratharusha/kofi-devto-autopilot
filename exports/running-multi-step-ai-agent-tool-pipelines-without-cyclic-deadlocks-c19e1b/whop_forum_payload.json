@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadloc...",
+  "content": "**[Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python**\n*Track: Fault-Tolerant AI & API Guardrails \u00b7 785 words \u00b7 2 Python 3.11+ blocks verified in 95.7 ms*\n\nValidating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.\n\n- **Read Full Ordered Tutorial (`Day 22/30`):** https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day22&slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}

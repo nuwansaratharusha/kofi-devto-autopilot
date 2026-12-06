@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:44:31Z",
+  "generated_at": "2026-12-06T03:03:14Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -9,7 +9,7 @@
     "days_elapsed": 19,
     "days_remaining": 12,
     "target_daily_articles": 30,
-    "verified_articles_built": 21
+    "verified_articles_built": 22
   },
   "totals": {
     "paid_orders": 0,
@@ -119,8 +119,8 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 21,
-      "posts_remote_id_logged": 22,
+      "posts_prepared": 22,
+      "posts_remote_id_logged": 23,
       "views": 22,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -137,7 +137,7 @@
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 21,
+      "posts_prepared": 22,
       "posts_remote_id_logged": 4,
       "views": 0,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 21,
+      "posts_prepared": 22,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,26 +176,26 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 21,
-      "posts_remote_id_logged": 21,
-      "views": 131,
+      "posts_prepared": 22,
+      "posts_remote_id_logged": 22,
+      "views": 143,
       "clicks": 4,
-      "ctr_pct": 3.05,
+      "ctr_pct": 2.8,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (131 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (143 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (131 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (143 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 21,
-      "posts_remote_id_logged": 21,
+      "posts_prepared": 22,
+      "posts_remote_id_logged": 22,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 21,
+      "posts_prepared": 22,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -236,22 +236,22 @@
     "pillar_a": {
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
-      "articles_verified": 9,
-      "views": 64,
+      "articles_verified": 10,
+      "views": 66,
       "clicks": 4,
-      "ctr_pct": 6.25,
+      "ctr_pct": 6.06,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (64 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (66 views, 4 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_b": {
       "pillar": "pillar_b",
       "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
       "articles_verified": 6,
-      "views": 60,
+      "views": 70,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -259,7 +259,7 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (60 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (70 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_c": {
       "pillar": "pillar_c",
@@ -292,8 +292,8 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 21,
-        "posts_remote_id_logged": 22,
+        "posts_prepared": 22,
+        "posts_remote_id_logged": 23,
         "views": 22,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (22 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -302,7 +302,7 @@
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 21,
+        "posts_prepared": 22,
         "posts_remote_id_logged": 4,
         "views": 0,
         "clicks": 0,
@@ -315,7 +315,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 21,
+        "posts_prepared": 22,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -325,18 +325,18 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 21,
-        "posts_remote_id_logged": 21,
-        "views": 131,
+        "posts_prepared": 22,
+        "posts_remote_id_logged": 22,
+        "views": 143,
         "clicks": 4,
-        "diagnostic_note": "Top-of-funnel reach confirmed (131 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "diagnostic_note": "Top-of-funnel reach confirmed (143 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 21,
-        "posts_remote_id_logged": 21,
+        "posts_prepared": 22,
+        "posts_remote_id_logged": 22,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to."
@@ -348,7 +348,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 21,
+        "posts_prepared": 22,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -362,6 +362,24 @@
   "content_velocity": {
     "as_of_date": "2026-12-06",
     "top_articles": [
+      {
+        "slug": "what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f",
+        "series_day": 19,
+        "title": "What SQLite Actually Does When 10 AI Agents Write Shared State at Once",
+        "pillar": "pillar_b",
+        "tags": [
+          "ai",
+          "python",
+          "sqlite",
+          "agents"
+        ],
+        "age_days": 2,
+        "total_views": 10,
+        "total_clicks": 0,
+        "views_per_day": 5.0,
+        "engagement_rate_pct": 0.0,
+        "devto_live": true
+      },
       {
         "slug": "atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea",
         "series_day": 11,
@@ -433,24 +451,6 @@
         "views_per_day": 1.5,
         "engagement_rate_pct": 0.0,
         "devto_live": true
-      },
-      {
-        "slug": "zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91",
-        "series_day": 12,
-        "title": "Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification",
-        "pillar": "pillar_c",
-        "tags": [
-          "security",
-          "python",
-          "api",
-          "backend"
-        ],
-        "age_days": 9,
-        "total_views": 13,
-        "total_clicks": 0,
-        "views_per_day": 1.44,
-        "engagement_rate_pct": 0.0,
-        "devto_live": true
       }
     ],
     "top_performing_tags": [
@@ -465,6 +465,12 @@
         "articles": 1,
         "total_views": 12,
         "avg_views_per_article": 12.0
+      },
+      {
+        "tag": "sqlite",
+        "articles": 6,
+        "total_views": 70,
+        "avg_views_per_article": 11.67
       },
       {
         "tag": "api",
@@ -486,15 +492,9 @@
       },
       {
         "tag": "architecture",
-        "articles": 6,
+        "articles": 7,
         "total_views": 61,
-        "avg_views_per_article": 10.17
-      },
-      {
-        "tag": "sqlite",
-        "articles": 6,
-        "total_views": 60,
-        "avg_views_per_article": 10.0
+        "avg_views_per_article": 8.71
       },
       {
         "tag": "devops",
@@ -504,15 +504,14 @@
       }
     ],
     "underperforming_tags": [
-      "fintech",
-      "sql",
       "programming",
-      "agents"
+      "fintech",
+      "sql"
     ],
     "underperforming_pillars": [],
     "trending_recommendations": [
-      "Double down on highest-velocity tags (#automation, #performance, #api) via live DEV.to & HN trend harvesting.",
-      "Auto-demoted low-CTR static tags (#fintech, #sql, #programming, #agents) below live AI/MCP/SQLite trending signals."
+      "Double down on highest-velocity tags (#automation, #performance, #sqlite) via live DEV.to & HN trend harvesting.",
+      "Auto-demoted low-CTR static tags (#programming, #fintech, #sql) below live AI/MCP/SQLite trending signals."
     ]
   }
 }

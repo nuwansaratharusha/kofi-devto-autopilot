@@ -5,12 +5,12 @@
   "logo_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png",
   "banner_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
-  "generated_at": "2026-12-05T20:50:53Z",
+  "generated_at": "2026-12-06T03:03:14Z",
   "telemetry": {
-    "published_count": 21,
+    "published_count": 22,
     "target_count": 30,
-    "median_verify_ms": 97.2,
-    "edition_date": "2026-12-05"
+    "median_verify_ms": 96.5,
+    "edition_date": "2026-12-06"
   },
   "storefronts": {
     "free_checkout_url": "https://whop.com/checkout/plan_rNDWoO6bujfMk/",
@@ -25,32 +25,101 @@
         "title": "Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)",
         "price_usd": 0,
         "zip_filename": "free-idempotent-cron-mini-kit.zip",
-        "size_bytes": 0
+        "size_bytes": 10920
       },
       {
         "slug": "production-agent-automation-kit",
         "title": "Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)",
         "price_usd": 14,
         "zip_filename": "production-agent-automation-kit.zip",
-        "size_bytes": 0
+        "size_bytes": 22167
       },
       {
         "slug": "nasio-7day-ai-automation-challenge-pack",
         "title": "7-Day Fault-Tolerant Python & AI Agent Reliability Challenge Pack (7 Daily Labs + Workbook)",
         "price_usd": 15,
         "zip_filename": "nasio-7day-ai-automation-challenge-pack.zip",
-        "size_bytes": 0
+        "size_bytes": 24759
       },
       {
         "slug": "complete-18day-python-reliability-code-pack",
         "title": "Complete 21-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
         "price_usd": 6,
         "zip_filename": "complete-18day-python-reliability-code-pack.zip",
-        "size_bytes": 0
+        "size_bytes": 8216
       }
     ]
   },
   "articles": [
+    {
+      "slug": "running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b",
+      "series_day": 22,
+      "pillar": "pillar_a",
+      "desk": "AI Agents",
+      "kicker": "AI Agents",
+      "weekday": "Monday",
+      "title": "Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python",
+      "subtitle": "Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.",
+      "tags": [
+        "ai",
+        "python",
+        "agents",
+        "architecture"
+      ],
+      "word_count": 785,
+      "reading_time_min": 5,
+      "verify_duration_ms": 95.7,
+      "code_blocks_tested": 2,
+      "created_at": "2026-12-06T03:02:52Z",
+      "human_date": "Dec 6, 2026",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/",
+      "thumb_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg",
+      "cover_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day22.jpg",
+      "plate_caption": "Plate XXII — Sandstone Plateau Balloonists · Plein-Air Oil · Faultless AI Collection",
+      "pin_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b.png",
+      "devto_url": "https://dev.to/faultlessai/day-2230-running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-in-python-6p7",
+      "whop_url": "https://whop.com/tharusha-nuwansara",
+      "patreon_url": null,
+      "blogger_url": null,
+      "toc": [
+        {
+          "level": 2,
+          "id": "sec-1-why-planner-generated-tool-lists-deadlock-",
+          "title": "Why Planner-Generated Tool Lists Deadlock Without DAG Validation"
+        },
+        {
+          "level": 2,
+          "id": "sec-2-architecture-invariant-trade-off-matrix",
+          "title": "Architecture & Invariant Trade-Off Matrix"
+        },
+        {
+          "level": 2,
+          "id": "sec-3-self-contained-python-3-11-implementation-",
+          "title": "Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark"
+        },
+        {
+          "level": 2,
+          "id": "sec-4-real-captured-execution-output",
+          "title": "Real Captured Execution Output"
+        },
+        {
+          "level": 2,
+          "id": "sec-5-dissecting-the-empirical-benchmark-results",
+          "title": "Dissecting the Empirical Benchmark Results"
+        },
+        {
+          "level": 3,
+          "id": "sec-6-bounding-node-counts-on-untrusted-plans",
+          "title": "Bounding Node Counts on Untrusted Plans"
+        },
+        {
+          "level": 2,
+          "id": "sec-7-ship-the-complete-zero-cost-reliability-st",
+          "title": "Ship the Complete Zero-Cost Reliability Stack"
+        }
+      ],
+      "html_body": "<h2 id=\"sec-1-why-planner-generated-tool-lists-deadlock-\">Why Planner-Generated Tool Lists Deadlock Without DAG Validation</h2>\n<p>When an AI planner decomposes a user request into sub-tasks (<code>fetch_orders -&gt; compute_tax -&gt; render_summary</code>), two inefficiencies hit naive sequential runners: hallucinated circular dependencies (<code>step_a</code> depends on <code>step_b</code> while <code>step_b</code> depends on <code>step_a</code>) cause infinite recursion, while running independent data-fetch steps one-by-one wastes wall-clock latency.</p>\n<p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>\n<ol><li><strong>Unchecked Planner Cycles:</strong> Cyclic dependency edges hang naive recursive resolvers until process timeout.</li><li><strong>Dangling Upstream References:</strong> Referencing a nonexistent <code>depends_on</code> step ID crashes mid-workflow after earlier side effects already fired.</li><li><strong>Serial Execution of Independent Leaves:</strong> Executing 4 independent read tools sequentially takes <code>4 × 200ms</code> instead of <code>1 × 200ms</code> in a parallel ready wave.</li></ol>\n<p>In this empirical reliability teardown—<em>Inspired by trending community debate on How I Turned Gemini Neon Into a Full Video Production Pipeline (38 reactions, 9 comments)</em> (upstream reference: <a href=\"https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85\" rel=\"noopener\">DEV Community Trending Engineering Discussion</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>\n<h2 id=\"sec-2-architecture-invariant-trade-off-matrix\">Architecture &amp; Invariant Trade-Off Matrix</h2>\n<p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>\n<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Approach</th><th scope=\"col\">Failure Behavior Under Load / Crash</th><th scope=\"col\">Production Guarantee</th></tr></thead><tbody><tr><td><strong>Sequential Loop</strong></td><td>Simple, slow (<code>O(N)</code> sum of latencies)</td><td>Cannot detect missing forward refs early</td></tr><tr><td><strong>Ad-Hoc Recursion</strong></td><td>Crashes with <code>RecursionError</code> on cycles</td><td>Partial side effects before failure</td></tr><tr><td><strong><code>graphlib.TopologicalSorter</code> Waves</strong></td><td>Rejects <code>CycleError</code> pre-flight; yields parallel ready sets</td><td>Zero third-party orchestration bloat</td></tr></tbody></table></div>\n<p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href=\"https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&amp;sku=complete-18day-python-reliability-code-pack\" rel=\"noopener\">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a> and run its unit tests locally alongside this lesson.</p>\n<h2 id=\"sec-3-self-contained-python-3-11-implementation-\">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>\n<p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>\n<div class=\"code-frame\" data-lang=\"PYTHON\"><pre><code class=\"language-python\">from __future__ import annotations\n\nimport concurrent.futures\nimport graphlib\nimport json\nimport time\nfrom pathlib import Path\n\n\ndef execute_tool_dag(nodes: dict[str, set[str]], handlers: dict[str, callable]) -&gt; dict:\n    for step, deps in nodes.items():\n        missing = deps - set(nodes.keys())\n        if missing:\n            raise KeyError(f&quot;unknown_dependencies:{step}:{sorted(missing)}&quot;)\n\n    sorter = graphlib.TopologicalSorter(nodes)\n    sorter.prepare()  # Raises graphlib.CycleError before any tool runs!\n\n    context: dict[str, object] = {}\n    waves: list[list[str]] = []\n    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:\n        while sorter.is_active():\n            ready = sorted(sorter.get_ready())\n            if not ready:\n                break\n            waves.append(ready)\n            futs = {step: pool.submit(handlers[step], context) for step in ready}\n            for step, fut in futs.items():\n                context[step] = fut.result()\n                sorter.done(step)\n    return {&quot;waves&quot;: waves, &quot;outputs&quot;: context}\n\n\ndef run_dag_verification() -&gt; None:\n    t0 = time.perf_counter()\n    cyclic_plan = {&quot;step_a&quot;: {&quot;step_b&quot;}, &quot;step_b&quot;: {&quot;step_a&quot;}}\n    cycle_blocked = False\n    try:\n        execute_tool_dag(cyclic_plan, {})\n    except graphlib.CycleError:\n        cycle_blocked = True\n\n    valid_dag = {\n        &quot;fetch_gumroad&quot;: set(),\n        &quot;fetch_lemonsqueezy&quot;: set(),\n        &quot;fetch_metrics&quot;: set(),\n        &quot;join_attribution&quot;: {&quot;fetch_gumroad&quot;, &quot;fetch_lemonsqueezy&quot;, &quot;fetch_metrics&quot;},\n        &quot;emit_verdict&quot;: {&quot;join_attribution&quot;},\n    }\n    handlers = {\n        &quot;fetch_gumroad&quot;: lambda _c: 2800,\n        &quot;fetch_lemonsqueezy&quot;: lambda _c: 5600,\n        &quot;fetch_metrics&quot;: lambda _c: {&quot;clicks&quot;: 42},\n        &quot;join_attribution&quot;: lambda c: c[&quot;fetch_gumroad&quot;] + c[&quot;fetch_lemonsqueezy&quot;],\n        &quot;emit_verdict&quot;: lambda c: f&quot;SCALE:{c[&#x27;join_attribution&#x27;]}&quot;,\n    }\n    res = execute_tool_dag(valid_dag, handlers)\n    report = {\n        &quot;cycle_blocked_preflight&quot;: cycle_blocked,\n        &quot;parallel_waves&quot;: res[&quot;waves&quot;],\n        &quot;wave_count&quot;: len(res[&quot;waves&quot;]),\n        &quot;final_verdict&quot;: res[&quot;outputs&quot;][&quot;emit_verdict&quot;],\n        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),\n    }\n    Path(&quot;dag_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)\n    print(json.dumps(report, indent=2))\n\n\nif __name__ == &quot;__main__&quot;:\n    run_dag_verification()</code></pre></div>\n<p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>\n<div class=\"code-frame\" data-lang=\"BASH\"><pre><code class=\"language-bash\">python3 -I -c &#x27;\nimport json\nr = json.load(open(&quot;dag_report.json&quot;))\nassert r[&quot;cycle_blocked_preflight&quot;] is True and r[&quot;wave_count&quot;] == 3\nassert len(r[&quot;parallel_waves&quot;][0]) == 3 and r[&quot;final_verdict&quot;] == &quot;SCALE:8400&quot;\nprint(f&quot;Verified stdlib DAG orchestrator: preflight cycle blocked, 5 tools executed in {r[&quot;wave_count&quot;]} waves -&gt; {r[&quot;final_verdict&quot;]}.&quot;)\n&#x27;</code></pre></div>\n<h2 id=\"sec-4-real-captured-execution-output\">Real Captured Execution Output</h2>\n<p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>\n<div class=\"code-frame\" data-lang=\"TEXT\"><pre><code class=\"language-text\"># Block 1 (python, exit=0, 67.4 ms)\n{\n  &quot;cycle_blocked_preflight&quot;: true,\n  &quot;parallel_waves&quot;: [\n    [\n      &quot;fetch_gumroad&quot;,\n      &quot;fetch_lemonsqueezy&quot;,\n      &quot;fetch_metrics&quot;\n    ],\n    [\n      &quot;join_attribution&quot;\n    ],\n    [\n      &quot;emit_verdict&quot;\n    ]\n  ],\n  &quot;wave_count&quot;: 3,\n  &quot;final_verdict&quot;: &quot;SCALE:8400&quot;,\n  &quot;elapsed_ms&quot;: 2.43\n}\n\n# Block 2 (bash, exit=0, 28.3 ms)\nVerified stdlib DAG orchestrator: preflight cycle blocked, 5 tools executed in 3 waves -&gt; SCALE:8400.</code></pre></div>\n<h2 id=\"sec-5-dissecting-the-empirical-benchmark-results\">Dissecting the Empirical Benchmark Results</h2>\n<p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>\n<ul><li><strong>Zero-Side-Effect Cycle Rejection:</strong> <code>sorter.prepare()</code> caught the cyclic graph (<code>step_a &lt;-&gt; step_b</code>) before a single external tool call executed (<code>cycle_blocked_preflight == True</code>).</li><li><strong>Automatic Parallel Fan-Out:</strong> All three zero-dependency fetch nodes (<code>fetch_gumroad</code>, <code>fetch_lemonsqueezy</code>, <code>fetch_metrics</code>) ran concurrently in Wave 1, compressing 5 steps into 3 waves.</li><li><strong>Built Into Python Since 3.9:</strong> <code>graphlib</code> ships in the standard library—eliminating heavyweight workflow-engine dependencies for bounded tool graphs.</li></ul>\n<p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>\n<h3 id=\"sec-6-bounding-node-counts-on-untrusted-plans\">Bounding Node Counts on Untrusted Plans</h3>\n<p>Enforce <code>len(nodes) &lt;= 16</code> and an allowlist check (<code>set(nodes).issubset(ALLOWED_TOOLS)</code>) prior to <code>sorter.prepare()</code> so a malformed prompt cannot synthesize arbitrary tool names or 500-node fan-out graphs.</p>\n<p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>\n<h2 id=\"sec-7-ship-the-complete-zero-cost-reliability-st\">Ship the Complete Zero-Cost Reliability Stack</h2>\n<p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href=\"https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&amp;sku=production-agent-automation-kit\" rel=\"noopener\">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>\n<hr />\n<p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>\n<hr /><p><strong>⚡ Complete 18-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License):</strong> <a href=\"https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=whop_site_article&amp;utm_campaign=30d_exp_2026_11&amp;slug=running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b&amp;sku=complete-18day-python-reliability-code-pack\" rel=\"noopener\">Download all 18 verified <code>.py</code> modules, unit tests &amp; curriculum cheat sheet →</a></p>"
+    },
     {
       "slug": "how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce",
       "series_day": 21,

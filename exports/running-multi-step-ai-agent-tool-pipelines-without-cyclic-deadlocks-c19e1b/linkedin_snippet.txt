@@ -1,0 +1,14 @@
+Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python
+
+Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+
+3 takeaways from running the isolated Python 3.11+ benchmark (95.7 ms verification runtime):
+1. Production reliability bugs almost always hide in retry storms, lock-upgrade deadlocks, or stateless replay windows—not the happy path.
+2. You do not need Redis or heavyweight third-party frameworks for deterministic state machines, SQLite WAL visibility leases, or constant-time HMAC guards.
+3. Every snippet in our Monday teardown runs solely on Python's standard library and passes automated sandbox assertions before staging.
+
+Read the full benchmark + runnable code here:
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/
+
+Free $0+ Mini-Kit & MIT Starter Kit in my shop:
+https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit
