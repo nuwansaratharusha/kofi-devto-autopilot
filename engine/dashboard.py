@@ -2035,10 +2035,18 @@ DASHBOARD_INTERACTIVE_JS = r"""
       mapIds['kpi-net-sub'] = 'Today 3:30p: $' + Number(ac.net_usd || 0).toFixed(2) + '/$' + Number(db.target_usd || 1).toFixed(2) + ' · Runway: ' + Number(rw.days_funded || 0).toFixed(2) + 'd';
       mapIds['daily-active-net'] = '$' + Number(ac.net_usd || 0).toFixed(2) + ' / $' + Number(db.target_usd || 1).toFixed(2);
       mapIds['daily-runway-days'] = Number(rw.days_funded || 0).toFixed(2) + ' Days Funded ($' + Number(rw.cumulative_net_usd || 0).toFixed(2) + ' net)';
+      var acPct = Math.min(100, Math.max(0, Number(ac.progress_pct || 0)));
+      var rwPct = Math.min(100, Math.max(0, Number(rw.progress_pct || 0)));
       var af = document.getElementById('daily-active-fill');
-      if (af) af.style.width = Math.min(100, Math.max(0, Number(ac.progress_pct || 0))).toFixed(1) + '%';
+      if (af) {
+        af.style.width = acPct.toFixed(1) + '%';
+        if (af.parentElement) af.parentElement.setAttribute('aria-valuenow', String(Math.round(acPct)));
+      }
       var rf = document.getElementById('daily-runway-fill');
-      if (rf) rf.style.width = Math.min(100, Math.max(0, Number(rw.progress_pct || 0))).toFixed(1) + '%';
+      if (rf) {
+        rf.style.width = rwPct.toFixed(1) + '%';
+        if (rf.parentElement) rf.parentElement.setAttribute('aria-valuenow', String(Math.round(rwPct)));
+      }
     }
     for (var id in mapIds) {
       var el = document.getElementById(id);
@@ -2485,6 +2493,22 @@ def render_insights_dashboard_html(
         local_post_href = f"{site_prefix}/posts/{html.escape(slug, quote=True)}/index.html"
         page_hide_attr = ' data-page-hidden="1"' if card_idx >= 8 else ""
 
+        if include_copy_bundles:
+            drawer_actions_html = f"""              <a class="btn btn-primary" href="{html.escape(item['whop_site_url'], quote=True)}" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              {lead_pack_btn}
+              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="{html.escape(item['canonical_url'], quote=True)}" data-label="Copy Canonical URL">Copy Canonical URL</button>"""
+        else:
+            drawer_actions_html = f"""              <a class="btn btn-primary" href="{html.escape(item['whop_site_url'], quote=True)}" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <a class="btn" href="{site_prefix}/studio.html">Open Rich Copy Studio →</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="{html.escape(item['canonical_url'], quote=True)}" data-label="Copy Canonical URL">Copy Canonical URL</button>"""
+
         ledger_cards_html.append(
             f"""        <article class="cf-dispatch-card" data-ledger-card="1"{page_hide_attr} data-missing-medium="{missing_med_flag}" data-missing-substack="{missing_sub_flag}" data-missing-patreon="{missing_pat_flag}" data-search="{html.escape(search_hay, quote=True)}">
           <div class="cf-dispatch-top">
@@ -2507,16 +2531,7 @@ def render_insights_dashboard_html(
           <details class="cf-drawer">
             <summary>Syndication &amp; 1-Click Copy Packs ({html.escape(item["day_label"])})</summary>
             <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for {html.escape(item['title'], quote=True)}">
-              <a class="btn btn-primary" href="{html.escape(item['whop_site_url'], quote=True)}" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
-              {lead_pack_btn}
-              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
-              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
-              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
-              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
-              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:medium" data-label="Copy Medium MD">Copy Medium MD</button>
-              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:substack" data-label="Copy Substack MD">Copy Substack MD</button>
-              <button type="button" class="btn copy-pack-btn" data-copy-key="{html.escape(slug, quote=True)}:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
-              <button type="button" class="btn copy-pack-btn" data-copy-text="{html.escape(item['canonical_url'], quote=True)}" data-label="Copy Canonical URL">Copy Canonical URL</button>
+{drawer_actions_html}
             </div>
           </details>
         </article>"""
@@ -2558,18 +2573,45 @@ def render_insights_dashboard_html(
     router_mode = "multipage" if (static_mode and single_page_ssr) else "spa-ssr"
     disk = data["automation"]["disk"]
     style_head_html = (
-        f'  <link rel="stylesheet" href="./style.css" />\n  <style>\n{DASHBOARD_EXTRA_CSS}\n  </style>'
+        '  <link rel="stylesheet" href="./style.css" />\n  <link rel="stylesheet" href="./dashboard.css" />'
         if static_mode
         else f"  <style>\n{SITE_STYLESHEET}\n{DASHBOARD_EXTRA_CSS}\n  </style>"
+    )
+    script_tail_html = (
+        '  <script src="./dashboard.js" defer></script>'
+        if static_mode
+        else f"  <script>{DASHBOARD_INTERACTIVE_JS}</script>"
     )
     if static_mode and single_page_ssr and eff_page != "overview":
         embedded_insights: dict[str, Any] = {}
     elif static_mode:
+        chart_keys = (
+            "day_badge",
+            "day_label",
+            "series_day",
+            "pillar",
+            "pillar_label",
+            "title",
+            "views",
+            "devto_views",
+            "whop_views",
+            "engagement",
+            "clicks",
+            "verify_ms",
+            "medium_status",
+            "medium_publication",
+        )
+        slim_curr = [
+            {k: row[k] for k in chart_keys if k in row}
+            for row in (data.get("timeseries", {}).get("curriculum") or [])
+        ]
         embedded_insights = {
             "generated_at": data["generated_at"],
             "kpis": data["kpis"],
-            "platforms": data["platforms"],
-            "timeseries": data["timeseries"],
+            "timeseries": {
+                "daily": data.get("timeseries", {}).get("daily") or [],
+                "curriculum": slim_curr,
+            },
         }
     else:
         embedded_insights = data
@@ -3343,7 +3385,7 @@ def render_insights_dashboard_html(
 
   <script id="insights-data" type="application/json">{_safe_json_for_script(embedded_insights)}</script>
   <script id="copy-bundle-data" type="application/json">{_safe_json_for_script(copy_map)}</script>
-  <script>{DASHBOARD_INTERACTIVE_JS}</script>
+{script_tail_html}
 </body>
 </html>
 """
@@ -3357,6 +3399,8 @@ def write_static_dashboard(
 ) -> Path:
     """Write all 5 standalone page-wise static `site/dashboard*.html` mirrors (`noindex, nofollow`)."""
     config.site_dir.mkdir(parents=True, exist_ok=True)
+    (config.site_dir / "dashboard.css").write_text(DASHBOARD_EXTRA_CSS.strip() + "\n", encoding="utf-8")
+    (config.site_dir / "dashboard.js").write_text(DASHBOARD_INTERACTIVE_JS.strip() + "\n", encoding="utf-8")
     eff_db = db or PipelineDatabase(config.db_path)
     insights = build_insights_payload(config, db=eff_db)
     for page_key, filename in STATIC_DASHBOARD_FILES.items():
