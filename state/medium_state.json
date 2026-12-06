@@ -1,8 +1,23 @@
 {
-  "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
-  "reading_list_title": "Python & AI Reliability Curriculum (Days 01 -> 22)",
+  "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-17-2ee31b38b4b4",
+  "reading_list_title": "Python & AI Reliability Curriculum (Days 01 → 17)",
   "profile_url": "https://medium.com/@nuwansarat",
-  "next_pending_day": 4,
+  "next_pending_day": 9,
+  "pending_days_ordered": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "rate_limit_note": "Medium rolling 24h author story publish limit reached after publishing 6 stories in 24h (Days 03–08). Resume at Day 09 after 24h cooldown.",
   "articles": {
     "zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6": {
       "medium_post_id": "b0399e307957",
@@ -19,6 +34,36 @@
     "constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f": {
       "medium_post_id": "99d170f707ee",
       "medium_url": "https://medium.com/@nuwansarat/day-03-30-constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-ledgers-in-99d170f707ee",
+      "medium_publication": "Personal Profile",
+      "medium_status": "published_live"
+    },
+    "why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e": {
+      "medium_post_id": "8ba3dec664f4",
+      "medium_url": "https://medium.com/@nuwansarat/day-04-30-why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-429-with-full-jitter-8ba3dec664f4",
+      "medium_publication": "Personal Profile",
+      "medium_status": "published_live"
+    },
+    "eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4": {
+      "medium_post_id": "93efc28957f6",
+      "medium_url": "https://medium.com/@nuwansarat/day-05-30-eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-stale-lock-93efc28957f6",
+      "medium_publication": "Personal Profile",
+      "medium_status": "published_live"
+    },
+    "why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a": {
+      "medium_post_id": "b529ef685b60",
+      "medium_url": "https://medium.com/@nuwansarat/day-06-30-why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-deduplication-b529ef685b60",
+      "medium_publication": "Personal Profile",
+      "medium_status": "published_live"
+    },
+    "enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec": {
+      "medium_post_id": "9eef5fe7bd86",
+      "medium_url": "https://medium.com/@nuwansarat/day-07-30-enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-calling-9eef5fe7bd86",
+      "medium_publication": "Personal Profile",
+      "medium_status": "published_live"
+    },
+    "poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47": {
+      "medium_post_id": "4b51850be348",
+      "medium_url": "https://medium.com/@nuwansarat/day-08-30-poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-replay-in-4b51850be348",
       "medium_publication": "Personal Profile",
       "medium_status": "published_live"
     },
@@ -41,7 +86,7 @@
       "medium_status": "published_live"
     },
     "zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304": {
-      "medium_post_id": "day18_stackademic",
+      "medium_post_id": "3ec6c55d7310",
       "medium_url": "https://medium.com/@nuwansarat",
       "medium_publication": "Stackademic",
       "medium_status": "submitted_publication"
