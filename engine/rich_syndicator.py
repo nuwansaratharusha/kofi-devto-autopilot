@@ -473,13 +473,15 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
             "plain": f"{full_title}\n\n{art.subtitle}\n\n{plain_fallback}",
         }
         esc_slug = html.escape(art.slug, quote=True)
+        clean_title_disp = full_title.replace("`", "")
+        clean_sub_disp = art.subtitle.replace("`", "")
         rows_html.append(
             f'<article class="studio-card" data-slug="{esc_slug}">'
-            f'<img class="studio-thumb" src="{html.escape(cover_url, quote=True)}" alt="{html.escape(full_title, quote=True)}" loading="lazy" />'
+            f'<img class="studio-thumb" src="{html.escape(cover_url, quote=True)}" alt="{html.escape(clean_title_disp, quote=True)}" loading="lazy" />'
             f'<div class="studio-meta">'
             f'<div class="studio-day">LESSON {d_num:02d}</div>'
-            f"<h2>{html.escape(full_title)}</h2>"
-            f"<p>{html.escape(art.subtitle)}</p>"
+            f"<h2>{html.escape(clean_title_disp)}</h2>"
+            f"<p>{html.escape(clean_sub_disp)}</p>"
             f'<div class="studio-actions">'
             f'<button type="button" class="sbtn sbtn-primary" data-action="copy-title" data-slug="{esc_slug}">1. Copy [Day {d_num:02d}] Title</button>'
             f'<button type="button" class="sbtn sbtn-accent" data-action="copy-rich" data-channel="patreon" data-slug="{esc_slug}">2. Copy Rich Patreon Body</button>'
@@ -508,7 +510,9 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
   <style>
     :root {{ --bg: #faf9f5; --surface: #ffffff; --ink: #171717; --muted: #525252; --border: #e5e2da; --accent: #1d4ed8; }}
     * {{ box-sizing: border-box; }}
+    html, body {{ max-width: 100%; overflow-x: clip; }}
     body {{ margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; text-align: left; }}
+    code, a, p, li, h1, h2 {{ overflow-wrap: anywhere; word-break: break-word; }}
     .wrap {{ max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }}
     .brand {{ font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.05em; font-size: 0.9rem; text-transform: uppercase; color: var(--muted); }}
     h1 {{ font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0.35rem 0 0.75rem; }}
@@ -516,10 +520,11 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
     .callout h2 {{ font-family: 'Cinzel', Georgia, serif; font-size: 0.95rem; letter-spacing: 0.04em; margin: 0 0 0.5rem; }}
     .callout ol {{ margin: 0.4rem 0 0; padding-left: 1.25rem; }}
     .callout li {{ margin-bottom: 0.35rem; }}
+    .callout a {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0.15rem 0.25rem; }}
     code {{ background: #f1efe9; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.88em; }}
     .studio-list {{ display: flex; flex-direction: column; gap: 1rem; }}
-    .studio-card {{ display: grid; grid-template-columns: 200px 1fr; gap: 1.15rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; align-items: start; }}
-    @media (max-width: 700px) {{ .studio-card {{ grid-template-columns: 1fr; }} }}
+    .studio-card {{ display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.15rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; align-items: start; }}
+    @media (max-width: 700px) {{ .studio-card {{ grid-template-columns: minmax(0, 1fr); }} }}
     .studio-thumb {{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }}
     .studio-day {{ font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.05em; font-size: 0.75rem; color: var(--accent); font-weight: 600; }}
     .studio-meta h2 {{ font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 1.25rem; margin: 0.2rem 0 0.35rem; }}
