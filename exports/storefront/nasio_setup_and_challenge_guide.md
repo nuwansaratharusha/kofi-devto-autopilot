@@ -21,7 +21,7 @@
 ## 2. 3-Product Nas.io Funnel Setup (One-Time 15-Minute Upload)
 
 ### Step A — Free Lead Magnet & Community Entry (`$0` Digital Resource -> Magic Reach List)
-- **Upload File:** `products/dist/free-idempotent-cron-mini-kit.zip` (`10,920` bytes • SHA-256 `e402cdeeb97f4b10`)
+- **Upload File:** `products/dist/free-idempotent-cron-mini-kit.zip` (`11,273` bytes • SHA-256 `254d085a68e20be2`)
 - **Title:** `Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)`
 - **Price:** `Free ($0)` — Every downloader joins your Nas.io community and becomes reachable via **Magic Reach** email/chat broadcasts at `$0` ESP cost.
 
@@ -48,7 +48,7 @@ python3 day07_end_to_end_agent_pipeline.py --demo
 ```
 
 ### Step C — Complete Pro Architecture Upsell (`$14 USD` Digital Product)
-- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`22,167` bytes • SHA-256 `e6ffc3528e1f9da6`)
+- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`22,193` bytes • SHA-256 `f5e5946e2a939465`)
 - **Title:** `Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)`
 - **Price:** **`$14.00 USD`** (Includes Node/TypeScript guardrails, double-entry SQL ledger schemas, and 4 production GitHub Actions workflows).
 

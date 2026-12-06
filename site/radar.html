@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Faultless AI — Daily 60-Min Engineering Triage &amp; Distribution Desk (2026-12-06)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Gilda+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #faf9f5; --surface: #ffffff; --ink: #171717; --muted: #525252; --border: #e5e2da; --accent: #1d4ed8; --ok: #15803d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; text-align: left; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .kicker { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.05em; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; }
+    h1 { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0.3rem 0 0.9rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 1.5rem; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+    .kpi-lbl { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-val { font-size: 1.45rem; font-weight: 600; margin-top: 0.2rem; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .block-sec { margin-top: 1.75rem; }
+    .block-sec h2 { font-family: 'Cinzel', Georgia, serif; font-size: 1rem; letter-spacing: 0.04em; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; }
+    .rcard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem; margin-top: 0.85rem; }
+    .chk-row { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; font-size: 0.98rem; }
+    .chk-row input { width: 20px; height: 20px; margin-top: 0.15rem; flex-shrink: 0; }
+    .rmeta { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0 0.6rem 1.85rem; }
+    .tag-safe { color: var(--ok); font-weight: 600; }
+    .tag-canon { color: var(--accent); font-weight: 600; }
+    pre { background: #f5f3ec; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; overflow-x: auto; white-space: pre-wrap; font-size: 0.85rem; margin: 0.5rem 0 0.75rem 1.85rem; }
+    .ractions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: 1.85rem; }
+    .rbtn { min-height: 44px; padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: #f8f7f3; color: var(--ink); font-size: 0.85rem; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .rbtn-primary { background: #171717; color: #fff; border-color: #171717; }
+    #toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: #171717; color: #fff; padding: 0.7rem 1.1rem; border-radius: 8px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.18s ease; }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">Faultless AI · Unlisted Operator Desk (2026-12-06 · Sunday)</div>
+    <h1>Daily 60-Minute Follower &amp; $100/Month Execution Radar</h1>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lbl">Net Earned Balance</div>
+        <div class="kpi-val">$0.00 USD</div>
+        <div class="kpi-sub">0 paid orders · 1 Whop free leads</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">24-Hour $5+ Target</div>
+        <div class="kpi-val">1 × $6 Pack</div>
+        <div class="kpi-sub">= ~$5.36 net USD ($5.00 to go)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">30-Day $100+ Net Target</div>
+        <div class="kpi-val">14 Total Sales</div>
+        <div class="kpi-sub">10 × $6 + 4 × $14 = ~$105.20 net ($100.00 to go)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Automated Supply Live</div>
+        <div class="kpi-val">22 Tutorials</div>
+        <div class="kpi-sub">3 new verified posts/day on autopilot</div>
+      </div>
+    </div>
+
+    <section class="block-sec">
+      <h2>Minutes 0–15 · Substack Note, Medium Publication &amp; Warm Subscribers</h2>
+      <div class="rcard">
+        <label class="chk-row"><input type="checkbox" data-task="b1_substack" /> <span><strong>Post Today's Substack Note</strong> (reaches non-followers across Substack's AI/Python feed) + import <code>substack_feed.xml</code> if not done yet</span></label>
+        <pre>Production Python reliability rule of thumb:
+
+Validating LLM-planned multi-step tool graphs with Python&#x27;s stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+
+Just verified [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/</pre>
+        <div class="ractions">
+          <a class="rbtn rbtn-primary" href="https://substack.com/notes" target="_blank" rel="noopener">Open Substack Notes ↗</a>
+          <button type="button" class="rbtn" data-copy="substack_note">Copy Substack Note</button>
+          <a class="rbtn" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html" target="_blank" rel="noopener">Open Ordered 01→22 Rich Studio ↗</a>
+        </div>
+      </div>
+      <div class="rcard">
+        <label class="chk-row"><input type="checkbox" data-task="b1_warm" /> <span><strong>Send 1 Warm Welcome / Patreon Release Note</strong> (message new Whop free-kit downloaders + 29 Patreon followers)</span></label>
+        <pre>Hey! Saw you grabbed the Free Python Cron &amp; Circuit-Breaker Mini-Kit on Faultless AI — thank you! Curious what kind of Python / AI workflow you&#x27;re building right now? (Also just added Days 19–21 — multi-agent SQLite CAS, AIMD 429 control &amp; MCP sandboxing — into the $6 Complete 21-Day .py Suite if you ever want all 21 modules in one zip.)</pre>
+        <div class="ractions">
+          <a class="rbtn rbtn-primary" href="https://whop.com/dashboard/biz_Af4z3lgivbct7t/" target="_blank" rel="noopener">Open Whop Members ↗</a>
+          <a class="rbtn" href="https://www.patreon.com/NuwansaraT" target="_blank" rel="noopener">Open Patreon (29 Followers) ↗</a>
+          <button type="button" class="rbtn" data-copy="whop_dm">Copy Warm Welcome Note</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block-sec">
+      <h2>Minutes 15–40 · Live Developer Q&amp;A Radar (5 Pure Technical Replies = Daily Followers)</h2>
+      <div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_1" /> <span><strong>[DEV.to #ai]</strong> Her AI Studio&#x27;s year-end fundraiser is live, and we&#x27;d love your help!</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>72 reactions/pts · 4 comments</span> · <span class="tag-canon">1 Canonical Benchmark Link</span></div><pre>Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/)</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/heraistudio/her-ai-studios-year-end-fundraiser-is-live-and-wed-love-your-help-25ha" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_1">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_2" /> <span><strong>[DEV.to #python]</strong> APIC v2: A Free Offline Photoshop &amp; Lightroom Alternative with 16-bit ICC Color, RAW, GPU Acceleration and a Privacy Inspector</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>12 reactions/pts · 18 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/akhourianmolkumar/apic-v2-a-free-offline-photoshop-lightroom-alternative-with-16-bit-icc-color-raw-gpu-2fg7" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_2">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_3" /> <span><strong>[DEV.to #python]</strong> Every rule fired correctly. My agent was still confidently wrong.</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>8 reactions/pts · 2 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/serjson/every-rule-fired-correctly-my-agent-was-still-confidently-wrong-27mi" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_3">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_4" /> <span><strong>[DEV.to #python]</strong> Dev log # 33 Hole-punching, CI firefighting, and the quest for p2p interop</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>7 reactions/pts · 1 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/yashksaini/dev-log-33-hole-punching-ci-firefighting-and-the-quest-for-p2p-interop-1c8b" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_4">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_5" /> <span><strong>[DEV.to #python]</strong> One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>6 reactions/pts · 0 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_5">2. Copy Technical Reply</button></div></div>
+    </section>
+
+    <section class="block-sec">
+      <h2>Minutes 40–60 · Today's Rotating Flagship Drop: Patreon (29 Warm Subscribers) + Substack Weekly Digest</h2>
+      <div class="rcard">
+        <label class="chk-row"><input type="checkbox" data-task="b3_flagship" /> <span><strong>Publish Today's Flagship Benchmark</strong> (Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.)</span></label>
+        <pre>Title Idea: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python (Pure Python 3.11+ Stdlib Benchmark)
+
+Validating LLM-planned multi-step tool graphs with Python&#x27;s stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+
+- Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
+- Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
+
+Full runnable code &amp; captured stdout benchmark:
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=community&amp;utm_medium=daily_drop&amp;utm_campaign=radar_2026-12-06</pre>
+        <div class="ractions">
+          <a class="rbtn rbtn-primary" href="https://www.patreon.com/NuwansaraT" target="_blank" rel="noopener">Open Patreon (29 Warm Subscribers) + Substack Weekly Digest ↗</a>
+          <button type="button" class="rbtn" data-copy="flagship_post">Copy Flagship Benchmark Post</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    var PAYLOADS = {"substack_note": "Production Python reliability rule of thumb:\n\nValidating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.\n\nJust verified [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "whop_dm": "Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultless AI \u2014 thank you! Curious what kind of Python / AI workflow you're building right now? (Also just added Days 19\u201321 \u2014 multi-agent SQLite CAS, AIMD 429 control & MCP sandboxing \u2014 into the $6 Complete 21-Day .py Suite if you ever want all 21 modules in one zip.)", "flagship_post": "Title Idea: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python (Pure Python 3.11+ Stdlib Benchmark)\n\nValidating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.\n\n- Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).\n- Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.\n\nFull runnable code & captured stdout benchmark:\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-06", "reply_1": "Two subtle failure modes bite hard here in production Python:\n\n1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `\u00d70.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.\n2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.\n\n(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/)", "reply_2": "Two subtle failure modes bite hard here in production Python:\n\n1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `\u00d70.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.\n2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.", "reply_3": "Two subtle failure modes bite hard here in production Python:\n\n1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `\u00d70.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.\n2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.", "reply_4": "Two subtle failure modes bite hard here in production Python:\n\n1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `\u00d70.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.\n2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.", "reply_5": "Two subtle failure modes bite hard here in production Python:\n\n1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `\u00d70.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.\n2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks."};
+    var STORAGE_PREFIX = 'faultless_radar_2026-12-06_';
+    var toastEl = document.getElementById('toast');
+    var tmr = null;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (tmr) clearTimeout(tmr);
+      tmr = setTimeout(function() { toastEl.classList.remove('show'); }, 2200);
+    }
+    document.querySelectorAll('input[type="checkbox"][data-task]').forEach(function(cb) {
+      var k = STORAGE_PREFIX + cb.getAttribute('data-task');
+      try { cb.checked = localStorage.getItem(k) === '1'; } catch (e) {}
+      cb.addEventListener('change', function() {
+        try { localStorage.setItem(k, cb.checked ? '1' : '0'); } catch (e) {}
+      });
+    });
+    document.addEventListener('click', function(ev) {
+      var btn = ev.target.closest('button[data-copy]');
+      if (!btn) return;
+      var k = btn.getAttribute('data-copy');
+      if (PAYLOADS[k]) {
+        navigator.clipboard.writeText(PAYLOADS[k]).then(function() {
+          toast('Copied to clipboard!');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

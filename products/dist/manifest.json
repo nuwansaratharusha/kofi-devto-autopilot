@@ -10,8 +10,8 @@
       "suggested_price_usd": 3,
       "zip_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/products/dist/free-idempotent-cron-mini-kit.zip",
       "zip_filename": "free-idempotent-cron-mini-kit.zip",
-      "size_bytes": 10920,
-      "sha256": "e402cdeeb97f4b103888dbb7b5a5083be3cf8c77fd83e9b3ba10573b71e059f6",
+      "size_bytes": 11273,
+      "sha256": "254d085a68e20be2576370e25cf7ab1d36eef087d98b097aed2e7a7b9bf907f0",
       "file_count": 6,
       "python_tests_passed": true,
       "node_tests_passed": null
@@ -24,8 +24,8 @@
       "suggested_price_usd": 14,
       "zip_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/products/dist/production-agent-automation-kit.zip",
       "zip_filename": "production-agent-automation-kit.zip",
-      "size_bytes": 22167,
-      "sha256": "e6ffc3528e1f9da6e417ec53b7ca4d9a8a4df0fec7a7afb046429ba8e0f67c77",
+      "size_bytes": 22193,
+      "sha256": "f5e5946e2a93946548388626e47833071bdca4a4532f4b756ce280ae9702b3d7",
       "file_count": 16,
       "python_tests_passed": true,
       "node_tests_passed": true

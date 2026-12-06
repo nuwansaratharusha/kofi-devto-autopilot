@@ -1,0 +1,97 @@
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-06 · Sunday)
+
+- **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
+- **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$5.00` remaining)
+- **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
+
+## Block 1 (Minutes 0–15): Owned Channels, Substack Note & Medium Publication
+1. **Post 1 Substack Note (`substack.com/notes`):**
+
+```text
+Production Python reliability rule of thumb:
+
+Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+
+Just verified [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
+```
+
+2. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
+3. **Warm Welcome DM to New Free-Kit Downloaders on Whop:**
+
+```text
+Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultless AI — thank you! Curious what kind of Python / AI workflow you're building right now? (Also just added Days 19–21 — multi-agent SQLite CAS, AIMD 429 control & MCP sandboxing — into the $6 Complete 21-Day .py Suite if you ever want all 21 modules in one zip.)
+```
+
+## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
+### 1. [DEV.to #ai] Her AI Studio's year-end fundraiser is live, and we'd love your help! (72 pts · 4 comments)
+- Open Thread: https://dev.to/heraistudio/her-ai-studios-year-end-fundraiser-is-live-and-wed-love-your-help-25ha
+- Reply Angle (Includes 1 Canonical Benchmark Link):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/)
+```
+
+### 2. [DEV.to #python] APIC v2: A Free Offline Photoshop & Lightroom Alternative with 16-bit ICC Color, RAW, GPU Acceleration and a Privacy Inspector (12 pts · 18 comments)
+- Open Thread: https://dev.to/akhourianmolkumar/apic-v2-a-free-offline-photoshop-lightroom-alternative-with-16-bit-icc-color-raw-gpu-2fg7
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+```
+
+### 3. [DEV.to #python] Every rule fired correctly. My agent was still confidently wrong. (8 pts · 2 comments)
+- Open Thread: https://dev.to/serjson/every-rule-fired-correctly-my-agent-was-still-confidently-wrong-27mi
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+```
+
+### 4. [DEV.to #python] Dev log # 33 Hole-punching, CI firefighting, and the quest for p2p interop (7 pts · 1 comments)
+- Open Thread: https://dev.to/yashksaini/dev-log-33-hole-punching-ci-firefighting-and-the-quest-for-p2p-interop-1c8b
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+```
+
+### 5. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (6 pts · 0 comments)
+- Open Thread: https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+```
+
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Patreon (29 Warm Subscribers) + Substack Weekly Digest
+- Submit Page: https://www.patreon.com/NuwansaraT
+- Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
+
+```text
+Title Idea: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python (Pure Python 3.11+ Stdlib Benchmark)
+
+Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+
+- Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
+- Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
+
+Full runnable code & captured stdout benchmark:
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-06
+```

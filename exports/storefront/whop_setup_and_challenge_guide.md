@@ -25,7 +25,7 @@ Open **`https://whop.com/dashboard/biz_Af4z3lgivbct7t/`** and configure three cl
 2. **Product Name:** `Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)`
 3. **Pricing:** **Free (`$0.00`)** — One-time free access.
 4. **Attach Whop Apps to This Product:**
-   - **Files App:** Upload `products/dist/free-idempotent-cron-mini-kit.zip` (`10,920` bytes • SHA-256 `e402cdeeb97f4b10`).
+   - **Files App:** Upload `products/dist/free-idempotent-cron-mini-kit.zip` (`11,273` bytes • SHA-256 `254d085a68e20be2`).
    - **Announcements App:** Broadcast daily `[Day N/30]` benchmarks to every free member (triggers Whop push + email notifications at `$0` ESP cost).
    - **Chat App:** Public welcome channel to greet new downloaders and invite warm leads into the `$15` Challenge.
 5. **Ready-to-Paste Description:**
@@ -71,7 +71,7 @@ python3 day07_end_to_end_agent_pipeline.py --demo
 ### Offer #3 — `$14 USD` Complete Production Starter Kit (`Python + Node/TS + SQL + GitHub Actions`)
 1. Click **Create Product** in `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` -> Name: `Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)`
 2. **Pricing:** **`$14.00 USD`** One-Time Payment (MIT Commercial License).
-3. **Attach Whop Apps:** **Files App** (`products/dist/production-agent-automation-kit.zip` — `22,167` bytes • SHA-256 `e6ffc3528e1f9da6`) + **Announcements App**.
+3. **Attach Whop Apps:** **Files App** (`products/dist/production-agent-automation-kit.zip` — `22,193` bytes • SHA-256 `f5e5946e2a939465`) + **Announcements App**.
 4. **Ready-to-Paste Description:**
 ```markdown
 Ship fault-tolerant AI workflows, transactional SQLite WAL queues, HMAC webhooks, and double-entry ledgers on $0 infrastructure.

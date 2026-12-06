@@ -1,7 +1,7 @@
 # Production AI Agent & Zero-Cost Backend Reliability Starter Kit
 
 **Python 3.11+ & Node.js 18+ • Zero Third-Party Dependencies • MIT Commercial License**  
-Created by **Tharusha Nuwansara** (`https://ko-fi.com/tharushanuwansara`)
+Created by **Tharusha Nuwansara · Faultless AI** (`https://faultlessai.whop.site`)
 
 ---
 

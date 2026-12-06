@@ -33,6 +33,7 @@ from engine.experiment import (
     write_experiment_artifacts,
 )
 from engine.exporter import export_article_bundle, load_bundle_texts
+from engine.growth_radar import generate_daily_growth_radar
 from engine.harvester import harvest_signals
 from engine.models import PILLAR_META, SERIES_30D_NAME, VALID_CHANNELS, series_day_denominator
 from engine.nasio_client import (
@@ -658,6 +659,12 @@ def cmd_run_daily(
         config,
         experiment_report=exp_artifacts["report"],
     )
+    radar_summary = generate_daily_growth_radar(
+        db,
+        config,
+        as_of_date=effective_date,
+        offline=offline,
+    )
 
     finished_at = utc_now_iso()
     staged_n = int(
@@ -712,6 +719,7 @@ def cmd_run_daily(
         "storefronts": store_sync_res,
         "analytics": analytics_sync_res,
         "site": site_summary,
+        "radar": radar_summary,
         "experiment_report_json": exp_artifacts["json_path"],
         "experiment_report_md": exp_artifacts["markdown_path"],
     }
@@ -2018,6 +2026,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_status = sub.add_parser("status", help="Show SQLite ledger, product artifacts, and staging health")
     p_status.add_argument("--json", action="store_true", help="Emit JSON output")
 
+    p_radar = sub.add_parser(
+        "radar",
+        help="Generate unlisted Daily 60-Min Follower & $100/mo Execution Radar (HN + DEV.to + Reddit)",
+    )
+    p_radar.add_argument("--date", default=None, help="Optional date YYYY-MM-DD (default: today in Asia/Colombo)")
+    p_radar.add_argument("--offline", action="store_true", help="Skip live HTTP thread fetch and use deterministic fallback")
+    p_radar.add_argument("--json", action="store_true", help="Emit JSON summary")
+
     p_serve = sub.add_parser("serve", help="Start localhost review & 1-click copy dashboard")
     p_serve.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     p_serve.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
@@ -2060,6 +2076,15 @@ def main(argv: Optional[list[str]] = None) -> int:
             )
             art_info = res_daily.get("article") or {}
             return 1 if art_info.get("status") == "verification_failed" else 0
+        if args.command == "radar":
+            db_r = PipelineDatabase(config.db_path)
+            eff_d = (args.date or colombo_today_iso()).strip()
+            rad_res = generate_daily_growth_radar(db_r, config, as_of_date=eff_d, offline=args.offline)
+            if args.json:
+                print(json.dumps(rad_res, indent=2))
+            else:
+                print(f"Daily 60-Min Growth Radar ({rad_res['date']} · {rad_res['weekday']}) -> {rad_res['radar_html']}")
+            return 0
         if args.command == "batch-patreon":
             cmd_batch_patreon(
                 config,

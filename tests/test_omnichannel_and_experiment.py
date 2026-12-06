@@ -1002,6 +1002,15 @@ class TestOmnichannelAndExperiment(unittest.TestCase):
             self.assertFalse(slot4["slot_dedup_reused"])
             self.assertEqual(slot4["series_day"], 4)
 
+            # Verify unlisted `noindex` radar.html & zero-whop-link anti-ban reply guardrails
+            radar_html = (cfg.site_dir / "radar.html").read_text(encoding="utf-8")
+            self.assertIn('content="noindex, nofollow"', radar_html)
+            self.assertIn("Zero-Link Follower Reply", radar_html)
+            hub_html = (cfg.site_dir / "index.html").read_text(encoding="utf-8")
+            sitemap_xml = (cfg.site_dir / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertNotIn("radar.html", hub_html)
+            self.assertNotIn("radar.html", sitemap_xml)
+
 
 if __name__ == "__main__":
     unittest.main()

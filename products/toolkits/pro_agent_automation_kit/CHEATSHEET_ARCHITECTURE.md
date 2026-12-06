@@ -1,6 +1,6 @@
 # Production Reliability Architecture Cheat Sheet ($0 Infrastructure Edition)
 
-**Author:** Tharusha Nuwansara (`https://ko-fi.com/tharushanuwansara`)  
+**Author:** Tharusha Nuwansara · Faultless AI (`https://faultlessai.whop.site`)  
 **Scope:** Fault-tolerant AI agents, SQLite WAL job queues, HMAC webhooks, and double-entry ledgers.
 
 ---

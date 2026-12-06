@@ -1,7 +1,7 @@
 # Free Idempotent Cron & API Circuit-Breaker Mini-Kit
 
 **Python 3.11+ • Zero Third-Party Dependencies • MIT Licensed**  
-Created by **Tharusha Nuwansara** (`https://ko-fi.com/tharushanuwansara`)
+Created by **Tharusha Nuwansara · Faultless AI** (`https://faultlessai.whop.site`)
 
 ---
 
@@ -50,6 +50,10 @@ print(outcome)
 
 ---
 
-## Need Transactional Queues, Dead-Letter CLI, Node/TS Guardrails & HMAC Webhooks?
+## Unlock All 21 Zero-Dependency Python & SQLite Reliability Primitives
 
-Upgrade to the full **Production AI Agent & Zero-Cost Backend Reliability Starter Kit** (`production-agent-automation-kit.zip`) at [`https://ko-fi.com/tharushanuwansara/shop`](https://ko-fi.com/tharushanuwansara/shop) for transactional SQLite WAL queues, dead-letter replay CLI, Python + Node/TypeScript LLM structured-output circuit breakers, constant-time HMAC webhook verification, double-entry SQL ledgers, and 4 production GitHub Actions workflows.
+| Tier | Modules Included | License & Price |
+| :--- | :--- | :--- |
+| **This Free Mini-Kit (`$0`)** | `idempotent_cron.py`, `api_guard.py` (`2` core modules) | MIT · Free |
+| **[Complete 21-Day Python & SQLite Code Pack (`$6`)](https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=free_kit_readme&utm_medium=upsell&sku=complete-18day-python-reliability-code-pack)** | Adds `MultiAgentSQLiteStateStore` (CAS), `AIMDConcurrencyLimiter`, `validate_mcp_tool_args` (MCP sandbox), `QuotaAbuseGuard`, `TwoPhaseEscrowLedger`, `score_shadow_candidate`, `verify_dual_key_hmac` + full `unittest` suite | MIT · **$6 one-time** |
+| **[Pro AI Agent & Backend Starter Kit (`$14`)](https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=free_kit_readme&utm_medium=upsell&sku=production-agent-automation-kit)** | Full 16-file polyglot suite: SQLite WAL Job Queue + Dead-Letter CLI (`wal_queue.py`), Python + Node/TypeScript (`agent_guardrails.mjs` & `.d.ts`) routers, double-entry SQL schema, and 4 GitHub Actions workflows | MIT · **$14 one-time** |
