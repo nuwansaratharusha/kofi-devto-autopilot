@@ -36,18 +36,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/)
 ```
 
-### 2. [DEV.to #python] APIC v2: A Free Offline Photoshop & Lightroom Alternative with 16-bit ICC Color, RAW, GPU Acceleration and a Privacy Inspector (12 pts · 18 comments)
-- Open Thread: https://dev.to/akhourianmolkumar/apic-v2-a-free-offline-photoshop-lightroom-alternative-with-16-bit-icc-color-raw-gpu-2fg7
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Two subtle failure modes bite hard here in production Python:
-
-1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
-2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
-```
-
-### 3. [DEV.to #python] Every rule fired correctly. My agent was still confidently wrong. (8 pts · 2 comments)
+### 2. [DEV.to #python] Every rule fired correctly. My agent was still confidently wrong. (8 pts · 2 comments)
 - Open Thread: https://dev.to/serjson/every-rule-fired-correctly-my-agent-was-still-confidently-wrong-27mi
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -58,7 +47,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 4. [DEV.to #python] Dev log # 33 Hole-punching, CI firefighting, and the quest for p2p interop (7 pts · 1 comments)
+### 3. [DEV.to #python] Dev log # 33 Hole-punching, CI firefighting, and the quest for p2p interop (7 pts · 1 comments)
 - Open Thread: https://dev.to/yashksaini/dev-log-33-hole-punching-ci-firefighting-and-the-quest-for-p2p-interop-1c8b
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +58,19 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 5. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (6 pts · 0 comments)
+### 4. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (6 pts · 1 comments)
 - Open Thread: https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+```
+
+### 5. [DEV.to #python] Carrel: a self-hosted knowledge base that keeps document history (6 pts · 0 comments)
+- Open Thread: https://dev.to/alexr/carrel-a-self-hosted-knowledge-base-that-keeps-document-history-2875
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text

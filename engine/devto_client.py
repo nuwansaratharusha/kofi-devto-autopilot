@@ -492,11 +492,17 @@ class DevtoClient:
             views_sum += views
             eng_sum += engagement
 
+            read_min = max(0, int(matched.get("reading_time_minutes") or 0))
+            pub_ts = str(matched.get("published_at") or matched.get("published_timestamp") or "").strip()
             db.upsert_channel_metrics_monotonic(
                 slug=art.slug,
                 channel="devto",
                 min_views=views,
                 min_clicks=engagement,
+                min_reactions=reactions,
+                min_comments=comments,
+                reading_time_min=read_min,
+                remote_published_at=pub_ts,
             )
 
         return {

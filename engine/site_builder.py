@@ -2695,6 +2695,10 @@ def refresh_site_scoreboard(
         _render_index_page(articles, products, config, experiment_report=experiment_report),
         encoding="utf-8",
     )
+    if config.db_path.is_file():
+        from engine.dashboard import write_static_dashboard
+
+        write_static_dashboard(config)
     return index_path
 
 
@@ -2772,6 +2776,10 @@ def build_static_site(
     studio_path = site_dir / "studio.html"
     studio_path.write_text(build_syndication_studio_html(articles, config), encoding="utf-8")
 
+    from engine.dashboard import write_static_dashboard
+
+    dashboard_path = write_static_dashboard(config)
+
     sitemap_path = site_dir / "sitemap.xml"
     sitemap_path.write_text(_build_sitemap_xml(articles, config), encoding="utf-8")
 
@@ -2784,6 +2792,7 @@ def build_static_site(
         "pinterest_feed_xml": str(pin_feed_path),
         "substack_feed_xml": str(substack_feed_path),
         "studio_html": str(studio_path),
+        "dashboard_html": str(dashboard_path),
         "sitemap_xml": str(sitemap_path),
         "post_pages": post_paths,
         "pin_images": pin_paths,

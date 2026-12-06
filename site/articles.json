@@ -5,7 +5,7 @@
   "logo_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png",
   "banner_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
-  "generated_at": "2026-12-06T05:59:46Z",
+  "generated_at": "2026-12-06T07:12:53Z",
   "telemetry": {
     "published_count": 22,
     "target_count": 30,
@@ -25,28 +25,28 @@
         "title": "Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)",
         "price_usd": 0,
         "zip_filename": "free-idempotent-cron-mini-kit.zip",
-        "size_bytes": 0
+        "size_bytes": 11273
       },
       {
         "slug": "production-agent-automation-kit",
         "title": "Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)",
         "price_usd": 14,
         "zip_filename": "production-agent-automation-kit.zip",
-        "size_bytes": 0
+        "size_bytes": 22193
       },
       {
         "slug": "nasio-7day-ai-automation-challenge-pack",
         "title": "7-Day Fault-Tolerant Python & AI Agent Reliability Challenge Pack (7 Daily Labs + Workbook)",
         "price_usd": 15,
         "zip_filename": "nasio-7day-ai-automation-challenge-pack.zip",
-        "size_bytes": 0
+        "size_bytes": 24759
       },
       {
         "slug": "complete-18day-python-reliability-code-pack",
         "title": "Complete 21-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
         "price_usd": 6,
         "zip_filename": "complete-18day-python-reliability-code-pack.zip",
-        "size_bytes": 0
+        "size_bytes": 8216
       }
     ]
   },

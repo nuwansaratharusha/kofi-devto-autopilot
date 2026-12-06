@@ -75,6 +75,10 @@ def normalize_utm_channel(raw_source: str) -> str:
         return "pinterest"
     if low in {"devto", "dev.to", "forem"}:
         return "devto"
+    if low in {"medium", "medium.com", "the_repo", "codex", "stackademic"}:
+        return "medium"
+    if low in {"substack", "substack_notes"}:
+        return "substack"
     if low in {"canonical_site", "site", "github_pages", "rss", "blog"}:
         return "canonical_site"
     return "unattributed"
@@ -221,7 +225,19 @@ def build_experiment_report(
             for o in all_orders
         )
     )
-    channels_to_report = list(VALID_CHANNELS) if has_nasio_activity else list(PRIMARY_CHANNELS)
+    channels_to_report = list(PRIMARY_CHANNELS)
+    if (
+        any(m.channel == "medium" for m in metrics)
+        or any(normalize_utm_channel(o.utm_source) == "medium" for o in all_orders)
+        or any(getattr(a, "medium_url", None) for a in articles)
+    ):
+        channels_to_report.append("medium")
+    if any(m.channel == "substack" for m in metrics) or any(
+        normalize_utm_channel(o.utm_source) == "substack" for o in all_orders
+    ):
+        channels_to_report.append("substack")
+    if has_nasio_activity:
+        channels_to_report.append("nasio")
 
     # Per-channel aggregation
     channel_kpis: dict[str, dict[str, Any]] = {}
@@ -271,6 +287,16 @@ def build_experiment_report(
                 1 for a in articles if a.devto_article_id or (config.exports_dir / a.slug / "devto_payload.json").is_file()
             )
             live_remote = sum(1 for a in articles if a.devto_article_id)
+        elif ch == "medium":
+            posts_count = sum(
+                1 for a in articles if getattr(a, "medium_url", None) or (config.exports_dir / a.slug / "medium_import.md").is_file()
+            )
+            live_remote = sum(1 for a in articles if getattr(a, "medium_url", None) or getattr(a, "medium_post_id", None))
+        elif ch == "substack":
+            posts_count = sum(
+                1 for a in articles if (config.exports_dir / a.slug / "substack_post.md").is_file()
+            )
+            live_remote = sum(1 for m in metrics if m.channel == "substack" and (m.views > 0 or m.clicks > 0))
         else:
             posts_count = len(articles)
             live_remote = len(articles)
@@ -399,6 +425,8 @@ def build_experiment_report(
             if not present
         ],
         "canonical_site": [],
+        "medium": [],
+        "substack": [],
         "nasio": [k for k, present in (("NASIO_STORE_URL", bool(config.nasio_store_url)),) if not present],
     }
 

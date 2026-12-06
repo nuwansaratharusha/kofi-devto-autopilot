@@ -21,6 +21,12 @@ from engine.analytics import sync_all_analytics
 from engine.blogger_client import BloggerClient, run_blogger_pkce_loopback
 from engine.composer import compose_article, refresh_article_storefront_links
 from engine.config import AppConfig, _clean_public_whop_url
+from engine.dashboard import (
+    build_insights_payload,
+    persist_medium_article_state,
+    render_insights_dashboard_html,
+    write_static_dashboard,
+)
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.devto_client import DevtoClient, DevtoPublishError
 from engine.experiment import (
@@ -810,6 +816,7 @@ def cmd_log_order(
     )
     db = PipelineDatabase(config.db_path)
     db.upsert_store_orders([order])
+    db.record_metric_snapshot(snapshot_date=colombo_today_iso())
     exp_artifacts = write_experiment_artifacts(db, config)
     product_info = _load_or_build_products(config, force_rebuild=False)
     all_verified = db.list_articles(verified_only=True)
@@ -1026,6 +1033,7 @@ def cmd_log_metrics(
 ) -> dict[str, Any]:
     db = PipelineDatabase(config.db_path)
     rec = db.upsert_channel_metrics(slug=slug, channel=channel, views=views, clicks=clicks)
+    db.record_metric_snapshot(snapshot_date=colombo_today_iso())
     exp_artifacts = write_experiment_artifacts(db, config)
     product_info = _load_or_build_products(config, force_rebuild=False)
     all_verified = db.list_articles(verified_only=True)
@@ -1242,7 +1250,11 @@ def cmd_status(config: AppConfig, *, as_json: bool = False) -> dict[str, Any]:
 
 
 def render_dashboard_html(config: AppConfig) -> str:
-    """Render the zero-dependency accessible Omnichannel Operator Dashboard (zero raw backticks!)."""
+    """Render the zero-dependency accessible Faultless AI Analytics & Operator Dashboard."""
+    return render_insights_dashboard_html(config, include_copy_bundles=True, static_mode=False)
+
+
+def _legacy_render_dashboard_unused(config: AppConfig) -> str:
     status_data = gather_status(config)
     exp = status_data["experiment"]
     wh_meter = exp["storefronts"]["whop"]
@@ -1739,13 +1751,37 @@ def create_dashboard_handler(config: AppConfig) -> type[BaseHTTPRequestHandler]:
             self.end_headers()
             self.wfile.write(body)
 
+        def _verify_local_action_request(self) -> Optional[tuple[HTTPStatus, str]]:
+            client_ip = str(self.client_address[0] if self.client_address else "")
+            if client_ip not in {"127.0.0.1", "::1", "::ffff:127.0.0.1"}:
+                return HTTPStatus.FORBIDDEN, "loopback_only"
+            if (self.headers.get("X-Autopilot-Client") or "").strip().lower() != "dashboard":
+                return HTTPStatus.FORBIDDEN, "missing_client_header"
+            for hdr_name in ("Origin", "Referer"):
+                raw_hdr = (self.headers.get(hdr_name) or "").strip()
+                if raw_hdr:
+                    host = (urlparse(raw_hdr).hostname or "").lower()
+                    if host not in {"127.0.0.1", "localhost", "::1"}:
+                        return HTTPStatus.FORBIDDEN, "forbidden_origin"
+            return None
+
         def do_GET(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
             route = unquote(parsed.path)
 
-            if route in {"/", "/index.html"}:
+            if route in {"/", "/index.html", "/dashboard", "/dashboard.html"}:
                 body = render_dashboard_html(config).encode("utf-8")
                 self._send_bytes(HTTPStatus.OK, "text/html; charset=utf-8", body)
+                return
+
+            if route == "/api/insights":
+                body = json.dumps(build_insights_payload(config), indent=2).encode("utf-8")
+                self._send_bytes(
+                    HTTPStatus.OK,
+                    "application/json; charset=utf-8",
+                    body,
+                    {"Cache-Control": "no-store"},
+                )
                 return
 
             if route == "/api/status":
@@ -1797,7 +1833,9 @@ def create_dashboard_handler(config: AppConfig) -> type[BaseHTTPRequestHandler]:
             parsed = urlparse(self.path)
             route = unquote(parsed.path)
 
-            if route not in {"/api/webhooks/whop", "/api/webhooks/nasio"}:
+            action_routes = {"/api/actions/sync", "/api/actions/log-metric", "/api/actions/log-order"}
+            webhook_routes = {"/api/webhooks/whop", "/api/webhooks/nasio"}
+            if route not in (action_routes | webhook_routes):
                 err_body = json.dumps({"ok": False, "error": "not_found"}).encode("utf-8")
                 self._send_bytes(HTTPStatus.NOT_FOUND, "application/json; charset=utf-8", err_body)
                 return
@@ -1807,10 +1845,6 @@ def create_dashboard_handler(config: AppConfig) -> type[BaseHTTPRequestHandler]:
             except ValueError:
                 content_len = -1
 
-            if content_len <= 0:
-                err_body = json.dumps({"ok": False, "error": "empty_request_body"}).encode("utf-8")
-                self._send_bytes(HTTPStatus.BAD_REQUEST, "application/json; charset=utf-8", err_body)
-                return
             if content_len > 65_536:
                 err_body = json.dumps({"ok": False, "error": "payload_too_large"}).encode("utf-8")
                 self._send_bytes(
@@ -1818,6 +1852,182 @@ def create_dashboard_handler(config: AppConfig) -> type[BaseHTTPRequestHandler]:
                     "application/json; charset=utf-8",
                     err_body,
                 )
+                return
+
+            if route in action_routes:
+                csrf_err = self._verify_local_action_request()
+                if csrf_err is not None:
+                    st_code, reason = csrf_err
+                    err_b = json.dumps({"ok": False, "error": reason}).encode("utf-8")
+                    self._send_bytes(st_code, "application/json; charset=utf-8", err_b)
+                    return
+
+                raw_act = self.rfile.read(content_len) if content_len > 0 else b"{}"
+                try:
+                    act_payload = json.loads(raw_act.decode("utf-8") or "{}")
+                    if not isinstance(act_payload, dict):
+                        raise ValueError("JSON body must be an object")
+                except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+                    err_b = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                    self._send_bytes(HTTPStatus.BAD_REQUEST, "application/json; charset=utf-8", err_b)
+                    return
+
+                with webhook_lock:
+                    db = PipelineDatabase(config.db_path)
+                    if route == "/api/actions/sync":
+                        catalog_products = load_catalog(config.project_root).get("products", [])
+                        try:
+                            sf_res = sync_storefronts(config, db, catalog_products=catalog_products)
+                        except (WhopApiError, PatreonApiError, StorefrontApiError, OSError) as exc:
+                            sf_res = {"status": "error_non_fatal", "error": str(exc)}
+                        an_res = sync_all_analytics(config, db)
+                        db.record_metric_snapshot(snapshot_date=colombo_today_iso())
+                        exp_art = write_experiment_artifacts(db, config)
+                        p_info = _load_or_build_products(config, force_rebuild=False)
+                        refresh_site_scoreboard(
+                            db.list_articles(verified_only=True),
+                            p_info["products"],
+                            config,
+                            experiment_report=exp_art["report"],
+                        )
+                        write_static_dashboard(config, db=db)
+                        out_b = json.dumps(
+                            {
+                                "ok": True,
+                                "sync": {"storefronts": sf_res, "analytics": an_res},
+                                "insights": build_insights_payload(config, db=db),
+                            },
+                            indent=2,
+                        ).encode("utf-8")
+                        self._send_bytes(HTTPStatus.OK, "application/json; charset=utf-8", out_b)
+                        return
+
+                    if route == "/api/actions/log-metric":
+                        slug_v = str(act_payload.get("slug") or "").strip()
+                        ch_v = str(act_payload.get("channel") or "").strip().lower()
+                        if not slug_v or db.get_article(slug_v) is None:
+                            err_b = json.dumps({"ok": False, "error": f"Unknown article slug '{slug_v}'"}).encode("utf-8")
+                            self._send_bytes(HTTPStatus.BAD_REQUEST, "application/json; charset=utf-8", err_b)
+                            return
+
+                        def _opt_int(key: str) -> Optional[int]:
+                            val = act_payload.get(key)
+                            if val is None or val == "":
+                                return None
+                            if isinstance(val, bool):
+                                raise ValueError(f"{key} cannot be boolean")
+                            parsed_i = int(val)
+                            if parsed_i < 0:
+                                raise ValueError(f"{key} must be >= 0")
+                            return parsed_i
+
+                        try:
+                            views_i = _opt_int("views")
+                            clicks_i = _opt_int("clicks")
+                            reacts_i = _opt_int("reactions")
+                            comms_i = _opt_int("comments")
+                            rec_m = db.upsert_channel_metrics(
+                                slug=slug_v,
+                                channel=ch_v,
+                                views=views_i,
+                                clicks=clicks_i,
+                                reactions=reacts_i,
+                                comments=comms_i,
+                            )
+                        except (ValueError, TypeError) as exc:
+                            err_b = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                            self._send_bytes(HTTPStatus.BAD_REQUEST, "application/json; charset=utf-8", err_b)
+                            return
+
+                        med_url = str(act_payload.get("medium_url") or "").strip()
+                        med_pub = str(act_payload.get("medium_publication") or "").strip()
+                        med_st = str(act_payload.get("medium_status") or "").strip()
+                        if ch_v == "medium" and (med_url or med_pub or med_st):
+                            art_rec = db.get_article(slug_v)
+                            if art_rec is not None:
+                                if med_url:
+                                    art_rec.medium_url = med_url
+                                if med_pub:
+                                    art_rec.medium_publication = med_pub
+                                if med_st:
+                                    art_rec.medium_status = med_st
+                                db.save_article(art_rec)
+                            persist_medium_article_state(
+                                config,
+                                slug=slug_v,
+                                medium_url=med_url,
+                                medium_publication=med_pub,
+                                medium_status=med_st,
+                                views=views_i,
+                                clicks=clicks_i,
+                            )
+
+                        db.record_metric_snapshot(snapshot_date=colombo_today_iso())
+                        exp_art = write_experiment_artifacts(db, config)
+                        p_info = _load_or_build_products(config, force_rebuild=False)
+                        refresh_site_scoreboard(
+                            db.list_articles(verified_only=True),
+                            p_info["products"],
+                            config,
+                            experiment_report=exp_art["report"],
+                        )
+                        write_static_dashboard(config, db=db)
+                        out_b = json.dumps(
+                            {
+                                "ok": True,
+                                "metric": rec_m.to_dict(),
+                                "insights": build_insights_payload(config, db=db),
+                            },
+                            indent=2,
+                        ).encode("utf-8")
+                        self._send_bytes(HTTPStatus.OK, "application/json; charset=utf-8", out_b)
+                        return
+
+                    if route == "/api/actions/log-order":
+                        try:
+                            logged_ord = build_logged_order(
+                                storefront=str(act_payload.get("storefront") or "whop"),
+                                order_id=str(act_payload.get("order_id") or "").strip(),
+                                gross_usd=act_payload.get("gross_usd", "0"),
+                                fee_usd=act_payload.get("fee_usd"),
+                                utm_source=str(act_payload.get("utm_source") or ""),
+                                utm_medium=str(act_payload.get("utm_medium") or "dashboard_log"),
+                                utm_campaign=str(act_payload.get("utm_campaign") or "30d_exp_2026_11"),
+                                sku=str(act_payload.get("sku") or ""),
+                                slug=str(act_payload.get("slug") or ""),
+                                product_name=str(act_payload.get("product_name") or ""),
+                                refunded=bool(act_payload.get("refunded", False)),
+                            )
+                        except (NasioWebhookError, ValueError, TypeError) as exc:
+                            err_b = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                            self._send_bytes(HTTPStatus.BAD_REQUEST, "application/json; charset=utf-8", err_b)
+                            return
+
+                        db.upsert_store_orders([logged_ord])
+                        db.record_metric_snapshot(snapshot_date=colombo_today_iso())
+                        exp_art = write_experiment_artifacts(db, config)
+                        p_info = _load_or_build_products(config, force_rebuild=False)
+                        refresh_site_scoreboard(
+                            db.list_articles(verified_only=True),
+                            p_info["products"],
+                            config,
+                            experiment_report=exp_art["report"],
+                        )
+                        write_static_dashboard(config, db=db)
+                        out_b = json.dumps(
+                            {
+                                "ok": True,
+                                "order": logged_ord.to_dict(),
+                                "insights": build_insights_payload(config, db=db),
+                            },
+                            indent=2,
+                        ).encode("utf-8")
+                        self._send_bytes(HTTPStatus.OK, "application/json; charset=utf-8", out_b)
+                        return
+
+            if content_len <= 0:
+                err_body = json.dumps({"ok": False, "error": "empty_request_body"}).encode("utf-8")
+                self._send_bytes(HTTPStatus.BAD_REQUEST, "application/json; charset=utf-8", err_body)
                 return
 
             raw_body = self.rfile.read(content_len)

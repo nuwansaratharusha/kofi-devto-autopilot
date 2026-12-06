@@ -32,6 +32,17 @@ ARTICLE_MIGRATION_COLUMNS: tuple[tuple[str, str], ...] = (
     ("patreon_url", "TEXT"),
     ("whop_post_id", "TEXT"),
     ("whop_url", "TEXT"),
+    ("medium_post_id", "TEXT"),
+    ("medium_url", "TEXT"),
+    ("medium_publication", "TEXT"),
+    ("medium_status", "TEXT"),
+)
+
+CHANNEL_METRICS_MIGRATION_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("reactions", "INTEGER NOT NULL DEFAULT 0"),
+    ("comments", "INTEGER NOT NULL DEFAULT 0"),
+    ("reading_time_min", "INTEGER NOT NULL DEFAULT 0"),
+    ("remote_published_at", "TEXT NOT NULL DEFAULT ''"),
 )
 
 
@@ -160,7 +171,39 @@ class PipelineDatabase:
                     views INTEGER NOT NULL DEFAULT 0,
                     clicks INTEGER NOT NULL DEFAULT 0,
                     updated_at TEXT NOT NULL,
+                    reactions INTEGER NOT NULL DEFAULT 0,
+                    comments INTEGER NOT NULL DEFAULT 0,
+                    reading_time_min INTEGER NOT NULL DEFAULT 0,
+                    remote_published_at TEXT NOT NULL DEFAULT '',
                     PRIMARY KEY (slug, channel)
+                );
+                """
+            )
+            existing_cm_cols = {
+                str(row["name"])
+                for row in conn.execute("PRAGMA table_info(channel_metrics);").fetchall()
+            }
+            for cm_col, cm_type in CHANNEL_METRICS_MIGRATION_COLUMNS:
+                if cm_col not in existing_cm_cols:
+                    conn.execute(f"ALTER TABLE channel_metrics ADD COLUMN {cm_col} {cm_type};")
+
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS metric_snapshots (
+                    snapshot_date TEXT NOT NULL,
+                    channel TEXT NOT NULL,
+                    views INTEGER NOT NULL DEFAULT 0,
+                    reactions INTEGER NOT NULL DEFAULT 0,
+                    comments INTEGER NOT NULL DEFAULT 0,
+                    engagement INTEGER NOT NULL DEFAULT 0,
+                    clicks INTEGER NOT NULL DEFAULT 0,
+                    articles_live INTEGER NOT NULL DEFAULT 0,
+                    free_orders INTEGER NOT NULL DEFAULT 0,
+                    paid_orders INTEGER NOT NULL DEFAULT 0,
+                    gross_cents INTEGER NOT NULL DEFAULT 0,
+                    net_cents INTEGER NOT NULL DEFAULT 0,
+                    recorded_at TEXT NOT NULL,
+                    PRIMARY KEY (snapshot_date, channel)
                 );
                 """
             )
@@ -452,6 +495,10 @@ class PipelineDatabase:
             patreon_url=str(row["patreon_url"]) if "patreon_url" in keys and row["patreon_url"] is not None else None,
             whop_post_id=str(row["whop_post_id"]) if "whop_post_id" in keys and row["whop_post_id"] is not None else None,
             whop_url=str(row["whop_url"]) if "whop_url" in keys and row["whop_url"] is not None else None,
+            medium_post_id=str(row["medium_post_id"]) if "medium_post_id" in keys and row["medium_post_id"] is not None else None,
+            medium_url=str(row["medium_url"]) if "medium_url" in keys and row["medium_url"] is not None else None,
+            medium_publication=str(row["medium_publication"]) if "medium_publication" in keys and row["medium_publication"] is not None else None,
+            medium_status=str(row["medium_status"]) if "medium_status" in keys and row["medium_status"] is not None else None,
         )
 
     def save_article(self, article: ArticleRecord) -> ArticleRecord:
@@ -467,7 +514,9 @@ class PipelineDatabase:
                            series_day, blogger_post_id, blogger_url,
                            pinterest_pin_id, pinterest_url,
                            patreon_post_id, patreon_url,
-                           whop_post_id, whop_url
+                           whop_post_id, whop_url,
+                           medium_post_id, medium_url,
+                           medium_publication, medium_status
                       FROM articles
                      WHERE slug = ?
                     """,
@@ -497,6 +546,14 @@ class PipelineDatabase:
                         article.whop_post_id = str(existing["whop_post_id"])
                     if article.whop_url is None and existing["whop_url"] is not None:
                         article.whop_url = str(existing["whop_url"])
+                    if article.medium_post_id is None and existing["medium_post_id"] is not None:
+                        article.medium_post_id = str(existing["medium_post_id"])
+                    if article.medium_url is None and existing["medium_url"] is not None:
+                        article.medium_url = str(existing["medium_url"])
+                    if article.medium_publication is None and existing["medium_publication"] is not None:
+                        article.medium_publication = str(existing["medium_publication"])
+                    if article.medium_status is None and existing["medium_status"] is not None:
+                        article.medium_status = str(existing["medium_status"])
 
                 conn.execute(
                     """
@@ -506,8 +563,9 @@ class PipelineDatabase:
                         verification_json, devto_article_id, devto_url, published_mode,
                         created_at, updated_at, series_day,
                         blogger_post_id, blogger_url, pinterest_pin_id, pinterest_url,
-                        patreon_post_id, patreon_url, whop_post_id, whop_url
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        patreon_post_id, patreon_url, whop_post_id, whop_url,
+                        medium_post_id, medium_url, medium_publication, medium_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(slug) DO UPDATE SET
                         title = excluded.title,
                         subtitle = excluded.subtitle,
@@ -529,7 +587,11 @@ class PipelineDatabase:
                         patreon_post_id = excluded.patreon_post_id,
                         patreon_url = excluded.patreon_url,
                         whop_post_id = excluded.whop_post_id,
-                        whop_url = excluded.whop_url
+                        whop_url = excluded.whop_url,
+                        medium_post_id = excluded.medium_post_id,
+                        medium_url = excluded.medium_url,
+                        medium_publication = excluded.medium_publication,
+                        medium_status = excluded.medium_status
                     """,
                     (
                         article.slug,
@@ -558,6 +620,10 @@ class PipelineDatabase:
                         article.patreon_url,
                         article.whop_post_id,
                         article.whop_url,
+                        article.medium_post_id,
+                        article.medium_url,
+                        article.medium_publication,
+                        article.medium_status,
                     ),
                 )
                 row = conn.execute("SELECT * FROM articles WHERE slug = ?", (article.slug,)).fetchone()
@@ -736,36 +802,74 @@ class PipelineDatabase:
         channel: str,
         views: Optional[int] = None,
         clicks: Optional[int] = None,
+        reactions: Optional[int] = None,
+        comments: Optional[int] = None,
+        reading_time_min: Optional[int] = None,
+        remote_published_at: Optional[str] = None,
     ) -> ChannelMetricRecord:
         norm_channel = channel.strip().lower()
         if norm_channel not in VALID_CHANNELS:
             raise ValueError(f"Invalid channel '{channel}'. Expected one of {VALID_CHANNELS}")
-        if views is not None and views < 0:
-            raise ValueError("views must be >= 0")
-        if clicks is not None and clicks < 0:
-            raise ValueError("clicks must be >= 0")
+        for label, val in (("views", views), ("clicks", clicks), ("reactions", reactions), ("comments", comments)):
+            if isinstance(val, bool):
+                raise ValueError(f"{label} must be an integer, not bool")
+            if val is not None and val < 0:
+                raise ValueError(f"{label} must be >= 0")
 
         now = utc_now_iso()
         with self._connect() as conn:
             conn.execute("BEGIN IMMEDIATE;")
             try:
                 existing = conn.execute(
-                    "SELECT views, clicks FROM channel_metrics WHERE slug = ? AND channel = ?",
+                    """
+                    SELECT views, clicks, reactions, comments, reading_time_min, remote_published_at
+                      FROM channel_metrics
+                     WHERE slug = ? AND channel = ?
+                    """,
                     (slug, norm_channel),
                 ).fetchone()
                 eff_views = int(views) if views is not None else (int(existing["views"]) if existing else 0)
                 eff_clicks = int(clicks) if clicks is not None else (int(existing["clicks"]) if existing else 0)
+                eff_reactions = int(reactions) if reactions is not None else (int(existing["reactions"]) if existing else 0)
+                eff_comments = int(comments) if comments is not None else (int(existing["comments"]) if existing else 0)
+                eff_read_min = (
+                    max(0, int(reading_time_min))
+                    if reading_time_min is not None
+                    else (int(existing["reading_time_min"]) if existing else 0)
+                )
+                eff_pub_at = (
+                    str(remote_published_at).strip()
+                    if remote_published_at is not None
+                    else (str(existing["remote_published_at"]) if existing else "")
+                )
 
                 conn.execute(
                     """
-                    INSERT INTO channel_metrics (slug, channel, views, clicks, updated_at)
-                    VALUES (?, ?, ?, ?, ?)
+                    INSERT INTO channel_metrics (
+                        slug, channel, views, clicks, updated_at,
+                        reactions, comments, reading_time_min, remote_published_at
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(slug, channel) DO UPDATE SET
                         views = excluded.views,
                         clicks = excluded.clicks,
-                        updated_at = excluded.updated_at
+                        updated_at = excluded.updated_at,
+                        reactions = excluded.reactions,
+                        comments = excluded.comments,
+                        reading_time_min = excluded.reading_time_min,
+                        remote_published_at = excluded.remote_published_at
                     """,
-                    (slug, norm_channel, eff_views, eff_clicks, now),
+                    (
+                        slug,
+                        norm_channel,
+                        eff_views,
+                        eff_clicks,
+                        now,
+                        eff_reactions,
+                        eff_comments,
+                        eff_read_min,
+                        eff_pub_at,
+                    ),
                 )
                 conn.execute("COMMIT;")
             except Exception:
@@ -777,6 +881,10 @@ class PipelineDatabase:
             views=eff_views,
             clicks=eff_clicks,
             updated_at=now,
+            reactions=eff_reactions,
+            comments=eff_comments,
+            reading_time_min=eff_read_min,
+            remote_published_at=eff_pub_at,
         )
 
     def upsert_channel_metrics_monotonic(
@@ -786,35 +894,69 @@ class PipelineDatabase:
         channel: str,
         min_views: int = 0,
         min_clicks: int = 0,
+        min_reactions: int = 0,
+        min_comments: int = 0,
+        reading_time_min: int = 0,
+        remote_published_at: str = "",
     ) -> ChannelMetricRecord:
-        """Upsert `channel_metrics` enforcing `views = max(existing, min_views)` & `clicks = max(existing, min_clicks)`."""
+        """Upsert `channel_metrics` enforcing monotonic floors across views, clicks, reactions & comments."""
         norm_channel = channel.strip().lower()
         if norm_channel not in VALID_CHANNELS:
             raise ValueError(f"Invalid channel '{channel}'. Expected one of {VALID_CHANNELS}")
         floor_v = max(0, int(min_views))
         floor_c = max(0, int(min_clicks))
+        floor_r = max(0, int(min_reactions))
+        floor_cm = max(0, int(min_comments))
+        floor_rt = max(0, int(reading_time_min))
 
         now = utc_now_iso()
         with self._connect() as conn:
             conn.execute("BEGIN IMMEDIATE;")
             try:
                 existing = conn.execute(
-                    "SELECT views, clicks FROM channel_metrics WHERE slug = ? AND channel = ?",
+                    """
+                    SELECT views, clicks, reactions, comments, reading_time_min, remote_published_at
+                      FROM channel_metrics
+                     WHERE slug = ? AND channel = ?
+                    """,
                     (slug, norm_channel),
                 ).fetchone()
                 eff_views = max(int(existing["views"]) if existing else 0, floor_v)
                 eff_clicks = max(int(existing["clicks"]) if existing else 0, floor_c)
+                eff_reactions = max(int(existing["reactions"]) if existing else 0, floor_r)
+                eff_comments = max(int(existing["comments"]) if existing else 0, floor_cm)
+                eff_rt = max(int(existing["reading_time_min"]) if existing else 0, floor_rt)
+                eff_pub = str(remote_published_at).strip() or (
+                    str(existing["remote_published_at"]) if existing else ""
+                )
 
                 conn.execute(
                     """
-                    INSERT INTO channel_metrics (slug, channel, views, clicks, updated_at)
-                    VALUES (?, ?, ?, ?, ?)
+                    INSERT INTO channel_metrics (
+                        slug, channel, views, clicks, updated_at,
+                        reactions, comments, reading_time_min, remote_published_at
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(slug, channel) DO UPDATE SET
                         views = excluded.views,
                         clicks = excluded.clicks,
-                        updated_at = excluded.updated_at
+                        updated_at = excluded.updated_at,
+                        reactions = excluded.reactions,
+                        comments = excluded.comments,
+                        reading_time_min = excluded.reading_time_min,
+                        remote_published_at = excluded.remote_published_at
                     """,
-                    (slug, norm_channel, eff_views, eff_clicks, now),
+                    (
+                        slug,
+                        norm_channel,
+                        eff_views,
+                        eff_clicks,
+                        now,
+                        eff_reactions,
+                        eff_comments,
+                        eff_rt,
+                        eff_pub,
+                    ),
                 )
                 conn.execute("COMMIT;")
             except Exception:
@@ -826,6 +968,10 @@ class PipelineDatabase:
             views=eff_views,
             clicks=eff_clicks,
             updated_at=now,
+            reactions=eff_reactions,
+            comments=eff_comments,
+            reading_time_min=eff_rt,
+            remote_published_at=eff_pub,
         )
 
     def list_channel_metrics(self, *, slug: Optional[str] = None) -> list[ChannelMetricRecord]:
@@ -839,16 +985,226 @@ class PipelineDatabase:
                 rows = conn.execute(
                     "SELECT * FROM channel_metrics ORDER BY slug ASC, channel ASC"
                 ).fetchall()
-            return [
-                ChannelMetricRecord(
-                    slug=str(r["slug"]),
-                    channel=str(r["channel"]),
-                    views=int(r["views"]),
-                    clicks=int(r["clicks"]),
-                    updated_at=str(r["updated_at"]),
+            out: list[ChannelMetricRecord] = []
+            for r in rows:
+                r_keys = r.keys()
+                out.append(
+                    ChannelMetricRecord(
+                        slug=str(r["slug"]),
+                        channel=str(r["channel"]),
+                        views=int(r["views"]),
+                        clicks=int(r["clicks"]),
+                        updated_at=str(r["updated_at"]),
+                        reactions=int(r["reactions"]) if "reactions" in r_keys and r["reactions"] is not None else 0,
+                        comments=int(r["comments"]) if "comments" in r_keys and r["comments"] is not None else 0,
+                        reading_time_min=int(r["reading_time_min"]) if "reading_time_min" in r_keys and r["reading_time_min"] is not None else 0,
+                        remote_published_at=str(r["remote_published_at"]) if "remote_published_at" in r_keys and r["remote_published_at"] is not None else "",
+                    )
                 )
-                for r in rows
+            return out
+
+    def record_metric_snapshot(self, *, snapshot_date: str) -> int:
+        """Persist daily channel & all-channel rollup snapshots for Cloudflare-style time-series charts."""
+        snap_day = snapshot_date.strip()[:10]
+        if not snap_day:
+            return 0
+        now = utc_now_iso()
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE;")
+            try:
+                cm_rows = conn.execute(
+                    """
+                    SELECT channel,
+                           COALESCE(SUM(views), 0) AS views,
+                           COALESCE(SUM(reactions), 0) AS reactions,
+                           COALESCE(SUM(comments), 0) AS comments,
+                           COALESCE(SUM(clicks), 0) AS clicks
+                      FROM channel_metrics
+                     GROUP BY channel
+                    """
+                ).fetchall()
+                by_ch: dict[str, dict[str, int]] = {}
+                for r in cm_rows:
+                    ch = str(r["channel"])
+                    by_ch[ch] = {
+                        "views": int(r["views"]),
+                        "reactions": int(r["reactions"]),
+                        "comments": int(r["comments"]),
+                        "engagement": int(r["reactions"]) + int(r["comments"]),
+                        "clicks": int(r["clicks"]),
+                        "articles_live": 0,
+                        "free_orders": 0,
+                        "paid_orders": 0,
+                        "gross_cents": 0,
+                        "net_cents": 0,
+                    }
+
+                live_counts = {
+                    "devto": conn.execute("SELECT COUNT(*) FROM articles WHERE devto_article_id IS NOT NULL").fetchone()[0],
+                    "whop": conn.execute("SELECT COUNT(*) FROM articles WHERE whop_post_id IS NOT NULL").fetchone()[0],
+                    "patreon": conn.execute("SELECT COUNT(*) FROM articles WHERE patreon_post_id IS NOT NULL").fetchone()[0],
+                    "medium": conn.execute("SELECT COUNT(*) FROM articles WHERE medium_url IS NOT NULL OR medium_post_id IS NOT NULL").fetchone()[0],
+                    "blogger": conn.execute("SELECT COUNT(*) FROM articles WHERE blogger_post_id IS NOT NULL").fetchone()[0],
+                    "pinterest": conn.execute("SELECT COUNT(*) FROM articles WHERE pinterest_pin_id IS NOT NULL").fetchone()[0],
+                    "canonical_site": conn.execute("SELECT COUNT(*) FROM articles WHERE status IN ('code_verified', 'staged_draft', 'published_live')").fetchone()[0],
+                }
+                for ch_k, cnt_v in live_counts.items():
+                    slot = by_ch.setdefault(
+                        ch_k,
+                        {
+                            "views": 0,
+                            "reactions": 0,
+                            "comments": 0,
+                            "engagement": 0,
+                            "clicks": 0,
+                            "articles_live": 0,
+                            "free_orders": 0,
+                            "paid_orders": 0,
+                            "gross_cents": 0,
+                            "net_cents": 0,
+                        },
+                    )
+                    slot["articles_live"] = int(cnt_v or 0)
+
+                ord_rows = conn.execute(
+                    "SELECT storefront, utm_source, gross_cents, net_cents FROM store_orders WHERE refunded = 0"
+                ).fetchall()
+                total_free = 0
+                total_paid = 0
+                total_gross = 0
+                total_net = 0
+                for o in ord_rows:
+                    gc = int(o["gross_cents"] or 0)
+                    nc = int(o["net_cents"] or 0)
+                    if gc > 0:
+                        total_paid += 1
+                    else:
+                        total_free += 1
+                    total_gross += gc
+                    total_net += nc
+                    raw_src = str(o["utm_source"] or o["storefront"] or "").strip().lower()
+                    ch_target = raw_src if raw_src in by_ch else str(o["storefront"] or "").strip().lower()
+                    if ch_target in by_ch:
+                        if gc > 0:
+                            by_ch[ch_target]["paid_orders"] += 1
+                        else:
+                            by_ch[ch_target]["free_orders"] += 1
+                        by_ch[ch_target]["gross_cents"] += gc
+                        by_ch[ch_target]["net_cents"] += nc
+
+                rollup = {
+                    "views": sum(v["views"] for v in by_ch.values()),
+                    "reactions": sum(v["reactions"] for v in by_ch.values()),
+                    "comments": sum(v["comments"] for v in by_ch.values()),
+                    "engagement": sum(v["engagement"] for v in by_ch.values()),
+                    "clicks": sum(v["clicks"] for v in by_ch.values()),
+                    "articles_live": int(live_counts["canonical_site"] or 0),
+                    "free_orders": total_free,
+                    "paid_orders": total_paid,
+                    "gross_cents": total_gross,
+                    "net_cents": total_net,
+                }
+                by_ch["all"] = rollup
+
+                written = 0
+                for ch_name, vals in by_ch.items():
+                    conn.execute(
+                        """
+                        INSERT INTO metric_snapshots (
+                            snapshot_date, channel, views, reactions, comments, engagement,
+                            clicks, articles_live, free_orders, paid_orders,
+                            gross_cents, net_cents, recorded_at
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        ON CONFLICT(snapshot_date, channel) DO UPDATE SET
+                            views = excluded.views,
+                            reactions = excluded.reactions,
+                            comments = excluded.comments,
+                            engagement = excluded.engagement,
+                            clicks = excluded.clicks,
+                            articles_live = excluded.articles_live,
+                            free_orders = excluded.free_orders,
+                            paid_orders = excluded.paid_orders,
+                            gross_cents = excluded.gross_cents,
+                            net_cents = excluded.net_cents,
+                            recorded_at = excluded.recorded_at
+                        """,
+                        (
+                            snap_day,
+                            ch_name,
+                            vals["views"],
+                            vals["reactions"],
+                            vals["comments"],
+                            vals["engagement"],
+                            vals["clicks"],
+                            vals["articles_live"],
+                            vals["free_orders"],
+                            vals["paid_orders"],
+                            vals["gross_cents"],
+                            vals["net_cents"],
+                            now,
+                        ),
+                    )
+                    written += 1
+                conn.execute("COMMIT;")
+            except Exception:
+                conn.execute("ROLLBACK;")
+                raise
+        return written
+
+    def list_metric_snapshots(self, *, limit_days: int = 30) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            dates = [
+                str(r["snapshot_date"])
+                for r in conn.execute(
+                    "SELECT DISTINCT snapshot_date FROM metric_snapshots ORDER BY snapshot_date DESC LIMIT ?",
+                    (max(1, int(limit_days)),),
+                ).fetchall()
             ]
+            if not dates:
+                return []
+            min_date = min(dates)
+            rows = conn.execute(
+                """
+                SELECT * FROM metric_snapshots
+                 WHERE snapshot_date >= ?
+                 ORDER BY snapshot_date ASC, channel ASC
+                """,
+                (min_date,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def list_publish_runs(self, *, limit: int = 25) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT id, run_id, started_at, finished_at, mode,
+                       articles_verified, articles_staged, status, details_json
+                  FROM publish_runs
+                 ORDER BY id DESC
+                 LIMIT ?
+                """,
+                (max(1, int(limit)),),
+            ).fetchall()
+            out: list[dict[str, Any]] = []
+            for r in rows:
+                try:
+                    details = json.loads(r["details_json"] or "{}")
+                except ValueError:
+                    details = {}
+                out.append(
+                    {
+                        "id": int(r["id"]),
+                        "run_id": str(r["run_id"]),
+                        "started_at": str(r["started_at"]),
+                        "finished_at": str(r["finished_at"]),
+                        "mode": str(r["mode"]),
+                        "articles_verified": int(r["articles_verified"]),
+                        "articles_staged": int(r["articles_staged"]),
+                        "status": str(r["status"]),
+                        "details": details,
+                    }
+                )
+            return out
 
     def record_publish_run(
         self,
@@ -905,6 +1261,9 @@ class PipelineDatabase:
             art_whop = conn.execute(
                 "SELECT COUNT(*) FROM articles WHERE whop_post_id IS NOT NULL"
             ).fetchone()[0]
+            art_medium = conn.execute(
+                "SELECT COUNT(*) FROM articles WHERE medium_url IS NOT NULL OR medium_post_id IS NOT NULL"
+            ).fetchone()[0]
             paid_orders = conn.execute(
                 "SELECT COUNT(*) FROM store_orders WHERE refunded = 0 AND gross_cents > 0"
             ).fetchone()[0]
@@ -922,6 +1281,7 @@ class PipelineDatabase:
             "articles_pinterest_remote": int(art_pinterest),
             "articles_patreon_remote": int(art_patreon),
             "articles_whop_remote": int(art_whop),
+            "articles_medium_remote": int(art_medium),
             "store_orders_paid": int(paid_orders),
             "net_revenue_cents": int(net_cents),
             "publish_runs_total": int(runs_total),

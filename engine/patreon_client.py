@@ -543,15 +543,20 @@ class PatreonClient:
                 art.patreon_url = str(matched.get("url") or self.config.patreon_url)
                 db.save_article(art)
             v = max(0, int(matched.get("view_count") or 0))
-            eng = max(0, int(matched.get("like_count") or 0) + int(matched.get("comment_count") or 0))
+            lk = max(0, int(matched.get("like_count") or 0))
+            cm = max(0, int(matched.get("comment_count") or 0))
+            eng = lk + cm
             views_sum += v
             eng_sum += eng
-            if v > 0 or eng > 0:
+            if v > 0 or eng > 0 or matched.get("published_at"):
                 db.upsert_channel_metrics_monotonic(
                     slug=art.slug,
                     channel="patreon",
                     min_views=v,
                     min_clicks=eng,
+                    min_reactions=lk,
+                    min_comments=cm,
+                    remote_published_at=str(matched.get("published_at") or ""),
                 )
         return {
             "status": "synced",

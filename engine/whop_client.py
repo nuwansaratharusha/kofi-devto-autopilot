@@ -2566,6 +2566,12 @@ class WhopClient:
         articles = db.list_articles(verified_only=True)
         by_id = {str(p.get("id") or "").strip(): p for p in posts if str(p.get("id") or "").strip()}
 
+        pinned_views = sum(
+            max(0, int(p.get("view_count") or 0)) for p in posts if _is_pinned_showcase_post(p)
+        )
+        pinned_likes = sum(
+            max(0, int(p.get("like_count") or 0)) for p in posts if _is_pinned_showcase_post(p)
+        )
         matched_n = 0
         views_sum = 0
         eng_sum = 0
@@ -2622,6 +2628,8 @@ class WhopClient:
                 channel="whop",
                 min_views=views,
                 min_clicks=engagement,
+                min_reactions=likes,
+                min_comments=comments,
             )
 
         return {
@@ -2632,6 +2640,8 @@ class WhopClient:
             "posts_matched": matched_n,
             "views_total": views_sum,
             "engagement_total": eng_sum,
+            "pinned_views_total": pinned_views,
+            "pinned_likes_total": pinned_likes,
         }
 
 

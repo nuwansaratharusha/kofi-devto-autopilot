@@ -1,0 +1,43 @@
+{
+  "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
+  "reading_list_title": "Python & AI Reliability Curriculum (Days 01 -> 18)",
+  "profile_url": "https://medium.com/@nuwansarat",
+  "articles": {
+    "zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6": {
+      "medium_post_id": "b0399e307957",
+      "medium_url": "https://medium.com/@nuwansarat/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-unreliable-llm-apis-b0399e307957",
+      "medium_publication": "The Repo",
+      "medium_status": "pinned_and_pending_publication"
+    },
+    "replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679": {
+      "medium_post_id": "sqlite_wal_day02",
+      "medium_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
+      "medium_publication": "Personal Profile",
+      "medium_status": "published_live"
+    },
+    "cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42": {
+      "medium_post_id": "a7d02e709f20",
+      "medium_url": "https://medium.com/@nuwansarat/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-and-token-caps-a7d02e709f20",
+      "medium_publication": "The Repo",
+      "medium_status": "submitted_publication"
+    },
+    "modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9": {
+      "medium_post_id": "3b6a7a887f3e",
+      "medium_url": "https://medium.com/@nuwansarat/modeling-two-phase-payment-holds-partial-captures-and-releases-in-double-entry-sql-3b6a7a887f3e",
+      "medium_publication": "The Repo",
+      "medium_status": "submitted_publication"
+    },
+    "what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c": {
+      "medium_post_id": "day17_the_repo",
+      "medium_url": "https://medium.com/the-repo",
+      "medium_publication": "The Repo",
+      "medium_status": "published_live"
+    },
+    "zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304": {
+      "medium_post_id": "day18_stackademic",
+      "medium_url": "https://medium.com/@nuwansarat",
+      "medium_publication": "Stackademic",
+      "medium_status": "submitted_publication"
+    }
+  }
+}

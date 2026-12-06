@@ -33,7 +33,17 @@ PILLAR_META: dict[str, dict[str, str]] = {
 
 SERIES_30D_NAME = "30 Days of Zero-Cost Production Python & AI Reliability"
 PRIMARY_CHANNELS = ("whop", "patreon", "blogger", "devto", "canonical_site", "pinterest")
-VALID_CHANNELS = ("whop", "patreon", "blogger", "devto", "canonical_site", "pinterest", "nasio")
+VALID_CHANNELS = (
+    "whop",
+    "patreon",
+    "blogger",
+    "devto",
+    "canonical_site",
+    "pinterest",
+    "medium",
+    "substack",
+    "nasio",
+)
 
 
 def series_day_denominator(day_num: int) -> int:
@@ -143,6 +153,10 @@ class ArticleRecord:
     patreon_url: Optional[str] = None
     whop_post_id: Optional[str] = None
     whop_url: Optional[str] = None
+    medium_post_id: Optional[str] = None
+    medium_url: Optional[str] = None
+    medium_publication: Optional[str] = None
+    medium_status: Optional[str] = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -174,10 +188,14 @@ class StoreOrderRecord:
 @dataclass(frozen=True)
 class ChannelMetricRecord:
     slug: str
-    channel: str  # "blogger" | "pinterest" | "devto" | "canonical_site"
+    channel: str  # "blogger" | "pinterest" | "devto" | "canonical_site" | "whop" | "patreon" | "medium"
     views: int = 0
     clicks: int = 0
     updated_at: str = ""
+    reactions: int = 0
+    comments: int = 0
+    reading_time_min: int = 0
+    remote_published_at: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
