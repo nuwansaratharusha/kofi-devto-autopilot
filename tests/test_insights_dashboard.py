@@ -78,7 +78,7 @@ class TestInsightsDashboardEndToEnd(unittest.TestCase):
             slug2 = daily2["article"]["slug"]
             self.assertNotEqual(slug1, slug2)
 
-            # Verify static mirror site/dashboard.html was written by build_static_site
+            # Verify all 5 page-wise static mirrors were written by build_static_site
             static_dash = cfg.site_dir / "dashboard.html"
             self.assertTrue(static_dash.is_file())
             self.assertLess(static_dash.stat().st_size, 110_000)
@@ -93,17 +93,45 @@ class TestInsightsDashboardEndToEnd(unittest.TestCase):
             self.assertIn('content="noindex, nofollow"', static_text)
             self.assertIn('href="./style.css"', static_text)
             self.assertTrue((cfg.site_dir / "style.css").is_file())
+            # Overview static file must ONLY contain page-overview (not page-curriculum)
+            self.assertIn('id="page-overview"', static_text)
+            self.assertNotIn('id="page-curriculum"', static_text)
 
-            # Boot localhost dashboard server and test /dashboard, /api/insights, CSRF & /api/actions/*
+            for p_key, p_file in (
+                ("platforms", "dashboard-platforms.html"),
+                ("actions", "dashboard-actions.html"),
+                ("revenue", "dashboard-revenue.html"),
+                ("curriculum", "dashboard-curriculum.html"),
+            ):
+                sp = cfg.site_dir / p_file
+                self.assertTrue(sp.is_file(), f"Missing static page {p_file}")
+                self.assertLess(sp.stat().st_size, 110_000)
+                stxt = sp.read_text(encoding="utf-8")
+                self.assertIn('content="noindex, nofollow"', stxt)
+                self.assertIn(f'id="page-{p_key}"', stxt)
+                self.assertIn(f'data-nav-page="{p_key}" aria-current="page"', stxt)
+                self.assertNotIn("`", re.sub(r"<script.*?</script>", "", stxt, flags=re.DOTALL))
+
+            # Boot localhost dashboard server and test all 5 page routes, /api/insights, CSRF & /api/actions/*
             server = ThreadingHTTPServer(("127.0.0.1", 0), create_dashboard_handler(cfg))
             port = server.server_address[1]
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
-                with urllib.request.urlopen(f"http://127.0.0.1:{port}/dashboard", timeout=5) as r_html:
-                    live_html = r_html.read().decode("utf-8")
-                self.assertIn("Sync All Platforms", live_html)
-                self.assertIn("LIVE TELEMETRY", live_html)
+                for route_path, expected_page in (
+                    ("/", "overview"),
+                    ("/platforms", "platforms"),
+                    ("/actions", "actions"),
+                    ("/revenue", "revenue"),
+                    ("/curriculum", "curriculum"),
+                ):
+                    with urllib.request.urlopen(f"http://127.0.0.1:{port}{route_path}", timeout=5) as r_html:
+                        live_html = r_html.read().decode("utf-8")
+                    self.assertIn("Sync All Platforms", live_html)
+                    self.assertIn("LIVE TELEMETRY", live_html)
+                    self.assertIn(f'data-active-page="{expected_page}"', live_html)
+                    self.assertIn(f'data-nav-page="{expected_page}" aria-current="page"', live_html)
+                    self.assertIn(f'id="page-{expected_page}" class="cf-page-view" data-page-view="{expected_page}">', live_html)
 
                 st_ins, ins0 = _request_json(f"http://127.0.0.1:{port}/api/insights")
                 self.assertEqual(st_ins, 200)

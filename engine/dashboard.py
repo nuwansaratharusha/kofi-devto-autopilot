@@ -30,6 +30,96 @@ from engine.whop_client import DEFAULT_WHOP_COMPANY_ID, export_whop_daily_pack, 
 
 _SCRIPT_TAG_SPLIT_RE = re.compile(r"(<script\b[^>]*>.*?</script>)", re.DOTALL | re.IGNORECASE)
 
+VALID_DASHBOARD_PAGES: tuple[str, ...] = (
+    "overview",
+    "platforms",
+    "actions",
+    "revenue",
+    "curriculum",
+)
+
+DASHBOARD_ROUTE_MAP: dict[str, str] = {
+    "/": "overview",
+    "/index.html": "overview",
+    "/overview": "overview",
+    "/dashboard": "overview",
+    "/dashboard.html": "overview",
+    "/dashboard/overview": "overview",
+    "/platforms": "platforms",
+    "/dashboard/platforms": "platforms",
+    "/actions": "actions",
+    "/dashboard/actions": "actions",
+    "/revenue": "revenue",
+    "/dashboard/revenue": "revenue",
+    "/curriculum": "curriculum",
+    "/dashboard/curriculum": "curriculum",
+}
+
+STATIC_DASHBOARD_FILES: dict[str, str] = {
+    "overview": "dashboard.html",
+    "platforms": "dashboard-platforms.html",
+    "actions": "dashboard-actions.html",
+    "revenue": "dashboard-revenue.html",
+    "curriculum": "dashboard-curriculum.html",
+}
+
+DASHBOARD_PAGE_META: dict[str, dict[str, str]] = {
+    "overview": {
+        "nav_label": "Overview",
+        "live_href": "/",
+        "static_href": "./dashboard.html",
+        "breadcrumb": "Overview",
+        "heading": "Executive Telemetry & Reach Velocity",
+        "subtitle": "Cross-platform views, engagement curves, sandbox verification health, and quick navigation across every workspace.",
+    },
+    "platforms": {
+        "nav_label": "Platforms",
+        "live_href": "/platforms",
+        "static_href": "./dashboard-platforms.html",
+        "breadcrumb": "Platforms",
+        "heading": "Platform Insights, Top Articles & Channel Verdicts",
+        "subtitle": "Live distribution across DEV.to, Whop, Medium (@nuwansarat), Patreon, Web Hub, Substack, Pinterest, and Blogger.",
+    },
+    "actions": {
+        "nav_label": "Action Desk",
+        "live_href": "/actions",
+        "static_href": "./dashboard-actions.html",
+        "breadcrumb": "Action Desk",
+        "heading": "Telemetry Loggers, 60-Min Growth Radar & Cron Runs",
+        "subtitle": "Record Medium publication views or manual storefront orders, copy setup guides, and inspect automated run logs.",
+    },
+    "revenue": {
+        "nav_label": "Revenue",
+        "live_href": "/revenue",
+        "static_href": "./dashboard-revenue.html",
+        "breadcrumb": "Revenue & SKUs",
+        "heading": "Storefront Payout Unlock Meters & Verified SKUs",
+        "subtitle": "Track net USD settlement toward Sri Lanka payout minimums alongside verified .zip digital toolkits and order history.",
+    },
+    "curriculum": {
+        "nav_label": "Curriculum",
+        "live_href": "/curriculum",
+        "static_href": "./dashboard-curriculum.html",
+        "breadcrumb": "Curriculum",
+        "heading": "Ordered Omnichannel Curriculum & 1-Click Syndication",
+        "subtitle": "Browse verified Day 01 → Day N dispatches in strict ascending order, filter pending imports, and copy channel packs.",
+    },
+}
+
+
+def resolve_dashboard_page(route: str, query_page: str = "") -> Optional[str]:
+    """Resolve an HTTP route or optional `?page=` query string to a canonical dashboard page key."""
+    q = (query_page or "").strip().lower()
+    norm = (route or "/").strip()
+    if norm != "/" and norm.endswith("/"):
+        norm = norm.rstrip("/")
+    mapped = DASHBOARD_ROUTE_MAP.get(norm)
+    if mapped is None:
+        return None
+    if q in VALID_DASHBOARD_PAGES:
+        return q
+    return mapped
+
 
 def _safe_json_for_script(obj: Any) -> str:
     raw = json.dumps(obj, ensure_ascii=False)
@@ -729,6 +819,140 @@ DASHBOARD_EXTRA_CSS = """
     align-items: center;
     min-height: 44px;
     padding: 0.35rem 0.65rem;
+  }
+  .cf-page-view[hidden] {
+    display: none !important;
+  }
+  .cf-dispatch-card[data-page-hidden="1"] {
+    display: none !important;
+  }
+  .ed-desk-tab.is-active,
+  .ed-desk-tab[aria-current="page"] {
+    color: var(--text);
+    font-weight: 700;
+    background: var(--surface);
+    border-radius: 6px 6px 0 0;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .cf-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem 1.25rem;
+    padding: 1.35rem 0 0.25rem;
+  }
+  .cf-breadcrumb {
+    font-family: var(--font-main);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .cf-page-title {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 1.65rem;
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    color: var(--text);
+  }
+  .cf-page-subtitle {
+    margin: 0.22rem 0 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .cf-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  @media (max-width: 980px) {
+    .cf-jump-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .cf-jump-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  a.cf-jump-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  a.cf-jump-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-subtle);
+  }
+  a.cf-jump-card:active {
+    transform: scale(0.99);
+  }
+  .cf-jump-kicker {
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cf-jump-title {
+    font-family: var(--font-secondary);
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .cf-jump-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cf-pager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  .cf-pager-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .cf-page-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .cf-page-btn[aria-current="page"],
+  .cf-page-btn.is-active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .cf-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
   .btn:active, .nav-link:active, .ed-desk-tab:active {
     transform: scale(0.98);
@@ -1541,13 +1765,110 @@ DASHBOARD_INTERACTIVE_JS = r"""
     });
   });
 
-  // Live Curriculum Search & Filter
+  // Page-Wise SPA/SSR Router (zero-reload on localhost, real multi-file HTML on static mirror)
+  var routerMode = document.body.getAttribute('data-router-mode') || 'multipage';
+  var brandTitlePrefix = document.body.getAttribute('data-brand-title') || 'Faultless AI';
+  var pageHrefMap = {
+    overview: '/',
+    platforms: '/platforms',
+    actions: '/actions',
+    revenue: '/revenue',
+    curriculum: '/curriculum'
+  };
+  var pageLabelMap = {
+    overview: 'Overview',
+    platforms: 'Platforms',
+    actions: 'Action Desk',
+    revenue: 'Revenue & SKUs',
+    curriculum: 'Curriculum'
+  };
+
+  function pageFromPathname(pathname, searchStr) {
+    var qMatch = /[?&]page=([a-z]+)/i.exec(searchStr || '');
+    if (qMatch && pageLabelMap[qMatch[1].toLowerCase()]) return qMatch[1].toLowerCase();
+    var clean = (pathname || '/').replace(/\/+$/, '') || '/';
+    if (clean === '/platforms' || clean === '/dashboard/platforms') return 'platforms';
+    if (clean === '/actions' || clean === '/dashboard/actions') return 'actions';
+    if (clean === '/revenue' || clean === '/dashboard/revenue') return 'revenue';
+    if (clean === '/curriculum' || clean === '/dashboard/curriculum') return 'curriculum';
+    return 'overview';
+  }
+
+  function activatePage(pageKey, opts) {
+    var options = opts || {};
+    var target = pageLabelMap[pageKey] ? pageKey : 'overview';
+    document.querySelectorAll('.cf-page-view').forEach(function (sec) {
+      var match = sec.getAttribute('data-page-view') === target;
+      sec.hidden = !match;
+    });
+    document.querySelectorAll('.ed-desk-tab[data-nav-page]').forEach(function (tab) {
+      var isCur = tab.getAttribute('data-nav-page') === target;
+      tab.classList.toggle('is-active', isCur);
+      if (isCur) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
+    document.body.setAttribute('data-active-page', target);
+    document.title = brandTitlePrefix + ' — ' + pageLabelMap[target] + ' · Analytics & Ops';
+    if (options.push && window.history && window.history.pushState) {
+      window.history.pushState({ page: target }, '', pageHrefMap[target] || '/');
+    }
+    if (options.scroll !== false) {
+      window.scrollTo(0, 0);
+    }
+    if (options.announce !== false) {
+      announce('Viewing ' + pageLabelMap[target] + ' page.');
+    }
+    if (target === 'overview') {
+      renderChart();
+    }
+  }
+
+  if (routerMode === 'spa-ssr') {
+    document.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var link = ev.target.closest('[data-nav-page]');
+      if (!link) return;
+      var targetPage = link.getAttribute('data-nav-page') || '';
+      if (!pageLabelMap[targetPage]) return;
+      ev.preventDefault();
+      activatePage(targetPage, { push: true, scroll: true, announce: true });
+    });
+    window.addEventListener('popstate', function () {
+      var resolved = pageFromPathname(window.location.pathname, window.location.search);
+      activatePage(resolved, { push: false, scroll: true, announce: true });
+    });
+  } else {
+    var initQ = /[?&]page=([a-z]+)/i.exec(window.location.search || '');
+    if (initQ && initQ[1]) {
+      var qKey = initQ[1].toLowerCase();
+      var staticFiles = {
+        overview: './dashboard.html',
+        platforms: './dashboard-platforms.html',
+        actions: './dashboard-actions.html',
+        revenue: './dashboard-revenue.html',
+        curriculum: './dashboard-curriculum.html'
+      };
+      var curPage = document.body.getAttribute('data-active-page') || 'overview';
+      if (staticFiles[qKey] && qKey !== curPage) {
+        window.location.replace(staticFiles[qKey]);
+      }
+    }
+  }
+
+  // Live Curriculum Search, Filter & 8-Per-Page Focused Pagination
   var searchInput = document.getElementById('cf-ledger-search');
+  var pagerInfo = document.getElementById('cf-pager-info');
+  var pagerBtns = document.getElementById('cf-pager-btns');
   var ledgerFilter = 'all';
+  var ledgerPage = 1;
+  var ledgerPageSize = 8;
+  var ledgerShowAll = false;
+
   function applyLedgerFilter() {
     var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-    var shown = 0;
-    document.querySelectorAll('[data-ledger-card]').forEach(function (card) {
+    var allCards = Array.prototype.slice.call(document.querySelectorAll('[data-ledger-card]'));
+    var matched = [];
+    allCards.forEach(function (card) {
       var hay = (card.getAttribute('data-search') || '').toLowerCase();
       var missMed = card.getAttribute('data-missing-medium') === '1';
       var missPat = card.getAttribute('data-missing-patreon') === '1';
@@ -1555,17 +1876,103 @@ DASHBOARD_INTERACTIVE_JS = r"""
       var matchF = true;
       if (ledgerFilter === 'missing_medium') matchF = missMed;
       else if (ledgerFilter === 'missing_patreon') matchF = missPat;
-      var vis = matchQ && matchF;
-      card.hidden = !vis;
-      if (vis) shown++;
+      var ok = matchQ && matchF;
+      card.hidden = !ok;
+      if (ok) matched.push(card);
+      else card.removeAttribute('data-page-hidden');
     });
+
+    var totalMatched = matched.length;
+    var totalPages = ledgerShowAll ? 1 : Math.max(1, Math.ceil(totalMatched / ledgerPageSize));
+    if (ledgerPage > totalPages) ledgerPage = totalPages;
+    if (ledgerPage < 1) ledgerPage = 1;
+
+    var startIdx = ledgerShowAll ? 0 : (ledgerPage - 1) * ledgerPageSize;
+    var endIdx = ledgerShowAll ? totalMatched : Math.min(totalMatched, startIdx + ledgerPageSize);
+
+    matched.forEach(function (card, idx) {
+      if (idx >= startIdx && idx < endIdx) {
+        card.removeAttribute('data-page-hidden');
+      } else {
+        card.setAttribute('data-page-hidden', '1');
+      }
+    });
+
     var countBadge = document.getElementById('cf-ledger-count');
-    if (countBadge) countBadge.textContent = shown + ' shown';
+    if (countBadge) {
+      countBadge.textContent = totalMatched === 0
+        ? '0 dispatches'
+        : ('Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + totalMatched);
+    }
+    if (pagerInfo) {
+      pagerInfo.textContent = totalMatched === 0
+        ? 'No matching curriculum dispatches.'
+        : ('Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + totalMatched + ' ordered dispatches');
+    }
+    if (pagerBtns) {
+      pagerBtns.innerHTML = '';
+      if (totalMatched > ledgerPageSize) {
+        if (!ledgerShowAll) {
+          var prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'cf-page-btn';
+          prevBtn.textContent = '← Prev';
+          prevBtn.disabled = ledgerPage <= 1;
+          prevBtn.addEventListener('click', function () {
+            if (ledgerPage > 1) { ledgerPage--; applyLedgerFilter(); }
+          });
+          pagerBtns.appendChild(prevBtn);
+
+          for (var pIdx = 1; pIdx <= totalPages; pIdx++) {
+            (function (pageNum) {
+              var numBtn = document.createElement('button');
+              numBtn.type = 'button';
+              numBtn.className = 'cf-page-btn' + (pageNum === ledgerPage ? ' is-active' : '');
+              if (pageNum === ledgerPage) numBtn.setAttribute('aria-current', 'page');
+              numBtn.setAttribute('aria-label', 'Curriculum page ' + pageNum);
+              numBtn.textContent = String(pageNum);
+              numBtn.addEventListener('click', function () {
+                ledgerPage = pageNum;
+                applyLedgerFilter();
+              });
+              pagerBtns.appendChild(numBtn);
+            })(pIdx);
+          }
+
+          var nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'cf-page-btn';
+          nextBtn.textContent = 'Next →';
+          nextBtn.disabled = ledgerPage >= totalPages;
+          nextBtn.addEventListener('click', function () {
+            if (ledgerPage < totalPages) { ledgerPage++; applyLedgerFilter(); }
+          });
+          pagerBtns.appendChild(nextBtn);
+        }
+
+        var toggleAllBtn = document.createElement('button');
+        toggleAllBtn.type = 'button';
+        toggleAllBtn.className = 'cf-page-btn';
+        toggleAllBtn.textContent = ledgerShowAll ? 'Paginate (8 / page)' : ('Show All (' + totalMatched + ')');
+        toggleAllBtn.addEventListener('click', function () {
+          ledgerShowAll = !ledgerShowAll;
+          ledgerPage = 1;
+          applyLedgerFilter();
+        });
+        pagerBtns.appendChild(toggleAllBtn);
+      }
+    }
   }
-  if (searchInput) searchInput.addEventListener('input', applyLedgerFilter);
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      ledgerPage = 1;
+      applyLedgerFilter();
+    });
+  }
   document.querySelectorAll('[data-ledger-filter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       ledgerFilter = btn.getAttribute('data-ledger-filter') || 'all';
+      ledgerPage = 1;
       document.querySelectorAll('[data-ledger-filter]').forEach(function (b) {
         var on = b === btn;
         b.classList.toggle('is-active', on);
@@ -1574,6 +1981,7 @@ DASHBOARD_INTERACTIVE_JS = r"""
       applyLedgerFilter();
     });
   });
+  applyLedgerFilter();
 
   // Hot-update KPIs & Platform Bars when /api/actions/* returns fresh insights
   function applyFreshInsights(nextInsights) {
@@ -1721,10 +2129,12 @@ def render_insights_dashboard_html(
     config: AppConfig,
     insights: Optional[dict[str, Any]] = None,
     *,
+    active_page: str = "overview",
+    single_page_ssr: bool = False,
     include_copy_bundles: bool = True,
     static_mode: bool = False,
 ) -> str:
-    """Render the unified Faultless AI × Cloudflare Day-to-Day Analytics & Operations Dashboard."""
+    """Render the page-wise Faultless AI × Cloudflare Day-to-Day Analytics & Operations Dashboard."""
     db = PipelineDatabase(config.db_path)
     data = insights or build_insights_payload(config, db=db)
     exp = data["experiment"]
@@ -1926,7 +2336,7 @@ def render_insights_dashboard_html(
     ledger_cards_html: list[str] = []
     sr_chart_rows_html: list[str] = []
 
-    for item in curriculum_items:
+    for card_idx, item in enumerate(curriculum_items):
         slug = str(item["slug"])
         d_num = int(item["series_day"])
         article_options_html.append(
@@ -1996,9 +2406,10 @@ def render_insights_dashboard_html(
         missing_pat_flag = "0" if item["patreon_post_id"] else "1"
         search_hay = f"{item['day_badge']} {item['title']} {item['pillar_label']} {item['medium_publication']}"
         local_post_href = f"{site_prefix}/posts/{html.escape(slug, quote=True)}/index.html"
+        page_hide_attr = ' data-page-hidden="1"' if card_idx >= 8 else ""
 
         ledger_cards_html.append(
-            f"""        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="{missing_med_flag}" data-missing-patreon="{missing_pat_flag}" data-search="{html.escape(search_hay, quote=True)}">
+            f"""        <article class="cf-dispatch-card" data-ledger-card="1"{page_hide_attr} data-missing-medium="{missing_med_flag}" data-missing-patreon="{missing_pat_flag}" data-search="{html.escape(search_hay, quote=True)}">
           <div class="cf-dispatch-top">
             <div class="meta-row">
               <span class="badge badge-verified tabular">{html.escape(item["day_badge"])} · {item["verify_ms"]} ms</span>
@@ -2061,385 +2472,253 @@ def render_insights_dashboard_html(
             </li>"""
         )
 
-    brand_safe = html.escape((config.brand_name or "Faultless AI").replace("`", ""))
+    eff_page = active_page if active_page in VALID_DASHBOARD_PAGES else "overview"
+    page_meta = DASHBOARD_PAGE_META[eff_page]
+    brand_raw = (config.brand_name or "Faultless AI").replace("`", "")
+    brand_safe = html.escape(brand_raw)
     mode_pill_txt = "STATIC SNAPSHOT" if static_mode else "LIVE TELEMETRY"
+    router_mode = "multipage" if (static_mode and single_page_ssr) else "spa-ssr"
     disk = data["automation"]["disk"]
     style_head_html = (
         f'  <link rel="stylesheet" href="./style.css" />\n  <style>\n{DASHBOARD_EXTRA_CSS}\n  </style>'
         if static_mode
         else f"  <style>\n{SITE_STYLESHEET}\n{DASHBOARD_EXTRA_CSS}\n  </style>"
     )
-    embedded_insights = (
-        {
+    if static_mode and single_page_ssr and eff_page != "overview":
+        embedded_insights: dict[str, Any] = {}
+    elif static_mode:
+        embedded_insights = {
             "generated_at": data["generated_at"],
             "kpis": data["kpis"],
             "platforms": data["platforms"],
             "timeseries": data["timeseries"],
         }
-        if static_mode
-        else data
+    else:
+        embedded_insights = data
+
+    def _nav_href(pkey: str) -> str:
+        meta = DASHBOARD_PAGE_META[pkey]
+        return meta["static_href"] if static_mode else meta["live_href"]
+
+    nav_items_html: list[str] = []
+    for pkey in VALID_DASHBOARD_PAGES:
+        meta = DASHBOARD_PAGE_META[pkey]
+        is_cur = pkey == eff_page
+        cls = "ed-desk-tab is-active" if is_cur else "ed-desk-tab"
+        aria_cur = ' aria-current="page"' if is_cur else ""
+        nav_items_html.append(
+            f'          <li><a class="{cls}" href="{_nav_href(pkey)}" data-nav-page="{pkey}"{aria_cur}>{html.escape(meta["nav_label"])}</a></li>'
+        )
+    nav_items_html.append(
+        f'          <li><a class="ed-desk-tab" href="{site_prefix}/studio.html">Copy Studio</a></li>'
     )
 
-    raw_page = f"""<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>{brand_safe} — Omnichannel Analytics &amp; Day-to-Day Operations</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
-{style_head_html}
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="copy-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    clock_meta_html = (
+        f'<div style="font-size:0.82rem;color:var(--text-muted);" class="tabular">'
+        f'<strong>{html.escape(config.author_name)}</strong> · {html.escape(data["automation"]["now_colombo"])} · '
+        f'Next Run: <strong>{html.escape(data["automation"]["next_slot_label"])}</strong> (in {html.escape(data["automation"]["countdown"])})'
+        f"</div>"
+    )
 
-  <header class="site-header">
-    <div class="cf-container header-inner">
-      <div class="cf-header-left">
-        <a class="brand-link" href="{'./dashboard.html' if static_mode else '/'}">
-          <span>{brand_safe}</span>
-        </a>
-        <span class="cf-divider" aria-hidden="true"></span>
-        <span class="cf-subbrand">Analytics &amp; Ops</span>
-        <span class="cf-status-pill"><span class="cf-status-dot" aria-hidden="true"></span>{mode_pill_txt}</span>
-      </div>
+    def _masthead(pkey: str) -> str:
+        m = DASHBOARD_PAGE_META[pkey]
+        return f"""        <div class="cf-page-head">
+          <div>
+            <div class="cf-breadcrumb">{brand_safe} / {html.escape(m["breadcrumb"])}</div>
+            <h1 class="cf-page-title">{html.escape(m["heading"])}</h1>
+            <p class="cf-page-subtitle">{html.escape(m["subtitle"])}</p>
+          </div>
+          {clock_meta_html}
+        </div>"""
 
-      <nav aria-label="Dashboard sections">
-        <ul class="ed-desk-list">
-          <li><a class="ed-desk-tab" href="#analytics-chart">Traffic</a></li>
-          <li><a class="ed-desk-tab" href="#platforms-breakdown">Platforms</a></li>
-          <li><a class="ed-desk-tab" href="#action-desk">Action Desk</a></li>
-          <li><a class="ed-desk-tab" href="#scoreboard-heading">Revenue</a></li>
-          <li><a class="ed-desk-tab" href="#curriculum-ledger">Curriculum</a></li>
-          <li><a class="ed-desk-tab" href="{site_prefix}/studio.html">Copy Studio</a></li>
-        </ul>
-      </nav>
+    # Logged Orders rows for Revenue page
+    order_rows_html: list[str] = []
+    for ord_item in data["orders"][:10]:
+        st_lbl = "REFUNDED" if ord_item.get("refunded") else "SETTLED"
+        st_cls = "badge badge-warn" if ord_item.get("refunded") else "badge badge-verified"
+        order_rows_html.append(
+            f"<tr>"
+            f"<td><code>{html.escape(str(ord_item.get('order_id', '')))}</code></td>"
+            f"<td>{html.escape(str(ord_item.get('storefront', '')))}</td>"
+            f'<td class="tabular">${int(ord_item.get("gross_cents", 0)) / 100.0:.2f}</td>'
+            f'<td class="tabular">${int(ord_item.get("net_cents", 0)) / 100.0:.2f}</td>'
+            f"<td>{html.escape(str(ord_item.get('utm_source') or 'direct'))}</td>"
+            f'<td><span class="{st_cls}">{st_lbl}</span></td>'
+            f"</tr>"
+        )
 
-      <div class="ed-header-controls">
-        <a class="quiet-link" href="https://faultlessai.whop.site/" target="_blank" rel="noopener">Whop Site ↗</a>
-        <button type="button" id="sync-all-btn" class="btn btn-primary">Sync All Platforms</button>
-        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" aria-label="Switch color theme">Dark</button>
-      </div>
-    </div>
-  </header>
+    pending_med_count = sum(1 for c in curriculum_items if not c["medium_url"])
+    pending_pat_count = sum(1 for c in curriculum_items if not c["patreon_post_id"])
+    shown_initial = min(8, len(curriculum_items))
 
-  <main id="main-content" style="padding-bottom:3.5rem;">
-    <div class="cf-container">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding-top:1rem;">
-        <div style="font-size:0.84rem;color:var(--text-muted);" class="tabular">
-          <strong>{html.escape(config.author_name)}</strong> · {html.escape(data["automation"]["now_colombo"])} · Next Scheduled Run: <strong>{html.escape(data["automation"]["next_slot_label"])}</strong> (in {html.escape(data["automation"]["countdown"])})
-        </div>
-        <div id="cf-action-status" class="cf-toast-status" role="status" aria-live="polite"></div>
-      </div>
+    # --- PAGE 1: OVERVIEW ---
+    overview_section_html = f"""      <section id="page-overview" class="cf-page-view" data-page-view="overview"{'' if eff_page == 'overview' else ' hidden'}>
+{_masthead("overview")}
 
-      <!-- Band 1: Cloudflare 6-Cell Executive Telemetry Strip -->
-      <section class="cf-band" aria-label="Executive Telemetry Summary">
-        <div class="cf-kpi-panel">
-          <div class="cf-kpi-cell">
-            <span class="cf-kpi-kicker">Total Cross-Platform Views</span>
-            <span id="kpi-total-views" class="cf-kpi-number">{kpis["total_views"]:,}</span>
-            <span class="cf-kpi-sub">{kpis["connected_platforms"]}/{kpis["total_platforms"]} channels active</span>
-          </div>
-          <div class="cf-kpi-cell">
-            <span class="cf-kpi-kicker">Engagements &amp; Clicks</span>
-            <span id="kpi-total-clicks" class="cf-kpi-number">{kpis["total_clicks"]:,}</span>
-            <span id="kpi-ctr-sub" class="cf-kpi-sub">{kpis["ctr_pct"]}% CTR · {kpis["total_reactions"]} reacts · {kpis["total_comments"]} comments</span>
-          </div>
-          <div class="cf-kpi-cell">
-            <span class="cf-kpi-kicker">Net Storefront Revenue</span>
-            <span id="kpi-net-usd" class="cf-kpi-number">${kpis["net_usd"]:.2f}</span>
-            <span class="cf-kpi-sub">{kpis["paid_orders"]} paid · {kpis["free_downloads"]} free leads</span>
-          </div>
-          <div class="cf-kpi-cell">
-            <span class="cf-kpi-kicker">Ordered Curriculum</span>
-            <span id="kpi-curriculum" class="cf-kpi-number">{kpis["verified_articles"]} / {kpis["target_articles"]}</span>
-            <span class="cf-kpi-sub">DEV.to {kpis["devto_live"]} · Whop {kpis["whop_live"]} · Med {kpis["medium_live"]} · Pat {kpis["patreon_live"]}</span>
-          </div>
-          <div class="cf-kpi-cell">
-            <span class="cf-kpi-kicker">Scheduled Autopilot</span>
-            <span class="cf-kpi-number">{html.escape(data["automation"]["countdown"])}</span>
-            <span class="cf-kpi-sub">{len(data["automation"]["recent_runs"])} logged runs · {kpis["signals_unused"]} signals queued</span>
-          </div>
-          <div class="cf-kpi-cell">
-            <span class="cf-kpi-kicker">Sandbox &amp; SSD Health</span>
-            <span class="cf-kpi-number">{html.escape(disk["status_label"])}</span>
-            <span class="cf-kpi-sub">100% Python 3.11 stdlib verified</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Band 2: Cloudflare Seamless Interactive Multi-Series Chart -->
-      <section id="analytics-chart" class="cf-band" aria-labelledby="chart-panel-heading">
-        <div class="cf-panel">
-          <div class="cf-panel-head">
-            <div>
-              <span class="topic-label" style="margin-bottom:0.2rem;">Cloudflare-Style Unified Telemetry</span>
-              <h1 id="chart-panel-heading" class="cf-panel-title">{html.escape(SERIES_30D_NAME)} — Reach, Engagement &amp; Sandbox Velocity</h1>
-              <p class="cf-panel-subtitle">Hover or use Left/Right arrow keys on the chart to inspect per-day views, DEV.to reactions, Whop Forum reach, Medium status, and Python verification runtime.</p>
+        <section class="cf-band" aria-label="Executive Telemetry Summary">
+          <div class="cf-kpi-panel">
+            <div class="cf-kpi-cell">
+              <span class="cf-kpi-kicker">Total Cross-Platform Views</span>
+              <span id="kpi-total-views" class="cf-kpi-number">{kpis["total_views"]:,}</span>
+              <span class="cf-kpi-sub">{kpis["connected_platforms"]}/{kpis["total_platforms"]} channels active</span>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-              <div class="cf-seg-group" role="group" aria-label="Chart X-Axis Mode">
-                <button type="button" class="cf-seg-btn is-active" data-chart-mode="curriculum" aria-pressed="true">Curriculum (Day 01→{kpis["verified_articles"]:02d})</button>
-                <button type="button" class="cf-seg-btn" data-chart-mode="daily" aria-pressed="false">14-Day Timeline</button>
-              </div>
-              <div class="cf-seg-group" role="group" aria-label="Chart Filter Window">
-                <button type="button" class="cf-seg-btn is-active" data-chart-window="all" aria-pressed="true">All</button>
-                <button type="button" class="cf-seg-btn" data-chart-window="7" aria-pressed="false">Last 7</button>
-                <button type="button" class="cf-seg-btn" data-chart-window="14" aria-pressed="false">Last 14</button>
-                <button type="button" class="cf-seg-btn" data-chart-window="pillar_a" aria-pressed="false">AI Agents</button>
-                <button type="button" class="cf-seg-btn" data-chart-window="pillar_b" aria-pressed="false">SQLite</button>
-                <button type="button" class="cf-seg-btn" data-chart-window="pillar_c" aria-pressed="false">Webhooks</button>
-              </div>
+            <div class="cf-kpi-cell">
+              <span class="cf-kpi-kicker">Engagements &amp; Clicks</span>
+              <span id="kpi-total-clicks" class="cf-kpi-number">{kpis["total_clicks"]:,}</span>
+              <span id="kpi-ctr-sub" class="cf-kpi-sub">{kpis["ctr_pct"]}% CTR · {kpis["total_reactions"]} reacts · {kpis["total_comments"]} comments</span>
+            </div>
+            <div class="cf-kpi-cell">
+              <span class="cf-kpi-kicker">Net Storefront Revenue</span>
+              <span id="kpi-net-usd" class="cf-kpi-number">${kpis["net_usd"]:.2f}</span>
+              <span class="cf-kpi-sub">{kpis["paid_orders"]} paid · {kpis["free_downloads"]} free leads</span>
+            </div>
+            <div class="cf-kpi-cell">
+              <span class="cf-kpi-kicker">Ordered Curriculum</span>
+              <span id="kpi-curriculum" class="cf-kpi-number">{kpis["verified_articles"]} / {kpis["target_articles"]}</span>
+              <span class="cf-kpi-sub">DEV.to {kpis["devto_live"]} · Whop {kpis["whop_live"]} · Med {kpis["medium_live"]} · Pat {kpis["patreon_live"]}</span>
+            </div>
+            <div class="cf-kpi-cell">
+              <span class="cf-kpi-kicker">Scheduled Autopilot</span>
+              <span class="cf-kpi-number">{html.escape(data["automation"]["countdown"])}</span>
+              <span class="cf-kpi-sub">{len(data["automation"]["recent_runs"])} logged runs · {kpis["signals_unused"]} signals queued</span>
+            </div>
+            <div class="cf-kpi-cell">
+              <span class="cf-kpi-kicker">Sandbox &amp; SSD Health</span>
+              <span class="cf-kpi-number">{html.escape(disk["status_label"])}</span>
+              <span class="cf-kpi-sub">100% Python 3.11 stdlib verified</span>
             </div>
           </div>
+        </section>
 
-          <div class="cf-legend-row">
-            <div class="cf-legend-items" role="group" aria-label="Toggle Chart Metric Series">
-              <button type="button" class="cf-legend-chip" data-series-toggle="views" aria-pressed="true">
-                <span class="cf-swatch" style="background:#364fc7;"></span>Total Views
-              </button>
-              <button type="button" class="cf-legend-chip" data-series-toggle="devto" aria-pressed="true">
-                <span class="cf-swatch" style="background:#4c6ef5;"></span>DEV.to Views
-              </button>
-              <button type="button" class="cf-legend-chip" data-series-toggle="whop" aria-pressed="true">
-                <span class="cf-swatch" style="background:#0d9488;"></span>Whop Forum Views
-              </button>
-              <button type="button" class="cf-legend-chip" data-series-toggle="engagement" aria-pressed="true">
-                <span class="cf-swatch" style="background:#d97706;"></span>Engagements &amp; Clicks
-              </button>
-              <button type="button" class="cf-legend-chip" data-series-toggle="latency" aria-pressed="false">
-                <span class="cf-swatch" style="background:#7c3aed;"></span>Verify Latency (ms)
-              </button>
-            </div>
-            <span class="tabular" style="font-size:0.78rem;color:var(--text-caption);">Last synced: {html.escape(data["generated_at"])}</span>
-          </div>
-
-          <div id="cf-chart-region" class="cf-chart-stage" role="region" aria-label="Interactive Omnichannel Traffic and Engagement Chart" tabindex="0">
-            <div id="cf-chart-tooltip" class="cf-tooltip" hidden></div>
-            <svg id="cf-main-svg" class="cf-svg" viewBox="0 0 1060 290" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-            <table class="sr-only">
-              <caption>Curriculum Telemetry Summary</caption>
-              <thead><tr><th scope="col">Day</th><th scope="col">Title</th><th scope="col">Views</th><th scope="col">Clicks</th><th scope="col">Sandbox</th></tr></thead>
-              <tbody>{"".join(sr_chart_rows_html)}</tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Band 3: Cloudflare 2-Column Proportional Breakdown (Platforms + Top Articles) -->
-      <section id="platforms-breakdown" class="cf-band" aria-label="Platform and Content Performance Breakdown">
-        <div class="cf-two-col">
+        <section id="analytics-chart" class="cf-band" aria-labelledby="chart-panel-heading">
           <div class="cf-panel">
             <div class="cf-panel-head">
               <div>
-                <span class="topic-label" style="margin-bottom:0.15rem;">Connected Channels</span>
-                <h2 class="cf-panel-title">Platform Insights &amp; Distribution Matrix</h2>
+                <span class="topic-label" style="margin-bottom:0.2rem;">Cloudflare-Style Unified Telemetry</span>
+                <h2 id="chart-panel-heading" class="cf-panel-title">{html.escape(SERIES_30D_NAME)} — Reach, Engagement &amp; Sandbox Velocity</h2>
+                <p class="cf-panel-subtitle">Hover or use Left/Right arrow keys on the chart to inspect per-day views, DEV.to reactions, Whop Forum reach, Medium status, and Python verification runtime.</p>
               </div>
-              <a class="quiet-link" href="{site_prefix}/studio.html">Open Rich Copy Studio →</a>
-            </div>
-            <ul class="cf-bar-list">
-{chr(10).join(platform_rows_html)}
-            </ul>
-          </div>
-
-          <div class="cf-panel">
-            <div class="cf-panel-head">
-              <div>
-                <span class="topic-label" style="margin-bottom:0.15rem;">Content Velocity</span>
-                <h2 class="cf-panel-title">Top Performing Articles &amp; Tags</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <div class="cf-seg-group" role="group" aria-label="Chart X-Axis Mode">
+                  <button type="button" class="cf-seg-btn is-active" data-chart-mode="curriculum" aria-pressed="true">Curriculum (Day 01→{kpis["verified_articles"]:02d})</button>
+                  <button type="button" class="cf-seg-btn" data-chart-mode="daily" aria-pressed="false">14-Day Timeline</button>
+                </div>
+                <div class="cf-seg-group" role="group" aria-label="Chart Filter Window">
+                  <button type="button" class="cf-seg-btn is-active" data-chart-window="all" aria-pressed="true">All</button>
+                  <button type="button" class="cf-seg-btn" data-chart-window="7" aria-pressed="false">Last 7</button>
+                  <button type="button" class="cf-seg-btn" data-chart-window="14" aria-pressed="false">Last 14</button>
+                  <button type="button" class="cf-seg-btn" data-chart-window="pillar_a" aria-pressed="false">AI Agents</button>
+                  <button type="button" class="cf-seg-btn" data-chart-window="pillar_b" aria-pressed="false">SQLite</button>
+                  <button type="button" class="cf-seg-btn" data-chart-window="pillar_c" aria-pressed="false">Webhooks</button>
+                </div>
               </div>
-              <a class="quiet-link" href="{site_prefix}/index.html">Open Editorial Hub →</a>
-            </div>
-            <ul class="cf-bar-list">
-{chr(10).join(top_article_rows_html) if top_article_rows_html else '<li class="cf-bar-row"><div class="cf-bar-content">No verified articles yet.</div></li>'}
-            </ul>
-            <div class="meta-row" style="margin-top:0.85rem;">
-              {tag_pills}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Band 4A: Day-to-Day Action Desk (Medium & External Telemetry Logger + Live 60-Min Growth Radar) -->
-      <section id="action-desk" class="cf-band" aria-labelledby="action-desk-heading">
-        <div class="cf-two-col">
-          <div class="cf-panel">
-            <div class="cf-panel-head">
-              <div>
-                <span class="topic-label" style="margin-bottom:0.15rem;">Interactive Telemetry Desk</span>
-                <h2 id="action-desk-heading" class="cf-panel-title">Medium Publications, External Stats &amp; Order Logger</h2>
-                <p class="cf-panel-subtitle">DEV.to, Whop, and Patreon sync automatically via API. Log Medium Partner/Publication views (The Repo, Stackademic, CodeX) or manual orders below to update charts immediately.</p>
-              </div>
-              <a class="btn" href="{html.escape(data['medium']['reading_list_url'], quote=True)}" target="_blank" rel="noopener">Medium Ordered List ↗</a>
             </div>
 
-            <form id="cf-metric-form" class="cf-form-grid" aria-label="Log Channel Views and Medium Publication Status">
-              <div class="cf-field">
-                <label for="m-slug">Curriculum Article</label>
-                <select id="m-slug" name="slug" class="cf-select">{"".join(article_options_html)}</select>
+            <div class="cf-legend-row">
+              <div class="cf-legend-items" role="group" aria-label="Toggle Chart Metric Series">
+                <button type="button" class="cf-legend-chip" data-series-toggle="views" aria-pressed="true">
+                  <span class="cf-swatch" style="background:#364fc7;"></span>Total Views
+                </button>
+                <button type="button" class="cf-legend-chip" data-series-toggle="devto" aria-pressed="true">
+                  <span class="cf-swatch" style="background:#4c6ef5;"></span>DEV.to Views
+                </button>
+                <button type="button" class="cf-legend-chip" data-series-toggle="whop" aria-pressed="true">
+                  <span class="cf-swatch" style="background:#0d9488;"></span>Whop Forum Views
+                </button>
+                <button type="button" class="cf-legend-chip" data-series-toggle="engagement" aria-pressed="true">
+                  <span class="cf-swatch" style="background:#d97706;"></span>Engagements &amp; Clicks
+                </button>
+                <button type="button" class="cf-legend-chip" data-series-toggle="latency" aria-pressed="false">
+                  <span class="cf-swatch" style="background:#7c3aed;"></span>Verify Latency (ms)
+                </button>
               </div>
-              <div class="cf-field">
-                <label for="m-channel">Platform</label>
-                <select id="m-channel" name="channel" class="cf-select">
-                  <option value="medium">Medium (@nuwansarat)</option>
-                  <option value="substack">Substack</option>
-                  <option value="canonical_site">Web Hub (whop.site)</option>
-                  <option value="pinterest">Pinterest</option>
-                  <option value="blogger">Blogger</option>
-                  <option value="devto">DEV.to</option>
-                  <option value="whop">Whop Forum</option>
-                  <option value="patreon">Patreon</option>
-                </select>
-              </div>
-              <div class="cf-field">
-                <label for="m-views">Total Views / Reads</label>
-                <input id="m-views" name="views" type="number" min="0" placeholder="e.g. 120" class="cf-input" />
-              </div>
-              <div class="cf-field">
-                <label for="m-clicks">Clicks / Claps</label>
-                <input id="m-clicks" name="clicks" type="number" min="0" placeholder="e.g. 18" class="cf-input" />
-              </div>
-              <div class="cf-field">
-                <label for="m-pub">Medium Publication (Optional)</label>
-                <input id="m-pub" name="medium_publication" type="text" placeholder="The Repo / Stackademic" class="cf-input" />
-              </div>
-              <div class="cf-field">
-                <button type="submit" class="btn btn-primary" style="width:100%;">Save Metrics</button>
-              </div>
-            </form>
-
-            <details class="cf-drawer" style="margin-top:0.95rem;">
-              <summary>Log External Storefront Sale / Lead + Storefront Setup Copy</summary>
-              <form id="cf-order-form" class="cf-form-grid" aria-label="Log External Storefront Order">
-                <div class="cf-field">
-                  <label for="o-sf">Storefront</label>
-                  <select id="o-sf" name="storefront" class="cf-select">
-                    <option value="whop">Whop</option>
-                    <option value="patreon">Patreon</option>
-                    <option value="lemonsqueezy">Lemon Squeezy</option>
-                    <option value="gumroad">Gumroad</option>
-                  </select>
-                </div>
-                <div class="cf-field">
-                  <label for="o-id">Order ID</label>
-                  <input id="o-id" name="order_id" type="text" required placeholder="pay_..." class="cf-input" />
-                </div>
-                <div class="cf-field">
-                  <label for="o-gross">Gross USD</label>
-                  <input id="o-gross" name="gross_usd" type="text" value="6.00" required class="cf-input" />
-                </div>
-                <div class="cf-field">
-                  <label for="o-src">UTM Source</label>
-                  <input id="o-src" name="utm_source" type="text" value="devto" class="cf-input" />
-                </div>
-                <div class="cf-field">
-                  <button type="submit" class="btn btn-primary" style="width:100%;">Record Order</button>
-                </div>
-              </form>
-              <div class="cta-row" style="margin-top:0.85rem;">
-                {hero_guide_btn}
-                <button type="button" class="btn copy-pack-btn" data-copy-key="patreon_guide" data-label="Copy Patreon Tiers &amp; Shop Setup">Copy Patreon Tiers &amp; Shop Setup</button>
-                <button type="button" class="btn copy-pack-btn" data-copy-key="dual_storefront_guide" data-label="Copy Lemon Squeezy &amp; Gumroad Setup">Copy Lemon Squeezy &amp; Gumroad Setup</button>
-              </div>
-            </details>
-          </div>
-
-          <div class="cf-panel">
-            <div class="cf-panel-head">
-              <div>
-                <span class="topic-label" style="margin-bottom:0.15rem;">Organic Follower Engine &amp; Cron Ledger</span>
-                <h2 class="cf-panel-title">Daily 60-Min Radar &amp; Automation Runs</h2>
-              </div>
-              <a class="btn" href="{site_prefix}/radar.html">Open Full 60-Min Radar →</a>
+              <span class="tabular" style="font-size:0.78rem;color:var(--text-caption);">Last synced: {html.escape(data["generated_at"])}</span>
             </div>
-            <ul class="cf-bar-list">
-{chr(10).join(radar_cards_html) if radar_cards_html else '<li class="cf-bar-row"><div class="cf-bar-content"><span>Run <code>python3 autopilot.py radar</code> to refresh live HN, Reddit &amp; DEV.to developer threads.</span></div></li>'}
-            </ul>
-            <div class="table-scroll" style="margin-top:0.95rem;">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Run ID</th>
-                    <th scope="col">Started (UTC)</th>
-                    <th scope="col">Slot</th>
-                    <th scope="col">Output</th>
-                    <th scope="col">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {"".join(run_rows_html) if run_rows_html else '<tr><td colspan="5">No automation runs recorded yet.</td></tr>'}
-                </tbody>
+
+            <div id="cf-chart-region" class="cf-chart-stage" role="region" aria-label="Interactive Omnichannel Traffic and Engagement Chart" tabindex="0">
+              <div id="cf-chart-tooltip" class="cf-tooltip" hidden></div>
+              <svg id="cf-main-svg" class="cf-svg" viewBox="0 0 1060 290" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+              <table class="sr-only">
+                <caption>Curriculum Telemetry Summary</caption>
+                <thead><tr><th scope="col">Day</th><th scope="col">Title</th><th scope="col">Views</th><th scope="col">Clicks</th><th scope="col">Sandbox</th></tr></thead>
+                <tbody>{"".join(sr_chart_rows_html)}</tbody>
               </table>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Band 4B: 30-Day Experiment Scoreboard, Payout Unlock Meters & .zip Toolkits -->
-      <section class="cf-band" aria-labelledby="scoreboard-heading">
-        <div class="cf-panel">
-          <div class="cf-panel-head">
-            <div>
-              <span class="topic-label" style="margin-bottom:0.15rem;">Revenue &amp; Payout Thresholds</span>
-              <h2 id="scoreboard-heading" class="cf-panel-title">30-Day Experiment Scoreboard &amp; Payout Unlock Meters</h2>
+        <section class="cf-band" aria-label="Dedicated Workspace Pages">
+          <div class="cf-jump-grid">
+            <a class="cf-jump-card" href="{_nav_href('platforms')}" data-nav-page="platforms">
+              <span class="cf-jump-kicker">Page 02 · Distribution</span>
+              <span class="cf-jump-title">Platforms &amp; Verdicts →</span>
+              <span class="cf-jump-sub">{kpis["connected_platforms"]}/{kpis["total_platforms"]} channels · DEV.to, Whop, Medium, Patreon</span>
+            </a>
+            <a class="cf-jump-card" href="{_nav_href('actions')}" data-nav-page="actions">
+              <span class="cf-jump-kicker">Page 03 · Operations</span>
+              <span class="cf-jump-title">Action Desk &amp; Radar →</span>
+              <span class="cf-jump-sub">Log Medium stats, manual sales &amp; {len(data["radar_threads"])} live radar threads</span>
+            </a>
+            <a class="cf-jump-card" href="{_nav_href('revenue')}" data-nav-page="revenue">
+              <span class="cf-jump-kicker">Page 04 · Monetization</span>
+              <span class="cf-jump-title">Revenue &amp; SKUs →</span>
+              <span class="cf-jump-sub">${kpis["net_usd"]:.2f} net · 4 payout meters · {len(data["products"])} verified .zip kits</span>
+            </a>
+            <a class="cf-jump-card" href="{_nav_href('curriculum')}" data-nav-page="curriculum">
+              <span class="cf-jump-kicker">Page 05 · Syndication</span>
+              <span class="cf-jump-title">Ordered Curriculum →</span>
+              <span class="cf-jump-sub">Days 01→{kpis["verified_articles"]:02d} · {pending_med_count} pending Medium · {pending_pat_count} Patreon</span>
+            </a>
+          </div>
+        </section>
+      </section>"""
+
+    # --- PAGE 2: PLATFORMS ---
+    platforms_section_html = f"""      <section id="page-platforms" class="cf-page-view" data-page-view="platforms"{'' if eff_page == 'platforms' else ' hidden'}>
+{_masthead("platforms")}
+
+        <section id="platforms-breakdown" class="cf-band" aria-label="Platform and Content Performance Breakdown">
+          <div class="cf-two-col">
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">Connected Channels</span>
+                  <h2 class="cf-panel-title">Platform Insights &amp; Distribution Matrix</h2>
+                </div>
+                <a class="quiet-link" href="{site_prefix}/studio.html">Open Rich Copy Studio →</a>
+              </div>
+              <ul class="cf-bar-list">
+{chr(10).join(platform_rows_html)}
+              </ul>
             </div>
-            <div class="cta-row">
-              <a class="quiet-link" href="{'/api/insights' if not static_mode else './articles.json'}">Insights JSON</a>
-              <a class="quiet-link" href="{'/api/experiment' if not static_mode else './feed.xml'}">30d Report</a>
+
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">Content Velocity</span>
+                  <h2 class="cf-panel-title">Top Performing Articles &amp; Tags</h2>
+                </div>
+                <a class="quiet-link" href="{site_prefix}/index.html">Open Editorial Hub →</a>
+              </div>
+              <ul class="cf-bar-list">
+{chr(10).join(top_article_rows_html) if top_article_rows_html else '<li class="cf-bar-row"><div class="cf-bar-content">No verified articles yet.</div></li>'}
+              </ul>
+              <div class="meta-row" style="margin-top:0.85rem;">
+                {tag_pills}
+              </div>
             </div>
           </div>
+        </section>
 
-          <div class="cf-meter-grid">
-{sf1_card_html}
-            <div class="card">
+        <section class="cf-band" aria-labelledby="channel-verdicts-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
               <div>
-                <div class="meta-row">
-                  <span class="badge badge-verified">STOREFRONT #2 · PATREON ($5/MO TIER &amp; SHOP)</span>
-                  <span class="badge tabular">${pt_meter["net_usd"]:.2f} / $25.00</span>
-                </div>
-                <h3>Storefront #2: Patreon ($25 Payoneer) · Patreon Payoneer Unlock Meter</h3>
-                <div class="meter-track" role="progressbar" aria-label="Patreon payout unlock progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(pt_meter['unlock_progress_pct']))}">
-                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(pt_meter['unlock_progress_pct']))):.1f}%;"></div>
-                </div>
-                <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Free followers: <strong>{pt_meter["free_downloads"]}</strong> · Paid members: <strong>{pt_meter["paid_orders"]}</strong> · Remaining: <strong>${pt_meter["remaining_to_unlock_usd"]:.2f} USD</strong></p>
+                <span class="topic-label" style="margin-bottom:0.15rem;">30-Day Experiment Attribution</span>
+                <h2 id="channel-verdicts-heading" class="cf-panel-title">Channel Readiness &amp; Deterministic Verdicts</h2>
               </div>
-              <div class="cta-row">
-                <a class="btn" href="{html.escape(config.patreon_url or 'https://www.patreon.com/NuwansaraT', quote=True)}" target="_blank" rel="noopener">Patreon Collection ↗</a>
-              </div>
+              <a class="quiet-link" href="{_nav_href('curriculum')}" data-nav-page="curriculum">Syndicate Curriculum →</a>
             </div>
-            <div class="card">
-              <div>
-                <div class="meta-row">
-                  <span class="badge">LEMON SQUEEZY ($50 WIRE)</span>
-                  <span class="badge tabular">${ls_meter["net_usd"]:.2f} / $50.00</span>
-                </div>
-                <h3>Sri Lanka Bank Wire Unlock Meter</h3>
-                <div class="meter-track" role="progressbar" aria-label="Lemon Squeezy payout unlock progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ls_meter['unlock_progress_pct']))}">
-                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ls_meter['unlock_progress_pct']))):.1f}%;"></div>
-                </div>
-                <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Paid orders: <strong>{ls_meter["paid_orders"]}</strong> · Remaining: <strong>${ls_meter["remaining_to_unlock_usd"]:.2f} USD</strong></p>
-              </div>
-            </div>
-            <div class="card">
-              <div>
-                <div class="meta-row">
-                  <span class="badge">GUMROAD ($100 BANK)</span>
-                  <span class="badge tabular">${gr_meter["net_usd"]:.2f} / $100.00</span>
-                </div>
-                <h3>Sri Lanka Local Bank Deposit Meter</h3>
-                <div class="meter-track" role="progressbar" aria-label="Gumroad payout unlock progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(gr_meter['unlock_progress_pct']))}">
-                  <div class="meter-fill" style="width:{min(100.0, max(0.0, float(gr_meter['unlock_progress_pct']))):.1f}%;"></div>
-                </div>
-                <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Free leads: <strong>{gr_meter["free_downloads"]}</strong> · Paid orders: <strong>{gr_meter["paid_orders"]}</strong></p>
-              </div>
-            </div>
-          </div>
-
-          <details class="cf-drawer" style="margin-top:1rem;">
-            <summary>Channel Verdict Diagnostics &amp; Verified .zip Product Artifacts ({len(data["products"])} SKUs)</summary>
             <div class="table-scroll" style="margin-top:0.75rem;">
               <table>
                 <thead>
@@ -2460,41 +2739,323 @@ def render_insights_dashboard_html(
                 </tbody>
               </table>
             </div>
+          </div>
+        </section>
+      </section>"""
+
+    # --- PAGE 3: ACTION DESK ---
+    actions_section_html = f"""      <section id="page-actions" class="cf-page-view" data-page-view="actions"{'' if eff_page == 'actions' else ' hidden'}>
+{_masthead("actions")}
+
+        <section id="action-desk" class="cf-band" aria-labelledby="action-desk-heading">
+          <div class="cf-two-col">
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">Interactive Telemetry Desk</span>
+                  <h2 id="action-desk-heading" class="cf-panel-title">Medium Publications, External Stats &amp; Order Logger</h2>
+                  <p class="cf-panel-subtitle">DEV.to, Whop, and Patreon sync automatically via API. Log Medium Partner/Publication views (The Repo, Stackademic) or manual orders below.</p>
+                </div>
+                <a class="btn" href="{html.escape(data['medium']['reading_list_url'], quote=True)}" target="_blank" rel="noopener">Medium Ordered List ↗</a>
+              </div>
+
+              <form id="cf-metric-form" class="cf-form-grid" aria-label="Log Channel Views and Medium Publication Status">
+                <div class="cf-field">
+                  <label for="m-slug">Curriculum Article</label>
+                  <select id="m-slug" name="slug" class="cf-select">{"".join(article_options_html)}</select>
+                </div>
+                <div class="cf-field">
+                  <label for="m-channel">Platform</label>
+                  <select id="m-channel" name="channel" class="cf-select">
+                    <option value="medium">Medium (@nuwansarat)</option>
+                    <option value="substack">Substack</option>
+                    <option value="canonical_site">Web Hub (whop.site)</option>
+                    <option value="pinterest">Pinterest</option>
+                    <option value="blogger">Blogger</option>
+                    <option value="devto">DEV.to</option>
+                    <option value="whop">Whop Forum</option>
+                    <option value="patreon">Patreon</option>
+                  </select>
+                </div>
+                <div class="cf-field">
+                  <label for="m-views">Total Views / Reads</label>
+                  <input id="m-views" name="views" type="number" min="0" placeholder="e.g. 120" class="cf-input" />
+                </div>
+                <div class="cf-field">
+                  <label for="m-clicks">Clicks / Claps</label>
+                  <input id="m-clicks" name="clicks" type="number" min="0" placeholder="e.g. 18" class="cf-input" />
+                </div>
+                <div class="cf-field">
+                  <label for="m-pub">Medium Publication (Optional)</label>
+                  <input id="m-pub" name="medium_publication" type="text" placeholder="The Repo / Stackademic" class="cf-input" />
+                </div>
+                <div class="cf-field">
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Save Metrics</button>
+                </div>
+              </form>
+
+              <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);">
+                <h3 style="margin:0;font-family:var(--font-secondary);font-size:1.12rem;font-weight:400;">Log External Storefront Sale / Lead</h3>
+                <form id="cf-order-form" class="cf-form-grid" aria-label="Log External Storefront Order">
+                  <div class="cf-field">
+                    <label for="o-sf">Storefront</label>
+                    <select id="o-sf" name="storefront" class="cf-select">
+                      <option value="whop">Whop</option>
+                      <option value="patreon">Patreon</option>
+                      <option value="lemonsqueezy">Lemon Squeezy</option>
+                      <option value="gumroad">Gumroad</option>
+                    </select>
+                  </div>
+                  <div class="cf-field">
+                    <label for="o-id">Order ID</label>
+                    <input id="o-id" name="order_id" type="text" required placeholder="pay_..." class="cf-input" />
+                  </div>
+                  <div class="cf-field">
+                    <label for="o-gross">Gross USD</label>
+                    <input id="o-gross" name="gross_usd" type="text" value="6.00" required class="cf-input" />
+                  </div>
+                  <div class="cf-field">
+                    <label for="o-src">UTM Source</label>
+                    <input id="o-src" name="utm_source" type="text" value="devto" class="cf-input" />
+                  </div>
+                  <div class="cf-field">
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Record Order</button>
+                  </div>
+                </form>
+                <div class="cta-row" style="margin-top:0.95rem;">
+                  {hero_guide_btn}
+                  <button type="button" class="btn copy-pack-btn" data-copy-key="patreon_guide" data-label="Copy Patreon Tiers &amp; Shop Setup">Copy Patreon Tiers &amp; Shop Setup</button>
+                  <button type="button" class="btn copy-pack-btn" data-copy-key="dual_storefront_guide" data-label="Copy Lemon Squeezy &amp; Gumroad Setup">Copy Lemon Squeezy &amp; Gumroad Setup</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">Organic Follower Engine &amp; Cron Ledger</span>
+                  <h2 class="cf-panel-title">Daily 60-Min Radar &amp; Automation Runs</h2>
+                </div>
+                <a class="btn" href="{site_prefix}/radar.html">Open Full 60-Min Radar →</a>
+              </div>
+              <ul class="cf-bar-list">
+{chr(10).join(radar_cards_html) if radar_cards_html else '<li class="cf-bar-row"><div class="cf-bar-content"><span>Run <code>python3 autopilot.py radar</code> to refresh live HN, Reddit &amp; DEV.to developer threads.</span></div></li>'}
+              </ul>
+              <div class="table-scroll" style="margin-top:0.95rem;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Run ID</th>
+                      <th scope="col">Started (UTC)</th>
+                      <th scope="col">Slot</th>
+                      <th scope="col">Output</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {"".join(run_rows_html) if run_rows_html else '<tr><td colspan="5">No automation runs recorded yet.</td></tr>'}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>"""
+
+    # --- PAGE 4: REVENUE & SKUS ---
+    revenue_section_html = f"""      <section id="page-revenue" class="cf-page-view" data-page-view="revenue"{'' if eff_page == 'revenue' else ' hidden'}>
+{_masthead("revenue")}
+
+        <section class="cf-band" aria-labelledby="scoreboard-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <span class="topic-label" style="margin-bottom:0.15rem;">Revenue &amp; Payout Thresholds</span>
+                <h2 id="scoreboard-heading" class="cf-panel-title">30-Day Experiment Scoreboard &amp; Payout Unlock Meters</h2>
+              </div>
+              <div class="cta-row">
+                <a class="quiet-link" href="{'/api/insights' if not static_mode else './articles.json'}">Insights JSON</a>
+                <a class="quiet-link" href="{'/api/experiment' if not static_mode else './feed.xml'}">30d Report</a>
+              </div>
+            </div>
+
+            <div class="cf-meter-grid">
+{sf1_card_html}
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge badge-verified">STOREFRONT #2 · PATREON ($5/MO TIER &amp; SHOP)</span>
+                    <span class="badge tabular">${pt_meter["net_usd"]:.2f} / $25.00</span>
+                  </div>
+                  <h3>Storefront #2: Patreon ($25 Payoneer) · Patreon Payoneer Unlock Meter</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Patreon payout unlock progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(pt_meter['unlock_progress_pct']))}">
+                    <div class="meter-fill" style="width:{min(100.0, max(0.0, float(pt_meter['unlock_progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Free followers: <strong>{pt_meter["free_downloads"]}</strong> · Paid members: <strong>{pt_meter["paid_orders"]}</strong> · Remaining: <strong>${pt_meter["remaining_to_unlock_usd"]:.2f} USD</strong></p>
+                </div>
+                <div class="cta-row">
+                  <a class="btn" href="{html.escape(config.patreon_url or 'https://www.patreon.com/NuwansaraT', quote=True)}" target="_blank" rel="noopener">Patreon Collection ↗</a>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge">LEMON SQUEEZY ($50 WIRE)</span>
+                    <span class="badge tabular">${ls_meter["net_usd"]:.2f} / $50.00</span>
+                  </div>
+                  <h3>Sri Lanka Bank Wire Unlock Meter</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Lemon Squeezy payout unlock progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ls_meter['unlock_progress_pct']))}">
+                    <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ls_meter['unlock_progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Paid orders: <strong>{ls_meter["paid_orders"]}</strong> · Remaining: <strong>${ls_meter["remaining_to_unlock_usd"]:.2f} USD</strong></p>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge">GUMROAD ($100 BANK)</span>
+                    <span class="badge tabular">${gr_meter["net_usd"]:.2f} / $100.00</span>
+                  </div>
+                  <h3>Sri Lanka Local Bank Deposit Meter</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Gumroad payout unlock progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(gr_meter['unlock_progress_pct']))}">
+                    <div class="meter-fill" style="width:{min(100.0, max(0.0, float(gr_meter['unlock_progress_pct']))):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Free leads: <strong>{gr_meter["free_downloads"]}</strong> · Paid orders: <strong>{gr_meter["paid_orders"]}</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cf-band" aria-labelledby="skus-panel-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <span class="topic-label" style="margin-bottom:0.15rem;">Digital Product Catalog</span>
+                <h2 id="skus-panel-heading" class="cf-panel-title">Verified .zip Product Artifacts ({len(data["products"])} SKUs) &amp; Order Ledger</h2>
+              </div>
+              <a class="quiet-link" href="{_nav_href('actions')}" data-nav-page="actions">Log External Sale →</a>
+            </div>
             <div class="grid-cards">
 {chr(10).join(prod_cards_html)}
             </div>
-          </details>
-        </div>
-      </section>
-
-      <!-- Band 5: Ordered Curriculum Matrix & 1-Click Syndication Drawers (Day 01 -> Day N) -->
-      <section id="curriculum-ledger" class="cf-band" aria-labelledby="curriculum-ledger-heading">
-        <div class="cf-panel">
-          <div class="cf-panel-head">
-            <div>
-              <span class="topic-label" style="margin-bottom:0.15rem;">Strict Ascending Order (Day 01 → Day {kpis["verified_articles"]:02d})</span>
-              <h2 id="curriculum-ledger-heading" class="cf-panel-title">Omnichannel Curriculum &amp; 1-Click Syndication Ledger</h2>
-            </div>
-            <span id="cf-ledger-count" class="badge tabular">{len(curriculum_items)} shown</span>
-          </div>
-
-          <div class="cf-ledger-controls">
-            <div class="cf-seg-group" role="group" aria-label="Filter Curriculum Articles">
-              <button type="button" class="cf-seg-btn is-active" data-ledger-filter="all" aria-pressed="true">All ({len(curriculum_items)})</button>
-              <button type="button" class="cf-seg-btn" data-ledger-filter="missing_medium" aria-pressed="false">Pending Medium Import</button>
-              <button type="button" class="cf-seg-btn" data-ledger-filter="missing_patreon" aria-pressed="false">Pending Patreon Post</button>
-            </div>
-            <div>
-              <label for="cf-ledger-search" class="sr-only">Search curriculum dispatches</label>
-              <input id="cf-ledger-search" type="search" class="ed-search-input" placeholder="Search Day 01..{kpis['verified_articles']:02d}, topic, title…" />
+            <div class="table-scroll" style="margin-top:1.15rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Order ID</th>
+                    <th scope="col">Storefront</th>
+                    <th scope="col">Gross USD</th>
+                    <th scope="col">Net USD</th>
+                    <th scope="col">UTM Source</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {"".join(order_rows_html) if order_rows_html else '<tr><td colspan="6">No storefront orders or leads logged yet.</td></tr>'}
+                </tbody>
+              </table>
             </div>
           </div>
+        </section>
+      </section>"""
 
-          <div>
+    # --- PAGE 5: CURRICULUM ---
+    curriculum_section_html = f"""      <section id="page-curriculum" class="cf-page-view" data-page-view="curriculum"{'' if eff_page == 'curriculum' else ' hidden'}>
+{_masthead("curriculum")}
+
+        <section id="curriculum-ledger" class="cf-band" aria-labelledby="curriculum-ledger-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <span class="topic-label" style="margin-bottom:0.15rem;">Strict Ascending Order (Day 01 → Day {kpis["verified_articles"]:02d})</span>
+                <h2 id="curriculum-ledger-heading" class="cf-panel-title">Omnichannel Curriculum &amp; 1-Click Syndication Ledger</h2>
+              </div>
+              <span id="cf-ledger-count" class="badge tabular">Showing 1–{shown_initial} of {len(curriculum_items)}</span>
+            </div>
+
+            <div class="cf-ledger-controls">
+              <div class="cf-seg-group" role="group" aria-label="Filter Curriculum Articles">
+                <button type="button" class="cf-seg-btn is-active" data-ledger-filter="all" aria-pressed="true">All ({len(curriculum_items)})</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="missing_medium" aria-pressed="false">Pending Medium Import ({pending_med_count})</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="missing_patreon" aria-pressed="false">Pending Patreon Post ({pending_pat_count})</button>
+              </div>
+              <div>
+                <label for="cf-ledger-search" class="sr-only">Search curriculum dispatches</label>
+                <input id="cf-ledger-search" type="search" class="ed-search-input" placeholder="Search Day 01..{kpis['verified_articles']:02d}, topic, title…" />
+              </div>
+            </div>
+
+            <div>
 {chr(10).join(ledger_cards_html) if ledger_cards_html else '<p>No articles verified yet. Run <code>python3 autopilot.py run-daily</code>.</p>'}
+            </div>
+
+            <div class="cf-pager-bar" aria-label="Curriculum Pagination">
+              <span id="cf-pager-info" class="tabular" style="font-size:0.82rem;color:var(--text-muted);">Showing 1–{shown_initial} of {len(curriculum_items)} ordered dispatches</span>
+              <div id="cf-pager-btns" class="cf-pager-btns"></div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </section>"""
+
+    page_sections_map: dict[str, str] = {
+        "overview": overview_section_html,
+        "platforms": platforms_section_html,
+        "actions": actions_section_html,
+        "revenue": revenue_section_html,
+        "curriculum": curriculum_section_html,
+    }
+    if single_page_ssr:
+        rendered_views_html = page_sections_map[eff_page]
+    else:
+        rendered_views_html = "\n\n".join(page_sections_map[p] for p in VALID_DASHBOARD_PAGES)
+
+    raw_page = f"""<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{brand_safe} — {html.escape(page_meta["nav_label"])} · Analytics &amp; Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+{style_head_html}
+</head>
+<body data-router-mode="{router_mode}" data-active-page="{eff_page}" data-brand-title="{brand_safe}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="copy-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="cf-container header-inner">
+      <div class="cf-header-left">
+        <a class="brand-link" href="{_nav_href('overview')}" data-nav-page="overview">
+          <span>{brand_safe}</span>
+        </a>
+        <span class="cf-divider" aria-hidden="true"></span>
+        <span class="cf-subbrand">Analytics &amp; Ops</span>
+        <span class="cf-status-pill"><span class="cf-status-dot" aria-hidden="true"></span>{mode_pill_txt}</span>
+      </div>
+
+      <nav aria-label="Dashboard pages">
+        <ul class="ed-desk-list">
+{chr(10).join(nav_items_html)}
+        </ul>
+      </nav>
+
+      <div class="ed-header-controls">
+        <a class="quiet-link" href="https://faultlessai.whop.site/" target="_blank" rel="noopener">Whop Site ↗</a>
+        <button type="button" id="sync-all-btn" class="btn btn-primary">Sync All Platforms</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" aria-label="Switch color theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" style="padding-bottom:3.5rem;">
+    <div class="cf-container">
+      <div id="cf-action-status" class="cf-toast-status" role="status" aria-live="polite" style="padding-top:0.5rem;"></div>
+
+{rendered_views_html}
     </div>
   </main>
 
@@ -2528,16 +3089,19 @@ def write_static_dashboard(
     *,
     db: Optional[PipelineDatabase] = None,
 ) -> Path:
-    """Write lean static `site/dashboard.html` mirror (`<meta name="robots" content="noindex, nofollow" />`)."""
+    """Write all 5 standalone page-wise static `site/dashboard*.html` mirrors (`noindex, nofollow`)."""
     config.site_dir.mkdir(parents=True, exist_ok=True)
-    out_path = config.site_dir / "dashboard.html"
     eff_db = db or PipelineDatabase(config.db_path)
     insights = build_insights_payload(config, db=eff_db)
-    html_text = render_insights_dashboard_html(
-        config,
-        insights=insights,
-        include_copy_bundles=False,
-        static_mode=True,
-    )
-    out_path.write_text(html_text, encoding="utf-8")
-    return out_path
+    for page_key, filename in STATIC_DASHBOARD_FILES.items():
+        page_path = config.site_dir / filename
+        html_text = render_insights_dashboard_html(
+            config,
+            insights=insights,
+            active_page=page_key,
+            single_page_ssr=True,
+            include_copy_bundles=False,
+            static_mode=True,
+        )
+        page_path.write_text(html_text, encoding="utf-8")
+    return config.site_dir / STATIC_DASHBOARD_FILES["overview"]

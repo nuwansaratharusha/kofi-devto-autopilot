@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Faultless AI — Action Desk · Analytics &amp; Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+
+  /* Faultless AI × Cloudflare Precision Analytics Layer */
+  .cf-container {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  @media (min-width: 1180px) {
+    .site-header .header-inner {
+      flex-wrap: nowrap;
+      gap: 0.85rem;
+    }
+    .site-header .ed-desk-list {
+      flex-wrap: nowrap;
+      gap: 0.1rem;
+    }
+    .site-header .ed-desk-tab {
+      padding: 0.45rem 0.55rem;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+    .site-header .ed-header-controls {
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      gap: 0.5rem;
+    }
+    .site-header .btn {
+      padding: 0.48rem 0.92rem;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 640px) {
+    .cf-container { padding: 0 1rem; }
+  }
+  .cf-header-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .cf-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+  }
+  .cf-subbrand {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .cf-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-fg);
+    border: 1px solid transparent;
+  }
+  .cf-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .btn, .nav-link, .ed-desk-tab {
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease, border-color 140ms ease;
+  }
+  a.badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+  }
+  .cf-page-view[hidden] {
+    display: none !important;
+  }
+  .cf-dispatch-card[data-page-hidden="1"] {
+    display: none !important;
+  }
+  .ed-desk-tab.is-active,
+  .ed-desk-tab[aria-current="page"] {
+    color: var(--text);
+    font-weight: 700;
+    background: var(--surface);
+    border-radius: 6px 6px 0 0;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .cf-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem 1.25rem;
+    padding: 1.35rem 0 0.25rem;
+  }
+  .cf-breadcrumb {
+    font-family: var(--font-main);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .cf-page-title {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 1.65rem;
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    color: var(--text);
+  }
+  .cf-page-subtitle {
+    margin: 0.22rem 0 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .cf-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  @media (max-width: 980px) {
+    .cf-jump-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .cf-jump-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  a.cf-jump-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  a.cf-jump-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-subtle);
+  }
+  a.cf-jump-card:active {
+    transform: scale(0.99);
+  }
+  .cf-jump-kicker {
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cf-jump-title {
+    font-family: var(--font-secondary);
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .cf-jump-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cf-pager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  .cf-pager-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .cf-page-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .cf-page-btn[aria-current="page"],
+  .cf-page-btn.is-active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .cf-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn:active, .nav-link:active, .ed-desk-tab:active {
+    transform: scale(0.98);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .nav-link, .ed-desk-tab { transition: none; }
+    .btn:active, .nav-link:active, .ed-desk-tab:active { transform: none; }
+  }
+
+  /* Band 1: Cloudflare Seamless Hairline KPI Strip */
+  .cf-band {
+    padding: 1.5rem 0 0;
+  }
+  .cf-kpi-panel {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  @media (max-width: 1100px) {
+    .cf-kpi-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .cf-kpi-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 400px) {
+    .cf-kpi-panel { grid-template-columns: minmax(0, 1fr); }
+  }
+  .cf-kpi-cell {
+    padding: 1.05rem 1.15rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .cf-kpi-kicker {
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .cf-kpi-number {
+    font-family: var(--font-secondary);
+    font-size: 1.75rem;
+    line-height: 1.12;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .cf-kpi-sub {
+    font-size: 0.78rem;
+    color: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Band 2: Cloudflare Primary Interactive Chart Card */
+  .cf-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.35rem;
+  }
+  .cf-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cf-panel-title {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .cf-panel-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .cf-seg-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    background: var(--surface-subtle);
+    padding: 0.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .cf-seg-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.35rem 0.75rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .cf-seg-btn[aria-pressed="true"], .cf-seg-btn.is-active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .cf-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 0 0.5rem;
+  }
+  .cf-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cf-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .cf-legend-chip[aria-pressed="false"] {
+    opacity: 0.48;
+    background: var(--surface-subtle);
+  }
+  .cf-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .cf-chart-stage {
+    position: relative;
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+  .cf-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 240px;
+    overflow: visible;
+    user-select: none;
+  }
+  .cf-tooltip {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.75rem;
+    z-index: 30;
+    min-width: 240px;
+    max-width: min(330px, 92vw);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    box-shadow: 0 10px 28px rgba(15, 17, 24, 0.12);
+    pointer-events: none;
+    font-size: 0.8rem;
+  }
+  .cf-tooltip[hidden] { display: none; }
+  .cf-tooltip-kicker {
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+  .cf-tooltip-title {
+    font-family: var(--font-secondary);
+    font-size: 0.96rem;
+    color: var(--text);
+    margin: 0.15rem 0 0.45rem;
+    line-height: 1.25;
+  }
+  .cf-tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.14rem 0;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cf-tooltip-row strong { color: var(--text); }
+
+  /* Band 3: Cloudflare 2-Column Proportional Horizontal Bar Breakdown */
+  .cf-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 920px) {
+    .cf-two-col { grid-template-columns: minmax(0, 1fr); }
+  }
+  .cf-bar-list {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .cf-bar-row {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .cf-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--accent-soft);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cf-bar-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+    padding: 0.6rem 0.85rem;
+    min-height: 46px;
+  }
+  .cf-bar-name {
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.45rem;
+  }
+  .cf-bar-name:hover { color: var(--accent); }
+  .cf-bar-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Band 4: Inline Telemetry Logger & Storefront Unlock Grid */
+  .cf-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    align-items: end;
+  }
+  .cf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .cf-field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .cf-input, .cf-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+  }
+  .cf-meter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .meter-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.55rem 0;
+    border: 1px solid var(--border);
+  }
+  .meter-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+  .card h3 {
+    margin: 0.4rem 0 0.35rem;
+    font-family: var(--font-secondary);
+    font-size: 1.14rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .meta-row, .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  /* Band 5: Curriculum Ledger & Clean Syndication Drawers */
+  .cf-ledger-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.85rem 0 1rem;
+  }
+  .cf-dispatch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+  .cf-dispatch-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .cf-dispatch-title {
+    margin: 0.35rem 0;
+    font-family: var(--font-secondary);
+    font-size: 1.18rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .cf-dispatch-title a {
+    color: var(--text);
+    text-decoration: none;
+    display: inline-block;
+    min-height: 44px;
+    padding: 0.2rem 0;
+  }
+  .cf-dispatch-title a:hover { color: var(--accent); }
+  .cf-drawer {
+    margin-top: 0.55rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.45rem;
+  }
+  .cf-drawer summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .cf-drawer summary:hover { color: var(--text); }
+  .copy-pack-btn[data-copied="true"] {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-fg);
+    border-color: var(--accent);
+  }
+  .cf-toast-status {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--badge-ok-fg);
+    min-height: 1.25rem;
+  }
+
+  </style>
+</head>
+<body data-router-mode="multipage" data-active-page="actions" data-brand-title="Faultless AI">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="copy-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="cf-container header-inner">
+      <div class="cf-header-left">
+        <a class="brand-link" href="./dashboard.html" data-nav-page="overview">
+          <span>Faultless AI</span>
+        </a>
+        <span class="cf-divider" aria-hidden="true"></span>
+        <span class="cf-subbrand">Analytics &amp; Ops</span>
+        <span class="cf-status-pill"><span class="cf-status-dot" aria-hidden="true"></span>STATIC SNAPSHOT</span>
+      </div>
+
+      <nav aria-label="Dashboard pages">
+        <ul class="ed-desk-list">
+          <li><a class="ed-desk-tab" href="./dashboard.html" data-nav-page="overview">Overview</a></li>
+          <li><a class="ed-desk-tab" href="./dashboard-platforms.html" data-nav-page="platforms">Platforms</a></li>
+          <li><a class="ed-desk-tab is-active" href="./dashboard-actions.html" data-nav-page="actions" aria-current="page">Action Desk</a></li>
+          <li><a class="ed-desk-tab" href="./dashboard-revenue.html" data-nav-page="revenue">Revenue</a></li>
+          <li><a class="ed-desk-tab" href="./dashboard-curriculum.html" data-nav-page="curriculum">Curriculum</a></li>
+          <li><a class="ed-desk-tab" href="./studio.html">Copy Studio</a></li>
+        </ul>
+      </nav>
+
+      <div class="ed-header-controls">
+        <a class="quiet-link" href="https://faultlessai.whop.site/" target="_blank" rel="noopener">Whop Site ↗</a>
+        <button type="button" id="sync-all-btn" class="btn btn-primary">Sync All Platforms</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" aria-label="Switch color theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" style="padding-bottom:3.5rem;">
+    <div class="cf-container">
+      <div id="cf-action-status" class="cf-toast-status" role="status" aria-live="polite" style="padding-top:0.5rem;"></div>
+
+      <section id="page-actions" class="cf-page-view" data-page-view="actions">
+        <div class="cf-page-head">
+          <div>
+            <div class="cf-breadcrumb">Faultless AI / Action Desk</div>
+            <h1 class="cf-page-title">Telemetry Loggers, 60-Min Growth Radar &amp; Cron Runs</h1>
+            <p class="cf-page-subtitle">Record Medium publication views or manual storefront orders, copy setup guides, and inspect automated run logs.</p>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 13:20 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 5h 39m)</div>
+        </div>
+
+        <section id="action-desk" class="cf-band" aria-labelledby="action-desk-heading">
+          <div class="cf-two-col">
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">Interactive Telemetry Desk</span>
+                  <h2 id="action-desk-heading" class="cf-panel-title">Medium Publications, External Stats &amp; Order Logger</h2>
+                  <p class="cf-panel-subtitle">DEV.to, Whop, and Patreon sync automatically via API. Log Medium Partner/Publication views (The Repo, Stackademic) or manual orders below.</p>
+                </div>
+                <a class="btn" href="https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4" target="_blank" rel="noopener">Medium Ordered List ↗</a>
+              </div>
+
+              <form id="cf-metric-form" class="cf-form-grid" aria-label="Log Channel Views and Medium Publication Status">
+                <div class="cf-field">
+                  <label for="m-slug">Curriculum Article</label>
+                  <select id="m-slug" name="slug" class="cf-select"><option value="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6">Day 01/30 — Zero-Dependency Python Circuit Breakers &amp; Self-Repairing J</option><option value="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679">Day 02/30 — Replacing Redis Queue With a 180-Line Transactional SQLite</option><option value="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f">Day 03/30 — Constant-Time HMAC Webhook Verification &amp; Integer-Cent Dou</option><option value="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e">Day 04/30 — Why Naive Exponential Backoff Causes Retry Storms (And Fix</option><option value="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4">Day 05/30 — Eliminating Overlapping Cron Double-Execution With SQLite </option><option value="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a">Day 06/30 — Why Timestamp Windows Alone Fail Webhook Security (Atomic </option><option value="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec">Day 07/30 — Enforcing Deterministic Token Ceilings and Multi-Provider </option><option value="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47">Day 08/30 — Poison-Pill Isolation: Designing Exponential NACK Backoff </option><option value="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3">Day 09/30 — Zero-Drift Payment Reconciliation: Auditing Payment Webhoo</option><option value="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07">Day 10/30 — Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled S</option><option value="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea">Day 11/30 — Atomic Token-Bucket API Rate Limiting in SQLite WAL Withou</option><option value="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91">Day 12/30 — Zero-Downtime Webhook Secret Rotation With Dual-Key Consta</option><option value="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42">Day 13/30 — Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged</option><option value="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42">Day 14/30 — Eliminating Dual-Write Split-Brain With a SQLite WAL Trans</option><option value="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9">Day 15/30 — Modeling Two-Phase Payment Holds, Partial Captures, and Re</option><option value="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3">Day 16/30 — Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key</option><option value="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c">Day 17/30 — What Happens When Scripts Farm Multi-Account AI Quotas (Pu</option><option value="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304">Day 18/30 — Zero Repeat AI Agent Regressions: Deterministic Shadow-Eva</option><option value="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f">Day 19/30 — What SQLite Actually Does When 10 AI Agents Write Shared S</option><option value="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db">Day 20/30 — Stopping HTTP 429 Retry Storms Across Parallel AI Workers </option><option value="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce">Day 21/30 — How to Stop Hallucinated MCP Tool Calls From Escaping Your</option><option value="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b">Day 22/30 — Running Multi-Step AI Agent Tool Pipelines Without Cyclic </option></select>
+                </div>
+                <div class="cf-field">
+                  <label for="m-channel">Platform</label>
+                  <select id="m-channel" name="channel" class="cf-select">
+                    <option value="medium">Medium (@nuwansarat)</option>
+                    <option value="substack">Substack</option>
+                    <option value="canonical_site">Web Hub (whop.site)</option>
+                    <option value="pinterest">Pinterest</option>
+                    <option value="blogger">Blogger</option>
+                    <option value="devto">DEV.to</option>
+                    <option value="whop">Whop Forum</option>
+                    <option value="patreon">Patreon</option>
+                  </select>
+                </div>
+                <div class="cf-field">
+                  <label for="m-views">Total Views / Reads</label>
+                  <input id="m-views" name="views" type="number" min="0" placeholder="e.g. 120" class="cf-input" />
+                </div>
+                <div class="cf-field">
+                  <label for="m-clicks">Clicks / Claps</label>
+                  <input id="m-clicks" name="clicks" type="number" min="0" placeholder="e.g. 18" class="cf-input" />
+                </div>
+                <div class="cf-field">
+                  <label for="m-pub">Medium Publication (Optional)</label>
+                  <input id="m-pub" name="medium_publication" type="text" placeholder="The Repo / Stackademic" class="cf-input" />
+                </div>
+                <div class="cf-field">
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Save Metrics</button>
+                </div>
+              </form>
+
+              <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);">
+                <h3 style="margin:0;font-family:var(--font-secondary);font-size:1.12rem;font-weight:400;">Log External Storefront Sale / Lead</h3>
+                <form id="cf-order-form" class="cf-form-grid" aria-label="Log External Storefront Order">
+                  <div class="cf-field">
+                    <label for="o-sf">Storefront</label>
+                    <select id="o-sf" name="storefront" class="cf-select">
+                      <option value="whop">Whop</option>
+                      <option value="patreon">Patreon</option>
+                      <option value="lemonsqueezy">Lemon Squeezy</option>
+                      <option value="gumroad">Gumroad</option>
+                    </select>
+                  </div>
+                  <div class="cf-field">
+                    <label for="o-id">Order ID</label>
+                    <input id="o-id" name="order_id" type="text" required placeholder="pay_..." class="cf-input" />
+                  </div>
+                  <div class="cf-field">
+                    <label for="o-gross">Gross USD</label>
+                    <input id="o-gross" name="gross_usd" type="text" value="6.00" required class="cf-input" />
+                  </div>
+                  <div class="cf-field">
+                    <label for="o-src">UTM Source</label>
+                    <input id="o-src" name="utm_source" type="text" value="devto" class="cf-input" />
+                  </div>
+                  <div class="cf-field">
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Record Order</button>
+                  </div>
+                </form>
+                <div class="cta-row" style="margin-top:0.95rem;">
+                  <button type="button" class="btn copy-pack-btn" data-copy-key="whop_guide" data-label="Copy Whop Challenge &amp; Marketplace Guide">Copy Whop Challenge &amp; Marketplace Guide</button>
+                  <button type="button" class="btn copy-pack-btn" data-copy-key="patreon_guide" data-label="Copy Patreon Tiers &amp; Shop Setup">Copy Patreon Tiers &amp; Shop Setup</button>
+                  <button type="button" class="btn copy-pack-btn" data-copy-key="dual_storefront_guide" data-label="Copy Lemon Squeezy &amp; Gumroad Setup">Copy Lemon Squeezy &amp; Gumroad Setup</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-panel">
+              <div class="cf-panel-head">
+                <div>
+                  <span class="topic-label" style="margin-bottom:0.15rem;">Organic Follower Engine &amp; Cron Ledger</span>
+                  <h2 class="cf-panel-title">Daily 60-Min Radar &amp; Automation Runs</h2>
+                </div>
+                <a class="btn" href="./radar.html">Open Full 60-Min Radar →</a>
+              </div>
+              <ul class="cf-bar-list">
+<li class="cf-bar-row"><div class="cf-bar-content"><span>Run <code>python3 autopilot.py radar</code> to refresh live HN, Reddit &amp; DEV.to developer threads.</span></div></li>
+              </ul>
+              <div class="table-scroll" style="margin-top:0.95rem;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Run ID</th>
+                      <th scope="col">Started (UTC)</th>
+                      <th scope="col">Slot</th>
+                      <th scope="col">Output</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>daily_efc04a1c55b3</code></td><td class="tabular">2026-12-06T03:02:49Z</td><td>daily:2026-12-06</td><td class="tabular">1 verified / 3 synced</td><td><span class="badge badge-verified">OK</span></td></tr><tr><td><code>daily_82ce6082303e</code></td><td class="tabular">2026-12-05T19:58:24Z</td><td>daily:2026-12-06</td><td class="tabular">3 verified / 3 synced</td><td><span class="badge badge-verified">OK</span></td></tr><tr><td><code>daily_515318bc0490</code></td><td class="tabular">2026-12-05T19:01:27Z</td><td>daily:2026-12-05</td><td class="tabular">1 verified / 2 synced</td><td><span class="badge badge-verified">OK</span></td></tr><tr><td><code>daily_0eef593c8296</code></td><td class="tabular">2026-12-05T13:33:08Z</td><td>daily:2026-12-05</td><td class="tabular">1 verified / 2 synced</td><td><span class="badge badge-verified">OK</span></td></tr><tr><td><code>daily_d8517eee6f51</code></td><td class="tabular">2026-12-04T21:22:52Z</td><td>daily:2026-12-05</td><td class="tabular">1 verified / 2 synced</td><td><span class="badge badge-verified">OK</span></td></tr><tr><td><code>daily_9f22caf679d1</code></td><td class="tabular">2026-12-04T03:04:25Z</td><td>daily:2026-12-04</td><td class="tabular">1 verified / 3 synced</td><td><span class="badge badge-verified">OK</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="cf-container">
+      <div class="footer-colophon">
+        <p style="margin:0;"><strong>Faultless AI</strong> · Day-to-Day Omnichannel Command Center · Tharusha Nuwansara (Asia/Colombo)</p>
+        <div class="cta-row">
+          <a class="quiet-link" href="./index.html">Canonical Hub</a>
+          <a class="quiet-link" href="./studio.html">Rich Copy Studio</a>
+          <a class="quiet-link" href="./radar.html">60-Min Radar</a>
+          <a class="quiet-link" href="./feed.xml">Article RSS</a>
+          <a class="quiet-link" href="./substack_feed.xml">Substack RSS</a>
+          <a class="quiet-link" href="./pinterest_feed.xml">Pinterest RSS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script id="insights-data" type="application/json">{}</script>
+  <script id="copy-bundle-data" type="application/json">{}</script>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('faultless_theme') || localStorage.getItem('autopilot_theme'); } catch (e) {}
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  var themeBtn = document.getElementById('theme-toggle');
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    themeBtn.textContent = isDark ? 'Light' : 'Dark';
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('faultless_theme', next);
+        localStorage.setItem('autopilot_theme', next);
+      } catch (e) {}
+      syncThemeLabel();
+      renderChart();
+    });
+  }
+
+  var announcer = document.getElementById('copy-announcer');
+  function announce(msg) {
+    if (announcer) announcer.textContent = msg;
+  }
+
+  // 1-Click Copy Bundles
+  var copyEl = document.getElementById('copy-bundle-data');
+  var copyMap = {};
+  if (copyEl) {
+    try { copyMap = JSON.parse(copyEl.textContent || '{}'); } catch (e) { copyMap = {}; }
+  }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.copy-pack-btn');
+    if (!btn) return;
+    var key = btn.getAttribute('data-copy-key') || '';
+    var directText = btn.getAttribute('data-copy-text') || '';
+    var payload = directText || copyMap[key] || '';
+    var orig = btn.getAttribute('data-label') || btn.textContent;
+    function done() {
+      btn.textContent = 'Copied ✓';
+      btn.setAttribute('data-copied', 'true');
+      announce(orig + ' copied to clipboard.');
+      setTimeout(function () {
+        btn.textContent = orig;
+        btn.removeAttribute('data-copied');
+      }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(done).catch(done);
+    } else {
+      done();
+    }
+  });
+
+  // Load Insights State
+  var insightsEl = document.getElementById('insights-data');
+  var STATE = {};
+  if (insightsEl) {
+    try { STATE = JSON.parse(insightsEl.textContent || '{}'); } catch (e) { STATE = {}; }
+  }
+
+  var isLocalApi = (
+    (location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.hostname === '[::1]') &&
+    location.protocol.indexOf('http') === 0
+  );
+
+  var chartState = {
+    mode: 'curriculum',     // 'curriculum' | 'daily'
+    window: 'all',          // 'all' | '7' | '14' | 'pillar_a' | 'pillar_b' | 'pillar_c'
+    series: {
+      views: true,
+      devto: true,
+      whop: true,
+      engagement: true,
+      latency: false
+    },
+    activeIndex: -1
+  };
+
+  function getActivePoints() {
+    var ts = (STATE && STATE.timeseries) || {};
+    var raw = chartState.mode === 'daily' ? (ts.daily || []) : (ts.curriculum || []);
+    var filtered = raw.slice();
+    if (chartState.window === '7') {
+      filtered = filtered.slice(-7);
+    } else if (chartState.window === '14') {
+      filtered = filtered.slice(-14);
+    } else if (chartState.window.indexOf('pillar_') === 0 && chartState.mode === 'curriculum') {
+      filtered = filtered.filter(function (p) { return p.pillar === chartState.window; });
+    }
+    return filtered;
+  }
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) {
+      if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+        el.setAttribute(k, String(attrs[k]));
+      }
+    }
+    return el;
+  }
+
+  function renderChart() {
+    var svg = document.getElementById('cf-main-svg');
+    var tooltip = document.getElementById('cf-chart-tooltip');
+    if (!svg) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var pts = getActivePoints();
+    var W = 1060, H = 290;
+    var padL = 46, padR = 24, padT = 18, padB = 36;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var isDark = root.getAttribute('data-theme') === 'dark';
+
+    var colPrimary = isDark ? '#748ffc' : '#364fc7';
+    var colDevto = isDark ? '#91a7ff' : '#4c6ef5';
+    var colWhop = isDark ? '#2dd4bf' : '#0d9488';
+    var colEng = isDark ? '#fbbf24' : '#d97706';
+    var colLat = isDark ? '#c084fc' : '#7c3aed';
+    var colGrid = isDark ? '#2a2e3d' : '#e3e3ec';
+    var colText = isDark ? '#9396a8' : '#62627a';
+
+    if (!pts.length) {
+      var emptyTxt = svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: colText, 'font-size': '14' });
+      emptyTxt.textContent = 'No telemetry points match the selected filter.';
+      svg.appendChild(emptyTxt);
+      if (tooltip) tooltip.hidden = true;
+      return;
+    }
+
+    var maxY = 4;
+    pts.forEach(function (p) {
+      if (chartState.series.views) maxY = Math.max(maxY, Number(p.views || 0));
+      if (chartState.series.devto) maxY = Math.max(maxY, Number(p.devto_views || 0));
+      if (chartState.series.whop) maxY = Math.max(maxY, Number(p.whop_views || 0));
+      if (chartState.series.engagement) maxY = Math.max(maxY, Number(p.engagement || p.clicks || 0));
+      if (chartState.series.latency) maxY = Math.max(maxY, Number(p.verify_ms || 0));
+    });
+    maxY = Math.ceil(maxY * 1.15);
+
+    var defs = svgEl('defs', {});
+    var grad = svgEl('linearGradient', { id: 'cfAreaGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': colPrimary, 'stop-opacity': isDark ? '0.26' : '0.16' }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': colPrimary, 'stop-opacity': '0.0' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    function xAt(i) {
+      if (pts.length === 1) return padL + plotW / 2;
+      return padL + (i / (pts.length - 1)) * plotW;
+    }
+    function yAt(val) {
+      return padT + plotH - (Math.max(0, Number(val || 0)) / maxY) * plotH;
+    }
+
+    // 4 Cloudflare horizontal dashed gridlines + Y labels
+    for (var g = 0; g <= 3; g++) {
+      var frac = g / 3;
+      var gy = padT + plotH - frac * plotH;
+      var gVal = Math.round(maxY * frac);
+      svg.appendChild(svgEl('line', {
+        x1: padL, y1: gy.toFixed(1), x2: W - padR, y2: gy.toFixed(1),
+        stroke: colGrid, 'stroke-width': '1', 'stroke-dasharray': g === 0 ? 'none' : '3 3'
+      }));
+      var yLbl = svgEl('text', {
+        x: padL - 8, y: (gy + 4).toFixed(1),
+        'text-anchor': 'end', fill: colText, 'font-size': '11', 'font-family': 'Inter, sans-serif'
+      });
+      yLbl.textContent = String(gVal);
+      svg.appendChild(yLbl);
+    }
+
+    // Engagement vertical subtle bars (Cloudflare secondary histogram style)
+    if (chartState.series.engagement) {
+      var barW = Math.max(4, Math.min(18, (plotW / Math.max(pts.length, 2)) * 0.42));
+      pts.forEach(function (p, idx) {
+        var ev = Number(p.engagement || p.clicks || 0);
+        if (ev <= 0) return;
+        var bx = xAt(idx) - barW / 2;
+        var by = yAt(ev);
+        var bh = Math.max(2, padT + plotH - by);
+        svg.appendChild(svgEl('rect', {
+          x: bx.toFixed(1), y: by.toFixed(1), width: barW.toFixed(1), height: bh.toFixed(1),
+          rx: '2', fill: colEng, opacity: isDark ? '0.38' : '0.28'
+        }));
+      });
+    }
+
+    function drawSeriesLine(getter, color, width, withArea, dashed) {
+      var coords = pts.map(function (p, i) { return [xAt(i), yAt(getter(p))]; });
+      var dPath = coords.map(function (c, i) {
+        return (i === 0 ? 'M ' : 'L ') + c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+      }).join(' ');
+      if (withArea && coords.length > 1) {
+        var areaD = dPath +
+          ' L ' + coords[coords.length - 1][0].toFixed(1) + ' ' + (padT + plotH).toFixed(1) +
+          ' L ' + coords[0][0].toFixed(1) + ' ' + (padT + plotH).toFixed(1) + ' Z';
+        svg.appendChild(svgEl('path', { d: areaD, fill: 'url(#cfAreaGrad)' }));
+      }
+      var pathAttrs = {
+        d: dPath, fill: 'none', stroke: color, 'stroke-width': String(width),
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      };
+      if (dashed) pathAttrs['stroke-dasharray'] = dashed;
+      svg.appendChild(svgEl('path', pathAttrs));
+      coords.forEach(function (c) {
+        svg.appendChild(svgEl('circle', {
+          cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: '2.6',
+          fill: isDark ? '#151720' : '#ffffff', stroke: color, 'stroke-width': '1.6'
+        }));
+      });
+    }
+
+    if (chartState.series.whop) {
+      drawSeriesLine(function (p) { return p.whop_views || 0; }, colWhop, 1.75, false, '');
+    }
+    if (chartState.series.devto && !chartState.series.views) {
+      drawSeriesLine(function (p) { return p.devto_views || 0; }, colDevto, 1.9, true, '');
+    } else if (chartState.series.devto) {
+      drawSeriesLine(function (p) { return p.devto_views || 0; }, colDevto, 1.4, false, '4 3');
+    }
+    if (chartState.series.latency && chartState.mode === 'curriculum') {
+      drawSeriesLine(function (p) { return p.verify_ms || 0; }, colLat, 1.6, false, '2 2');
+    }
+    if (chartState.series.views) {
+      drawSeriesLine(function (p) { return p.views || 0; }, colPrimary, 2.25, true, '');
+    }
+
+    // X-axis sparse ticks
+    var stride = Math.max(1, Math.ceil(pts.length / 9));
+    pts.forEach(function (p, idx) {
+      if (idx !== 0 && idx !== pts.length - 1 && idx % stride !== 0) return;
+      var tx = xAt(idx);
+      var tEl = svgEl('text', {
+        x: tx.toFixed(1), y: H - 10,
+        'text-anchor': idx === 0 ? 'start' : (idx === pts.length - 1 ? 'end' : 'middle'),
+        fill: colText, 'font-size': '11', 'font-family': 'Inter, sans-serif'
+      });
+      tEl.textContent = p.day_label || p.label || '';
+      svg.appendChild(tEl);
+    });
+
+    // Crosshair group + invisible pointer overlay
+    var crossG = svgEl('g', { id: 'cf-crosshair-g', visibility: 'hidden' });
+    var crossLine = svgEl('line', {
+      x1: padL, y1: padT, x2: padL, y2: padT + plotH,
+      stroke: colPrimary, 'stroke-width': '1', 'stroke-dasharray': '3 2'
+    });
+    var crossDot = svgEl('circle', {
+      cx: padL, cy: padT, r: '4.5',
+      fill: colPrimary, stroke: isDark ? '#151720' : '#ffffff', 'stroke-width': '2'
+    });
+    crossG.appendChild(crossLine);
+    crossG.appendChild(crossDot);
+    svg.appendChild(crossG);
+
+    function showPoint(idx) {
+      if (idx < 0 || idx >= pts.length) return;
+      chartState.activeIndex = idx;
+      var p = pts[idx];
+      var cx = xAt(idx);
+      var cy = yAt(chartState.series.views ? (p.views || 0) : (p.devto_views || 0));
+      crossLine.setAttribute('x1', cx.toFixed(1));
+      crossLine.setAttribute('x2', cx.toFixed(1));
+      crossDot.setAttribute('cx', cx.toFixed(1));
+      crossDot.setAttribute('cy', cy.toFixed(1));
+      crossG.setAttribute('visibility', 'visible');
+
+      if (tooltip) {
+        tooltip.hidden = false;
+        var kicker = p.day_badge ? (p.day_badge + ' · ' + (p.created_date || '')) : ('Date · ' + (p.date || p.label));
+        var title = p.title || (p.articles_live + ' Verified Articles Live');
+        var rowsHtml =
+          '<div class="cf-tooltip-row"><span>Total Views</span><strong>' + Number(p.views || 0) + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>DEV.to Views / Reacts</span><strong>' + Number(p.devto_views || 0) + (p.devto_reactions !== undefined ? (' · ' + (Number(p.devto_reactions || 0) + Number(p.devto_comments || 0)) + ' eng') : '') + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>Whop Forum Views</span><strong>' + Number(p.whop_views || 0) + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>Medium Views / Status</span><strong>' + Number(p.medium_views || 0) + (p.medium_publication ? (' · ' + p.medium_publication) : '') + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>Engagements &amp; Clicks</span><strong>' + Number(p.engagement || p.clicks || 0) + '</strong></div>';
+        if (p.verify_ms !== undefined) {
+          rowsHtml += '<div class="cf-tooltip-row"><span>Sandbox Runtime</span><strong>' + p.verify_ms + ' ms</strong></div>';
+        }
+        tooltip.innerHTML =
+          '<div class="cf-tooltip-kicker">' + kicker.replace(/</g, '&lt;') + '</div>' +
+          '<div class="cf-tooltip-title">' + title.replace(/</g, '&lt;') + '</div>' +
+          rowsHtml;
+        var pctX = cx / W;
+        if (pctX > 0.62) {
+          tooltip.style.left = 'auto';
+          tooltip.style.right = '0.85rem';
+        } else {
+          tooltip.style.right = 'auto';
+          tooltip.style.left = '3.25rem';
+        }
+      }
+    }
+
+    var hitRect = svgEl('rect', {
+      x: padL, y: padT, width: plotW, height: plotH,
+      fill: 'transparent', style: 'cursor: crosshair;'
+    });
+    hitRect.addEventListener('pointermove', function (ev) {
+      var box = svg.getBoundingClientRect();
+      if (!box.width) return;
+      var relX = ((ev.clientX - box.left) / box.width) * W;
+      var clamped = Math.max(padL, Math.min(padL + plotW, relX));
+      var idx = pts.length === 1 ? 0 : Math.round(((clamped - padL) / plotW) * (pts.length - 1));
+      showPoint(idx);
+    });
+    hitRect.addEventListener('pointerleave', function () {
+      chartState.activeIndex = -1;
+      crossG.setAttribute('visibility', 'hidden');
+      if (tooltip) tooltip.hidden = true;
+    });
+    svg.appendChild(hitRect);
+    if (chartState.activeIndex >= 0 && chartState.activeIndex < pts.length) {
+      showPoint(chartState.activeIndex);
+    } else if (tooltip) {
+      tooltip.hidden = true;
+    }
+  }
+
+  // Keyboard accessible chart scrubbing
+  var stageEl = document.getElementById('cf-chart-region');
+  if (stageEl) {
+    stageEl.addEventListener('keydown', function (ev) {
+      var pts = getActivePoints();
+      if (!pts.length) return;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        var next = chartState.activeIndex;
+        if (next < 0) next = pts.length - 1;
+        else next = ev.key === 'ArrowRight' ? Math.min(pts.length - 1, next + 1) : Math.max(0, next - 1);
+        chartState.activeIndex = next;
+        renderChart();
+        var p = pts[next];
+        announce((p.day_badge || p.date || '') + ': ' + (p.views || 0) + ' views, ' + (p.clicks || 0) + ' clicks.');
+      } else if (ev.key === 'Escape') {
+        chartState.activeIndex = -1;
+        renderChart();
+      }
+    });
+    stageEl.addEventListener('blur', function () {
+      chartState.activeIndex = -1;
+      renderChart();
+    });
+  }
+
+  // Mode, Window & Legend Toggle Listeners
+  document.querySelectorAll('[data-chart-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chartState.mode = btn.getAttribute('data-chart-mode') || 'curriculum';
+      chartState.activeIndex = -1;
+      document.querySelectorAll('[data-chart-mode]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderChart();
+    });
+  });
+
+  document.querySelectorAll('[data-chart-window]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chartState.window = btn.getAttribute('data-chart-window') || 'all';
+      chartState.activeIndex = -1;
+      document.querySelectorAll('[data-chart-window]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderChart();
+    });
+  });
+
+  document.querySelectorAll('[data-series-toggle]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-series-toggle') || '';
+      if (!key) return;
+      chartState.series[key] = !chartState.series[key];
+      chip.setAttribute('aria-pressed', chartState.series[key] ? 'true' : 'false');
+      renderChart();
+    });
+  });
+
+  // Page-Wise SPA/SSR Router (zero-reload on localhost, real multi-file HTML on static mirror)
+  var routerMode = document.body.getAttribute('data-router-mode') || 'multipage';
+  var brandTitlePrefix = document.body.getAttribute('data-brand-title') || 'Faultless AI';
+  var pageHrefMap = {
+    overview: '/',
+    platforms: '/platforms',
+    actions: '/actions',
+    revenue: '/revenue',
+    curriculum: '/curriculum'
+  };
+  var pageLabelMap = {
+    overview: 'Overview',
+    platforms: 'Platforms',
+    actions: 'Action Desk',
+    revenue: 'Revenue & SKUs',
+    curriculum: 'Curriculum'
+  };
+
+  function pageFromPathname(pathname, searchStr) {
+    var qMatch = /[?&]page=([a-z]+)/i.exec(searchStr || '');
+    if (qMatch && pageLabelMap[qMatch[1].toLowerCase()]) return qMatch[1].toLowerCase();
+    var clean = (pathname || '/').replace(/\/+$/, '') || '/';
+    if (clean === '/platforms' || clean === '/dashboard/platforms') return 'platforms';
+    if (clean === '/actions' || clean === '/dashboard/actions') return 'actions';
+    if (clean === '/revenue' || clean === '/dashboard/revenue') return 'revenue';
+    if (clean === '/curriculum' || clean === '/dashboard/curriculum') return 'curriculum';
+    return 'overview';
+  }
+
+  function activatePage(pageKey, opts) {
+    var options = opts || {};
+    var target = pageLabelMap[pageKey] ? pageKey : 'overview';
+    document.querySelectorAll('.cf-page-view').forEach(function (sec) {
+      var match = sec.getAttribute('data-page-view') === target;
+      sec.hidden = !match;
+    });
+    document.querySelectorAll('.ed-desk-tab[data-nav-page]').forEach(function (tab) {
+      var isCur = tab.getAttribute('data-nav-page') === target;
+      tab.classList.toggle('is-active', isCur);
+      if (isCur) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
+    document.body.setAttribute('data-active-page', target);
+    document.title = brandTitlePrefix + ' — ' + pageLabelMap[target] + ' · Analytics & Ops';
+    if (options.push && window.history && window.history.pushState) {
+      window.history.pushState({ page: target }, '', pageHrefMap[target] || '/');
+    }
+    if (options.scroll !== false) {
+      window.scrollTo(0, 0);
+    }
+    if (options.announce !== false) {
+      announce('Viewing ' + pageLabelMap[target] + ' page.');
+    }
+    if (target === 'overview') {
+      renderChart();
+    }
+  }
+
+  if (routerMode === 'spa-ssr') {
+    document.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var link = ev.target.closest('[data-nav-page]');
+      if (!link) return;
+      var targetPage = link.getAttribute('data-nav-page') || '';
+      if (!pageLabelMap[targetPage]) return;
+      ev.preventDefault();
+      activatePage(targetPage, { push: true, scroll: true, announce: true });
+    });
+    window.addEventListener('popstate', function () {
+      var resolved = pageFromPathname(window.location.pathname, window.location.search);
+      activatePage(resolved, { push: false, scroll: true, announce: true });
+    });
+  } else {
+    var initQ = /[?&]page=([a-z]+)/i.exec(window.location.search || '');
+    if (initQ && initQ[1]) {
+      var qKey = initQ[1].toLowerCase();
+      var staticFiles = {
+        overview: './dashboard.html',
+        platforms: './dashboard-platforms.html',
+        actions: './dashboard-actions.html',
+        revenue: './dashboard-revenue.html',
+        curriculum: './dashboard-curriculum.html'
+      };
+      var curPage = document.body.getAttribute('data-active-page') || 'overview';
+      if (staticFiles[qKey] && qKey !== curPage) {
+        window.location.replace(staticFiles[qKey]);
+      }
+    }
+  }
+
+  // Live Curriculum Search, Filter & 8-Per-Page Focused Pagination
+  var searchInput = document.getElementById('cf-ledger-search');
+  var pagerInfo = document.getElementById('cf-pager-info');
+  var pagerBtns = document.getElementById('cf-pager-btns');
+  var ledgerFilter = 'all';
+  var ledgerPage = 1;
+  var ledgerPageSize = 8;
+  var ledgerShowAll = false;
+
+  function applyLedgerFilter() {
+    var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    var allCards = Array.prototype.slice.call(document.querySelectorAll('[data-ledger-card]'));
+    var matched = [];
+    allCards.forEach(function (card) {
+      var hay = (card.getAttribute('data-search') || '').toLowerCase();
+      var missMed = card.getAttribute('data-missing-medium') === '1';
+      var missPat = card.getAttribute('data-missing-patreon') === '1';
+      var matchQ = !q || hay.indexOf(q) !== -1;
+      var matchF = true;
+      if (ledgerFilter === 'missing_medium') matchF = missMed;
+      else if (ledgerFilter === 'missing_patreon') matchF = missPat;
+      var ok = matchQ && matchF;
+      card.hidden = !ok;
+      if (ok) matched.push(card);
+      else card.removeAttribute('data-page-hidden');
+    });
+
+    var totalMatched = matched.length;
+    var totalPages = ledgerShowAll ? 1 : Math.max(1, Math.ceil(totalMatched / ledgerPageSize));
+    if (ledgerPage > totalPages) ledgerPage = totalPages;
+    if (ledgerPage < 1) ledgerPage = 1;
+
+    var startIdx = ledgerShowAll ? 0 : (ledgerPage - 1) * ledgerPageSize;
+    var endIdx = ledgerShowAll ? totalMatched : Math.min(totalMatched, startIdx + ledgerPageSize);
+
+    matched.forEach(function (card, idx) {
+      if (idx >= startIdx && idx < endIdx) {
+        card.removeAttribute('data-page-hidden');
+      } else {
+        card.setAttribute('data-page-hidden', '1');
+      }
+    });
+
+    var countBadge = document.getElementById('cf-ledger-count');
+    if (countBadge) {
+      countBadge.textContent = totalMatched === 0
+        ? '0 dispatches'
+        : ('Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + totalMatched);
+    }
+    if (pagerInfo) {
+      pagerInfo.textContent = totalMatched === 0
+        ? 'No matching curriculum dispatches.'
+        : ('Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + totalMatched + ' ordered dispatches');
+    }
+    if (pagerBtns) {
+      pagerBtns.innerHTML = '';
+      if (totalMatched > ledgerPageSize) {
+        if (!ledgerShowAll) {
+          var prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'cf-page-btn';
+          prevBtn.textContent = '← Prev';
+          prevBtn.disabled = ledgerPage <= 1;
+          prevBtn.addEventListener('click', function () {
+            if (ledgerPage > 1) { ledgerPage--; applyLedgerFilter(); }
+          });
+          pagerBtns.appendChild(prevBtn);
+
+          for (var pIdx = 1; pIdx <= totalPages; pIdx++) {
+            (function (pageNum) {
+              var numBtn = document.createElement('button');
+              numBtn.type = 'button';
+              numBtn.className = 'cf-page-btn' + (pageNum === ledgerPage ? ' is-active' : '');
+              if (pageNum === ledgerPage) numBtn.setAttribute('aria-current', 'page');
+              numBtn.setAttribute('aria-label', 'Curriculum page ' + pageNum);
+              numBtn.textContent = String(pageNum);
+              numBtn.addEventListener('click', function () {
+                ledgerPage = pageNum;
+                applyLedgerFilter();
+              });
+              pagerBtns.appendChild(numBtn);
+            })(pIdx);
+          }
+
+          var nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'cf-page-btn';
+          nextBtn.textContent = 'Next →';
+          nextBtn.disabled = ledgerPage >= totalPages;
+          nextBtn.addEventListener('click', function () {
+            if (ledgerPage < totalPages) { ledgerPage++; applyLedgerFilter(); }
+          });
+          pagerBtns.appendChild(nextBtn);
+        }
+
+        var toggleAllBtn = document.createElement('button');
+        toggleAllBtn.type = 'button';
+        toggleAllBtn.className = 'cf-page-btn';
+        toggleAllBtn.textContent = ledgerShowAll ? 'Paginate (8 / page)' : ('Show All (' + totalMatched + ')');
+        toggleAllBtn.addEventListener('click', function () {
+          ledgerShowAll = !ledgerShowAll;
+          ledgerPage = 1;
+          applyLedgerFilter();
+        });
+        pagerBtns.appendChild(toggleAllBtn);
+      }
+    }
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      ledgerPage = 1;
+      applyLedgerFilter();
+    });
+  }
+  document.querySelectorAll('[data-ledger-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      ledgerFilter = btn.getAttribute('data-ledger-filter') || 'all';
+      ledgerPage = 1;
+      document.querySelectorAll('[data-ledger-filter]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyLedgerFilter();
+    });
+  });
+  applyLedgerFilter();
+
+  // Hot-update KPIs & Platform Bars when /api/actions/* returns fresh insights
+  function applyFreshInsights(nextInsights) {
+    if (!nextInsights || !nextInsights.kpis) return;
+    STATE = nextInsights;
+    var k = nextInsights.kpis;
+    var mapIds = {
+      'kpi-total-views': k.total_views,
+      'kpi-total-clicks': k.total_clicks,
+      'kpi-ctr-sub': k.ctr_pct + '% CTR · ' + k.total_reactions + ' reacts · ' + k.total_comments + ' comments',
+      'kpi-net-usd': '$' + Number(k.net_usd || 0).toFixed(2),
+      'kpi-curriculum': k.verified_articles + ' / ' + k.target_articles
+    };
+    for (var id in mapIds) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = String(mapIds[id]);
+    }
+    renderChart();
+  }
+
+  // Live Sync All Platforms Button
+  var syncBtn = document.getElementById('sync-all-btn');
+  var syncStatus = document.getElementById('cf-action-status');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', function () {
+      if (!isLocalApi) {
+        if (syncStatus) syncStatus.textContent = 'Static snapshot mode — run python3 autopilot.py serve --port 8787 locally for live API sync.';
+        announce('Static snapshot mode.');
+        return;
+      }
+      var origTxt = syncBtn.textContent;
+      syncBtn.disabled = true;
+      syncBtn.textContent = 'Syncing APIs…';
+      if (syncStatus) syncStatus.textContent = 'Querying DEV.to v1, Whop v1, and Patreon v2…';
+      fetch('/api/actions/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Autopilot-Client': 'dashboard' },
+        body: '{}'
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          syncBtn.disabled = false;
+          if (res && res.ok) {
+            syncBtn.textContent = 'Synced ✓';
+            applyFreshInsights(res.insights);
+            if (syncStatus) syncStatus.textContent = 'Live sync complete (' + (res.insights.kpis.total_views) + ' total views across platforms).';
+            announce('All platforms synced successfully.');
+            setTimeout(function () { syncBtn.textContent = origTxt; }, 2200);
+          } else {
+            syncBtn.textContent = origTxt;
+            if (syncStatus) syncStatus.textContent = 'Sync error: ' + ((res && res.error) || 'unknown');
+          }
+        })
+        .catch(function (err) {
+          syncBtn.disabled = false;
+          syncBtn.textContent = origTxt;
+          if (syncStatus) syncStatus.textContent = 'Network error reaching localhost server: ' + err;
+        });
+    });
+  }
+
+  // Inline Quick Metric Logger Form
+  var metricForm = document.getElementById('cf-metric-form');
+  if (metricForm) {
+    metricForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var fd = new FormData(metricForm);
+      var payload = {
+        slug: String(fd.get('slug') || ''),
+        channel: String(fd.get('channel') || 'medium'),
+        views: fd.get('views') !== '' ? Number(fd.get('views')) : null,
+        clicks: fd.get('clicks') !== '' ? Number(fd.get('clicks')) : null,
+        medium_publication: String(fd.get('medium_publication') || ''),
+        medium_url: String(fd.get('medium_url') || '')
+      };
+      if (!isLocalApi) {
+        var cmd = 'python3 autopilot.py log-metrics --slug ' + payload.slug + ' --channel ' + payload.channel +
+          (payload.views !== null ? (' --views ' + payload.views) : '') +
+          (payload.clicks !== null ? (' --clicks ' + payload.clicks) : '');
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cmd);
+        if (syncStatus) syncStatus.textContent = 'Static mode: CLI log-metrics command copied to clipboard.';
+        return;
+      }
+      fetch('/api/actions/log-metric', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Autopilot-Client': 'dashboard' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) {
+            applyFreshInsights(res.insights);
+            if (syncStatus) syncStatus.textContent = 'Saved ' + payload.channel + ' metrics for ' + payload.slug + '.';
+            announce('Metrics saved and chart updated.');
+          } else if (syncStatus) {
+            syncStatus.textContent = 'Validation error: ' + ((res && res.error) || 'invalid input');
+          }
+        });
+    });
+  }
+
+  // Inline Order Logger Form
+  var orderForm = document.getElementById('cf-order-form');
+  if (orderForm) {
+    orderForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var fd = new FormData(orderForm);
+      var payload = {
+        storefront: String(fd.get('storefront') || 'whop'),
+        order_id: String(fd.get('order_id') || ''),
+        gross_usd: String(fd.get('gross_usd') || '6.00'),
+        utm_source: String(fd.get('utm_source') || 'devto'),
+        sku: String(fd.get('sku') || 'complete-18day-python-reliability-code-pack'),
+        slug: String(fd.get('slug') || '')
+      };
+      if (!isLocalApi) {
+        if (syncStatus) syncStatus.textContent = 'Run python3 autopilot.py serve locally to log live orders.';
+        return;
+      }
+      fetch('/api/actions/log-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Autopilot-Client': 'dashboard' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) {
+            applyFreshInsights(res.insights);
+            if (syncStatus) syncStatus.textContent = 'Logged order ' + payload.order_id + ' ($' + payload.gross_usd + ' gross) — revenue meters updated.';
+            announce('Order recorded.');
+            orderForm.reset();
+          } else if (syncStatus) {
+            syncStatus.textContent = 'Order error: ' + ((res && res.error) || 'invalid order');
+          }
+        });
+    });
+  }
+
+  renderChart();
+})();
+</script>
+</body>
+</html>

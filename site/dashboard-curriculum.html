@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Faultless AI — Curriculum · Analytics &amp; Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+
+  /* Faultless AI × Cloudflare Precision Analytics Layer */
+  .cf-container {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  @media (min-width: 1180px) {
+    .site-header .header-inner {
+      flex-wrap: nowrap;
+      gap: 0.85rem;
+    }
+    .site-header .ed-desk-list {
+      flex-wrap: nowrap;
+      gap: 0.1rem;
+    }
+    .site-header .ed-desk-tab {
+      padding: 0.45rem 0.55rem;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+    .site-header .ed-header-controls {
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      gap: 0.5rem;
+    }
+    .site-header .btn {
+      padding: 0.48rem 0.92rem;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 640px) {
+    .cf-container { padding: 0 1rem; }
+  }
+  .cf-header-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .cf-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+  }
+  .cf-subbrand {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .cf-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-fg);
+    border: 1px solid transparent;
+  }
+  .cf-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .btn, .nav-link, .ed-desk-tab {
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease, border-color 140ms ease;
+  }
+  a.badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+  }
+  .cf-page-view[hidden] {
+    display: none !important;
+  }
+  .cf-dispatch-card[data-page-hidden="1"] {
+    display: none !important;
+  }
+  .ed-desk-tab.is-active,
+  .ed-desk-tab[aria-current="page"] {
+    color: var(--text);
+    font-weight: 700;
+    background: var(--surface);
+    border-radius: 6px 6px 0 0;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .cf-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem 1.25rem;
+    padding: 1.35rem 0 0.25rem;
+  }
+  .cf-breadcrumb {
+    font-family: var(--font-main);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .cf-page-title {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 1.65rem;
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    color: var(--text);
+  }
+  .cf-page-subtitle {
+    margin: 0.22rem 0 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .cf-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  @media (max-width: 980px) {
+    .cf-jump-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .cf-jump-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  a.cf-jump-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  a.cf-jump-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-subtle);
+  }
+  a.cf-jump-card:active {
+    transform: scale(0.99);
+  }
+  .cf-jump-kicker {
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cf-jump-title {
+    font-family: var(--font-secondary);
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .cf-jump-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cf-pager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  .cf-pager-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .cf-page-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .cf-page-btn[aria-current="page"],
+  .cf-page-btn.is-active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .cf-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn:active, .nav-link:active, .ed-desk-tab:active {
+    transform: scale(0.98);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .nav-link, .ed-desk-tab { transition: none; }
+    .btn:active, .nav-link:active, .ed-desk-tab:active { transform: none; }
+  }
+
+  /* Band 1: Cloudflare Seamless Hairline KPI Strip */
+  .cf-band {
+    padding: 1.5rem 0 0;
+  }
+  .cf-kpi-panel {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  @media (max-width: 1100px) {
+    .cf-kpi-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .cf-kpi-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 400px) {
+    .cf-kpi-panel { grid-template-columns: minmax(0, 1fr); }
+  }
+  .cf-kpi-cell {
+    padding: 1.05rem 1.15rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .cf-kpi-kicker {
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .cf-kpi-number {
+    font-family: var(--font-secondary);
+    font-size: 1.75rem;
+    line-height: 1.12;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .cf-kpi-sub {
+    font-size: 0.78rem;
+    color: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Band 2: Cloudflare Primary Interactive Chart Card */
+  .cf-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.35rem;
+  }
+  .cf-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cf-panel-title {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .cf-panel-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .cf-seg-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    background: var(--surface-subtle);
+    padding: 0.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .cf-seg-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.35rem 0.75rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .cf-seg-btn[aria-pressed="true"], .cf-seg-btn.is-active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .cf-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 0 0.5rem;
+  }
+  .cf-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cf-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .cf-legend-chip[aria-pressed="false"] {
+    opacity: 0.48;
+    background: var(--surface-subtle);
+  }
+  .cf-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .cf-chart-stage {
+    position: relative;
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+  .cf-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 240px;
+    overflow: visible;
+    user-select: none;
+  }
+  .cf-tooltip {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.75rem;
+    z-index: 30;
+    min-width: 240px;
+    max-width: min(330px, 92vw);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    box-shadow: 0 10px 28px rgba(15, 17, 24, 0.12);
+    pointer-events: none;
+    font-size: 0.8rem;
+  }
+  .cf-tooltip[hidden] { display: none; }
+  .cf-tooltip-kicker {
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+  .cf-tooltip-title {
+    font-family: var(--font-secondary);
+    font-size: 0.96rem;
+    color: var(--text);
+    margin: 0.15rem 0 0.45rem;
+    line-height: 1.25;
+  }
+  .cf-tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.14rem 0;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cf-tooltip-row strong { color: var(--text); }
+
+  /* Band 3: Cloudflare 2-Column Proportional Horizontal Bar Breakdown */
+  .cf-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 920px) {
+    .cf-two-col { grid-template-columns: minmax(0, 1fr); }
+  }
+  .cf-bar-list {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .cf-bar-row {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .cf-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--accent-soft);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cf-bar-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+    padding: 0.6rem 0.85rem;
+    min-height: 46px;
+  }
+  .cf-bar-name {
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.45rem;
+  }
+  .cf-bar-name:hover { color: var(--accent); }
+  .cf-bar-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Band 4: Inline Telemetry Logger & Storefront Unlock Grid */
+  .cf-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    align-items: end;
+  }
+  .cf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .cf-field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .cf-input, .cf-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+  }
+  .cf-meter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .meter-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.55rem 0;
+    border: 1px solid var(--border);
+  }
+  .meter-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+  .card h3 {
+    margin: 0.4rem 0 0.35rem;
+    font-family: var(--font-secondary);
+    font-size: 1.14rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .meta-row, .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  /* Band 5: Curriculum Ledger & Clean Syndication Drawers */
+  .cf-ledger-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.85rem 0 1rem;
+  }
+  .cf-dispatch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+  .cf-dispatch-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .cf-dispatch-title {
+    margin: 0.35rem 0;
+    font-family: var(--font-secondary);
+    font-size: 1.18rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .cf-dispatch-title a {
+    color: var(--text);
+    text-decoration: none;
+    display: inline-block;
+    min-height: 44px;
+    padding: 0.2rem 0;
+  }
+  .cf-dispatch-title a:hover { color: var(--accent); }
+  .cf-drawer {
+    margin-top: 0.55rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.45rem;
+  }
+  .cf-drawer summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .cf-drawer summary:hover { color: var(--text); }
+  .copy-pack-btn[data-copied="true"] {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-fg);
+    border-color: var(--accent);
+  }
+  .cf-toast-status {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--badge-ok-fg);
+    min-height: 1.25rem;
+  }
+
+  </style>
+</head>
+<body data-router-mode="multipage" data-active-page="curriculum" data-brand-title="Faultless AI">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="copy-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="cf-container header-inner">
+      <div class="cf-header-left">
+        <a class="brand-link" href="./dashboard.html" data-nav-page="overview">
+          <span>Faultless AI</span>
+        </a>
+        <span class="cf-divider" aria-hidden="true"></span>
+        <span class="cf-subbrand">Analytics &amp; Ops</span>
+        <span class="cf-status-pill"><span class="cf-status-dot" aria-hidden="true"></span>STATIC SNAPSHOT</span>
+      </div>
+
+      <nav aria-label="Dashboard pages">
+        <ul class="ed-desk-list">
+          <li><a class="ed-desk-tab" href="./dashboard.html" data-nav-page="overview">Overview</a></li>
+          <li><a class="ed-desk-tab" href="./dashboard-platforms.html" data-nav-page="platforms">Platforms</a></li>
+          <li><a class="ed-desk-tab" href="./dashboard-actions.html" data-nav-page="actions">Action Desk</a></li>
+          <li><a class="ed-desk-tab" href="./dashboard-revenue.html" data-nav-page="revenue">Revenue</a></li>
+          <li><a class="ed-desk-tab is-active" href="./dashboard-curriculum.html" data-nav-page="curriculum" aria-current="page">Curriculum</a></li>
+          <li><a class="ed-desk-tab" href="./studio.html">Copy Studio</a></li>
+        </ul>
+      </nav>
+
+      <div class="ed-header-controls">
+        <a class="quiet-link" href="https://faultlessai.whop.site/" target="_blank" rel="noopener">Whop Site ↗</a>
+        <button type="button" id="sync-all-btn" class="btn btn-primary">Sync All Platforms</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" aria-label="Switch color theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" style="padding-bottom:3.5rem;">
+    <div class="cf-container">
+      <div id="cf-action-status" class="cf-toast-status" role="status" aria-live="polite" style="padding-top:0.5rem;"></div>
+
+      <section id="page-curriculum" class="cf-page-view" data-page-view="curriculum">
+        <div class="cf-page-head">
+          <div>
+            <div class="cf-breadcrumb">Faultless AI / Curriculum</div>
+            <h1 class="cf-page-title">Ordered Omnichannel Curriculum &amp; 1-Click Syndication</h1>
+            <p class="cf-page-subtitle">Browse verified Day 01 → Day N dispatches in strict ascending order, filter pending imports, and copy channel packs.</p>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 13:20 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 5h 39m)</div>
+        </div>
+
+        <section id="curriculum-ledger" class="cf-band" aria-labelledby="curriculum-ledger-heading">
+          <div class="cf-panel">
+            <div class="cf-panel-head">
+              <div>
+                <span class="topic-label" style="margin-bottom:0.15rem;">Strict Ascending Order (Day 01 → Day 22)</span>
+                <h2 id="curriculum-ledger-heading" class="cf-panel-title">Omnichannel Curriculum &amp; 1-Click Syndication Ledger</h2>
+              </div>
+              <span id="cf-ledger-count" class="badge tabular">Showing 1–8 of 22</span>
+            </div>
+
+            <div class="cf-ledger-controls">
+              <div class="cf-seg-group" role="group" aria-label="Filter Curriculum Articles">
+                <button type="button" class="cf-seg-btn is-active" data-ledger-filter="all" aria-pressed="true">All (22)</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="missing_medium" aria-pressed="false">Pending Medium Import (16)</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="missing_patreon" aria-pressed="false">Pending Patreon Post (18)</button>
+              </div>
+              <div>
+                <label for="cf-ledger-search" class="sr-only">Search curriculum dispatches</label>
+                <input id="cf-ledger-search" type="search" class="ed-search-input" placeholder="Search Day 01..22, topic, title…" />
+              </div>
+            </div>
+
+            <div>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="0" data-missing-patreon="0" data-search="Day 01/30 Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs Fault-Tolerant AI &amp; API Guardrails The Repo">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 01/30 · 92.9 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-unreliable-llm-apis-1n7c" target="_blank" rel="noopener">DEV.to LIVE · 32v / 4e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 2v</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://medium.com/@nuwansarat/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-unreliable-llm-apis-b0399e307957" target="_blank" rel="noopener">Medium · The Repo ↗</a>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://www.patreon.com/NuwansaraT/posts/day-01-30-zero-177360095" target="_blank" rel="noopener">Patreon LIVE ↗</a>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>34</strong> total views</span>
+              <span>·</span>
+              <span>878 words</span>
+              <a class="quiet-link" href="./posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 01)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="0" data-missing-patreon="1" data-search="Day 02/30 Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation Personal Profile">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 02/30 · 152.9 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-job-broker-dead-letter-cli-h22" target="_blank" rel="noopener">DEV.to LIVE · 10v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4" target="_blank" rel="noopener">Medium · Personal Profile ↗</a>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>11</strong> total views</span>
+              <span>·</span>
+              <span>821 words</span>
+              <a class="quiet-link" href="./posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 02)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 03/30 Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python Idempotent Webhooks &amp; Double-Entry Ledger Teardowns ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 03/30 · 91.1 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-0330-constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-ledgers-in-190h" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>1</strong> total views</span>
+              <span>·</span>
+              <span>859 words</span>
+              <a class="quiet-link" href="./posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 03)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 04/30 Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python) Fault-Tolerant AI &amp; API Guardrails ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 04/30 · 97.2 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-429-with-full-jitter-in-pure-18gl" target="_blank" rel="noopener">DEV.to LIVE · 10v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>11</strong> total views</span>
+              <span>·</span>
+              <span>802 words</span>
+              <a class="quiet-link" href="./posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 04)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 05/30 Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 05/30 · 104.4 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-0530-eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-stale-lock-2k2k" target="_blank" rel="noopener">DEV.to LIVE · 13v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 2v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>15</strong> total views</span>
+              <span>·</span>
+              <span>798 words</span>
+              <a class="quiet-link" href="./posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 05)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 06/30 Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load) Idempotent Webhooks &amp; Double-Entry Ledger Teardowns ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 06/30 · 164.8 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-0630-why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-deduplication-56h4" target="_blank" rel="noopener">DEV.to LIVE · 10v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>11</strong> total views</span>
+              <span>·</span>
+              <span>840 words</span>
+              <a class="quiet-link" href="./posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html">Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 06)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 07/30 Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops Fault-Tolerant AI &amp; API Guardrails ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 07/30 · 106.8 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-0730-enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-calling-loops-4164" target="_blank" rel="noopener">DEV.to LIVE · 2v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>3</strong> total views</span>
+              <span>·</span>
+              <span>834 words</span>
+              <a class="quiet-link" href="./posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html">Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 07)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 08/30 Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 08/30 · 166.1 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-0830-poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-replay-in-56oo" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>1</strong> total views</span>
+              <span>·</span>
+              <span>807 words</span>
+              <a class="quiet-link" href="./posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 08)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 09/30 Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings Idempotent Webhooks &amp; Double-Entry Ledger Teardowns ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 09/30 · 135.6 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-0930-zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-2e8k" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>1</strong> total views</span>
+              <span>·</span>
+              <span>838 words</span>
+              <a class="quiet-link" href="./posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 09)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 10/30 Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python Fault-Tolerant AI &amp; API Guardrails ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 10/30 · 92.7 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-1030-idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-streams-in-python-4eai" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>1</strong> total views</span>
+              <span>·</span>
+              <span>880 words</span>
+              <a class="quiet-link" href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 10)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 11/30 Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 11/30 · 106.5 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-redis-lua-scripts-4mgc" target="_blank" rel="noopener">DEV.to LIVE · 20v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 2v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>22</strong> total views</span>
+              <span>·</span>
+              <span>804 words</span>
+              <a class="quiet-link" href="./posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 11)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 12/30 Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification Idempotent Webhooks &amp; Double-Entry Ledger Teardowns ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 12/30 · 48.0 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-1230-zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-hmac-verification-22n5" target="_blank" rel="noopener">DEV.to LIVE · 12v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>13</strong> total views</span>
+              <span>·</span>
+              <span>811 words</span>
+              <a class="quiet-link" href="./posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/index.html">Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 12)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="0" data-missing-patreon="1" data-search="Day 13/30 Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps Fault-Tolerant AI &amp; API Guardrails The Repo">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 13/30 · 41.9 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-and-token-caps-2mmb" target="_blank" rel="noopener">DEV.to LIVE · 10v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 2v</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://medium.com/@nuwansarat/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-and-token-caps-a7d02e709f20" target="_blank" rel="noopener">Medium · The Repo ↗</a>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>12</strong> total views</span>
+              <span>·</span>
+              <span>844 words</span>
+              <a class="quiet-link" href="./posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 13)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 14/30 Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 14/30 · 77.5 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-1430-eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-outbox-relay-3kf" target="_blank" rel="noopener">DEV.to LIVE · 10v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>11</strong> total views</span>
+              <span>·</span>
+              <span>828 words</span>
+              <a class="quiet-link" href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/index.html">Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 14)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="0" data-missing-patreon="0" data-search="Day 15/30 Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL Idempotent Webhooks &amp; Double-Entry Ledger Teardowns The Repo">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 15/30 · 50.3 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/modeling-two-phase-payment-holds-partial-captures-and-releases-in-double-entry-sql-cpl" target="_blank" rel="noopener">DEV.to LIVE · 2v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 0v</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://medium.com/@nuwansarat/modeling-two-phase-payment-holds-partial-captures-and-releases-in-double-entry-sql-3b6a7a887f3e" target="_blank" rel="noopener">Medium · The Repo ↗</a>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://www.patreon.com/NuwansaraT/posts/day-15-30-two-in-177354192" target="_blank" rel="noopener">Patreon LIVE ↗</a>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>2</strong> total views</span>
+              <span>·</span>
+              <span>769 words</span>
+              <a class="quiet-link" href="./posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 15)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 16/30 Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools Fault-Tolerant AI &amp; API Guardrails ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 16/30 · 110.7 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-starving-worker-pools-358g" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 2v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>2</strong> total views</span>
+              <span>·</span>
+              <span>809 words</span>
+              <a class="quiet-link" href="./posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/index.html">Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 16)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="0" data-missing-patreon="0" data-search="Day 17/30 What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails) Idempotent Webhooks &amp; Double-Entry Ledger Teardowns The Repo">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 17/30 · 169.5 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-python-guardrails-3l4p" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://medium.com/the-repo" target="_blank" rel="noopener">Medium · The Repo ↗</a>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://www.patreon.com/NuwansaraT/posts/what-happens-ai-177201825" target="_blank" rel="noopener">Patreon LIVE ↗</a>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>1</strong> total views</span>
+              <span>·</span>
+              <span>862 words</span>
+              <a class="quiet-link" href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/index.html">What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 17)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="0" data-missing-patreon="0" data-search="Day 18/30 Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python Fault-Tolerant AI &amp; API Guardrails Stackademic">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 18/30 · 42.0 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-python-2d2d" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 1v</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://medium.com/@nuwansarat" target="_blank" rel="noopener">Medium · Stackademic ↗</a>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://www.patreon.com/NuwansaraT/posts/day-18-30-zero-177336067" target="_blank" rel="noopener">Patreon LIVE ↗</a>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>1</strong> total views</span>
+              <span>·</span>
+              <span>813 words</span>
+              <a class="quiet-link" href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/index.html">Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 18)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 19/30 What SQLite Actually Does When 10 AI Agents Write Shared State at Once Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 19/30 · 178.2 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-1930-what-sqlite-actually-does-when-10-ai-agents-write-shared-state-at-once-21ji" target="_blank" rel="noopener">DEV.to LIVE · 10v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 0v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>10</strong> total views</span>
+              <span>·</span>
+              <span>873 words</span>
+              <a class="quiet-link" href="./posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/index.html">What SQLite Actually Does When 10 AI Agents Write Shared State at Once</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 19)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for What SQLite Actually Does When 10 AI Agents Write Shared State at Once">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 20/30 Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control Fault-Tolerant AI &amp; API Guardrails ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 20/30 · 55.4 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-2030-stopping-http-429-retry-storms-across-parallel-ai-workers-with-aimd-control-1icc" target="_blank" rel="noopener">DEV.to LIVE · 0v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 0v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>0</strong> total views</span>
+              <span>·</span>
+              <span>803 words</span>
+              <a class="quiet-link" href="./posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/index.html">Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 20)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 21/30 How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox Fault-Tolerant AI &amp; API Guardrails ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 21/30 · 62.7 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-2130-how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-python-sandbox-i7i" target="_blank" rel="noopener">DEV.to LIVE · 2v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 0v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>2</strong> total views</span>
+              <span>·</span>
+              <span>866 words</span>
+              <a class="quiet-link" href="./posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/index.html">How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 21)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+        <article class="cf-dispatch-card" data-ledger-card="1" data-page-hidden="1" data-missing-medium="1" data-missing-patreon="1" data-search="Day 22/30 Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python Fault-Tolerant AI &amp; API Guardrails ">
+          <div class="cf-dispatch-top">
+            <div class="meta-row">
+              <span class="badge badge-verified tabular">Day 22/30 · 95.7 ms</span>
+              <a class="badge badge-verified" style="text-decoration:none;" href="https://dev.to/faultlessai/day-2230-running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-in-python-6p7" target="_blank" rel="noopener">DEV.to LIVE · 10v / 0e ↗</a>
+              <span class="badge badge-verified">Whop: LIVE FORUM SYNCED · 0v</span>
+              <span class="badge">Medium Ready</span>
+              <span class="badge">Patreon MD Ready</span>
+            </div>
+            <div class="cf-bar-metrics">
+              <span><strong>10</strong> total views</span>
+              <span>·</span>
+              <span>785 words</span>
+              <a class="quiet-link" href="./posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/index.html">Preview →</a>
+            </div>
+          </div>
+          <h3 class="cf-dispatch-title"><a href="./posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/index.html">Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python</a></h3>
+          <details class="cf-drawer">
+            <summary>Syndication &amp; 1-Click Copy Packs (Day 22)</summary>
+            <div class="cta-row" style="padding-top:0.5rem;" role="group" aria-label="Syndication actions for Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python">
+              <a class="btn btn-primary" href="https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b" target="_blank" rel="noopener">Open on faultlessai.whop.site ↗</a>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:whop_daily_pack" data-label="Copy Whop 1-Hr Pack">Copy Whop 1-Hr Pack</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:patreon_public" data-label="Copy Patreon Public MD">Copy Patreon Public MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:patreon_paid" data-label="Copy Patreon Paid/Shop MD">Copy Patreon Paid/Shop MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:blogger" data-label="Copy Blogger Series HTML">Copy Blogger Series HTML</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:pinterest" data-label="Copy Pinterest Pin JSON">Copy Pinterest Pin JSON</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:medium" data-label="Copy Medium MD">Copy Medium MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:substack" data-label="Copy Substack MD">Copy Substack MD</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-key="running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b:linkedin" data-label="Copy LinkedIn">Copy LinkedIn</button>
+              <button type="button" class="btn copy-pack-btn" data-copy-text="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/" data-label="Copy Canonical URL">Copy Canonical URL</button>
+            </div>
+          </details>
+        </article>
+            </div>
+
+            <div class="cf-pager-bar" aria-label="Curriculum Pagination">
+              <span id="cf-pager-info" class="tabular" style="font-size:0.82rem;color:var(--text-muted);">Showing 1–8 of 22 ordered dispatches</span>
+              <div id="cf-pager-btns" class="cf-pager-btns"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="cf-container">
+      <div class="footer-colophon">
+        <p style="margin:0;"><strong>Faultless AI</strong> · Day-to-Day Omnichannel Command Center · Tharusha Nuwansara (Asia/Colombo)</p>
+        <div class="cta-row">
+          <a class="quiet-link" href="./index.html">Canonical Hub</a>
+          <a class="quiet-link" href="./studio.html">Rich Copy Studio</a>
+          <a class="quiet-link" href="./radar.html">60-Min Radar</a>
+          <a class="quiet-link" href="./feed.xml">Article RSS</a>
+          <a class="quiet-link" href="./substack_feed.xml">Substack RSS</a>
+          <a class="quiet-link" href="./pinterest_feed.xml">Pinterest RSS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script id="insights-data" type="application/json">{}</script>
+  <script id="copy-bundle-data" type="application/json">{}</script>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('faultless_theme') || localStorage.getItem('autopilot_theme'); } catch (e) {}
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  var themeBtn = document.getElementById('theme-toggle');
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    themeBtn.textContent = isDark ? 'Light' : 'Dark';
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('faultless_theme', next);
+        localStorage.setItem('autopilot_theme', next);
+      } catch (e) {}
+      syncThemeLabel();
+      renderChart();
+    });
+  }
+
+  var announcer = document.getElementById('copy-announcer');
+  function announce(msg) {
+    if (announcer) announcer.textContent = msg;
+  }
+
+  // 1-Click Copy Bundles
+  var copyEl = document.getElementById('copy-bundle-data');
+  var copyMap = {};
+  if (copyEl) {
+    try { copyMap = JSON.parse(copyEl.textContent || '{}'); } catch (e) { copyMap = {}; }
+  }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.copy-pack-btn');
+    if (!btn) return;
+    var key = btn.getAttribute('data-copy-key') || '';
+    var directText = btn.getAttribute('data-copy-text') || '';
+    var payload = directText || copyMap[key] || '';
+    var orig = btn.getAttribute('data-label') || btn.textContent;
+    function done() {
+      btn.textContent = 'Copied ✓';
+      btn.setAttribute('data-copied', 'true');
+      announce(orig + ' copied to clipboard.');
+      setTimeout(function () {
+        btn.textContent = orig;
+        btn.removeAttribute('data-copied');
+      }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(done).catch(done);
+    } else {
+      done();
+    }
+  });
+
+  // Load Insights State
+  var insightsEl = document.getElementById('insights-data');
+  var STATE = {};
+  if (insightsEl) {
+    try { STATE = JSON.parse(insightsEl.textContent || '{}'); } catch (e) { STATE = {}; }
+  }
+
+  var isLocalApi = (
+    (location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.hostname === '[::1]') &&
+    location.protocol.indexOf('http') === 0
+  );
+
+  var chartState = {
+    mode: 'curriculum',     // 'curriculum' | 'daily'
+    window: 'all',          // 'all' | '7' | '14' | 'pillar_a' | 'pillar_b' | 'pillar_c'
+    series: {
+      views: true,
+      devto: true,
+      whop: true,
+      engagement: true,
+      latency: false
+    },
+    activeIndex: -1
+  };
+
+  function getActivePoints() {
+    var ts = (STATE && STATE.timeseries) || {};
+    var raw = chartState.mode === 'daily' ? (ts.daily || []) : (ts.curriculum || []);
+    var filtered = raw.slice();
+    if (chartState.window === '7') {
+      filtered = filtered.slice(-7);
+    } else if (chartState.window === '14') {
+      filtered = filtered.slice(-14);
+    } else if (chartState.window.indexOf('pillar_') === 0 && chartState.mode === 'curriculum') {
+      filtered = filtered.filter(function (p) { return p.pillar === chartState.window; });
+    }
+    return filtered;
+  }
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) {
+      if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+        el.setAttribute(k, String(attrs[k]));
+      }
+    }
+    return el;
+  }
+
+  function renderChart() {
+    var svg = document.getElementById('cf-main-svg');
+    var tooltip = document.getElementById('cf-chart-tooltip');
+    if (!svg) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var pts = getActivePoints();
+    var W = 1060, H = 290;
+    var padL = 46, padR = 24, padT = 18, padB = 36;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var isDark = root.getAttribute('data-theme') === 'dark';
+
+    var colPrimary = isDark ? '#748ffc' : '#364fc7';
+    var colDevto = isDark ? '#91a7ff' : '#4c6ef5';
+    var colWhop = isDark ? '#2dd4bf' : '#0d9488';
+    var colEng = isDark ? '#fbbf24' : '#d97706';
+    var colLat = isDark ? '#c084fc' : '#7c3aed';
+    var colGrid = isDark ? '#2a2e3d' : '#e3e3ec';
+    var colText = isDark ? '#9396a8' : '#62627a';
+
+    if (!pts.length) {
+      var emptyTxt = svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: colText, 'font-size': '14' });
+      emptyTxt.textContent = 'No telemetry points match the selected filter.';
+      svg.appendChild(emptyTxt);
+      if (tooltip) tooltip.hidden = true;
+      return;
+    }
+
+    var maxY = 4;
+    pts.forEach(function (p) {
+      if (chartState.series.views) maxY = Math.max(maxY, Number(p.views || 0));
+      if (chartState.series.devto) maxY = Math.max(maxY, Number(p.devto_views || 0));
+      if (chartState.series.whop) maxY = Math.max(maxY, Number(p.whop_views || 0));
+      if (chartState.series.engagement) maxY = Math.max(maxY, Number(p.engagement || p.clicks || 0));
+      if (chartState.series.latency) maxY = Math.max(maxY, Number(p.verify_ms || 0));
+    });
+    maxY = Math.ceil(maxY * 1.15);
+
+    var defs = svgEl('defs', {});
+    var grad = svgEl('linearGradient', { id: 'cfAreaGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': colPrimary, 'stop-opacity': isDark ? '0.26' : '0.16' }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': colPrimary, 'stop-opacity': '0.0' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    function xAt(i) {
+      if (pts.length === 1) return padL + plotW / 2;
+      return padL + (i / (pts.length - 1)) * plotW;
+    }
+    function yAt(val) {
+      return padT + plotH - (Math.max(0, Number(val || 0)) / maxY) * plotH;
+    }
+
+    // 4 Cloudflare horizontal dashed gridlines + Y labels
+    for (var g = 0; g <= 3; g++) {
+      var frac = g / 3;
+      var gy = padT + plotH - frac * plotH;
+      var gVal = Math.round(maxY * frac);
+      svg.appendChild(svgEl('line', {
+        x1: padL, y1: gy.toFixed(1), x2: W - padR, y2: gy.toFixed(1),
+        stroke: colGrid, 'stroke-width': '1', 'stroke-dasharray': g === 0 ? 'none' : '3 3'
+      }));
+      var yLbl = svgEl('text', {
+        x: padL - 8, y: (gy + 4).toFixed(1),
+        'text-anchor': 'end', fill: colText, 'font-size': '11', 'font-family': 'Inter, sans-serif'
+      });
+      yLbl.textContent = String(gVal);
+      svg.appendChild(yLbl);
+    }
+
+    // Engagement vertical subtle bars (Cloudflare secondary histogram style)
+    if (chartState.series.engagement) {
+      var barW = Math.max(4, Math.min(18, (plotW / Math.max(pts.length, 2)) * 0.42));
+      pts.forEach(function (p, idx) {
+        var ev = Number(p.engagement || p.clicks || 0);
+        if (ev <= 0) return;
+        var bx = xAt(idx) - barW / 2;
+        var by = yAt(ev);
+        var bh = Math.max(2, padT + plotH - by);
+        svg.appendChild(svgEl('rect', {
+          x: bx.toFixed(1), y: by.toFixed(1), width: barW.toFixed(1), height: bh.toFixed(1),
+          rx: '2', fill: colEng, opacity: isDark ? '0.38' : '0.28'
+        }));
+      });
+    }
+
+    function drawSeriesLine(getter, color, width, withArea, dashed) {
+      var coords = pts.map(function (p, i) { return [xAt(i), yAt(getter(p))]; });
+      var dPath = coords.map(function (c, i) {
+        return (i === 0 ? 'M ' : 'L ') + c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+      }).join(' ');
+      if (withArea && coords.length > 1) {
+        var areaD = dPath +
+          ' L ' + coords[coords.length - 1][0].toFixed(1) + ' ' + (padT + plotH).toFixed(1) +
+          ' L ' + coords[0][0].toFixed(1) + ' ' + (padT + plotH).toFixed(1) + ' Z';
+        svg.appendChild(svgEl('path', { d: areaD, fill: 'url(#cfAreaGrad)' }));
+      }
+      var pathAttrs = {
+        d: dPath, fill: 'none', stroke: color, 'stroke-width': String(width),
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      };
+      if (dashed) pathAttrs['stroke-dasharray'] = dashed;
+      svg.appendChild(svgEl('path', pathAttrs));
+      coords.forEach(function (c) {
+        svg.appendChild(svgEl('circle', {
+          cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: '2.6',
+          fill: isDark ? '#151720' : '#ffffff', stroke: color, 'stroke-width': '1.6'
+        }));
+      });
+    }
+
+    if (chartState.series.whop) {
+      drawSeriesLine(function (p) { return p.whop_views || 0; }, colWhop, 1.75, false, '');
+    }
+    if (chartState.series.devto && !chartState.series.views) {
+      drawSeriesLine(function (p) { return p.devto_views || 0; }, colDevto, 1.9, true, '');
+    } else if (chartState.series.devto) {
+      drawSeriesLine(function (p) { return p.devto_views || 0; }, colDevto, 1.4, false, '4 3');
+    }
+    if (chartState.series.latency && chartState.mode === 'curriculum') {
+      drawSeriesLine(function (p) { return p.verify_ms || 0; }, colLat, 1.6, false, '2 2');
+    }
+    if (chartState.series.views) {
+      drawSeriesLine(function (p) { return p.views || 0; }, colPrimary, 2.25, true, '');
+    }
+
+    // X-axis sparse ticks
+    var stride = Math.max(1, Math.ceil(pts.length / 9));
+    pts.forEach(function (p, idx) {
+      if (idx !== 0 && idx !== pts.length - 1 && idx % stride !== 0) return;
+      var tx = xAt(idx);
+      var tEl = svgEl('text', {
+        x: tx.toFixed(1), y: H - 10,
+        'text-anchor': idx === 0 ? 'start' : (idx === pts.length - 1 ? 'end' : 'middle'),
+        fill: colText, 'font-size': '11', 'font-family': 'Inter, sans-serif'
+      });
+      tEl.textContent = p.day_label || p.label || '';
+      svg.appendChild(tEl);
+    });
+
+    // Crosshair group + invisible pointer overlay
+    var crossG = svgEl('g', { id: 'cf-crosshair-g', visibility: 'hidden' });
+    var crossLine = svgEl('line', {
+      x1: padL, y1: padT, x2: padL, y2: padT + plotH,
+      stroke: colPrimary, 'stroke-width': '1', 'stroke-dasharray': '3 2'
+    });
+    var crossDot = svgEl('circle', {
+      cx: padL, cy: padT, r: '4.5',
+      fill: colPrimary, stroke: isDark ? '#151720' : '#ffffff', 'stroke-width': '2'
+    });
+    crossG.appendChild(crossLine);
+    crossG.appendChild(crossDot);
+    svg.appendChild(crossG);
+
+    function showPoint(idx) {
+      if (idx < 0 || idx >= pts.length) return;
+      chartState.activeIndex = idx;
+      var p = pts[idx];
+      var cx = xAt(idx);
+      var cy = yAt(chartState.series.views ? (p.views || 0) : (p.devto_views || 0));
+      crossLine.setAttribute('x1', cx.toFixed(1));
+      crossLine.setAttribute('x2', cx.toFixed(1));
+      crossDot.setAttribute('cx', cx.toFixed(1));
+      crossDot.setAttribute('cy', cy.toFixed(1));
+      crossG.setAttribute('visibility', 'visible');
+
+      if (tooltip) {
+        tooltip.hidden = false;
+        var kicker = p.day_badge ? (p.day_badge + ' · ' + (p.created_date || '')) : ('Date · ' + (p.date || p.label));
+        var title = p.title || (p.articles_live + ' Verified Articles Live');
+        var rowsHtml =
+          '<div class="cf-tooltip-row"><span>Total Views</span><strong>' + Number(p.views || 0) + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>DEV.to Views / Reacts</span><strong>' + Number(p.devto_views || 0) + (p.devto_reactions !== undefined ? (' · ' + (Number(p.devto_reactions || 0) + Number(p.devto_comments || 0)) + ' eng') : '') + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>Whop Forum Views</span><strong>' + Number(p.whop_views || 0) + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>Medium Views / Status</span><strong>' + Number(p.medium_views || 0) + (p.medium_publication ? (' · ' + p.medium_publication) : '') + '</strong></div>' +
+          '<div class="cf-tooltip-row"><span>Engagements &amp; Clicks</span><strong>' + Number(p.engagement || p.clicks || 0) + '</strong></div>';
+        if (p.verify_ms !== undefined) {
+          rowsHtml += '<div class="cf-tooltip-row"><span>Sandbox Runtime</span><strong>' + p.verify_ms + ' ms</strong></div>';
+        }
+        tooltip.innerHTML =
+          '<div class="cf-tooltip-kicker">' + kicker.replace(/</g, '&lt;') + '</div>' +
+          '<div class="cf-tooltip-title">' + title.replace(/</g, '&lt;') + '</div>' +
+          rowsHtml;
+        var pctX = cx / W;
+        if (pctX > 0.62) {
+          tooltip.style.left = 'auto';
+          tooltip.style.right = '0.85rem';
+        } else {
+          tooltip.style.right = 'auto';
+          tooltip.style.left = '3.25rem';
+        }
+      }
+    }
+
+    var hitRect = svgEl('rect', {
+      x: padL, y: padT, width: plotW, height: plotH,
+      fill: 'transparent', style: 'cursor: crosshair;'
+    });
+    hitRect.addEventListener('pointermove', function (ev) {
+      var box = svg.getBoundingClientRect();
+      if (!box.width) return;
+      var relX = ((ev.clientX - box.left) / box.width) * W;
+      var clamped = Math.max(padL, Math.min(padL + plotW, relX));
+      var idx = pts.length === 1 ? 0 : Math.round(((clamped - padL) / plotW) * (pts.length - 1));
+      showPoint(idx);
+    });
+    hitRect.addEventListener('pointerleave', function () {
+      chartState.activeIndex = -1;
+      crossG.setAttribute('visibility', 'hidden');
+      if (tooltip) tooltip.hidden = true;
+    });
+    svg.appendChild(hitRect);
+    if (chartState.activeIndex >= 0 && chartState.activeIndex < pts.length) {
+      showPoint(chartState.activeIndex);
+    } else if (tooltip) {
+      tooltip.hidden = true;
+    }
+  }
+
+  // Keyboard accessible chart scrubbing
+  var stageEl = document.getElementById('cf-chart-region');
+  if (stageEl) {
+    stageEl.addEventListener('keydown', function (ev) {
+      var pts = getActivePoints();
+      if (!pts.length) return;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        var next = chartState.activeIndex;
+        if (next < 0) next = pts.length - 1;
+        else next = ev.key === 'ArrowRight' ? Math.min(pts.length - 1, next + 1) : Math.max(0, next - 1);
+        chartState.activeIndex = next;
+        renderChart();
+        var p = pts[next];
+        announce((p.day_badge || p.date || '') + ': ' + (p.views || 0) + ' views, ' + (p.clicks || 0) + ' clicks.');
+      } else if (ev.key === 'Escape') {
+        chartState.activeIndex = -1;
+        renderChart();
+      }
+    });
+    stageEl.addEventListener('blur', function () {
+      chartState.activeIndex = -1;
+      renderChart();
+    });
+  }
+
+  // Mode, Window & Legend Toggle Listeners
+  document.querySelectorAll('[data-chart-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chartState.mode = btn.getAttribute('data-chart-mode') || 'curriculum';
+      chartState.activeIndex = -1;
+      document.querySelectorAll('[data-chart-mode]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderChart();
+    });
+  });
+
+  document.querySelectorAll('[data-chart-window]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chartState.window = btn.getAttribute('data-chart-window') || 'all';
+      chartState.activeIndex = -1;
+      document.querySelectorAll('[data-chart-window]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderChart();
+    });
+  });
+
+  document.querySelectorAll('[data-series-toggle]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-series-toggle') || '';
+      if (!key) return;
+      chartState.series[key] = !chartState.series[key];
+      chip.setAttribute('aria-pressed', chartState.series[key] ? 'true' : 'false');
+      renderChart();
+    });
+  });
+
+  // Page-Wise SPA/SSR Router (zero-reload on localhost, real multi-file HTML on static mirror)
+  var routerMode = document.body.getAttribute('data-router-mode') || 'multipage';
+  var brandTitlePrefix = document.body.getAttribute('data-brand-title') || 'Faultless AI';
+  var pageHrefMap = {
+    overview: '/',
+    platforms: '/platforms',
+    actions: '/actions',
+    revenue: '/revenue',
+    curriculum: '/curriculum'
+  };
+  var pageLabelMap = {
+    overview: 'Overview',
+    platforms: 'Platforms',
+    actions: 'Action Desk',
+    revenue: 'Revenue & SKUs',
+    curriculum: 'Curriculum'
+  };
+
+  function pageFromPathname(pathname, searchStr) {
+    var qMatch = /[?&]page=([a-z]+)/i.exec(searchStr || '');
+    if (qMatch && pageLabelMap[qMatch[1].toLowerCase()]) return qMatch[1].toLowerCase();
+    var clean = (pathname || '/').replace(/\/+$/, '') || '/';
+    if (clean === '/platforms' || clean === '/dashboard/platforms') return 'platforms';
+    if (clean === '/actions' || clean === '/dashboard/actions') return 'actions';
+    if (clean === '/revenue' || clean === '/dashboard/revenue') return 'revenue';
+    if (clean === '/curriculum' || clean === '/dashboard/curriculum') return 'curriculum';
+    return 'overview';
+  }
+
+  function activatePage(pageKey, opts) {
+    var options = opts || {};
+    var target = pageLabelMap[pageKey] ? pageKey : 'overview';
+    document.querySelectorAll('.cf-page-view').forEach(function (sec) {
+      var match = sec.getAttribute('data-page-view') === target;
+      sec.hidden = !match;
+    });
+    document.querySelectorAll('.ed-desk-tab[data-nav-page]').forEach(function (tab) {
+      var isCur = tab.getAttribute('data-nav-page') === target;
+      tab.classList.toggle('is-active', isCur);
+      if (isCur) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
+    document.body.setAttribute('data-active-page', target);
+    document.title = brandTitlePrefix + ' — ' + pageLabelMap[target] + ' · Analytics & Ops';
+    if (options.push && window.history && window.history.pushState) {
+      window.history.pushState({ page: target }, '', pageHrefMap[target] || '/');
+    }
+    if (options.scroll !== false) {
+      window.scrollTo(0, 0);
+    }
+    if (options.announce !== false) {
+      announce('Viewing ' + pageLabelMap[target] + ' page.');
+    }
+    if (target === 'overview') {
+      renderChart();
+    }
+  }
+
+  if (routerMode === 'spa-ssr') {
+    document.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var link = ev.target.closest('[data-nav-page]');
+      if (!link) return;
+      var targetPage = link.getAttribute('data-nav-page') || '';
+      if (!pageLabelMap[targetPage]) return;
+      ev.preventDefault();
+      activatePage(targetPage, { push: true, scroll: true, announce: true });
+    });
+    window.addEventListener('popstate', function () {
+      var resolved = pageFromPathname(window.location.pathname, window.location.search);
+      activatePage(resolved, { push: false, scroll: true, announce: true });
+    });
+  } else {
+    var initQ = /[?&]page=([a-z]+)/i.exec(window.location.search || '');
+    if (initQ && initQ[1]) {
+      var qKey = initQ[1].toLowerCase();
+      var staticFiles = {
+        overview: './dashboard.html',
+        platforms: './dashboard-platforms.html',
+        actions: './dashboard-actions.html',
+        revenue: './dashboard-revenue.html',
+        curriculum: './dashboard-curriculum.html'
+      };
+      var curPage = document.body.getAttribute('data-active-page') || 'overview';
+      if (staticFiles[qKey] && qKey !== curPage) {
+        window.location.replace(staticFiles[qKey]);
+      }
+    }
+  }
+
+  // Live Curriculum Search, Filter & 8-Per-Page Focused Pagination
+  var searchInput = document.getElementById('cf-ledger-search');
+  var pagerInfo = document.getElementById('cf-pager-info');
+  var pagerBtns = document.getElementById('cf-pager-btns');
+  var ledgerFilter = 'all';
+  var ledgerPage = 1;
+  var ledgerPageSize = 8;
+  var ledgerShowAll = false;
+
+  function applyLedgerFilter() {
+    var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    var allCards = Array.prototype.slice.call(document.querySelectorAll('[data-ledger-card]'));
+    var matched = [];
+    allCards.forEach(function (card) {
+      var hay = (card.getAttribute('data-search') || '').toLowerCase();
+      var missMed = card.getAttribute('data-missing-medium') === '1';
+      var missPat = card.getAttribute('data-missing-patreon') === '1';
+      var matchQ = !q || hay.indexOf(q) !== -1;
+      var matchF = true;
+      if (ledgerFilter === 'missing_medium') matchF = missMed;
+      else if (ledgerFilter === 'missing_patreon') matchF = missPat;
+      var ok = matchQ && matchF;
+      card.hidden = !ok;
+      if (ok) matched.push(card);
+      else card.removeAttribute('data-page-hidden');
+    });
+
+    var totalMatched = matched.length;
+    var totalPages = ledgerShowAll ? 1 : Math.max(1, Math.ceil(totalMatched / ledgerPageSize));
+    if (ledgerPage > totalPages) ledgerPage = totalPages;
+    if (ledgerPage < 1) ledgerPage = 1;
+
+    var startIdx = ledgerShowAll ? 0 : (ledgerPage - 1) * ledgerPageSize;
+    var endIdx = ledgerShowAll ? totalMatched : Math.min(totalMatched, startIdx + ledgerPageSize);
+
+    matched.forEach(function (card, idx) {
+      if (idx >= startIdx && idx < endIdx) {
+        card.removeAttribute('data-page-hidden');
+      } else {
+        card.setAttribute('data-page-hidden', '1');
+      }
+    });
+
+    var countBadge = document.getElementById('cf-ledger-count');
+    if (countBadge) {
+      countBadge.textContent = totalMatched === 0
+        ? '0 dispatches'
+        : ('Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + totalMatched);
+    }
+    if (pagerInfo) {
+      pagerInfo.textContent = totalMatched === 0
+        ? 'No matching curriculum dispatches.'
+        : ('Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + totalMatched + ' ordered dispatches');
+    }
+    if (pagerBtns) {
+      pagerBtns.innerHTML = '';
+      if (totalMatched > ledgerPageSize) {
+        if (!ledgerShowAll) {
+          var prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'cf-page-btn';
+          prevBtn.textContent = '← Prev';
+          prevBtn.disabled = ledgerPage <= 1;
+          prevBtn.addEventListener('click', function () {
+            if (ledgerPage > 1) { ledgerPage--; applyLedgerFilter(); }
+          });
+          pagerBtns.appendChild(prevBtn);
+
+          for (var pIdx = 1; pIdx <= totalPages; pIdx++) {
+            (function (pageNum) {
+              var numBtn = document.createElement('button');
+              numBtn.type = 'button';
+              numBtn.className = 'cf-page-btn' + (pageNum === ledgerPage ? ' is-active' : '');
+              if (pageNum === ledgerPage) numBtn.setAttribute('aria-current', 'page');
+              numBtn.setAttribute('aria-label', 'Curriculum page ' + pageNum);
+              numBtn.textContent = String(pageNum);
+              numBtn.addEventListener('click', function () {
+                ledgerPage = pageNum;
+                applyLedgerFilter();
+              });
+              pagerBtns.appendChild(numBtn);
+            })(pIdx);
+          }
+
+          var nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'cf-page-btn';
+          nextBtn.textContent = 'Next →';
+          nextBtn.disabled = ledgerPage >= totalPages;
+          nextBtn.addEventListener('click', function () {
+            if (ledgerPage < totalPages) { ledgerPage++; applyLedgerFilter(); }
+          });
+          pagerBtns.appendChild(nextBtn);
+        }
+
+        var toggleAllBtn = document.createElement('button');
+        toggleAllBtn.type = 'button';
+        toggleAllBtn.className = 'cf-page-btn';
+        toggleAllBtn.textContent = ledgerShowAll ? 'Paginate (8 / page)' : ('Show All (' + totalMatched + ')');
+        toggleAllBtn.addEventListener('click', function () {
+          ledgerShowAll = !ledgerShowAll;
+          ledgerPage = 1;
+          applyLedgerFilter();
+        });
+        pagerBtns.appendChild(toggleAllBtn);
+      }
+    }
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      ledgerPage = 1;
+      applyLedgerFilter();
+    });
+  }
+  document.querySelectorAll('[data-ledger-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      ledgerFilter = btn.getAttribute('data-ledger-filter') || 'all';
+      ledgerPage = 1;
+      document.querySelectorAll('[data-ledger-filter]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyLedgerFilter();
+    });
+  });
+  applyLedgerFilter();
+
+  // Hot-update KPIs & Platform Bars when /api/actions/* returns fresh insights
+  function applyFreshInsights(nextInsights) {
+    if (!nextInsights || !nextInsights.kpis) return;
+    STATE = nextInsights;
+    var k = nextInsights.kpis;
+    var mapIds = {
+      'kpi-total-views': k.total_views,
+      'kpi-total-clicks': k.total_clicks,
+      'kpi-ctr-sub': k.ctr_pct + '% CTR · ' + k.total_reactions + ' reacts · ' + k.total_comments + ' comments',
+      'kpi-net-usd': '$' + Number(k.net_usd || 0).toFixed(2),
+      'kpi-curriculum': k.verified_articles + ' / ' + k.target_articles
+    };
+    for (var id in mapIds) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = String(mapIds[id]);
+    }
+    renderChart();
+  }
+
+  // Live Sync All Platforms Button
+  var syncBtn = document.getElementById('sync-all-btn');
+  var syncStatus = document.getElementById('cf-action-status');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', function () {
+      if (!isLocalApi) {
+        if (syncStatus) syncStatus.textContent = 'Static snapshot mode — run python3 autopilot.py serve --port 8787 locally for live API sync.';
+        announce('Static snapshot mode.');
+        return;
+      }
+      var origTxt = syncBtn.textContent;
+      syncBtn.disabled = true;
+      syncBtn.textContent = 'Syncing APIs…';
+      if (syncStatus) syncStatus.textContent = 'Querying DEV.to v1, Whop v1, and Patreon v2…';
+      fetch('/api/actions/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Autopilot-Client': 'dashboard' },
+        body: '{}'
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          syncBtn.disabled = false;
+          if (res && res.ok) {
+            syncBtn.textContent = 'Synced ✓';
+            applyFreshInsights(res.insights);
+            if (syncStatus) syncStatus.textContent = 'Live sync complete (' + (res.insights.kpis.total_views) + ' total views across platforms).';
+            announce('All platforms synced successfully.');
+            setTimeout(function () { syncBtn.textContent = origTxt; }, 2200);
+          } else {
+            syncBtn.textContent = origTxt;
+            if (syncStatus) syncStatus.textContent = 'Sync error: ' + ((res && res.error) || 'unknown');
+          }
+        })
+        .catch(function (err) {
+          syncBtn.disabled = false;
+          syncBtn.textContent = origTxt;
+          if (syncStatus) syncStatus.textContent = 'Network error reaching localhost server: ' + err;
+        });
+    });
+  }
+
+  // Inline Quick Metric Logger Form
+  var metricForm = document.getElementById('cf-metric-form');
+  if (metricForm) {
+    metricForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var fd = new FormData(metricForm);
+      var payload = {
+        slug: String(fd.get('slug') || ''),
+        channel: String(fd.get('channel') || 'medium'),
+        views: fd.get('views') !== '' ? Number(fd.get('views')) : null,
+        clicks: fd.get('clicks') !== '' ? Number(fd.get('clicks')) : null,
+        medium_publication: String(fd.get('medium_publication') || ''),
+        medium_url: String(fd.get('medium_url') || '')
+      };
+      if (!isLocalApi) {
+        var cmd = 'python3 autopilot.py log-metrics --slug ' + payload.slug + ' --channel ' + payload.channel +
+          (payload.views !== null ? (' --views ' + payload.views) : '') +
+          (payload.clicks !== null ? (' --clicks ' + payload.clicks) : '');
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cmd);
+        if (syncStatus) syncStatus.textContent = 'Static mode: CLI log-metrics command copied to clipboard.';
+        return;
+      }
+      fetch('/api/actions/log-metric', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Autopilot-Client': 'dashboard' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) {
+            applyFreshInsights(res.insights);
+            if (syncStatus) syncStatus.textContent = 'Saved ' + payload.channel + ' metrics for ' + payload.slug + '.';
+            announce('Metrics saved and chart updated.');
+          } else if (syncStatus) {
+            syncStatus.textContent = 'Validation error: ' + ((res && res.error) || 'invalid input');
+          }
+        });
+    });
+  }
+
+  // Inline Order Logger Form
+  var orderForm = document.getElementById('cf-order-form');
+  if (orderForm) {
+    orderForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var fd = new FormData(orderForm);
+      var payload = {
+        storefront: String(fd.get('storefront') || 'whop'),
+        order_id: String(fd.get('order_id') || ''),
+        gross_usd: String(fd.get('gross_usd') || '6.00'),
+        utm_source: String(fd.get('utm_source') || 'devto'),
+        sku: String(fd.get('sku') || 'complete-18day-python-reliability-code-pack'),
+        slug: String(fd.get('slug') || '')
+      };
+      if (!isLocalApi) {
+        if (syncStatus) syncStatus.textContent = 'Run python3 autopilot.py serve locally to log live orders.';
+        return;
+      }
+      fetch('/api/actions/log-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Autopilot-Client': 'dashboard' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) {
+            applyFreshInsights(res.insights);
+            if (syncStatus) syncStatus.textContent = 'Logged order ' + payload.order_id + ' ($' + payload.gross_usd + ' gross) — revenue meters updated.';
+            announce('Order recorded.');
+            orderForm.reset();
+          } else if (syncStatus) {
+            syncStatus.textContent = 'Order error: ' + ((res && res.error) || 'invalid order');
+          }
+        });
+    });
+  }
+
+  renderChart();
+})();
+</script>
+</body>
+</html>

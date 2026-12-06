@@ -15,7 +15,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from engine.analytics import sync_all_analytics
 from engine.blogger_client import BloggerClient, run_blogger_pkce_loopback
@@ -25,6 +25,7 @@ from engine.dashboard import (
     build_insights_payload,
     persist_medium_article_state,
     render_insights_dashboard_html,
+    resolve_dashboard_page,
     write_static_dashboard,
 )
 from engine.db import PipelineDatabase, utc_now_iso
@@ -1249,9 +1250,15 @@ def cmd_status(config: AppConfig, *, as_json: bool = False) -> dict[str, Any]:
     return info
 
 
-def render_dashboard_html(config: AppConfig) -> str:
+def render_dashboard_html(config: AppConfig, *, active_page: str = "overview") -> str:
     """Render the zero-dependency accessible Faultless AI Analytics & Operator Dashboard."""
-    return render_insights_dashboard_html(config, include_copy_bundles=True, static_mode=False)
+    return render_insights_dashboard_html(
+        config,
+        active_page=active_page,
+        single_page_ssr=False,
+        include_copy_bundles=True,
+        static_mode=False,
+    )
 
 
 def _legacy_render_dashboard_unused(config: AppConfig) -> str:
@@ -1768,9 +1775,11 @@ def create_dashboard_handler(config: AppConfig) -> type[BaseHTTPRequestHandler]:
         def do_GET(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
             route = unquote(parsed.path)
+            query_page = (parse_qs(parsed.query).get("page") or [""])[0]
 
-            if route in {"/", "/index.html", "/dashboard", "/dashboard.html"}:
-                body = render_dashboard_html(config).encode("utf-8")
+            resolved_page = resolve_dashboard_page(route, query_page)
+            if resolved_page is not None:
+                body = render_dashboard_html(config, active_page=resolved_page).encode("utf-8")
                 self._send_bytes(HTTPStatus.OK, "text/html; charset=utf-8", body)
                 return
 
