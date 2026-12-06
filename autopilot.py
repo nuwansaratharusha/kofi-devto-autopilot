@@ -979,6 +979,10 @@ def cmd_sync_analytics(
         print(f"  - Whop Forum : {out['whop'].get('status')} (views={out['whop'].get('views_total', 0)})")
         print(f"  - DEV.to     : {out['devto'].get('status')} (views={out['devto'].get('views_total', 0)})")
         print(f"  - Patreon    : {out['patreon'].get('status')} (views={out['patreon'].get('views_total', 0)})")
+        print(
+            f"  - Substack   : {out['substack'].get('status')} "
+            f"(posts={out['substack'].get('posts_matched', 0)}, eng={out['substack'].get('engagement_total', 0)})"
+        )
     return out
 
 

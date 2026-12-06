@@ -439,6 +439,7 @@ def build_insights_payload(
         wh_m = metrics_by_slug_ch.get((art.slug, "whop"))
         pt_m = metrics_by_slug_ch.get((art.slug, "patreon"))
         med_m = metrics_by_slug_ch.get((art.slug, "medium"))
+        sub_m = metrics_by_slug_ch.get((art.slug, "substack"))
         web_m = metrics_by_slug_ch.get((art.slug, "canonical_site"))
         pin_m = metrics_by_slug_ch.get((art.slug, "pinterest"))
         blg_m = metrics_by_slug_ch.get((art.slug, "blogger"))
@@ -451,17 +452,28 @@ def build_insights_payload(
         wh_c = int(wh_m.comments) if wh_m else 0
         pt_v = int(pt_m.views) if pt_m else 0
         med_v = int(med_m.views) if med_m else 0
+        sub_v = int(sub_m.views) if sub_m else 0
+        sub_r = int(sub_m.reactions) if sub_m else 0
+        sub_c = int(sub_m.comments) if sub_m else 0
         web_v = int(web_m.views) if web_m else 0
         pin_v = int(pin_m.views) if pin_m else 0
         blg_v = int(blg_m.views) if blg_m else 0
 
-        tot_v = dev_v + wh_v + pt_v + med_v + web_v + pin_v + blg_v
+        tot_v = dev_v + wh_v + pt_v + med_v + sub_v + web_v + pin_v + blg_v
         tot_clicks = sum(
             int(x.clicks)
-            for x in (dev_m, wh_m, pt_m, med_m, web_m, pin_m, blg_m)
+            for x in (dev_m, wh_m, pt_m, med_m, sub_m, web_m, pin_m, blg_m)
             if x is not None
         )
-        tot_eng = dev_r + dev_c + wh_r + wh_c + (int(pt_m.reactions + pt_m.comments) if pt_m else 0)
+        tot_eng = (
+            dev_r
+            + dev_c
+            + wh_r
+            + wh_c
+            + sub_r
+            + sub_c
+            + (int(pt_m.reactions + pt_m.comments) if pt_m else 0)
+        )
         dur_ms = float(art.verification.get("total_duration_ms", 0.0) or 0.0)
 
         curriculum_series.append(
@@ -492,6 +504,8 @@ def build_insights_payload(
                 "medium_url": art.medium_url or "",
                 "medium_publication": art.medium_publication or "",
                 "medium_status": art.medium_status or "",
+                "substack_post_id": art.substack_post_id or "",
+                "substack_url": art.substack_url or "",
                 "blogger_post_id": art.blogger_post_id or "",
                 "blogger_url": art.blogger_url or "",
                 "pinterest_pin_id": art.pinterest_pin_id or "",
@@ -504,6 +518,9 @@ def build_insights_payload(
                 "whop_likes": wh_r,
                 "patreon_views": pt_v,
                 "medium_views": med_v,
+                "substack_views": sub_v,
+                "substack_reactions": sub_r,
+                "substack_comments": sub_c,
                 "clicks": tot_clicks,
                 "engagement": max(tot_eng, tot_clicks),
             }
@@ -532,6 +549,7 @@ def build_insights_payload(
     whop_live_n = sum(1 for a in verified_articles if a.whop_post_id)
     patreon_live_n = sum(1 for a in verified_articles if a.patreon_post_id)
     medium_live_n = sum(1 for a in verified_articles if a.medium_url or a.medium_post_id)
+    substack_live_n = sum(1 for a in verified_articles if a.substack_url or a.substack_post_id)
     blogger_live_n = sum(1 for a in verified_articles if a.blogger_post_id)
     pins_ready_n = sum(
         1 for a in verified_articles if (config.site_dir / "pins" / f"{a.slug}.png").is_file() or a.pinterest_pin_id
@@ -615,17 +633,17 @@ def build_insights_payload(
         },
         {
             "key": "substack",
-            "name": "Substack Archive RSS & Notes Studio",
-            "mode": "RSS + STUDIO LIVE",
-            "connected": (config.site_dir / "substack_feed.xml").is_file(),
-            "live_count": total_verified_n if (config.site_dir / "substack_feed.xml").is_file() else 0,
+            "name": "Substack (nuwansarat.substack.com · Free Archive & Notes)",
+            "mode": "LIVE ARCHIVE SYNC" if substack_live_n > 0 else "RSS + STUDIO READY",
+            "connected": substack_live_n > 0 or (config.site_dir / "substack_feed.xml").is_file(),
+            "live_count": substack_live_n if substack_live_n > 0 else (total_verified_n if (config.site_dir / "substack_feed.xml").is_file() else 0),
             "prepared_count": total_verified_n,
             "views": ch_rollups["substack"]["views"],
             "reactions": ch_rollups["substack"]["reactions"],
             "comments": ch_rollups["substack"]["comments"],
             "clicks": ch_rollups["substack"]["clicks"],
-            "net_usd": 0.0,
-            "external_url": f"{config.canonical_base_url}/substack_feed.xml",
+            "net_usd": float((exp_report["channels"].get("substack") or {}).get("net_usd", 0.0)),
+            "external_url": config.substack_publication_url or f"{config.canonical_base_url}/substack_feed.xml",
             "accent": "#ea580c",
         },
         {
@@ -708,6 +726,7 @@ def build_insights_payload(
             "devto_live": devto_live_n,
             "whop_live": whop_live_n,
             "medium_live": medium_live_n,
+            "substack_live": substack_live_n,
             "patreon_live": patreon_live_n,
             "signals_unused": int(counts["signals_unused"]),
             "connected_platforms": sum(1 for p in platforms_list if p["connected"]),
@@ -1871,10 +1890,12 @@ DASHBOARD_INTERACTIVE_JS = r"""
     allCards.forEach(function (card) {
       var hay = (card.getAttribute('data-search') || '').toLowerCase();
       var missMed = card.getAttribute('data-missing-medium') === '1';
+      var missSub = card.getAttribute('data-missing-substack') === '1';
       var missPat = card.getAttribute('data-missing-patreon') === '1';
       var matchQ = !q || hay.indexOf(q) !== -1;
       var matchF = true;
       if (ledgerFilter === 'missing_medium') matchF = missMed;
+      else if (ledgerFilter === 'missing_substack') matchF = missSub;
       else if (ledgerFilter === 'missing_patreon') matchF = missPat;
       var ok = matchQ && matchF;
       card.hidden = !ok;
@@ -2401,20 +2422,27 @@ def render_insights_dashboard_html(
             if item["patreon_post_id"]
             else '<span class="badge">Patreon MD Ready</span>'
         )
+        sub_badge = (
+            f'<a class="badge badge-verified" style="text-decoration:none;" href="{html.escape(item["substack_url"], quote=True)}" target="_blank" rel="noopener">Substack LIVE ↗</a>'
+            if item.get("substack_url")
+            else '<span class="badge">Substack RSS Ready</span>'
+        )
 
         missing_med_flag = "0" if item["medium_url"] else "1"
+        missing_sub_flag = "0" if item.get("substack_url") else "1"
         missing_pat_flag = "0" if item["patreon_post_id"] else "1"
         search_hay = f"{item['day_badge']} {item['title']} {item['pillar_label']} {item['medium_publication']}"
         local_post_href = f"{site_prefix}/posts/{html.escape(slug, quote=True)}/index.html"
         page_hide_attr = ' data-page-hidden="1"' if card_idx >= 8 else ""
 
         ledger_cards_html.append(
-            f"""        <article class="cf-dispatch-card" data-ledger-card="1"{page_hide_attr} data-missing-medium="{missing_med_flag}" data-missing-patreon="{missing_pat_flag}" data-search="{html.escape(search_hay, quote=True)}">
+            f"""        <article class="cf-dispatch-card" data-ledger-card="1"{page_hide_attr} data-missing-medium="{missing_med_flag}" data-missing-substack="{missing_sub_flag}" data-missing-patreon="{missing_pat_flag}" data-search="{html.escape(search_hay, quote=True)}">
           <div class="cf-dispatch-top">
             <div class="meta-row">
               <span class="badge badge-verified tabular">{html.escape(item["day_badge"])} · {item["verify_ms"]} ms</span>
               {devto_badge}
               {whop_or_nasio_badge}
+              {sub_badge}
               {med_badge}
               {pat_badge}
             </div>
@@ -2548,6 +2576,7 @@ def render_insights_dashboard_html(
         )
 
     pending_med_count = sum(1 for c in curriculum_items if not c["medium_url"])
+    pending_sub_count = sum(1 for c in curriculum_items if not c.get("substack_url"))
     pending_pat_count = sum(1 for c in curriculum_items if not c["patreon_post_id"])
     shown_initial = min(8, len(curriculum_items))
 
@@ -2575,7 +2604,7 @@ def render_insights_dashboard_html(
             <div class="cf-kpi-cell">
               <span class="cf-kpi-kicker">Ordered Curriculum</span>
               <span id="kpi-curriculum" class="cf-kpi-number">{kpis["verified_articles"]} / {kpis["target_articles"]}</span>
-              <span class="cf-kpi-sub">DEV.to {kpis["devto_live"]} · Whop {kpis["whop_live"]} · Med {kpis["medium_live"]} · Pat {kpis["patreon_live"]}</span>
+              <span class="cf-kpi-sub">DEV.to {kpis["devto_live"]} · Whop {kpis["whop_live"]} · Sub {kpis["substack_live"]} · Med {kpis["medium_live"]} · Pat {kpis["patreon_live"]}</span>
             </div>
             <div class="cf-kpi-cell">
               <span class="cf-kpi-kicker">Scheduled Autopilot</span>
@@ -2753,10 +2782,13 @@ def render_insights_dashboard_html(
               <div class="cf-panel-head">
                 <div>
                   <span class="topic-label" style="margin-bottom:0.15rem;">Interactive Telemetry Desk</span>
-                  <h2 id="action-desk-heading" class="cf-panel-title">Medium Publications, External Stats &amp; Order Logger</h2>
-                  <p class="cf-panel-subtitle">DEV.to, Whop, and Patreon sync automatically via API. Log Medium Partner/Publication views (The Repo, Stackademic) or manual orders below.</p>
+                  <h2 id="action-desk-heading" class="cf-panel-title">Medium Publications, Substack &amp; Order Logger</h2>
+                  <p class="cf-panel-subtitle">DEV.to, Whop, Patreon, and Substack archive posts sync automatically. Log Medium Partner/Publication views or manual orders below.</p>
                 </div>
-                <a class="btn" href="{html.escape(data['medium']['reading_list_url'], quote=True)}" target="_blank" rel="noopener">Medium Ordered List ↗</a>
+                <div class="cta-row">
+                  <a class="btn" href="{html.escape(config.substack_publication_url or 'https://nuwansarat.substack.com', quote=True)}" target="_blank" rel="noopener">Substack Archive ↗</a>
+                  <a class="btn" href="{html.escape(data['medium']['reading_list_url'], quote=True)}" target="_blank" rel="noopener">Medium Ordered List ↗</a>
+                </div>
               </div>
 
               <form id="cf-metric-form" class="cf-form-grid" aria-label="Log Channel Views and Medium Publication Status">
@@ -2977,6 +3009,7 @@ def render_insights_dashboard_html(
             <div class="cf-ledger-controls">
               <div class="cf-seg-group" role="group" aria-label="Filter Curriculum Articles">
                 <button type="button" class="cf-seg-btn is-active" data-ledger-filter="all" aria-pressed="true">All ({len(curriculum_items)})</button>
+                <button type="button" class="cf-seg-btn" data-ledger-filter="missing_substack" aria-pressed="false">Pending Substack ({pending_sub_count})</button>
                 <button type="button" class="cf-seg-btn" data-ledger-filter="missing_medium" aria-pressed="false">Pending Medium Import ({pending_med_count})</button>
                 <button type="button" class="cf-seg-btn" data-ledger-filter="missing_patreon" aria-pressed="false">Pending Patreon Post ({pending_pat_count})</button>
               </div>

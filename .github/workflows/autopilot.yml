@@ -74,6 +74,7 @@ jobs:
       PRIMARY_STORE_URL: ${{ vars.PRIMARY_STORE_URL || '' }}
       MIRROR_STORE_URL: ${{ vars.MIRROR_STORE_URL || '' }}
       CANONICAL_BASE_URL: ${{ vars.CANONICAL_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      SUBSTACK_PUBLICATION_URL: ${{ vars.SUBSTACK_PUBLICATION_URL || 'https://nuwansarat.substack.com' }}
       EXPERIMENT_START_DATE: ${{ vars.EXPERIMENT_START_DATE || '2026-11-18' }}
       EXPERIMENT_END_DATE: ${{ vars.EXPERIMENT_END_DATE || '2026-12-18' }}
     steps:
@@ -91,6 +92,8 @@ jobs:
           node-version: '22'
 
       - name: Run full offline deterministic test suite
+        env:
+          SUBSTACK_PUBLICATION_URL: ''
         run: python3 -m unittest discover -s tests -t . -v
 
       - name: Self-test and package deterministic .zip product kits
@@ -141,8 +144,18 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: Deploy canonical static site to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retrying transient GitHub Pages failure
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 12
+
+      - name: Retry canonical static site deploy to GitHub Pages
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

@@ -685,7 +685,7 @@
             <h1 class="cf-page-title">Telemetry Loggers, 60-Min Growth Radar &amp; Cron Runs</h1>
             <p class="cf-page-subtitle">Record Medium publication views or manual storefront orders, copy setup guides, and inspect automated run logs.</p>
           </div>
-          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 13:20 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 5h 39m)</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 13:59 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 5h 00m)</div>
         </div>
 
         <section id="action-desk" class="cf-band" aria-labelledby="action-desk-heading">
@@ -694,10 +694,13 @@
               <div class="cf-panel-head">
                 <div>
                   <span class="topic-label" style="margin-bottom:0.15rem;">Interactive Telemetry Desk</span>
-                  <h2 id="action-desk-heading" class="cf-panel-title">Medium Publications, External Stats &amp; Order Logger</h2>
-                  <p class="cf-panel-subtitle">DEV.to, Whop, and Patreon sync automatically via API. Log Medium Partner/Publication views (The Repo, Stackademic) or manual orders below.</p>
+                  <h2 id="action-desk-heading" class="cf-panel-title">Medium Publications, Substack &amp; Order Logger</h2>
+                  <p class="cf-panel-subtitle">DEV.to, Whop, Patreon, and Substack archive posts sync automatically. Log Medium Partner/Publication views or manual orders below.</p>
                 </div>
-                <a class="btn" href="https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4" target="_blank" rel="noopener">Medium Ordered List ↗</a>
+                <div class="cta-row">
+                  <a class="btn" href="https://nuwansarat.substack.com" target="_blank" rel="noopener">Substack Archive ↗</a>
+                  <a class="btn" href="https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4" target="_blank" rel="noopener">Medium Ordered List ↗</a>
+                </div>
               </div>
 
               <form id="cf-metric-form" class="cf-form-grid" aria-label="Log Channel Views and Medium Publication Status">
@@ -1324,10 +1327,12 @@
     allCards.forEach(function (card) {
       var hay = (card.getAttribute('data-search') || '').toLowerCase();
       var missMed = card.getAttribute('data-missing-medium') === '1';
+      var missSub = card.getAttribute('data-missing-substack') === '1';
       var missPat = card.getAttribute('data-missing-patreon') === '1';
       var matchQ = !q || hay.indexOf(q) !== -1;
       var matchF = true;
       if (ledgerFilter === 'missing_medium') matchF = missMed;
+      else if (ledgerFilter === 'missing_substack') matchF = missSub;
       else if (ledgerFilter === 'missing_patreon') matchF = missPat;
       var ok = matchQ && matchF;
       card.hidden = !ok;

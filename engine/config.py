@@ -9,6 +9,9 @@ from pathlib import Path
 from typing import Mapping, Optional
 
 
+DEFAULT_SUBSTACK_PUBLICATION_URL = "https://nuwansarat.substack.com"
+
+
 def _clean_public_whop_url(raw_val: str) -> str:
     """Sanitize a public Whop checkout/product URL, rejecting seller `/dashboard/` links."""
     val = str(raw_val or "").strip()
@@ -97,6 +100,7 @@ class AppConfig:
     whop_chat_experience_id: str = ""
     nasio_store_url: str = ""
     nasio_webhook_secret: str = ""
+    substack_publication_url: str = ""
     experiment_start_date: str = "2026-11-18"
     experiment_end_date: str = "2026-12-18"
 
@@ -279,6 +283,9 @@ class AppConfig:
         raw_org_id = env_map.get("DEVTO_ORGANIZATION_ID", "").strip()
         devto_org_id: Optional[int] = int(raw_org_id) if raw_org_id.isdigit() and int(raw_org_id) > 0 else None
 
+        raw_substack_default = DEFAULT_SUBSTACK_PUBLICATION_URL if environ is None else ""
+        substack_pub_url = env_map.get("SUBSTACK_PUBLICATION_URL", raw_substack_default).strip().rstrip("/")
+
         return cls(
             project_root=root,
             db_path=db_path or (root / "state" / "pipeline.db"),
@@ -326,6 +333,7 @@ class AppConfig:
             whop_chat_experience_id=env_map.get("WHOP_CHAT_EXPERIENCE_ID", "").strip(),
             nasio_store_url=nasio_store,
             nasio_webhook_secret=env_map.get("NASIO_WEBHOOK_SECRET", "").strip(),
+            substack_publication_url=substack_pub_url,
             experiment_start_date=env_map.get("EXPERIMENT_START_DATE", "2026-11-18").strip() or "2026-11-18",
             experiment_end_date=env_map.get("EXPERIMENT_END_DATE", "2026-12-18").strip() or "2026-12-18",
         )

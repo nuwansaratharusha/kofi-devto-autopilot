@@ -36,6 +36,8 @@ ARTICLE_MIGRATION_COLUMNS: tuple[tuple[str, str], ...] = (
     ("medium_url", "TEXT"),
     ("medium_publication", "TEXT"),
     ("medium_status", "TEXT"),
+    ("substack_post_id", "TEXT"),
+    ("substack_url", "TEXT"),
 )
 
 CHANNEL_METRICS_MIGRATION_COLUMNS: tuple[tuple[str, str], ...] = (
@@ -499,6 +501,8 @@ class PipelineDatabase:
             medium_url=str(row["medium_url"]) if "medium_url" in keys and row["medium_url"] is not None else None,
             medium_publication=str(row["medium_publication"]) if "medium_publication" in keys and row["medium_publication"] is not None else None,
             medium_status=str(row["medium_status"]) if "medium_status" in keys and row["medium_status"] is not None else None,
+            substack_post_id=str(row["substack_post_id"]) if "substack_post_id" in keys and row["substack_post_id"] is not None else None,
+            substack_url=str(row["substack_url"]) if "substack_url" in keys and row["substack_url"] is not None else None,
         )
 
     def save_article(self, article: ArticleRecord) -> ArticleRecord:
@@ -516,7 +520,8 @@ class PipelineDatabase:
                            patreon_post_id, patreon_url,
                            whop_post_id, whop_url,
                            medium_post_id, medium_url,
-                           medium_publication, medium_status
+                           medium_publication, medium_status,
+                           substack_post_id, substack_url
                       FROM articles
                      WHERE slug = ?
                     """,
@@ -554,6 +559,10 @@ class PipelineDatabase:
                         article.medium_publication = str(existing["medium_publication"])
                     if article.medium_status is None and existing["medium_status"] is not None:
                         article.medium_status = str(existing["medium_status"])
+                    if article.substack_post_id is None and existing["substack_post_id"] is not None:
+                        article.substack_post_id = str(existing["substack_post_id"])
+                    if article.substack_url is None and existing["substack_url"] is not None:
+                        article.substack_url = str(existing["substack_url"])
 
                 conn.execute(
                     """
@@ -564,8 +573,9 @@ class PipelineDatabase:
                         created_at, updated_at, series_day,
                         blogger_post_id, blogger_url, pinterest_pin_id, pinterest_url,
                         patreon_post_id, patreon_url, whop_post_id, whop_url,
-                        medium_post_id, medium_url, medium_publication, medium_status
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        medium_post_id, medium_url, medium_publication, medium_status,
+                        substack_post_id, substack_url
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(slug) DO UPDATE SET
                         title = excluded.title,
                         subtitle = excluded.subtitle,
@@ -591,7 +601,9 @@ class PipelineDatabase:
                         medium_post_id = excluded.medium_post_id,
                         medium_url = excluded.medium_url,
                         medium_publication = excluded.medium_publication,
-                        medium_status = excluded.medium_status
+                        medium_status = excluded.medium_status,
+                        substack_post_id = excluded.substack_post_id,
+                        substack_url = excluded.substack_url
                     """,
                     (
                         article.slug,
@@ -624,6 +636,8 @@ class PipelineDatabase:
                         article.medium_url,
                         article.medium_publication,
                         article.medium_status,
+                        article.substack_post_id,
+                        article.substack_url,
                     ),
                 )
                 row = conn.execute("SELECT * FROM articles WHERE slug = ?", (article.slug,)).fetchone()
@@ -1044,6 +1058,7 @@ class PipelineDatabase:
                     "whop": conn.execute("SELECT COUNT(*) FROM articles WHERE whop_post_id IS NOT NULL").fetchone()[0],
                     "patreon": conn.execute("SELECT COUNT(*) FROM articles WHERE patreon_post_id IS NOT NULL").fetchone()[0],
                     "medium": conn.execute("SELECT COUNT(*) FROM articles WHERE medium_url IS NOT NULL OR medium_post_id IS NOT NULL").fetchone()[0],
+                    "substack": conn.execute("SELECT COUNT(*) FROM articles WHERE substack_url IS NOT NULL OR substack_post_id IS NOT NULL").fetchone()[0],
                     "blogger": conn.execute("SELECT COUNT(*) FROM articles WHERE blogger_post_id IS NOT NULL").fetchone()[0],
                     "pinterest": conn.execute("SELECT COUNT(*) FROM articles WHERE pinterest_pin_id IS NOT NULL").fetchone()[0],
                     "canonical_site": conn.execute("SELECT COUNT(*) FROM articles WHERE status IN ('code_verified', 'staged_draft', 'published_live')").fetchone()[0],
@@ -1264,6 +1279,9 @@ class PipelineDatabase:
             art_medium = conn.execute(
                 "SELECT COUNT(*) FROM articles WHERE medium_url IS NOT NULL OR medium_post_id IS NOT NULL"
             ).fetchone()[0]
+            art_substack = conn.execute(
+                "SELECT COUNT(*) FROM articles WHERE substack_url IS NOT NULL OR substack_post_id IS NOT NULL"
+            ).fetchone()[0]
             paid_orders = conn.execute(
                 "SELECT COUNT(*) FROM store_orders WHERE refunded = 0 AND gross_cents > 0"
             ).fetchone()[0]
@@ -1282,6 +1300,7 @@ class PipelineDatabase:
             "articles_patreon_remote": int(art_patreon),
             "articles_whop_remote": int(art_whop),
             "articles_medium_remote": int(art_medium),
+            "articles_substack_remote": int(art_substack),
             "store_orders_paid": int(paid_orders),
             "net_revenue_cents": int(net_cents),
             "publish_runs_total": int(runs_total),

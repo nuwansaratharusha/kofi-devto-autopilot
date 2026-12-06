@@ -157,6 +157,8 @@ class ArticleRecord:
     medium_url: Optional[str] = None
     medium_publication: Optional[str] = None
     medium_status: Optional[str] = None
+    substack_post_id: Optional[str] = None
+    substack_url: Optional[str] = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

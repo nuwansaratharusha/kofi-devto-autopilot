@@ -685,7 +685,7 @@
             <h1 class="cf-page-title">Storefront Payout Unlock Meters &amp; Verified SKUs</h1>
             <p class="cf-page-subtitle">Track net USD settlement toward Sri Lanka payout minimums alongside verified .zip digital toolkits and order history.</p>
           </div>
-          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 13:20 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 5h 39m)</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);" class="tabular"><strong>Tharusha Nuwansara</strong> · Dec 06, 2026 · 13:59 IST · Next Run: <strong>19:00 Asia/Colombo</strong> (in 5h 00m)</div>
         </div>
 
         <section class="cf-band" aria-labelledby="scoreboard-heading">
@@ -1370,10 +1370,12 @@
     allCards.forEach(function (card) {
       var hay = (card.getAttribute('data-search') || '').toLowerCase();
       var missMed = card.getAttribute('data-missing-medium') === '1';
+      var missSub = card.getAttribute('data-missing-substack') === '1';
       var missPat = card.getAttribute('data-missing-patreon') === '1';
       var matchQ = !q || hay.indexOf(q) !== -1;
       var matchF = true;
       if (ledgerFilter === 'missing_medium') matchF = missMed;
+      else if (ledgerFilter === 'missing_substack') matchF = missSub;
       else if (ledgerFilter === 'missing_patreon') matchF = missPat;
       var ok = matchQ && matchF;
       card.hidden = !ok;

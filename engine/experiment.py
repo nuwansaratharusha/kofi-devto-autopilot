@@ -232,8 +232,10 @@ def build_experiment_report(
         or any(getattr(a, "medium_url", None) for a in articles)
     ):
         channels_to_report.append("medium")
-    if any(m.channel == "substack" for m in metrics) or any(
-        normalize_utm_channel(o.utm_source) == "substack" for o in all_orders
+    if (
+        any(m.channel == "substack" for m in metrics)
+        or any(normalize_utm_channel(o.utm_source) == "substack" for o in all_orders)
+        or any(getattr(a, "substack_url", None) for a in articles)
     ):
         channels_to_report.append("substack")
     if has_nasio_activity:
@@ -294,9 +296,13 @@ def build_experiment_report(
             live_remote = sum(1 for a in articles if getattr(a, "medium_url", None) or getattr(a, "medium_post_id", None))
         elif ch == "substack":
             posts_count = sum(
-                1 for a in articles if (config.exports_dir / a.slug / "substack_post.md").is_file()
+                1
+                for a in articles
+                if getattr(a, "substack_url", None) or (config.exports_dir / a.slug / "substack_post.md").is_file()
             )
-            live_remote = sum(1 for m in metrics if m.channel == "substack" and (m.views > 0 or m.clicks > 0))
+            live_remote = sum(
+                1 for a in articles if getattr(a, "substack_url", None) or getattr(a, "substack_post_id", None)
+            ) or sum(1 for m in metrics if m.channel == "substack" and (m.views > 0 or m.clicks > 0))
         else:
             posts_count = len(articles)
             live_remote = len(articles)

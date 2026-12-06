@@ -12,6 +12,7 @@ from engine.devto_client import DevtoClient, DevtoPublishError, HttpResult, _url
 from engine.experiment import colombo_today_iso, compute_content_velocity_insights, normalize_utm_channel
 from engine.models import VALID_CHANNELS
 from engine.patreon_client import PatreonApiError, PatreonClient
+from engine.substack_client import SubstackClient, SubstackSyncError
 from engine.whop_client import WhopApiError, WhopClient
 
 
@@ -63,11 +64,13 @@ def sync_all_analytics(
     whop_sender: Callable[[urllib.request.Request, float], HttpResult] = _urllib_sender,
     devto_sender: Callable[[urllib.request.Request, float], HttpResult] = _urllib_sender,
     patreon_sender: Callable[[urllib.request.Request, float], HttpResult] = _urllib_sender,
+    substack_sender: Callable[[urllib.request.Request, float], HttpResult] = _urllib_sender,
 ) -> dict[str, Any]:
-    """Pull live views, likes/reactions, comments & order click floors across Whop, DEV.to & Patreon."""
+    """Pull live views, likes/reactions, comments & order click floors across Whop, DEV.to, Patreon & Substack."""
     whop_client = WhopClient(config, sender=whop_sender, sleeper=lambda _s: None)
     devto_client = DevtoClient(config, sender=devto_sender, sleeper=lambda _s: None)
     patreon_client = PatreonClient(config, sender=patreon_sender, sleeper=lambda _s: None)
+    substack_client = SubstackClient(config, sender=substack_sender, sleeper=lambda _s: None)
 
     try:
         whop_res = whop_client.sync_forum_metrics(db)
@@ -84,6 +87,11 @@ def sync_all_analytics(
     except (PatreonApiError, OSError) as exc:
         patreon_res = {"status": "error", "error": str(exc), "posts_matched": 0, "views_total": 0}
 
+    try:
+        substack_res = substack_client.sync_archive_metrics(db)
+    except (SubstackSyncError, OSError) as exc:
+        substack_res = {"status": "error", "error": str(exc), "posts_matched": 0, "engagement_total": 0}
+
     floors_applied = reconcile_order_click_floors(db)
     db.record_metric_snapshot(snapshot_date=colombo_today_iso())
     velocity = compute_content_velocity_insights(db)
@@ -93,6 +101,7 @@ def sync_all_analytics(
         "whop": whop_res,
         "devto": devto_res,
         "patreon": patreon_res,
+        "substack": substack_res,
         "order_click_floors_applied": floors_applied,
         "content_velocity": velocity,
     }

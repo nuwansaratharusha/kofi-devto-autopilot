@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:16:36Z",
+  "generated_at": "2026-12-06T08:29:00Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -248,6 +248,24 @@
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
       "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+    },
+    "substack": {
+      "channel": "substack",
+      "posts_prepared": 22,
+      "posts_remote_id_logged": 22,
+      "views": 0,
+      "clicks": 0,
+      "ctr_pct": 0.0,
+      "free_downloads": 0,
+      "paid_orders": 0,
+      "net_cents": 0,
+      "net_usd": 0.0,
+      "conversion_rate_pct": 0.0,
+      "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
+      "action_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "readiness": "LIVE_ACTIVE",
+      "missing_env_keys": [],
+      "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "pillars": {
@@ -304,7 +322,8 @@
       "patreon",
       "devto",
       "canonical_site",
-      "medium"
+      "medium",
+      "substack"
     ],
     "channel_readiness": {
       "whop": {
@@ -379,6 +398,16 @@
         "missing_env_keys": [],
         "posts_prepared": 22,
         "posts_remote_id_logged": 6,
+        "views": 0,
+        "clicks": 0,
+        "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      },
+      "substack": {
+        "channel": "substack",
+        "readiness": "LIVE_ACTIVE",
+        "missing_env_keys": [],
+        "posts_prepared": 22,
+        "posts_remote_id_logged": 22,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
