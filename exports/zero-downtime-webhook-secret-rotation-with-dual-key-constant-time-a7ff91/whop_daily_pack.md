@@ -22,7 +22,7 @@ Today's lab tackles Rotating compromised or expiring payment webhook secrets wit
 
 What we verified inside an isolated `python3 -I` sandbox (48.0 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (22/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (23/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T08:48:27Z",
+  "generated_at": "2026-12-06T09:03:21Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -9,7 +9,7 @@
     "days_elapsed": 19,
     "days_remaining": 12,
     "target_daily_articles": 30,
-    "verified_articles_built": 22
+    "verified_articles_built": 23
   },
   "totals": {
     "paid_orders": 0,
@@ -119,8 +119,8 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 22,
-      "posts_remote_id_logged": 23,
+      "posts_prepared": 23,
+      "posts_remote_id_logged": 24,
       "views": 22,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -137,7 +137,7 @@
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 22,
+      "posts_prepared": 23,
       "posts_remote_id_logged": 4,
       "views": 0,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 22,
+      "posts_prepared": 23,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,8 +176,8 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 22,
-      "posts_remote_id_logged": 22,
+      "posts_prepared": 23,
+      "posts_remote_id_logged": 23,
       "views": 153,
       "clicks": 4,
       "ctr_pct": 2.61,
@@ -194,8 +194,8 @@
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 22,
-      "posts_remote_id_logged": 22,
+      "posts_prepared": 23,
+      "posts_remote_id_logged": 23,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 22,
+      "posts_prepared": 23,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -233,7 +233,7 @@
     },
     "medium": {
       "channel": "medium",
-      "posts_prepared": 22,
+      "posts_prepared": 23,
       "posts_remote_id_logged": 6,
       "views": 0,
       "clicks": 0,
@@ -251,7 +251,7 @@
     },
     "substack": {
       "channel": "substack",
-      "posts_prepared": 22,
+      "posts_prepared": 23,
       "posts_remote_id_logged": 22,
       "views": 0,
       "clicks": 0,
@@ -286,7 +286,7 @@
     "pillar_b": {
       "pillar": "pillar_b",
       "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
-      "articles_verified": 6,
+      "articles_verified": 7,
       "views": 70,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -330,8 +330,8 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 22,
-        "posts_remote_id_logged": 23,
+        "posts_prepared": 23,
+        "posts_remote_id_logged": 24,
         "views": 22,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (22 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -340,7 +340,7 @@
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 22,
+        "posts_prepared": 23,
         "posts_remote_id_logged": 4,
         "views": 0,
         "clicks": 0,
@@ -353,7 +353,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 22,
+        "posts_prepared": 23,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -363,8 +363,8 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 22,
-        "posts_remote_id_logged": 22,
+        "posts_prepared": 23,
+        "posts_remote_id_logged": 23,
         "views": 153,
         "clicks": 4,
         "diagnostic_note": "Top-of-funnel reach confirmed (153 views, 4 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -373,8 +373,8 @@
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 22,
-        "posts_remote_id_logged": 22,
+        "posts_prepared": 23,
+        "posts_remote_id_logged": 23,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Static GitHub Pages hub is deployed live, but awaits inbound referral traffic from Whop/DEV.to."
@@ -386,7 +386,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 22,
+        "posts_prepared": 23,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -396,7 +396,7 @@
         "channel": "medium",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 22,
+        "posts_prepared": 23,
         "posts_remote_id_logged": 6,
         "views": 0,
         "clicks": 0,
@@ -406,7 +406,7 @@
         "channel": "substack",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 22,
+        "posts_prepared": 23,
         "posts_remote_id_logged": 22,
         "views": 0,
         "clicks": 0,
@@ -525,22 +525,10 @@
         "avg_views_per_article": 12.0
       },
       {
-        "tag": "sqlite",
-        "articles": 6,
-        "total_views": 70,
-        "avg_views_per_article": 11.67
-      },
-      {
         "tag": "api",
         "articles": 5,
         "total_views": 57,
         "avg_views_per_article": 11.4
-      },
-      {
-        "tag": "database",
-        "articles": 2,
-        "total_views": 22,
-        "avg_views_per_article": 11.0
       },
       {
         "tag": "backend",
@@ -555,10 +543,22 @@
         "avg_views_per_article": 10.14
       },
       {
-        "tag": "devops",
-        "articles": 2,
-        "total_views": 16,
-        "avg_views_per_article": 8.0
+        "tag": "sqlite",
+        "articles": 7,
+        "total_views": 70,
+        "avg_views_per_article": 10.0
+      },
+      {
+        "tag": "python",
+        "articles": 23,
+        "total_views": 175,
+        "avg_views_per_article": 7.61
+      },
+      {
+        "tag": "ai",
+        "articles": 10,
+        "total_views": 74,
+        "avg_views_per_article": 7.4
       }
     ],
     "underperforming_tags": [
@@ -568,7 +568,7 @@
     ],
     "underperforming_pillars": [],
     "trending_recommendations": [
-      "Double down on highest-velocity tags (#automation, #performance, #sqlite) via live DEV.to & HN trend harvesting.",
+      "Double down on highest-velocity tags (#automation, #performance, #api) via live DEV.to & HN trend harvesting.",
       "Auto-demoted low-CTR static tags (#programming, #fintech, #sql) below live AI/MCP/SQLite trending signals."
     ]
   }

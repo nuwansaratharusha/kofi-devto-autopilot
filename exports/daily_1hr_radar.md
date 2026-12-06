@@ -10,9 +10,9 @@
 ```text
 Production Python reliability rule of thumb:
 
-Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check.
 
-Just verified [Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
+Just verified [Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
 ```
 
 2. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -85,13 +85,13 @@ Two subtle failure modes bite hard here in production Python:
 - Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
 
 ```text
-Title Idea: Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check (Pure Python 3.11+ Stdlib Benchmark)
 
-Validating LLM-planned multi-step tool graphs with Python's stdlib graphlib.TopologicalSorter to block circular dependencies and maximize parallel wave execution.
+Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-06
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-06
 ```

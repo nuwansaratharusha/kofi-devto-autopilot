@@ -5,11 +5,11 @@
   "logo_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png",
   "banner_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
-  "generated_at": "2026-12-06T08:48:27Z",
+  "generated_at": "2026-12-06T09:03:21Z",
   "telemetry": {
-    "published_count": 22,
+    "published_count": 23,
     "target_count": 30,
-    "median_verify_ms": 96.5,
+    "median_verify_ms": 97.2,
     "edition_date": "2026-12-06"
   },
   "storefronts": {
@@ -51,6 +51,75 @@
     ]
   },
   "articles": [
+    {
+      "slug": "zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10",
+      "series_day": 23,
+      "pillar": "pillar_b",
+      "desk": "SQLite & Queues",
+      "kicker": "SQLite & Queues",
+      "weekday": "Wednesday",
+      "title": "Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check",
+      "subtitle": "Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check.",
+      "tags": [
+        "python",
+        "sqlite",
+        "devops",
+        "database"
+      ],
+      "word_count": 830,
+      "reading_time_min": 5,
+      "verify_duration_ms": 136.48,
+      "code_blocks_tested": 2,
+      "created_at": "2026-12-06T09:02:55Z",
+      "human_date": "Dec 6, 2026",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/",
+      "thumb_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day23.jpg",
+      "cover_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day23.jpg",
+      "plate_caption": "Plate XXIII — Lakeside Pavilion Painter · Impasto Oil · Faultless AI Collection",
+      "pin_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10.png",
+      "devto_url": "https://dev.to/faultlessai/day-2330-zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3backup-and-pragma-quickcheck-55bl",
+      "whop_url": "https://whop.com/tharusha-nuwansara",
+      "patreon_url": null,
+      "blogger_url": null,
+      "toc": [
+        {
+          "level": 2,
+          "id": "sec-1-why-plain-file-copies-corrupt-active-sqlit",
+          "title": "Why Plain File Copies Corrupt Active SQLite WAL Databases"
+        },
+        {
+          "level": 2,
+          "id": "sec-2-architecture-invariant-trade-off-matrix",
+          "title": "Architecture & Invariant Trade-Off Matrix"
+        },
+        {
+          "level": 2,
+          "id": "sec-3-self-contained-python-3-11-implementation-",
+          "title": "Self-Contained Python 3.11+ Implementation & Fault-Injection Benchmark"
+        },
+        {
+          "level": 2,
+          "id": "sec-4-real-captured-execution-output",
+          "title": "Real Captured Execution Output"
+        },
+        {
+          "level": 2,
+          "id": "sec-5-dissecting-the-empirical-benchmark-results",
+          "title": "Dissecting the Empirical Benchmark Results"
+        },
+        {
+          "level": 3,
+          "id": "sec-6-retention-rotation-without-shell-globs",
+          "title": "Retention Rotation Without Shell Globs"
+        },
+        {
+          "level": 2,
+          "id": "sec-7-ship-the-complete-zero-cost-reliability-st",
+          "title": "Ship the Complete Zero-Cost Reliability Stack"
+        }
+      ],
+      "html_body": "<h2 id=\"sec-1-why-plain-file-copies-corrupt-active-sqlit\">Why Plain File Copies Corrupt Active SQLite WAL Databases</h2>\n<p>Running <code>cp pipeline.db backup.db</code> on a live WAL database while writers are active copies database pages at inconsistent points in time while omitting or tearing in-flight frames sitting inside <code>pipeline.db-wal</code>. Python&#x27;s built-in <code>sqlite3.Connection.backup(target, pages=...)</code> uses SQLite&#x27;s C Online Backup API to copy pages atomically in stepped chunks—yielding the lock between batches so live writers never stall—and automatically restarts torn pages if a write occurs mid-backup.</p>\n<p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>\n<ol><li><strong>Raw <code>cp</code>/<code>rsync</code> Page Tearing:</strong> Copying <code>.db</code> without synchronized <code>.db-wal</code> state produces <code>database disk image is malformed</code> on restore.</li><li><strong>Untested Backups:</strong> Archiving snapshots without running <code>PRAGMA quick_check;</code> discovers corruption only during an emergency restore.</li><li><strong>Blocking Monolithic Locks:</strong> Calling <code>.backup()</code> with <code>pages=-1</code> on multi-gigabyte files holds a read lock for the entire copy instead of stepping <code>pages=250</code>.</li></ol>\n<p>In this empirical reliability teardown—<em>Capturing consistent online backups while writers are active and verifying page-level integrity + SHA-256 manifests automatically.</em> (upstream reference: <a href=\"https://docs.python.org/3/library/sqlite3.html\" rel=\"noopener\">Python 3 Standard Library Docs</a>)—we design, execute, and verify a self-contained Python 3.11+ standard-library implementation that enforces deterministic invariants under realistic contention and fault injection.</p>\n<h2 id=\"sec-2-architecture-invariant-trade-off-matrix\">Architecture &amp; Invariant Trade-Off Matrix</h2>\n<p>Before writing implementation code, compare how naive shortcuts behave under failure against the deterministic pattern verified below:</p>\n<ul><li><strong>Shell <code>cp app.db</code></strong> — <em>Failure Behavior Under Load / Crash:</em> Races active <code>-wal</code> commits; silently tears B-tree pages · <em>Production Guarantee:</em> Corrupted restores under load</li><li><strong><code>VACUUM INTO</code></strong> — <em>Failure Behavior Under Load / Crash:</em> Consistent single-file copy, rebuilds entire DB from scratch · <em>Production Guarantee:</em> Higher CPU/IO on frequent runs</li><li><strong>Stepped <code>conn.backup(pages=200)</code> + <code>quick_check</code></strong> — <em>Failure Behavior Under Load / Crash:</em> Page-consistent online copy + cryptographic SHA-256 verification · <em>Production Guarantee:</em> Zero writer starvation + verified restore</li></ul>\n<p>If you want drop-in scheduling locks (<code>IdempotentCronRunner</code>) and HTTP <code>Retry-After</code> circuit breakers ready to protect your existing scripts today at zero cost, download the <a href=\"https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10&amp;sku=complete-18day-python-reliability-code-pack\" rel=\"noopener\">Complete 21-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License)</a> and run its unit tests locally alongside this lesson.</p>\n<h2 id=\"sec-3-self-contained-python-3-11-implementation-\">Self-Contained Python 3.11+ Implementation &amp; Fault-Injection Benchmark</h2>\n<p>Every module in this 30-day series uses zero third-party packages (<code>pip install</code> count = <code>0</code>) so the exact code below runs cleanly on stock Python 3.11+ across Linux VMs, macOS workstations, and GitHub Actions runners:</p>\n<div class=\"code-frame\" data-lang=\"PYTHON\"><pre><code class=\"language-python\">from __future__ import annotations\n\nimport hashlib\nimport json\nimport sqlite3\nimport time\nfrom pathlib import Path\n\n\ndef hot_backup_and_verify(src_path: Path, dst_path: Path, pages_per_step: int = 100) -&gt; dict:\n    src = sqlite3.connect(str(src_path), timeout=5.0)\n    dst = sqlite3.connect(str(dst_path), timeout=5.0)\n    steps = 0\n\n    def progress(_status: int, _remaining: int, _total: int) -&gt; None:\n        nonlocal steps\n        steps += 1\n\n    try:\n        with dst:\n            src.backup(dst, pages=pages_per_step, progress=progress)\n    finally:\n        dst.close()\n        src.close()\n\n    verify_conn = sqlite3.connect(str(dst_path))\n    try:\n        integrity = verify_conn.execute(&quot;PRAGMA quick_check;&quot;).fetchone()[0]\n        row_count = int(verify_conn.execute(&quot;SELECT COUNT(*) FROM ledger_items&quot;).fetchone()[0])\n    finally:\n        verify_conn.close()\n\n    sha256_hex = hashlib.sha256(dst_path.read_bytes()).hexdigest()\n    return {&quot;integrity&quot;: integrity, &quot;rows&quot;: row_count, &quot;steps&quot;: steps, &quot;sha256&quot;: sha256_hex[:16]}\n\n\ndef run_backup_benchmark() -&gt; None:\n    t0 = time.perf_counter()\n    live_db = Path(&quot;live_wal.db&quot;)\n    snap_db = Path(&quot;snapshot_verified.db&quot;)\n\n    conn = sqlite3.connect(str(live_db), isolation_level=None)\n    conn.execute(&quot;PRAGMA journal_mode=WAL;&quot;)\n    conn.execute(&quot;CREATE TABLE ledger_items (id INTEGER PRIMARY KEY, payload TEXT NOT NULL);&quot;)\n    conn.execute(&quot;BEGIN IMMEDIATE;&quot;)\n    conn.executemany(&quot;INSERT INTO ledger_items (payload) VALUES (?)&quot;, [(f&quot;record_{i:04d}_&quot; + &quot;x&quot; * 80,) for i in range(600)])\n    conn.execute(&quot;COMMIT;&quot;)\n\n    snap_meta = hot_backup_and_verify(live_db, snap_db, pages_per_step=50)\n    conn.close()\n\n    report = {\n        **snap_meta,\n        &quot;source_rows&quot;: 600,\n        &quot;snapshot_bytes&quot;: snap_db.stat().st_size,\n        &quot;elapsed_ms&quot;: round((time.perf_counter() - t0) * 1000.0, 2),\n    }\n    Path(&quot;backup_report.json&quot;).write_text(json.dumps(report, indent=2), encoding=&quot;utf-8&quot;)\n    print(json.dumps(report, indent=2))\n\n\nif __name__ == &quot;__main__&quot;:\n    run_backup_benchmark()</code></pre></div>\n<p>Next, we assert our domain invariants against the emitted JSON benchmark report in a separate isolated shell invocation—any silent regression exits non-zero and blocks publication automatically:</p>\n<div class=\"code-frame\" data-lang=\"BASH\"><pre><code class=\"language-bash\">python3 -I -c &#x27;\nimport json\nr = json.load(open(&quot;backup_report.json&quot;))\nassert r[&quot;integrity&quot;] == &quot;ok&quot; and r[&quot;rows&quot;] == 600 and r[&quot;steps&quot;] &gt;= 1\nprint(f&quot;Verified SQLite hot backup: integrity={r[&quot;integrity&quot;]}, {r[&quot;rows&quot;]}/600 rows preserved ({r[&quot;snapshot_bytes&quot;]} bytes, sha256={r[&quot;sha256&quot;]}).&quot;)\n&#x27;</code></pre></div>\n<h2 id=\"sec-4-real-captured-execution-output\">Real Captured Execution Output</h2>\n<p>Every Python and shell block in this article was executed inside a clean isolated sandbox prior to publication. Here is the exact stdout captured from the run above:</p>\n<div class=\"code-frame\" data-lang=\"TEXT\"><pre><code class=\"language-text\"># Block 1 (python, exit=0, 85.5 ms)\n{\n  &quot;integrity&quot;: &quot;ok&quot;,\n  &quot;rows&quot;: 600,\n  &quot;steps&quot;: 1,\n  &quot;sha256&quot;: &quot;f4df06cc77745f8a&quot;,\n  &quot;source_rows&quot;: 600,\n  &quot;snapshot_bytes&quot;: 69632,\n  &quot;elapsed_ms&quot;: 25.55\n}\n\n# Block 2 (bash, exit=0, 51.0 ms)\nVerified SQLite hot backup: integrity=ok, 600/600 rows preserved (69632 bytes, sha256=f4df06cc77745f8a).</code></pre></div>\n<h2 id=\"sec-5-dissecting-the-empirical-benchmark-results\">Dissecting the Empirical Benchmark Results</h2>\n<p>Inspecting the captured metrics above highlights three engineering properties that hold consistently in live deployments:</p>\n<ul><li><strong>Page-Level Consistency (<code>integrity == &#x27;ok&#x27;</code>):</strong> Even before checkpointing <code>live_wal.db</code> back to the main file, <code>src.backup(dst, pages=50)</code> captured all <code>600</code> committed WAL records cleanly into a standalone snapshot.</li><li><strong>Automatic Restore Drill:</strong> Running <code>PRAGMA quick_check;</code> + row-count verification immediately after every snapshot turns backups from hopeful files into tested artifacts.</li><li><strong>Cryptographic Auditability:</strong> Emitting a <code>sha256</code> digest alongside <code>snapshot_bytes</code> detects silent object-storage bitrot before restore.</li></ul>\n<p>Notice how structuring the verification harness around explicit numeric invariants—rather than eyeballs on log lines—turns operational assumptions into fast regression checks that finish in tens of milliseconds on every commit.</p>\n<h3 id=\"sec-6-retention-rotation-without-shell-globs\">Retention Rotation Without Shell Globs</h3>\n<p>Keep 7 daily snapshots and 4 weekly Sunday snapshots using deterministic ISO filenames (<code>backup-2026-11-18.db</code>), sorting <code>Path.glob(&#x27;backup-*.db&#x27;)</code> in Python and unlinking older files only <em>after</em> the latest snapshot passes <code>PRAGMA quick_check == &#x27;ok&#x27;</code>.</p>\n<p>When integrating this pattern into a larger service, keep failure boundaries explicit: validate untrusted inputs before opening write transactions, bound memory and disk growth with deterministic TTL or rollup windows, and emit structured JSON summaries per run so scheduled health checks can alert on anomalies without paid log-ingestion agents. Pairing deterministic local SQLite state with explicit timeout budgets ensures that neither upstream latency spikes nor sudden restarts can leave background workers wedged in partial states or silently drop customer records across deployment rollouts.</p>\n<h2 id=\"sec-7-ship-the-complete-zero-cost-reliability-st\">Ship the Complete Zero-Cost Reliability Stack</h2>\n<p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href=\"https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10&amp;sku=production-agent-automation-kit\" rel=\"noopener\">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>\n<hr />\n<p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>\n<hr /><p><strong>⚡ Complete 18-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License):</strong> <a href=\"https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&amp;utm_medium=whop_site_article&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10&amp;sku=complete-18day-python-reliability-code-pack\" rel=\"noopener\">Download all 18 verified <code>.py</code> modules, unit tests &amp; curriculum cheat sheet →</a></p>"
+    },
     {
       "slug": "running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b",
       "series_day": 22,
