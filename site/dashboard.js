@@ -809,15 +809,24 @@
       var db = nextInsights.daily_budget;
       var ac = db.active_cycle || {};
       var rw = db.runway || {};
-      mapIds['kpi-net-sub'] = 'Today 3:30p: $' + Number(ac.net_usd || 0).toFixed(2) + '/$' + Number(db.target_usd || 1).toFixed(2) + ' · Runway: ' + Number(rw.days_funded || 0).toFixed(2) + 'd';
-      mapIds['daily-active-net'] = '$' + Number(ac.net_usd || 0).toFixed(2) + ' / $' + Number(db.target_usd || 1).toFixed(2);
+      var vt = db.views_target || {};
+      var tUsd = Number(db.target_usd || 2).toFixed(2);
+      mapIds['kpi-net-sub'] = 'Today 3:30p: $' + Number(ac.net_usd || 0).toFixed(2) + '/$' + tUsd + ' · Runway: ' + Number(rw.days_funded || 0).toFixed(2) + 'd';
+      mapIds['daily-active-net'] = '$' + Number(ac.net_usd || 0).toFixed(2) + ' / $' + tUsd;
+      mapIds['daily-active-views'] = Number(vt.cycle_views_gained || 0).toLocaleString() + ' / ' + Number(vt.target_views || db.daily_views_target || 1000).toLocaleString();
       mapIds['daily-runway-days'] = Number(rw.days_funded || 0).toFixed(2) + ' Days Funded ($' + Number(rw.cumulative_net_usd || 0).toFixed(2) + ' net)';
       var acPct = Math.min(100, Math.max(0, Number(ac.progress_pct || 0)));
+      var vtPct = Math.min(100, Math.max(0, Number(vt.progress_pct || 0)));
       var rwPct = Math.min(100, Math.max(0, Number(rw.progress_pct || 0)));
       var af = document.getElementById('daily-active-fill');
       if (af) {
         af.style.width = acPct.toFixed(1) + '%';
         if (af.parentElement) af.parentElement.setAttribute('aria-valuenow', String(Math.round(acPct)));
+      }
+      var vf = document.getElementById('daily-views-fill');
+      if (vf) {
+        vf.style.width = vtPct.toFixed(1) + '%';
+        if (vf.parentElement) vf.parentElement.setAttribute('aria-valuenow', String(Math.round(vtPct)));
       }
       var rf = document.getElementById('daily-runway-fill');
       if (rf) {

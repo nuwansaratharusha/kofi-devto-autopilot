@@ -392,13 +392,18 @@ def compute_24h_reach_forecast(
     )
 
     target_net_usd = round(int(getattr(config, "daily_budget_target_cents", 100)) / 100.0, 2)
+    clear_via_clause = (
+        "via 1 x $6 Code Pack ($5.36 net), 1 x $5 Patreon tier ($4.35 net), or 2 x $2 Tips ($3.18 net)"
+        if target_net_usd > 1.59
+        else "via 1 x $2 Tip ($1.59 net) or 1 x $6 Code Pack ($5.36 net)"
+    )
     honest_assessment = (
         f"With {n_articles} verified posts ({total_obs_views} tracked views, {observed_ctr_pct:.2f}% CTR) and "
         f"{eff_patreon_followers} warm Patreon followers over the next {hours_remaining:.1f}h until 3:30 PM IST, "
         f"expect {tot_imp['conservative']}-{tot_imp['upside']} impressions (base {tot_imp['base']}), "
         f"{tot_fol['conservative']}-{tot_fol['upside']} new followers (base {tot_fol['base']}), and "
         f"~{hit_prob['base']:.1f}% base odds ({hit_prob['conservative']:.1f}%-{hit_prob['upside']:.1f}%) of clearing ${target_net_usd:.2f} net "
-        f"via 1 x $2 Tip ($1.59 net) or 1 x $6 Code Pack ($5.36 net); cold views alone need ~{req_views['base']:,} views for 1 sale."
+        f"{clear_via_clause}; cold views alone need ~{req_views['base']:,} views for 1 sale."
         if n_articles > 0
         else "No verified articles in SQLite yet; publish and distribute verified tutorials to activate 24h reach forecasting."
     )
