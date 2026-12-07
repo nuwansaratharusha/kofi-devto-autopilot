@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T13:45:31Z",
+  "generated_at": "2026-12-07T15:45:27Z",
   "date_colombo": "2026-12-07",
   "offline": false,
-  "verified_articles": 29,
+  "verified_articles": 30,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,8 +11,8 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 62,
-      "posts_matched": 29,
+      "remote_posts_checked": 64,
+      "posts_matched": 30,
       "views_total": 33,
       "engagement_total": 0,
       "pinned_views_total": 2,
@@ -33,8 +33,8 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 0,
-      "boosted": 2,
+      "inserted": 1,
+      "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
@@ -63,7 +63,16 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
         "score": 0,
-        "composite_score": 87.5159
+        "composite_score": 87.8251
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e",
+        "score": 0,
+        "composite_score": 58.3713
       },
       {
         "pillar": "pillar_a",
@@ -73,15 +82,6 @@
         "source_url": "https://github.com/langgenius/dify",
         "score": 0,
         "composite_score": 54.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
-        "source": "github_rest",
-        "source_url": "https://github.com/Panniantong/Agent-Reach",
-        "score": 0,
-        "composite_score": 52.0
       }
     ]
   },
@@ -99,19 +99,19 @@
         "ctr_pct": 2.7,
         "net_usd": 0.0,
         "live_trend_candidates": 14,
-        "market_demand_share_pct": 94.0
+        "market_demand_share_pct": 94.5
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
-        "articles_count": 9,
-        "views": 111,
+        "articles_count": 10,
+        "views": 116,
         "clicks": 0,
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
         "live_trend_candidates": 1,
-        "market_demand_share_pct": 6.0
+        "market_demand_share_pct": 5.5
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -129,7 +129,7 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 220,
+        "views": 225,
         "clicks": 6,
         "reactions": 2,
         "comments": 4
@@ -221,7 +221,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.5% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes."
     ]
@@ -233,30 +233,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 29,
+    "checked_posts": 30,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 29,
-      "posts_total": 29
+      "posts_passed": 30,
+      "posts_total": 30
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 33,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 34,
+    "url_count": 34,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
     "cycle_num": 2,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "20h 13m",
+    "countdown_short": "18h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
