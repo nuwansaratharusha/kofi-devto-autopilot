@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:06:52Z",
+  "generated_at": "2026-12-07T10:06:25Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -178,19 +178,19 @@
       "channel": "devto",
       "posts_prepared": 28,
       "posts_remote_id_logged": 28,
-      "views": 209,
-      "clicks": 5,
-      "ctr_pct": 2.39,
+      "views": 210,
+      "clicks": 6,
+      "ctr_pct": 2.86,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (209 views, 5 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (210 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (209 views, 5 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (210 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -291,15 +291,15 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 12,
-      "views": 206,
-      "clicks": 5,
-      "ctr_pct": 2.43,
+      "views": 207,
+      "clicks": 6,
+      "ctr_pct": 2.9,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (206 views, 5 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (207 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -384,9 +384,9 @@
         "missing_env_keys": [],
         "posts_prepared": 28,
         "posts_remote_id_logged": 28,
-        "views": 209,
-        "clicks": 5,
-        "diagnostic_note": "Top-of-funnel reach confirmed (209 views, 5 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "views": 210,
+        "clicks": 6,
+        "diagnostic_note": "Top-of-funnel reach confirmed (210 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",
@@ -461,10 +461,10 @@
           "ai"
         ],
         "age_days": 1,
-        "total_views": 18,
-        "total_clicks": 0,
-        "views_per_day": 18.0,
-        "engagement_rate_pct": 0.0,
+        "total_views": 19,
+        "total_clicks": 1,
+        "views_per_day": 19.0,
+        "engagement_rate_pct": 5.26,
         "devto_live": true
       },
       {
@@ -568,14 +568,14 @@
       {
         "tag": "llms",
         "articles": 1,
-        "total_views": 18,
-        "avg_views_per_article": 18.0
+        "total_views": 19,
+        "avg_views_per_article": 19.0
       },
       {
         "tag": "ai",
         "articles": 12,
-        "total_views": 205,
-        "avg_views_per_article": 17.08
+        "total_views": 206,
+        "avg_views_per_article": 17.17
       },
       {
         "tag": "database",
@@ -586,8 +586,8 @@
       {
         "tag": "python",
         "articles": 28,
-        "total_views": 360,
-        "avg_views_per_article": 12.86
+        "total_views": 361,
+        "avg_views_per_article": 12.89
       }
     ],
     "underperforming_tags": [
