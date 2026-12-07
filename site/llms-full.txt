@@ -52,6 +52,7 @@
 - [[Day 27/30] Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 - [[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/): Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning.
 - [[Day 29/30] One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
+- [[Day 30/30] Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/): Advancing multi-step fulfillment sagas safely across worker threads using monotonic version Compare-And-Swap updates instead of holding long write locks.
 
 ## Full Article Dossiers
 
@@ -576,3 +577,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 60.2 ms across 884 prose words.
   - Q: How does this dispatch connect to the AI Agents pillar?
     A: It is Day 29/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/ with sibling patterns linked in the topic cluster.
+
+### [Day 30/30] Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/
+- Interactive Reader URL: https://faultlessai.whop.site/article/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 30/30
+- Tags: python, sqlite, architecture, programming
+- Metrics: 810 words | 2 verified blocks | 170.5 ms
+- Summary: Advancing multi-step fulfillment sagas safely across worker threads using monotonic version Compare-And-Swap updates instead of holding long write locks — Multi-step workflows (draft -> verified -> blogger_posted -> pinterest_pinned) must call external APIs that take hundreds of milliseconds per step. Holding BEGIN IMMEDIATE open while waiting on Google...
+- FAQs:
+  - Q: What production reliability failure does [Day 30/30] Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks address?
+    A: Advancing multi-step fulfillment sagas safely across worker threads using monotonic version Compare-And-Swap updates instead of holding long write locks — Multi-step workflows (draft -> verified -> blogger_posted -> pinterest_pinned) must call external APIs that take hundreds of milliseconds per step. Holding BEGIN IMMEDIATE open while waiting on Google... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 30/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 30/30] Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 170.5 ms across 810 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 30/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/ with sibling patterns linked in the topic cluster.

@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 30/30] Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks",
+  "description": "Day 30/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Advancing multi-step fulfillment sagas safely across worker threads using monotonic version Compare-And-Swap updates instead of holding long write locks. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 170.5 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #architecture #programming",
+  "alt_text": "1000x1500 technical infographic for Day 30 of 30 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks \u2014 verified in Python 3.11+ stdlib sandbox (810 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/pinterest_pin.svg",
+  "png_size_bytes": 10151,
+  "png_sha256": "7418180d819fcb178db40c3c08787b3dccfe69b82956c7fc15acbdedb6c183a8",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 13536
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 30/30] Optimistic Compare-And-Swap Saga State Machines in SQLite Without...",
+  "content": "**[Day 30/30] Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks**\n*Track: Zero-Cost Backend, SQLite WAL Queues & Cron Automation \u00b7 810 words \u00b7 2 Python 3.11+ blocks verified in 170.5 ms*\n\nAdvancing multi-step fulfillment sagas safely across worker threads using monotonic version Compare-And-Swap updates instead of holding long write locks.\n\n- **Read Full Ordered Tutorial (`Day 30/30`):** https://faultlessai.whop.site/article/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day30&slug=optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}
