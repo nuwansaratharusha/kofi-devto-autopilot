@@ -1,6 +1,6 @@
 # Faultless AI — Always-On Market Analysis, Trend Research & SEO/GEO Pulse
 
-- **Generated At (UTC):** `2026-12-07T11:45:31Z`
+- **Generated At (UTC):** `2026-12-07T13:45:31Z`
 - **Mode:** `live`
 - **Verified Curriculum Articles:** `29`
 - **Winning Market Pillar:** `pillar_a` (Fault-Tolerant AI & API Guardrails)
@@ -9,9 +9,9 @@
 
 ## 1. 3-Pillar Market Demand & Funnel Split
 
-- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `92.1%` · `13` live signals · `13` articles · `207` views · `6` clicks (`2.9%` CTR) · `$0.00` net
-- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `5.9%` · `1` live signals · `9` articles · `107` views · `0` clicks (`0.0%` CTR) · `$0.00` net
-- **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `2.1%` · `1` live signals · `7` articles · `47` views · `0` clicks (`0.0%` CTR) · `$0.00` net
+- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `94.0%` · `14` live signals · `13` articles · `222` views · `6` clicks (`2.7%` CTR) · `$0.00` net
+- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `6.0%` · `1` live signals · `9` articles · `111` views · `0` clicks (`0.0%` CTR) · `$0.00` net
+- **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `0.0%` · `0` live signals · `7` articles · `47` views · `0` clicks (`0.0%` CTR) · `$0.00` net
 
 ## 2. Top Scored Developer & AI Trend Signals
 
@@ -23,6 +23,6 @@
 
 ## 3. Actionable Funnel & Conversion Recommendations
 
-- Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (92.1% live developer demand share).
+- Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.0% live developer demand share).
 - Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).
 - Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes.
