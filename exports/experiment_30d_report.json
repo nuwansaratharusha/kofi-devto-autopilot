@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:45:59Z",
+  "generated_at": "2026-12-07T22:26:33Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -138,7 +138,7 @@
     "patreon": {
       "channel": "patreon",
       "posts_prepared": 30,
-      "posts_remote_id_logged": 29,
+      "posts_remote_id_logged": 30,
       "views": 42,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -234,7 +234,7 @@
     "medium": {
       "channel": "medium",
       "posts_prepared": 30,
-      "posts_remote_id_logged": 17,
+      "posts_remote_id_logged": 19,
       "views": 17,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -252,7 +252,7 @@
     "substack": {
       "channel": "substack",
       "posts_prepared": 30,
-      "posts_remote_id_logged": 29,
+      "posts_remote_id_logged": 30,
       "views": 0,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -360,7 +360,7 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 30,
-        "posts_remote_id_logged": 29,
+        "posts_remote_id_logged": 30,
         "views": 42,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -416,7 +416,7 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 30,
-        "posts_remote_id_logged": 17,
+        "posts_remote_id_logged": 19,
         "views": 17,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (17 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -426,7 +426,7 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 30,
-        "posts_remote_id_logged": 29,
+        "posts_remote_id_logged": 30,
         "views": 0,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."

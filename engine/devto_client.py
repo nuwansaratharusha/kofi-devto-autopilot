@@ -66,6 +66,22 @@ def sanitize_devto_tags(raw_tags: list[str]) -> list[str]:
 _DAY_PREFIX_RE = re.compile(r"^\s*\[Day\s+\d+\s*/\s*\d+\]\s*", re.IGNORECASE)
 
 
+PILLAR_DISCUSSION_PROMPTS: dict[str, str] = {
+    "pillar_a": (
+        "💬 **Discussion:** What's the nastiest LLM retry storm, stalled stream, or runaway token bill "
+        "you've hit in production Python? Drop your setup or edge cases below — I read and reply to every comment."
+    ),
+    "pillar_b": (
+        "💬 **Discussion:** At what concurrency threshold did you outgrow SQLite WAL "
+        "(or replace Redis/Celery with it) in your stack? Share your numbers in the comments."
+    ),
+    "pillar_c": (
+        "💬 **Discussion:** How are you handling webhook replay deduplication and payout reconciliation "
+        "across gateways? Curious what broke first in your pipeline."
+    ),
+}
+
+
 def format_ordered_curriculum_navigator(
     article: ArticleRecord,
     series_articles: list[ArticleRecord],
@@ -73,7 +89,7 @@ def format_ordered_curriculum_navigator(
     impulse_checkout_url: str = "",
     configured_ls_url: str = "",
 ) -> str:
-    """Render a collapsible ascending `Day 01 -> Day N` curriculum index for DEV.to articles."""
+    """Render a discussion prompt and collapsible ascending `Day 01 -> Day N` curriculum index for DEV.to articles."""
     ordered = sorted(
         [a for a in series_articles if a.series_day is not None],
         key=lambda a: (int(a.series_day or 0), a.slug),
@@ -82,7 +98,13 @@ def format_ordered_curriculum_navigator(
         return ""
 
     max_day = int(ordered[-1].series_day or len(ordered))
+    discussion_prompt = PILLAR_DISCUSSION_PROMPTS.get(
+        article.pillar,
+        PILLAR_DISCUSSION_PROMPTS["pillar_a"],
+    )
     lines = [
+        discussion_prompt,
+        "",
         f"<details>",
         f"<summary><strong>📚 Ordered Python &amp; AI Reliability Curriculum — Days 01 to {max_day:02d} (Click to Expand)</strong></summary>",
         "",

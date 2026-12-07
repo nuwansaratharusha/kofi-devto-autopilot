@@ -60,7 +60,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 3. [DEV.to #python] Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands (7 pts · 4 comments)
+### 3. [DEV.to #python] Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands (7 pts · 5 comments)
 - Open Thread: https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
