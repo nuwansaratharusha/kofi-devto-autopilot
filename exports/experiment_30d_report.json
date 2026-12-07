@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:30:18Z",
+  "generated_at": "2026-12-07T01:35:13Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -305,7 +305,7 @@
       "pillar": "pillar_b",
       "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
       "articles_verified": 7,
-      "views": 94,
+      "views": 99,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -313,13 +313,13 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (94 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (99 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pillar_c": {
       "pillar": "pillar_c",
       "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
       "articles_verified": 7,
-      "views": 32,
+      "views": 37,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -327,7 +327,7 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (32 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (37 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "diagnostics": {
@@ -556,8 +556,14 @@
       {
         "tag": "backend",
         "articles": 9,
-        "total_views": 136,
-        "avg_views_per_article": 15.11
+        "total_views": 141,
+        "avg_views_per_article": 15.67
+      },
+      {
+        "tag": "sqlite",
+        "articles": 8,
+        "total_views": 116,
+        "avg_views_per_article": 14.5
       },
       {
         "tag": "performance",
@@ -566,10 +572,10 @@
         "avg_views_per_article": 14.5
       },
       {
-        "tag": "sqlite",
-        "articles": 8,
-        "total_views": 111,
-        "avg_views_per_article": 13.88
+        "tag": "database",
+        "articles": 3,
+        "total_views": 40,
+        "avg_views_per_article": 13.33
       },
       {
         "tag": "devops",
@@ -582,23 +588,15 @@
         "articles": 11,
         "total_views": 134,
         "avg_views_per_article": 12.18
-      },
-      {
-        "tag": "database",
-        "articles": 3,
-        "total_views": 35,
-        "avg_views_per_article": 11.67
       }
     ],
     "underperforming_tags": [
-      "programming",
-      "fintech",
-      "sql"
+      "fintech"
     ],
     "underperforming_pillars": [],
     "trending_recommendations": [
       "Double down on highest-velocity tags (#automation, #architecture, #backend) via live DEV.to & HN trend harvesting.",
-      "Auto-demoted low-CTR static tags (#programming, #fintech, #sql) below live AI/MCP/SQLite trending signals."
+      "Auto-demoted low-CTR static tags (#fintech) below live AI/MCP/SQLite trending signals."
     ]
   }
 }

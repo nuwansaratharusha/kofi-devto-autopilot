@@ -714,8 +714,14 @@ def build_insights_payload(
             }
         )
 
-    total_views = sum(item["views"] for item in curriculum_series)
-    total_clicks = sum(item["clicks"] for item in curriculum_series)
+    total_views = max(
+        sum(item["views"] for item in curriculum_series),
+        sum(r["views"] for r in ch_rollups.values()),
+    )
+    total_clicks = max(
+        sum(item["clicks"] for item in curriculum_series),
+        sum(r["clicks"] for r in ch_rollups.values()),
+    )
     total_reactions = sum(r["reactions"] for r in ch_rollups.values())
     total_comments = sum(r["comments"] for r in ch_rollups.values())
     total_eng = max(total_reactions + total_comments, total_clicks)

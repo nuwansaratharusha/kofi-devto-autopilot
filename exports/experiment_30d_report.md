@@ -38,8 +38,8 @@
 | Pillar Track | Verified Posts | Views | Clicks | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `pillar_a` (Fault-Tolerant AI & API Guardrails) | 11 | 135 | 5 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 7 | 94 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 7 | 32 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 7 | 99 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 7 | 37 | 0 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 
 ---
 
@@ -69,11 +69,11 @@
 | :--- | :--- | :--- | :--- |
 | `#automation` | `1` | `25` | `25.00` |
 | `#architecture` | `7` | `110` | `15.71` |
-| `#backend` | `9` | `136` | `15.11` |
+| `#backend` | `9` | `141` | `15.67` |
+| `#sqlite` | `8` | `116` | `14.50` |
 | `#performance` | `2` | `29` | `14.50` |
-| `#sqlite` | `8` | `111` | `13.88` |
-| `#devops` | `3` | `39` | `13.00` |
+| `#database` | `3` | `40` | `13.33` |
 
 ### Trend Harvester Directives
 - Double down on highest-velocity tags (#automation, #architecture, #backend) via live DEV.to & HN trend harvesting.
-- Auto-demoted low-CTR static tags (#programming, #fintech, #sql) below live AI/MCP/SQLite trending signals.
+- Auto-demoted low-CTR static tags (#fintech) below live AI/MCP/SQLite trending signals.
