@@ -53,7 +53,7 @@
 | `devto` | `LIVE_ACTIVE` | 30 / 30 | None | Top-of-funnel reach confirmed (237 views, 6 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
 | `canonical_site` | `LIVE_ACTIVE` | 30 / 30 | None | Low reach & zero conversions (81 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 30 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
-| `medium` | `LIVE_ACTIVE` | 16 / 30 | None | Low reach & zero conversions (17 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `medium` | `LIVE_ACTIVE` | 17 / 30 | None | Low reach & zero conversions (17 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `substack` | `LIVE_ACTIVE` | 29 / 30 | None | Low reach & zero conversions (0 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `x` | `LIVE_ACTIVE` | 6 / 30 | None | Low reach & zero conversions (6 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 
