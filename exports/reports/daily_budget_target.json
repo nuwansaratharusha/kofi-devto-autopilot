@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T11:45:45Z",
-  "evaluated_at_utc": "2026-12-07T11:45:45Z",
-  "evaluated_at_colombo": "Dec 7, 2026 \u00b7 5:15 PM IST",
+  "updated_at": "2026-12-07T11:46:05Z",
+  "evaluated_at_utc": "2026-12-07T11:46:05Z",
+  "evaluated_at_colombo": "Dec 7, 2026 \u00b7 5:16 PM IST",
   "timezone": "Asia/Colombo",
   "cutoff_label": "3:30 PM Asia/Colombo",
   "anchor_start_iso": "2026-12-06T15:30:00+05:30",
@@ -15,9 +15,9 @@
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
     "window_label": "Dec 7 \u00b7 3:30 PM \u2192 Dec 8 \u00b7 3:30 PM IST",
     "cutoff_epoch_ms": 1796724000000,
-    "seconds_remaining": 80054,
-    "countdown_hms": "22h 14m 14s",
-    "countdown_short": "22h 14m",
+    "seconds_remaining": 80034,
+    "countdown_hms": "22h 13m 54s",
+    "countdown_short": "22h 13m",
     "paid_orders": 0,
     "free_orders": 0,
     "gross_usd": 0.0,
@@ -153,11 +153,11 @@
     "badge_class": "badge-warn"
   },
   "reach_forecast": {
-    "evaluated_at_utc": "2026-12-07T11:45:45Z",
+    "evaluated_at_utc": "2026-12-07T11:46:05Z",
     "cutoff_label": "3:30 PM Asia/Colombo",
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
-    "hours_remaining": 22.24,
-    "window_scale": 0.9267,
+    "hours_remaining": 22.23,
+    "window_scale": 0.9263,
     "observed_baseline": {
       "verified_articles": 29,
       "total_views": 361,
