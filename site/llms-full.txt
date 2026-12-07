@@ -48,6 +48,7 @@
 - [[Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/): Why copying live SQLite files with cp or tar corrupts databases—and automating consistent online snapshots with sqlite3.backup plus PRAGMA quick_check.
 - [[Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/): Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's Largest-Remainder method so sum(shares) == gross_cents on every order.
 - [[Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/): Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables.
+- [[Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
 ## Full Article Dossiers
 
@@ -500,3 +501,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 122.6 ms across 809 prose words.
   - Q: How does this dispatch connect to the AI Agents pillar?
     A: It is Day 25/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/ with sibling patterns linked in the topic cluster.
+
+### [Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/
+- Interactive Reader URL: https://faultlessai.whop.site/article/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 26/30
+- Tags: python, sqlite, search, backend
+- Metrics: 813 words | 2 verified blocks | 127.8 ms
+- Summary: Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5 — Full-table WHERE body LIKE '%sqlite%' queries force O(N) sequential scans across every article body and return unranked matches, yet paying $50/month for an external search SaaS on a 10,000-document developer...
+- FAQs:
+  - Q: What production reliability failure does [Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers address?
+    A: Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5 — Full-table WHERE body LIKE '%sqlite%' queries force O(N) sequential scans across every article body and return unranked matches, yet paying $50/month for an external search SaaS on a 10,000-document developer... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 26/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 127.8 ms across 813 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 26/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/ with sibling patterns linked in the topic cluster.

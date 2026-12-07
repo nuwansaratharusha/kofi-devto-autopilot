@@ -105,6 +105,12 @@ def format_ordered_curriculum_navigator(
         "Full ordered archive & interactive reader: [faultlessai.whop.site](https://faultlessai.whop.site/)"
     )
     lines.append("</details>")
+    lines.append("")
+    lines.append(
+        f"> 📖 **Interactive Reader & Runnable `.py` Downloads (`Days 01 → {max_day:02d}`):** "
+        f"Read cleanly with 1-click code copy, support with a **$2 One-Time Tip**, or grab the **$6 Complete Code Pack** at "
+        f"**[faultlessai.whop.site/article/{article.slug}](https://faultlessai.whop.site/article/{article.slug})**."
+    )
 
     if (
         impulse_checkout_url.strip()

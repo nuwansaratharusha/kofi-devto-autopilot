@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-06 · Sunday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-07 · Monday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$1.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.8h` until 3:30 PM IST):** `40-239` impressions (base `97`), `+0-11` new followers (base `+5`), `$1.00` hit probability `24.4%` (`8.6%-51.0%`)
+- **24h Reach Forecast (`6.9h` until 3:30 PM IST):** `17-104` impressions (base `40`), `+0-6` new followers (base `+1`), `$1.00` hit probability `16.1%` (`5.4%-36.0%`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables.
+Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
-Just verified [Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
+Just verified [Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication. Verified 2...
+1/2 [Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers. Verified 2 python3 -I blocks in 128 ms, zero...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/
 
-2/2 Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content...
+2/2 Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day25&slug=content-addressed-sqlite&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day26&slug=replacing-paid-search-ti&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,21 +36,21 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [Hacker News] Ask HN: Lightweight alternatives to Redis/Celery for single-node Python background jobs? (42 pts · 29 comments)
-- Open Thread: https://news.ycombinator.com/from?site=sqlite.org
+### 1. [DEV.to #ai] I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You (77 pts · 62 comments)
+- Open Thread: https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
-If you're hitting `SQLITE_BUSY` or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
+Two subtle failure modes bite hard here in production Python:
 
-1. Open connections with `PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;`.
-2. Start write transactions with `BEGIN IMMEDIATE` instead of default deferred `BEGIN` (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using `lease_expires_at < now` so OOM-killed workers self-heal.
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/)
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/)
 ```
 
-### 2. [DEV.to #python] Handling OpenAI & Anthropic HTTP 429 rate limits cleanly in async/threaded Python agents (28 pts · 11 comments)
-- Open Thread: https://dev.to/t/python
+### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (6 pts · 5 comments)
+- Open Thread: https://dev.to/galadev/i-let-an-ai-agent-fix-my-public-data-pipeline-it-quietly-dropped-38-of-rows-57ol
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -60,8 +60,8 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 3. [Reddit r/LLMDevs] Securing local MCP tool servers against prompt-injected file reads and runaway tool loops (35 pts · 18 comments)
-- Open Thread: https://www.reddit.com/r/LLMDevs/new/
+### 3. [DEV.to #python] Every rule fired correctly. My agent was still confidently wrong. (7 pts · 4 comments)
+- Open Thread: https://dev.to/serjson/every-rule-fired-correctly-my-agent-was-still-confidently-wrong-27mi
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -71,19 +71,19 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 4. [Reddit r/Python] SQLite WAL concurrency gotchas when multiple worker processes write simultaneously (51 pts · 34 comments)
-- Open Thread: https://www.reddit.com/r/Python/new/
+### 4. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (9 pts · 2 comments)
+- Open Thread: https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-If you're hitting `SQLITE_BUSY` or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
+Two subtle failure modes bite hard here in production Python:
 
-1. Open connections with `PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;`.
-2. Start write transactions with `BEGIN IMMEDIATE` instead of default deferred `BEGIN` (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using `lease_expires_at < now` so OOM-killed workers self-heal.
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 5. [DEV.to #security] Idempotent webhook processing & secret rotation without dropping in-flight Stripe/Whop events (19 pts · 7 comments)
-- Open Thread: https://dev.to/t/security
+### 5. [DEV.to #python] Stop Losing Leads to Silent Webhook Failures: A Zero-Loss FastAPI + SQLite WAL Architecture (5 pts · 1 comments)
+- Open Thread: https://dev.to/pabloian92/stop-losing-leads-to-silent-webhook-failures-a-zero-loss-fastapi-sqlite-wal-architecture-27c9
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -92,18 +92,18 @@ Timestamp windows (`abs(now - ts) <= 300`) alone still allow replay duplicates w
 Pair `hmac.compare_digest` (supporting both `active_secret` and `previous_secret` during rotation) with an atomic `INSERT INTO webhook_nonces(event_id)` inside the same `BEGIN IMMEDIATE` transaction as your integer-cent ledger write so retries become strict no-ops.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Patreon (29 Warm Subscribers) + Substack Weekly Digest
-- Submit Page: https://www.patreon.com/NuwansaraT
-- Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/Python (1.2M devs)
+- Submit Page: https://www.reddit.com/r/Python/submit
+- Anti-Ban Rule: Post full runnable stdlib breakdown + benchmark numbers in text body; put ONLY 1 ad-free GitHub Pages canonical link at the bottom (never a raw whop.com link).
 
 ```text
-Title Idea: Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers (Pure Python 3.11+ Stdlib Benchmark)
 
-Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables.
+Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-06
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-07
 ```

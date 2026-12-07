@@ -22,7 +22,7 @@ Today's lab tackles What actually happens when 10 parallel Python AI agents writ
 
 What we verified inside an isolated `python3 -I` sandbox (178.2 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (25/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (26/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/
