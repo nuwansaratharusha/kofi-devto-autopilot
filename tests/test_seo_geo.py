@@ -371,8 +371,10 @@ class TestSeoGeoEngine(unittest.TestCase):
 
             sample_post = cfg.site_dir / "posts" / live_articles[0].slug / "index.html"
             orig_post = sample_post.read_text(encoding="utf-8")
+            mutated_post = orig_post.replace("</article>", "<table><tr><td>bad</td></tr></table>`backtick`</article>", 1)
+            self.assertNotEqual(mutated_post, orig_post)
             sample_post.write_text(
-                orig_post.replace("</div>\n        </article>", "<table><tr><td>bad</td></tr></table>`backtick`</div>\n        </article>"),
+                mutated_post,
                 encoding="utf-8",
             )
             neg_post = audit_site_seo_geo(cfg.site_dir, articles=live_articles, base_url=cfg.canonical_base_url)
