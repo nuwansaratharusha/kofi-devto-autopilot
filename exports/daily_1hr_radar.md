@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$1.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`5.0h` until 3:30 PM IST):** `12-76` impressions (base `31`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
+- **24h Reach Forecast (`4.9h` until 3:30 PM IST):** `12-73` impressions (base `30`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
