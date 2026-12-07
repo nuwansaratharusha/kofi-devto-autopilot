@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$1.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`4.4h` until 3:30 PM IST):** `11-67` impressions (base `27`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
+- **24h Reach Forecast (`4.2h` until 3:30 PM IST):** `11-65` impressions (base `27`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/)
 ```
 
-### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (6 pts · 6 comments)
+### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (6 pts · 7 comments)
 - Open Thread: https://dev.to/galadev/i-let-an-ai-agent-fix-my-public-data-pipeline-it-quietly-dropped-38-of-rows-57ol
 - Reply Angle (ZERO-LINK Profile Magnet):
 
