@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$1.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`4.2h` until 3:30 PM IST):** `11-65` impressions (base `27`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
+- **24h Reach Forecast (`2.2h` until 3:30 PM IST):** `6-33` impressions (base `14`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You (78 pts · 64 comments)
+### 1. [DEV.to #ai] I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You (80 pts · 64 comments)
 - Open Thread: https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/)
 ```
 
-### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (6 pts · 7 comments)
+### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (6 pts · 8 comments)
 - Open Thread: https://dev.to/galadev/i-let-an-ai-agent-fix-my-public-data-pipeline-it-quietly-dropped-38-of-rows-57ol
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -71,7 +71,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 4. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (9 pts · 2 comments)
+### 4. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (10 pts · 2 comments)
 - Open Thread: https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -82,14 +82,15 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 5. [DEV.to #python] Stop Losing Leads to Silent Webhook Failures: A Zero-Loss FastAPI + SQLite WAL Architecture (5 pts · 1 comments)
-- Open Thread: https://dev.to/pabloian92/stop-losing-leads-to-silent-webhook-failures-a-zero-loss-fastapi-sqlite-wal-architecture-27c9
+### 5. [DEV.to #python] gc.collect() after every task held the GIL 61–81% of the time. (7 pts · 1 comments)
+- Open Thread: https://dev.to/harishteens/gccollect-after-every-task-held-the-gil-61-81-of-the-time-5g1e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-Timestamp windows (`abs(now - ts) <= 300`) alone still allow replay duplicates within the 5-minute window whenever an upstream webhook retries after a timeout.
+Two subtle failure modes bite hard here in production Python:
 
-Pair `hmac.compare_digest` (supporting both `active_secret` and `previous_secret` during rotation) with an atomic `INSERT INTO webhook_nonces(event_id)` inside the same `BEGIN IMMEDIATE` transaction as your integer-cent ledger write so retries become strict no-ops.
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
 ## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/Python (1.2M devs)

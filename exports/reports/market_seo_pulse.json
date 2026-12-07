@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:45:31Z",
+  "generated_at": "2026-12-07T07:45:35Z",
   "date_colombo": "2026-12-07",
   "offline": false,
   "verified_articles": 27,
@@ -23,7 +23,7 @@
       "publication_url": "https://faultlessai.substack.com",
       "source_mode": "archive_api_v1",
       "remote_posts_checked": 12,
-      "posts_matched": 26,
+      "posts_matched": 27,
       "reactions_total": 0,
       "comments_total": 0,
       "engagement_total": 0
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 1,
+      "inserted": 3,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -54,7 +54,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
         "score": 0,
-        "composite_score": 89.2441
+        "composite_score": 89.376
       },
       {
         "pillar": "pillar_a",
@@ -93,25 +93,25 @@
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
         "articles_count": 12,
-        "views": 145,
+        "views": 160,
         "clicks": 5,
         "engagement": 5,
-        "ctr_pct": 3.45,
+        "ctr_pct": 3.12,
         "net_usd": 0.0,
         "live_trend_candidates": 14,
-        "market_demand_share_pct": 94.0
+        "market_demand_share_pct": 94.3
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 8,
-        "views": 104,
+        "views": 107,
         "clicks": 0,
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
         "live_trend_candidates": 1,
-        "market_demand_share_pct": 6.0
+        "market_demand_share_pct": 5.7
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -129,7 +129,7 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 197,
+        "views": 209,
         "clicks": 5,
         "reactions": 1,
         "comments": 4
@@ -153,13 +153,13 @@
         "comments": 0
       },
       "canonical_site": {
-        "views": 63,
+        "views": 68,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
       },
       "x": {
-        "views": 3,
+        "views": 4,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
@@ -213,7 +213,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.3% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 71 views) on X and Substack Notes."
     ]
@@ -248,7 +248,7 @@
     "cycle_num": 1,
     "net_usd": 0.0,
     "target_usd": 1.0,
-    "countdown_short": "4h 13m",
+    "countdown_short": "2h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
