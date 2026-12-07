@@ -50,7 +50,7 @@
       <div class="kpi">
         <div class="kpi-lbl">Daily $1.00 Target (3:30 PM IST)</div>
         <div class="kpi-val">$0.00 / $1.00</div>
-        <div class="kpi-sub">Runway: 0.00d · $1.00 left (5h 03m)</div>
+        <div class="kpi-sub">Runway: 0.00d · $1.00 left (4h 57m)</div>
       </div>
       <div class="kpi">
         <div class="kpi-lbl">30-Day $100+ Net Target</div>
@@ -65,7 +65,7 @@
       <div class="kpi">
         <div class="kpi-lbl">24h Reach &amp; Follower Forecast</div>
         <div class="kpi-val">12–76 Views</div>
-        <div class="kpi-sub">Base 32 views · +0–6 followers · $1 odds 3.9%</div>
+        <div class="kpi-sub">Base 31 views · +0–6 followers · $1 odds 3.9%</div>
       </div>
     </div>
 
@@ -117,7 +117,7 @@ Just verified [Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Syn
 1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/)</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_1">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_2" /> <span><strong>[DEV.to #python]</strong> I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>6 reactions/pts · 5 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two subtle failure modes bite hard here in production Python:
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/)</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_1">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_2" /> <span><strong>[DEV.to #python]</strong> I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>6 reactions/pts · 6 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two subtle failure modes bite hard here in production Python:
 
 1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/galadev/i-let-an-ai-agent-fix-my-public-data-pipeline-it-quietly-dropped-38-of-rows-57ol" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_2">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_3" /> <span><strong>[DEV.to #python]</strong> Every rule fired correctly. My agent was still confidently wrong.</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>7 reactions/pts · 4 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two subtle failure modes bite hard here in production Python:

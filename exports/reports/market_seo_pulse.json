@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:55:45Z",
+  "generated_at": "2026-12-07T05:01:26Z",
   "date_colombo": "2026-12-07",
   "offline": false,
   "verified_articles": 26,
@@ -89,7 +89,7 @@
         "ctr_pct": 3.45,
         "net_usd": 0.0,
         "live_trend_candidates": 14,
-        "market_demand_share_pct": 94.2
+        "market_demand_share_pct": 93.9
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -101,7 +101,7 @@
         "ctr_pct": 0.0,
         "net_usd": 0.0,
         "live_trend_candidates": 1,
-        "market_demand_share_pct": 5.8
+        "market_demand_share_pct": 6.1
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -203,7 +203,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.2% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.9% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 71 views) on X and Substack Notes."
     ]
@@ -228,9 +228,9 @@
   },
   "indexnow": {
     "ok": true,
-    "status": "submitted",
-    "status_code": 200,
-    "submitted": 30,
+    "status": "unchanged_cached",
+    "status_code": 0,
+    "submitted": 0,
     "url_count": 30,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
@@ -238,7 +238,7 @@
     "cycle_num": 1,
     "net_usd": 0.0,
     "target_usd": 1.0,
-    "countdown_short": "5h 03m",
+    "countdown_short": "4h 57m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
