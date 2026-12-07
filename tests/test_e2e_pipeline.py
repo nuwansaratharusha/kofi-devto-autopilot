@@ -2153,7 +2153,7 @@ class TestE2ETier2Boundaries(unittest.TestCase):
             plates = {d: resolve_cover_plate(d, site_dir=cfg.site_dir) for d in (1, 30, 31, 60, 61)}
             self.assertEqual(plates[1]["rel_file"], "art_plates/day01.jpg")
             self.assertEqual(plates[30]["rel_file"], "art_plates/day30.jpg")
-            self.assertEqual(plates[31]["rel_file"], "art_plates/day31.svg")
+            self.assertEqual(plates[31]["rel_file"], "art_plates/day31.jpg")
             self.assertEqual(plates[60]["rel_file"], "art_plates/day60.svg")
             self.assertEqual(plates[61]["rel_file"], "art_plates/day61.svg")
             self.assertEqual(len({p["plate_id"] for p in plates.values()}), 5)
@@ -2581,7 +2581,7 @@ class TestE2ETier3CrossFeature(unittest.TestCase):
                 series_day=31,
             )
             meta = get_article_art_metadata(art31, cfg)
-            self.assertTrue(meta["cover_url"].endswith("/art_plates/day31.svg"))
+            self.assertTrue(meta["cover_url"].endswith("/art_plates/day31.jpg"))
             svg = render_pin_svg(art31, cfg)
             self.assertIn("DAY 31/60 SERIES", svg)
             png = render_pin_png_bytes(art31, cfg)
@@ -3106,6 +3106,9 @@ class TestE2ETier3CrossFeature(unittest.TestCase):
                 if d <= 30:
                     self.assertTrue(item["cover_url"].endswith(f"/art_plates/day{d:02d}.jpg"))
                     self.assertEqual(item["series_denominator"], 30)
+                elif (cfg.site_dir / "art_plates" / f"day{d:02d}.jpg").is_file():
+                    self.assertTrue(item["cover_url"].endswith(f"/art_plates/day{d:02d}.jpg"))
+                    self.assertEqual(item["series_denominator"], 60)
                 else:
                     self.assertTrue(item["cover_url"].endswith(f"/art_plates/day{d:02d}.svg"))
                     self.assertEqual(item["series_denominator"], 60)
@@ -3240,7 +3243,10 @@ class TestE2ETier4RealWorldScenarios(unittest.TestCase):
             self.assertEqual(r32["series_day"], 32)
             self.assertEqual(r33["series_day"], 33)
             for d in (31, 32, 33):
-                self.assertTrue((cfg.site_dir / "art_plates" / f"day{d}.svg").is_file())
+                self.assertTrue(
+                    (cfg.site_dir / "art_plates" / f"day{d}.jpg").is_file()
+                    or (cfg.site_dir / "art_plates" / f"day{d}.svg").is_file()
+                )
             for r in (r31, r32, r33):
                 pkts = json.loads(Path(r["articles_batch"][0]["listing_packets_json"]).read_text(encoding="utf-8"))
                 self.assertLessEqual(pkts["max_storefront_links_observed"], 2)
@@ -3278,7 +3284,8 @@ class TestE2ETier4RealWorldScenarios(unittest.TestCase):
             self.assertEqual(series_day_denominator(61), 90)
             self.assertEqual(series_day_denominator(62), 90)
             svg_plates = {p.name for p in (cfg.site_dir / "art_plates").glob("day*.svg")}
-            self.assertEqual(len(svg_plates), 32)
+            extra_jpgs = {p.name for p in (cfg.site_dir / "art_plates").glob("day*.jpg") if int(p.stem[3:]) > 30}
+            self.assertEqual(len(svg_plates) + len(extra_jpgs), 32)
 
             srv = ThreadingHTTPServer(("127.0.0.1", 0), create_dashboard_handler(cfg))
             port = srv.server_address[1]

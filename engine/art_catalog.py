@@ -11,45 +11,57 @@ from engine.config import AppConfig
 from engine.models import ArticleRecord
 
 DAY_CAPTIONS: dict[int, str] = {
-    1: "Plate I — Knife-Switch Telegraph Shunt & Fuse Arc · Chiaroscuro Impasto Oil · Faultless AI Collection",
-    2: "Plate II — Walnut Gravity Chute & Brass Quarantine Gate · Isometric Gouache Maquette · Faultless AI Collection",
+    1: "Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection",
+    2: "Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection",
     3: "Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection",
-    4: "Plate IV — Desynchronized Brass Metronomes Before the Surge · Editorial Print & Gouache · Faultless AI Collection",
+    4: "Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection",
     5: "Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection",
-    6: "Plate VI — Wax-Seal Vault Cylinder & Anti-Replay Ratchet Cutaway · Chiaroscuro Oil & Ink · Faultless AI Collection",
+    6: "Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection",
     7: "Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection",
     8: "Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection",
     9: "Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection",
     10: "Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection",
-    11: "Plate XI — Copper Clepsydra & Measured Droplet Escapement · Sculptural Oil & Gouache · Faultless AI Collection",
+    11: "Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection",
     12: "Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection",
     13: "Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection",
     14: "Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection",
     15: "Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection",
     16: "Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection",
-    17: "Plate XVII — Crystal Loupe & Counterfeit Mask Balance · Chiaroscuro Oil Still-Life · Faultless AI Collection",
+    17: "Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection",
     18: "Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection",
-    19: "Plate XIX — Radial Brass-Nib Aperture Ledger · Prussian Ink & Gold Leaf · Faultless AI Collection",
+    19: "Plate XIX — Cerulean Bay Sailors · Plein-Air Oil · Faultless AI Collection",
     20: "Plate XX — Oculus Rotunda Scholars · Oil & Gouache · Faultless AI Collection",
-    21: "Plate XXI — Clockwork Vine Inside a Wardian Glass Terrarium · Oil & Gouache · Faultless AI Collection",
-    22: "Plate XXII — Acyclic Terraced Brass Aqueduct Maquette · Tactile Risograph & Ink · Faultless AI Collection",
+    21: "Plate XXI — Hillside Veranda Silk Weavers · Colored Pencil · Faultless AI Collection",
+    22: "Plate XXII — Sandstone Plateau Balloonists · Plein-Air Oil · Faultless AI Collection",
     23: "Plate XXIII — Lakeside Pavilion Painter · Impasto Oil · Faultless AI Collection",
-    24: "Plate XXIV — Diamond-Cutter's Vernier Caliper & Remainder Coin · Macro Chiaroscuro Oil · Faultless AI Collection",
-    25: "Plate XXV — Master Copper Intaglio Matrix & Wax Seal · Sepia Printmaking Study · Faultless AI Collection",
-    26: "Plate XXVI — Optical Crystal Prism & Walnut Card-Catalog Study · Chiaroscuro Oil & Gouache · Faultless AI Collection",
-    27: "Plate XXVII — Clockwork Automaton Hand Under Specimen Bell-Jar Airlock · Scientific Gouache & Ink · Faultless AI Collection",
-    28: "Plate XXVIII — Twelve-Cube Apothecary Archive & Brass Telemetry Shears · Woodblock & Risograph · Faultless AI Collection",
-    29: "Plate XXIX — Fractured Hourglass & Brass Budget Governor Nocturne · Chiaroscuro Impasto Oil · Faultless AI Collection",
-    30: "Plate XXX — Lock-Free Swiss Escapement Blueprint on Vellum · Horological Ink & Gouache · Faultless AI Collection",
+    24: "Plate XXIV — Mountain Dome Astronomers · Oil & Gouache · Faultless AI Collection",
+    25: "Plate XXV — Colonnade Sea Cartographers · Colored Pencil · Faultless AI Collection",
+    26: "Plate XXVI — Botanical Pavilion Chess · Colored Pencil & Pastel · Faultless AI Collection",
+    27: "Plate XXVII — Stepped Limestone Fountains · Colored Pencil · Faultless AI Collection",
+    28: "Plate XXVIII — Skylit Prism Atelier · Oil & Gouache · Faultless AI Collection",
+    29: "Plate XXIX — Travertine Keystone Masons · Plein-Air Oil · Faultless AI Collection",
+    30: "Plate XXX — Hilltop Glass Pavilion Ensemble · Plein-Air Oil · Faultless AI Collection",
+    31: "Plate XXXI — Sunlit Fjord Glasshouse Barge · Plein-Air Oil · Faultless AI Collection",
+    32: "Plate XXXII — Golden-Hour Windmill Sails · Impasto Oil · Faultless AI Collection",
+    33: "Plate XXXIII — Sunbeam Lagoon Glassblowers · Oil & Gouache · Faultless AI Collection",
+    34: "Plate XXXIV — Sunlit Canopy Skybridge · Colored Pencil & Gouache · Faultless AI Collection",
+    35: "Plate XXXV — Sun-Drenched Salt-Flat Sails · Plein-Air Oil · Faultless AI Collection",
+    36: "Plate XXXVI — Cliffside Fresnel Sunburst · Impasto Oil · Faultless AI Collection",
+    37: "Plate XXXVII — Sunrise Alpine Funicular · Plein-Air Oil · Faultless AI Collection",
+    38: "Plate XXXVIII — Sunbeam Oculus Map Rotunda · Gouache & Oil · Faultless AI Collection",
+    39: "Plate XXXIX — Golden-Hour Water Terraces · Colored Pencil & Oil · Faultless AI Collection",
+    40: "Plate XL — Sunlit Pier Bronze Chimes · Plein-Air Oil · Faultless AI Collection",
+    41: "Plate XLI — Sunbeam Equatorial Sundial · Impasto Oil · Faultless AI Collection",
+    42: "Plate XLII — Golden Sunrise River Regatta · Plein-Air Oil · Faultless AI Collection",
 }
 
 _ARCHIVAL_PALETTES: tuple[tuple[str, str, str, str, str], ...] = (
-    ("#12161f", "#1e2636", "#b45309", "#f59e0b", "#f8f5ee"),  # Midnight Chiaroscuro & Brass
-    ("#f6f1e7", "#ebe3d3", "#1e3a5f", "#c2410c", "#1f242d"),  # Cotton-Rag Risograph & Vermilion
-    ("#13201c", "#1d312b", "#0f766e", "#5eead4", "#f4f7f5"),  # Wardian Emerald & Verdigris
-    ("#f7f3eb", "#ede5d5", "#854d0e", "#b45309", "#26221e"),  # Horological Vellum & Brushed Gold
-    ("#1a1625", "#2a233b", "#6d28d9", "#e9d5ff", "#faf7ff"),  # Celestial Astrolabe Nocturne
-    ("#231917", "#382723", "#9f1239", "#fda4af", "#fbf5f3"),  # Venetian Wax-Seal & Walnut
+    ("#1d4e89", "#3874b5", "#d97706", "#fde68a", "#ffffff"),  # Sunlit Cerulean & Golden Hour
+    ("#1e5b70", "#2f859e", "#ea580c", "#fed7aa", "#fffbeb"),  # Turquoise Fjord & Morning Sunbeam
+    ("#25577a", "#4a89b0", "#ca8a04", "#fef08a", "#f8fafc"),  # Alpine Sky & Sunburst Gold
+    ("#1f513f", "#34785c", "#d97706", "#fde047", "#fefce8"),  # Canopy Sunshaft Emerald & Amber
+    ("#2c4a7c", "#5279b5", "#e11d48", "#fecdd3", "#fff1f2"),  # Sunrise Horizon & Cumulus Glow
+    ("#335c67", "#5c8d9c", "#b45309", "#fcd34d", "#fffbeb"),  # Lagoon Daylight & Warm Limestone
 )
 
 _STYLE_TITLES: tuple[str, ...] = (
@@ -186,17 +198,21 @@ def resolve_cover_plate(
     series_day: int,
     site_dir: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Resolve deterministic 1:1 cover plate for Days 1..30 (JPG) and Day 31+ (unique SVG, no % 30 collision)."""
+    """Resolve deterministic 1:1 cover plate for Days 1..30 (JPG), upcoming pre-painted sunlit Day 31+ JPGs, and SVG fallback."""
     day_num = max(1, int(series_day))
     plate_key = f"day{day_num:02d}"
-    if day_num <= 30:
-        rel_file = f"art_plates/{plate_key}.jpg"
-        caption = DAY_CAPTIONS[day_num]
+    jpg_rel = f"art_plates/{plate_key}.jpg"
+    if day_num <= 30 or (site_dir is not None and (Path(site_dir) / jpg_rel).is_file()):
+        roman_fb = _to_roman(day_num)
+        caption = DAY_CAPTIONS.get(
+            day_num,
+            f"Plate {roman_fb} — Sunlit Plein-Air Study · Oil & Gouache · Faultless AI Collection",
+        )
         return {
             "day": day_num,
             "plate_id": plate_key,
             "plate_caption": caption,
-            "rel_file": rel_file,
+            "rel_file": jpg_rel,
             "is_svg": False,
         }
 

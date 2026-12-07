@@ -83,7 +83,7 @@
           <div class="e-content">
             <figure class="article-lead-art">
               <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day28.jpg" width="1200" height="675" alt="Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python)" />
-              <figcaption>Plate XXVIII — Twelve-Cube Apothecary Archive &amp; Brass Telemetry Shears · Woodblock &amp; Risograph · Faultless AI Collection</figcaption>
+              <figcaption>Plate XXVIII — Skylit Prism Atelier · Oil &amp; Gouache · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-why-raw-event-logging-fills-0-free-tier-di">Why Raw Event Logging Fills $0 Free-Tier Disks in Days</h2>
 <p>Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent volumes and slowing down dashboard queries. Pre-aggregating metrics into 60-second UTC epoch buckets (<code>epoch // 60 * 60</code>) via <code>ON CONFLICT DO UPDATE</code> bounds storage to a constant <code>1,440</code> rows per route per day regardless of traffic spikes!</p>

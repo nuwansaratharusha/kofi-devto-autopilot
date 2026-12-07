@@ -83,7 +83,7 @@
           <div class="e-content">
             <figure class="article-lead-art">
               <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day30.jpg" width="1200" height="675" alt="Running Multi-Step AI Workflows in SQLite Without Long Write Locks (Optimistic Compare-And-Swap Sagas)" />
-              <figcaption>Plate XXX — Lock-Free Swiss Escapement Blueprint on Vellum · Horological Ink &amp; Gouache · Faultless AI Collection</figcaption>
+              <figcaption>Plate XXX — Hilltop Glass Pavilion Ensemble · Plein-Air Oil · Faultless AI Collection</figcaption>
             </figure>
 <h2 id="sec-1-why-holding-sqlite-locks-across-multi-seco">Why Holding SQLite Locks Across Multi-Second Saga Steps Kills Throughput</h2>
 <p>Multi-step workflows (<code>draft -&gt; verified -&gt; blogger_posted -&gt; pinterest_pinned</code>) must call external APIs that take hundreds of milliseconds per step. Holding <code>BEGIN IMMEDIATE</code> open while waiting on Google Blogger or Pinterest blocks every other writer in the process; yet reading a row, calling an API unlocked, and running an unconditional <code>UPDATE workflows SET state = ? WHERE id = ?</code> silently overwrites concurrent updates!</p>
