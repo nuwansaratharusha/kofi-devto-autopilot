@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$1.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.8h` until 3:30 PM IST):** `16-103` impressions (base `40`), `+0-6` new followers (base `+1`), `$1.00` hit probability `16.1%` (`5.4%-36.0%`)
+- **24h Reach Forecast (`5.1h` until 3:30 PM IST):** `12-76` impressions (base `32`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You (77 pts · 62 comments)
+### 1. [DEV.to #ai] I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You (78 pts · 64 comments)
 - Open Thread: https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 

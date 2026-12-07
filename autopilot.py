@@ -43,6 +43,7 @@ from engine.experiment import (
 from engine.exporter import export_article_bundle, load_bundle_texts
 from engine.growth_radar import generate_daily_growth_radar
 from engine.harvester import harvest_signals
+from engine.market_pulse import run_market_seo_pulse
 from engine.models import PILLAR_META, SERIES_30D_NAME, VALID_CHANNELS, series_day_denominator
 from engine.nasio_client import (
     NasioWebhookError,
@@ -1264,6 +1265,38 @@ def cmd_audit_seo_geo(
         for warn in audit.get("warnings") or []:
             print(f"  WARN : {warn}")
     return audit
+
+
+def cmd_pulse_market_seo(
+    config: AppConfig,
+    *,
+    offline: bool = False,
+    force_indexnow: bool = False,
+    limit: int = 15,
+    as_json: bool = False,
+) -> dict[str, Any]:
+    """Execute continuous Market Analysis, 9-source Trend Research, Conversion Radar & SEO/GEO Pulse."""
+    pulse = run_market_seo_pulse(
+        config,
+        offline=offline,
+        force_indexnow=force_indexnow,
+        trend_limit=limit,
+        rebuild_site_fn=lambda cfg: cmd_build_site(cfg, as_json=False),
+    )
+    if as_json:
+        print(json.dumps(pulse, indent=2))
+    else:
+        ma = pulse["market_analysis"]
+        seo = pulse["seo_geo"]
+        idx = pulse["indexnow"]
+        print(
+            f"Market & SEO/GEO Pulse ({pulse['date_colombo']} · {'offline' if offline else 'live'}): "
+            f"winner={ma['winning_market_pillar']} | "
+            f"trends_persisted={pulse['trend_research']['persisted_count']} | "
+            f"seo_passed={seo['passed']} ({seo['checked_posts']} posts) | "
+            f"indexnow={idx['status']} ({idx['submitted']}/{idx['url_count']})"
+        )
+    return pulse
 
 
 def cmd_list_articles(
@@ -2589,6 +2622,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("--site-dir", default=None, help="Optional static site directory override")
     p_audit.add_argument("--json", action="store_true", help="Emit JSON output")
 
+    p_pulse = sub.add_parser(
+        "pulse-market-seo",
+        help="Run always-on Market Analysis, 9-source Trend Research, Conversion Radar & SEO/GEO + IndexNow pulse",
+    )
+    p_pulse.add_argument("--limit", type=int, default=15, help="Max scored trend candidates to inspect (default: 15)")
+    p_pulse.add_argument("--offline", action="store_true", help="Run deterministically without live network requests")
+    p_pulse.add_argument("--force-indexnow", action="store_true", help="Force live IndexNow submission even if URL digest is unchanged")
+    p_pulse.add_argument("--json", action="store_true", help="Emit JSON output")
+
     p_list = sub.add_parser(
         "list-articles",
         help="List curriculum articles in ascending series_day order with channel live status",
@@ -2683,6 +2725,15 @@ def main(argv: Optional[list[str]] = None) -> int:
                 as_json=args.json,
             )
             return 0 if audit_res.get("passed") else 1
+        if args.command == "pulse-market-seo":
+            pulse_res = cmd_pulse_market_seo(
+                config,
+                offline=args.offline,
+                force_indexnow=args.force_indexnow,
+                limit=args.limit,
+                as_json=args.json,
+            )
+            return 0 if pulse_res["seo_geo"].get("passed") else 1
         if args.command == "list-articles":
             cmd_list_articles(
                 config,

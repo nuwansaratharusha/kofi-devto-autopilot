@@ -1,0 +1,60 @@
+name: Always-On Market Analysis, Trend Research & SEO/GEO Radar
+
+on:
+  schedule:
+    # Every 4 hours at :15 UTC (01:45, 05:45, 09:45, 13:45, 17:45 & 21:45 Asia/Colombo — 24/7 cloud companion)
+    - cron: '15 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kofi-devto-autopilot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  market-seo-geo-pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      BRAND_NAME: ${{ vars.BRAND_NAME || 'Faultless AI' }}
+      AUTHOR_NAME: ${{ vars.AUTHOR_NAME || 'Tharusha Nuwansara' }}
+      TIMEZONE: 'Asia/Colombo'
+      DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY || '' }}
+      DEVTO_ORGANIZATION_ID: ${{ vars.DEVTO_ORGANIZATION_ID || secrets.DEVTO_ORGANIZATION_ID || '16720' }}
+      WHOP_COMPANY_ID: ${{ vars.WHOP_COMPANY_ID || secrets.WHOP_COMPANY_ID || 'biz_Af4z3lgivbct7t' }}
+      WHOP_STORE_URL: ${{ vars.WHOP_STORE_URL || secrets.WHOP_STORE_URL || 'https://whop.com/tharusha-nuwansara' }}
+      WHOP_FREE_CHECKOUT_URL: ${{ vars.WHOP_FREE_CHECKOUT_URL || secrets.WHOP_FREE_CHECKOUT_URL || 'https://whop.com/checkout/plan_rNDWoO6bujfMk/' }}
+      WHOP_MICRO_CHECKOUT_URL: ${{ vars.WHOP_MICRO_CHECKOUT_URL || secrets.WHOP_MICRO_CHECKOUT_URL || 'https://whop.com/checkout/plan_CAcJaGu00Zr9N/' }}
+      WHOP_IMPULSE_CHECKOUT_URL: ${{ vars.WHOP_IMPULSE_CHECKOUT_URL || secrets.WHOP_IMPULSE_CHECKOUT_URL || 'https://whop.com/checkout/plan_xZHuNiWiiXNuQ/' }}
+      WHOP_PAID_CHECKOUT_URL: ${{ vars.WHOP_PAID_CHECKOUT_URL || secrets.WHOP_PAID_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/' }}
+      WHOP_CHALLENGE_CHECKOUT_URL: ${{ vars.WHOP_CHALLENGE_CHECKOUT_URL || secrets.WHOP_CHALLENGE_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/' }}
+      WHOP_API_KEY: ${{ secrets.WHOP_API_KEY || '' }}
+      WHOP_FORUM_EXPERIENCE_ID: ${{ vars.WHOP_FORUM_EXPERIENCE_ID || secrets.WHOP_FORUM_EXPERIENCE_ID || '' }}
+      PATREON_URL: ${{ vars.PATREON_URL || secrets.PATREON_URL || 'https://www.patreon.com/NuwansaraT' }}
+      SUBSTACK_PUBLICATION_URL: ${{ vars.SUBSTACK_PUBLICATION_URL || 'https://faultlessai.substack.com' }}
+      CANONICAL_BASE_URL: ${{ vars.CANONICAL_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      DAILY_BUDGET_START_ISO: ${{ vars.DAILY_BUDGET_START_ISO || '2026-12-06T15:30:00+05:30' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib-only)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Market Analysis, Trend Research & SEO/GEO Pulse
+        run: python3 autopilot.py pulse-market-seo --json
+
+      - name: Commit & push updated market intelligence, radar & SEO/GEO state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/ site/ exports/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(radar): 24/7 cloud market analysis, trend research & SEO/GEO pulse"
+            git pull --rebase origin main
+            git push origin main
+          fi

@@ -1,0 +1,246 @@
+{
+  "generated_at": "2026-12-07T04:55:45Z",
+  "date_colombo": "2026-12-07",
+  "offline": false,
+  "verified_articles": 26,
+  "rebuilt_site": false,
+  "analytics_sync": {
+    "mode": "live",
+    "devto_error": "'DevtoClient' object has no attribute 'sync_analytics'",
+    "whop_error": "type object 'WhopClient' has no attribute 'from_config'",
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 26,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
+  },
+  "trend_research": {
+    "raw_count": 0,
+    "scored_count": 15,
+    "persisted_count": {
+      "inserted": 2,
+      "boosted": 0,
+      "demoted_static": 0
+    },
+    "top_signals": [
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "Shubhamsaboo/awesome-llm-apps: 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source",
+        "source": "github_rest",
+        "source_url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+        "score": 0,
+        "composite_score": 100.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
+        "score": 0,
+        "composite_score": 89.2441
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots \ud83d\ude08",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
+        "score": 0,
+        "composite_score": 88.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
+        "source": "github_rest",
+        "source_url": "https://github.com/langgenius/dify",
+        "score": 0,
+        "composite_score": 54.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
+        "source": "github_rest",
+        "source_url": "https://github.com/Panniantong/Agent-Reach",
+        "score": 0,
+        "composite_score": 52.0
+      }
+    ]
+  },
+  "market_analysis": {
+    "winning_market_pillar": "pillar_a",
+    "winning_market_pillar_label": "Fault-Tolerant AI & API Guardrails",
+    "pillars": {
+      "pillar_a": {
+        "pillar": "pillar_a",
+        "label": "Fault-Tolerant AI & API Guardrails",
+        "articles_count": 11,
+        "views": 145,
+        "clicks": 5,
+        "engagement": 5,
+        "ctr_pct": 3.45,
+        "net_usd": 0.0,
+        "live_trend_candidates": 14,
+        "market_demand_share_pct": 94.2
+      },
+      "pillar_b": {
+        "pillar": "pillar_b",
+        "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "articles_count": 8,
+        "views": 102,
+        "clicks": 0,
+        "engagement": 0,
+        "ctr_pct": 0.0,
+        "net_usd": 0.0,
+        "live_trend_candidates": 1,
+        "market_demand_share_pct": 5.8
+      },
+      "pillar_c": {
+        "pillar": "pillar_c",
+        "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "articles_count": 7,
+        "views": 37,
+        "clicks": 0,
+        "engagement": 0,
+        "ctr_pct": 0.0,
+        "net_usd": 0.0,
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
+      }
+    },
+    "top_channel": "devto",
+    "channel_totals": {
+      "devto": {
+        "views": 185,
+        "clicks": 5,
+        "reactions": 1,
+        "comments": 4
+      },
+      "patreon": {
+        "views": 0,
+        "clicks": 0,
+        "reactions": 0,
+        "comments": 0
+      },
+      "substack": {
+        "views": 0,
+        "clicks": 0,
+        "reactions": 0,
+        "comments": 0
+      },
+      "whop": {
+        "views": 33,
+        "clicks": 0,
+        "reactions": 0,
+        "comments": 0
+      },
+      "canonical_site": {
+        "views": 63,
+        "clicks": 0,
+        "reactions": 0,
+        "comments": 0
+      },
+      "x": {
+        "views": 3,
+        "clicks": 0,
+        "reactions": 0,
+        "comments": 0
+      }
+    },
+    "high_view_zero_click_articles": [
+      {
+        "slug": "eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4",
+        "series_day": 5,
+        "title": "Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover",
+        "views": 25,
+        "clicks": 0
+      },
+      {
+        "slug": "atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea",
+        "series_day": 11,
+        "title": "Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts",
+        "views": 22,
+        "clicks": 0
+      },
+      {
+        "slug": "cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42",
+        "series_day": 13,
+        "title": "Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
+        "views": 22,
+        "clicks": 0
+      },
+      {
+        "slug": "content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709",
+        "series_day": 25,
+        "title": "Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication",
+        "views": 17,
+        "clicks": 0
+      },
+      {
+        "slug": "replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679",
+        "series_day": 2,
+        "title": "Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI",
+        "views": 16,
+        "clicks": 0
+      }
+    ],
+    "high_intent_clicked_articles": [
+      {
+        "slug": "zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6",
+        "series_day": 1,
+        "title": "Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs",
+        "views": 71,
+        "clicks": 5,
+        "ctr_pct": 7.04
+      }
+    ],
+    "recommendations": [
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.2% live developer demand share).",
+      "Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).",
+      "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 71 views) on X and Substack Notes."
+    ]
+  },
+  "radar": {
+    "date": "2026-12-07",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
+    "live_threads_count": 0
+  },
+  "seo_geo": {
+    "passed": true,
+    "checked_posts": 26,
+    "errors": [],
+    "checks": {
+      "robots_txt": true,
+      "llms_txt": true,
+      "llms_full_txt": true,
+      "sitemap_xml": true,
+      "posts_passed": 26,
+      "posts_total": 26
+    }
+  },
+  "indexnow": {
+    "ok": true,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 30,
+    "url_count": 30,
+    "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
+  },
+  "daily_target": {
+    "cycle_num": 1,
+    "net_usd": 0.0,
+    "target_usd": 1.0,
+    "countdown_short": "5h 03m",
+    "verdict": "IN PROGRESS"
+  },
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+}
