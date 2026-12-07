@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T07:45:35Z",
+  "generated_at": "2026-12-07T11:45:11Z",
   "date_colombo": "2026-12-07",
   "offline": false,
-  "verified_articles": 27,
+  "verified_articles": 29,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,8 +11,8 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 58,
-      "posts_matched": 27,
+      "remote_posts_checked": 62,
+      "posts_matched": 29,
       "views_total": 33,
       "engagement_total": 0,
       "pinned_views_total": 2,
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 3,
+      "inserted": 1,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -63,7 +63,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
         "score": 0,
-        "composite_score": 88.0
+        "composite_score": 87.4515
       },
       {
         "pillar": "pillar_a",
@@ -92,26 +92,26 @@
       "pillar_a": {
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
-        "articles_count": 12,
-        "views": 160,
-        "clicks": 5,
-        "engagement": 5,
-        "ctr_pct": 3.12,
+        "articles_count": 13,
+        "views": 207,
+        "clicks": 6,
+        "engagement": 6,
+        "ctr_pct": 2.9,
         "net_usd": 0.0,
         "live_trend_candidates": 14,
-        "market_demand_share_pct": 94.3
+        "market_demand_share_pct": 94.2
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
-        "articles_count": 8,
+        "articles_count": 9,
         "views": 107,
         "clicks": 0,
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
         "live_trend_candidates": 1,
-        "market_demand_share_pct": 5.7
+        "market_demand_share_pct": 5.8
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -129,13 +129,13 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 209,
-        "clicks": 5,
-        "reactions": 1,
+        "views": 210,
+        "clicks": 6,
+        "reactions": 2,
         "comments": 4
       },
       "patreon": {
-        "views": 0,
+        "views": 42,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
@@ -153,13 +153,13 @@
         "comments": 0
       },
       "canonical_site": {
-        "views": 68,
+        "views": 71,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
       },
       "x": {
-        "views": 4,
+        "views": 5,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
@@ -207,15 +207,23 @@
         "slug": "zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6",
         "series_day": 1,
         "title": "Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs",
-        "views": 71,
+        "views": 114,
         "clicks": 5,
-        "ctr_pct": 7.04
+        "ctr_pct": 4.39
+      },
+      {
+        "slug": "shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3",
+        "series_day": 27,
+        "title": "Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+",
+        "views": 19,
+        "clicks": 1,
+        "ctr_pct": 5.26
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.3% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.2% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).",
-      "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 71 views) on X and Substack Notes."
+      "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes."
     ]
   },
   "radar": {
@@ -225,30 +233,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 27,
+    "checked_posts": 29,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 27,
-      "posts_total": 27
+      "posts_passed": 29,
+      "posts_total": 29
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 31,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 33,
+    "url_count": 33,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 1,
+    "cycle_num": 2,
     "net_usd": 0.0,
-    "target_usd": 1.0,
-    "countdown_short": "2h 13m",
+    "target_usd": 2.0,
+    "countdown_short": "22h 14m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

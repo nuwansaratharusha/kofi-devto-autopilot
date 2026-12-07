@@ -28,9 +28,9 @@ TAG_SYNONYMS = {
 }
 
 PILLAR_COMMUNITY_TAGS: dict[str, list[str]] = {
-    "pillar_a": ["python", "ai", "programming", "opensource"],
-    "pillar_b": ["python", "webdev", "database", "devops"],
-    "pillar_c": ["python", "webdev", "security", "programming"],
+    "pillar_a": ["python", "ai"],
+    "pillar_b": ["python", "database"],
+    "pillar_c": ["python", "security"],
 }
 
 

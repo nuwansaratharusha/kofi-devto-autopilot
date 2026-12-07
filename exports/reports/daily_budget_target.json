@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T10:23:14Z",
-  "evaluated_at_utc": "2026-12-07T10:23:14Z",
-  "evaluated_at_colombo": "Dec 7, 2026 \u00b7 3:53 PM IST",
+  "updated_at": "2026-12-07T11:45:45Z",
+  "evaluated_at_utc": "2026-12-07T11:45:45Z",
+  "evaluated_at_colombo": "Dec 7, 2026 \u00b7 5:15 PM IST",
   "timezone": "Asia/Colombo",
   "cutoff_label": "3:30 PM Asia/Colombo",
   "anchor_start_iso": "2026-12-06T15:30:00+05:30",
@@ -15,9 +15,9 @@
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
     "window_label": "Dec 7 \u00b7 3:30 PM \u2192 Dec 8 \u00b7 3:30 PM IST",
     "cutoff_epoch_ms": 1796724000000,
-    "seconds_remaining": 85005,
-    "countdown_hms": "23h 36m 45s",
-    "countdown_short": "23h 36m",
+    "seconds_remaining": 80054,
+    "countdown_hms": "22h 14m 14s",
+    "countdown_short": "22h 14m",
     "paid_orders": 0,
     "free_orders": 0,
     "gross_usd": 0.0,
@@ -153,13 +153,13 @@
     "badge_class": "badge-warn"
   },
   "reach_forecast": {
-    "evaluated_at_utc": "2026-12-07T10:23:14Z",
+    "evaluated_at_utc": "2026-12-07T11:45:45Z",
     "cutoff_label": "3:30 PM Asia/Colombo",
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
-    "hours_remaining": 23.61,
-    "window_scale": 0.9838,
+    "hours_remaining": 22.24,
+    "window_scale": 0.9267,
     "observed_baseline": {
-      "verified_articles": 28,
+      "verified_articles": 29,
       "total_views": 361,
       "total_clicks": 6,
       "total_reactions": 2,
@@ -169,27 +169,27 @@
       "paid_orders": 0,
       "patreon_followers_baseline": 29,
       "channel_assets": {
-        "devto": 28,
-        "whop": 28,
+        "devto": 29,
+        "whop": 29,
         "patreon": 27,
         "substack": 27,
         "medium": 12,
-        "canonical_site": 28,
-        "x": 28
+        "canonical_site": 29,
+        "x": 29
       }
     },
     "channels": [
       {
         "channel": "devto",
         "label": "DEV.to (@tharushanuwansara)",
-        "assets_live": 28,
+        "assets_live": 29,
         "status": "active",
         "observed_views": 210,
         "observed_clicks": 6,
         "impressions": {
           "conservative": 15,
-          "base": 30,
-          "upside": 66
+          "base": 29,
+          "upside": 64
         },
         "clicks": {
           "conservative": 0,
@@ -202,19 +202,19 @@
           "upside": 3
         },
         "expected_paid_orders_base": 0.018,
-        "rationale": "28 live posts (210 cumulative views, 6 clicks); 3x/day tag feed discovery."
+        "rationale": "29 live posts (210 cumulative views, 6 clicks); 3x/day tag feed discovery."
       },
       {
         "channel": "whop",
         "label": "Whop Storefront & Forum",
-        "assets_live": 28,
+        "assets_live": 29,
         "status": "active",
         "observed_views": 33,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 6,
+          "conservative": 5,
           "base": 15,
-          "upside": 39
+          "upside": 38
         },
         "clicks": {
           "conservative": 1,
@@ -227,7 +227,7 @@
           "upside": 2
         },
         "expected_paid_orders_base": 0.13,
-        "rationale": "28 forum dispatches + 4 catalog SKUs (1 free lead); high buyer-intent clicks."
+        "rationale": "29 forum dispatches + 4 catalog SKUs (1 free lead); high buyer-intent clicks."
       },
       {
         "channel": "patreon",
@@ -237,9 +237,9 @@
         "observed_views": 42,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 8,
-          "base": 18,
-          "upside": 34
+          "conservative": 7,
+          "base": 17,
+          "upside": 32
         },
         "clicks": {
           "conservative": 1,
@@ -263,8 +263,8 @@
         "observed_clicks": 0,
         "impressions": {
           "conservative": 7,
-          "base": 18,
-          "upside": 47
+          "base": 17,
+          "upside": 44
         },
         "clicks": {
           "conservative": 0,
@@ -288,8 +288,8 @@
         "observed_clicks": 0,
         "impressions": {
           "conservative": 4,
-          "base": 12,
-          "upside": 33
+          "base": 11,
+          "upside": 31
         },
         "clicks": {
           "conservative": 0,
@@ -307,7 +307,7 @@
       {
         "channel": "canonical_site",
         "label": "Canonical Web Hub (SEO & GEO)",
-        "assets_live": 28,
+        "assets_live": 29,
         "status": "active",
         "observed_views": 71,
         "observed_clicks": 0,
@@ -327,19 +327,19 @@
           "upside": 1
         },
         "expected_paid_orders_base": 0.02,
-        "rationale": "28 pages + llms.txt + sitemap.xml + IndexNow search/AI citations."
+        "rationale": "29 pages + llms.txt + sitemap.xml + IndexNow search/AI citations."
       },
       {
         "channel": "x",
         "label": "X (x.com \u00b7 Pinned Thread & Replies)",
-        "assets_live": 28,
+        "assets_live": 29,
         "status": "active",
         "observed_views": 5,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 17,
-          "base": 50,
-          "upside": 131
+          "conservative": 16,
+          "base": 48,
+          "upside": 128
         },
         "clicks": {
           "conservative": 1,
@@ -357,9 +357,9 @@
     ],
     "totals": {
       "impressions": {
-        "conservative": 60,
-        "base": 152,
-        "upside": 374
+        "conservative": 57,
+        "base": 146,
+        "upside": 361
       },
       "clicks": {
         "conservative": 3,
@@ -407,7 +407,7 @@
         "1 personal Whop welcome DM to free-kit lead(s) (1 lead -> $2 Tip = $1.59 net or $6 Pack = $5.36 net)",
         "Pinned 2-post zero-hashtag X thread + 2-3 helpful Python/SQLite replies/day"
       ],
-      "honest_assessment": "With 28 verified posts (361 tracked views, 1.66% CTR) and 29 warm Patreon followers over the next 23.6h until 3:30 PM IST, expect 60-374 impressions (base 152), 0-16 new followers (base 6), and ~32.2% base odds (11.7%-62.8%) of clearing $2.00 net via 1 x $6 Code Pack ($5.36 net), 1 x $5 Patreon tier ($4.35 net), or 2 x $2 Tips ($3.18 net); cold views alone need ~3,009 views for 1 sale."
+      "honest_assessment": "With 29 verified posts (361 tracked views, 1.66% CTR) and 29 warm Patreon followers over the next 22.2h until 3:30 PM IST, expect 57-361 impressions (base 146), 0-16 new followers (base 6), and ~32.2% base odds (11.7%-62.8%) of clearing $2.00 net via 1 x $6 Code Pack ($5.36 net), 1 x $5 Patreon tier ($4.35 net), or 2 x $2 Tips ($3.18 net); cold views alone need ~3,009 views for 1 sale."
     }
   }
 }

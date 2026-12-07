@@ -1,16 +1,16 @@
 # Faultless AI — Always-On Market Analysis, Trend Research & SEO/GEO Pulse
 
-- **Generated At (UTC):** `2026-12-07T07:45:35Z`
+- **Generated At (UTC):** `2026-12-07T11:45:11Z`
 - **Mode:** `live`
-- **Verified Curriculum Articles:** `27`
+- **Verified Curriculum Articles:** `29`
 - **Winning Market Pillar:** `pillar_a` (Fault-Tolerant AI & API Guardrails)
-- **SEO/GEO Audit:** `PASS` (`27/27` posts, `llms.txt=True`, `sitemap.xml=True`)
-- **IndexNow Status:** `unchanged_cached` (`submitted=0`, `url_count=31`)
+- **SEO/GEO Audit:** `PASS` (`29/29` posts, `llms.txt=True`, `sitemap.xml=True`)
+- **IndexNow Status:** `submitted` (`submitted=33`, `url_count=33`)
 
 ## 1. 3-Pillar Market Demand & Funnel Split
 
-- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `94.3%` · `14` live signals · `12` articles · `160` views · `5` clicks (`3.12%` CTR) · `$0.00` net
-- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `5.7%` · `1` live signals · `8` articles · `107` views · `0` clicks (`0.0%` CTR) · `$0.00` net
+- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `94.2%` · `14` live signals · `13` articles · `207` views · `6` clicks (`2.9%` CTR) · `$0.00` net
+- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `5.8%` · `1` live signals · `9` articles · `107` views · `0` clicks (`0.0%` CTR) · `$0.00` net
 - **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `0.0%` · `0` live signals · `7` articles · `47` views · `0` clicks (`0.0%` CTR) · `$0.00` net
 
 ## 2. Top Scored Developer & AI Trend Signals
@@ -23,6 +23,6 @@
 
 ## 3. Actionable Funnel & Conversion Recommendations
 
-- Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.3% live developer demand share).
+- Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.2% live developer demand share).
 - Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).
-- Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 71 views) on X and Substack Notes.
+- Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes.

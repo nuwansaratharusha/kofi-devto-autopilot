@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 29/30] One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token\u2026",
+  "description": "Day 29/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes\u2014and recovering valid partial payloads cleanly. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 60.25 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #llm #tutorial #python #ai",
+  "alt_text": "1000x1500 technical infographic for Day 29 of 30 (Fault-Tolerant AI & API Guardrails): One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python \u2014 verified in Python 3.11+ stdlib sandbox (884 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/pinterest_pin.svg",
+  "png_size_bytes": 11004,
+  "png_sha256": "56e8ae0f37e6a97da3f5eed24f3045d0ba0d5eddaea64b5e6ffb27a38be70a54",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14672
+  }
+}
