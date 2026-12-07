@@ -1,12 +1,13 @@
 {
-  "updated_at": "2026-12-07T10:06:26Z",
-  "evaluated_at_utc": "2026-12-07T10:06:26Z",
-  "evaluated_at_colombo": "Dec 7, 2026 \u00b7 3:36 PM IST",
+  "updated_at": "2026-12-07T10:18:21Z",
+  "evaluated_at_utc": "2026-12-07T10:18:21Z",
+  "evaluated_at_colombo": "Dec 7, 2026 \u00b7 3:48 PM IST",
   "timezone": "Asia/Colombo",
   "cutoff_label": "3:30 PM Asia/Colombo",
   "anchor_start_iso": "2026-12-06T15:30:00+05:30",
-  "target_cents": 100,
-  "target_usd": 1.0,
+  "target_cents": 200,
+  "target_usd": 2.0,
+  "daily_views_target": 1000,
   "active_cycle": {
     "cycle_num": 2,
     "window_start_iso": "2026-12-07T15:30:00+05:30",
@@ -14,17 +15,17 @@
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
     "window_label": "Dec 7 \u00b7 3:30 PM \u2192 Dec 8 \u00b7 3:30 PM IST",
     "cutoff_epoch_ms": 1796724000000,
-    "seconds_remaining": 86013,
-    "countdown_hms": "23h 53m 33s",
-    "countdown_short": "23h 53m",
+    "seconds_remaining": 85298,
+    "countdown_hms": "23h 41m 38s",
+    "countdown_short": "23h 41m",
     "paid_orders": 0,
     "free_orders": 0,
     "gross_usd": 0.0,
     "fee_usd": 0.0,
     "net_cents": 0,
     "net_usd": 0.0,
-    "remaining_cents": 100,
-    "remaining_usd": 1.0,
+    "remaining_cents": 200,
+    "remaining_usd": 2.0,
     "progress_pct": 0.0,
     "met_directly": false,
     "verdict": "IN PROGRESS",
@@ -39,10 +40,10 @@
     "cumulative_net_usd": 0.0,
     "paid_orders": 0,
     "free_orders": 0,
-    "required_through_today_usd": 2.0,
+    "required_through_today_usd": 4.0,
     "days_funded": 0.0,
-    "surplus_cents": -200,
-    "surplus_usd": -2.0,
+    "surplus_cents": -400,
+    "surplus_usd": -4.0,
     "progress_pct": 0.0,
     "streak_days": 0,
     "covered_through_today": false
@@ -59,7 +60,7 @@
       "sku": "daily-dispatch-supporter-tip",
       "gross_usd": 2.0,
       "est_net_usd": 1.59,
-      "days_funded": 1.59,
+      "days_funded": 0.8,
       "checkout_url": "https://whop.com/checkout/plan_CAcJaGu00Zr9N/"
     },
     {
@@ -67,7 +68,7 @@
       "sku": "patreon-supporter-tier",
       "gross_usd": 5.0,
       "est_net_usd": 4.35,
-      "days_funded": 4.35,
+      "days_funded": 2.17,
       "checkout_url": "https://www.patreon.com/NuwansaraT"
     },
     {
@@ -75,7 +76,7 @@
       "sku": "complete-18day-python-reliability-code-pack",
       "gross_usd": 6.0,
       "est_net_usd": 5.36,
-      "days_funded": 5.36,
+      "days_funded": 2.68,
       "checkout_url": "https://whop.com/checkout/plan_xZHuNiWiiXNuQ/"
     },
     {
@@ -83,7 +84,7 @@
       "sku": "production-agent-automation-kit",
       "gross_usd": 14.0,
       "est_net_usd": 12.9,
-      "days_funded": 12.9,
+      "days_funded": 6.45,
       "checkout_url": "https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/"
     },
     {
@@ -91,7 +92,7 @@
       "sku": "nasio-7day-ai-automation-challenge-pack",
       "gross_usd": 15.0,
       "est_net_usd": 13.85,
-      "days_funded": 13.85,
+      "days_funded": 6.92,
       "checkout_url": "https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/"
     }
   ],
@@ -110,10 +111,10 @@
       "gross_usd": 0.0,
       "fee_usd": 0.0,
       "net_usd": 0.0,
-      "target_usd": 1.0,
+      "target_usd": 2.0,
       "progress_pct": 0.0,
-      "ending_balance_cents": -200,
-      "ending_balance_usd": -2.0,
+      "ending_balance_cents": -400,
+      "ending_balance_usd": -4.0,
       "verdict": "IN PROGRESS",
       "badge_class": "badge-warn"
     },
@@ -131,20 +132,32 @@
       "gross_usd": 0.0,
       "fee_usd": 0.0,
       "net_usd": 0.0,
-      "target_usd": 1.0,
+      "target_usd": 2.0,
       "progress_pct": 0.0,
-      "ending_balance_cents": -100,
-      "ending_balance_usd": -1.0,
+      "ending_balance_cents": -200,
+      "ending_balance_usd": -2.0,
       "verdict": "SHORTFALL",
       "badge_class": "badge-warn"
     }
   ],
+  "views_target": {
+    "target_views": 1000,
+    "cycle_num": 2,
+    "cycle_baseline_views": 360,
+    "current_total_views": 361,
+    "cycle_views_gained": 1,
+    "remaining_views": 999,
+    "progress_pct": 0.1,
+    "met_directly": false,
+    "verdict": "IN PROGRESS",
+    "badge_class": "badge-warn"
+  },
   "reach_forecast": {
-    "evaluated_at_utc": "2026-12-07T10:06:26Z",
+    "evaluated_at_utc": "2026-12-07T10:18:21Z",
     "cutoff_label": "3:30 PM Asia/Colombo",
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
-    "hours_remaining": 23.89,
-    "window_scale": 0.9954,
+    "hours_remaining": 23.69,
+    "window_scale": 0.9871,
     "observed_baseline": {
       "verified_articles": 28,
       "total_views": 361,
@@ -176,7 +189,7 @@
         "impressions": {
           "conservative": 15,
           "base": 30,
-          "upside": 67
+          "upside": 66
         },
         "clicks": {
           "conservative": 0,
@@ -200,7 +213,7 @@
         "observed_clicks": 0,
         "impressions": {
           "conservative": 6,
-          "base": 16,
+          "base": 15,
           "upside": 39
         },
         "clicks": {
@@ -251,7 +264,7 @@
         "impressions": {
           "conservative": 7,
           "base": 18,
-          "upside": 48
+          "upside": 47
         },
         "clicks": {
           "conservative": 0,
@@ -301,7 +314,7 @@
         "impressions": {
           "conservative": 3,
           "base": 9,
-          "upside": 25
+          "upside": 24
         },
         "clicks": {
           "conservative": 0,
@@ -326,7 +339,7 @@
         "impressions": {
           "conservative": 17,
           "base": 50,
-          "upside": 133
+          "upside": 132
         },
         "clicks": {
           "conservative": 1,
@@ -345,8 +358,8 @@
     "totals": {
       "impressions": {
         "conservative": 60,
-        "base": 153,
-        "upside": 380
+        "base": 152,
+        "upside": 376
       },
       "clicks": {
         "conservative": 3,
@@ -360,7 +373,7 @@
       }
     },
     "conversion_math": {
-      "target_net_usd": 1.0,
+      "target_net_usd": 2.0,
       "primary_pack_net_usd": 5.36,
       "tip_net_usd": 1.59,
       "observed_ctr_pct": 1.66,
@@ -394,7 +407,7 @@
         "1 personal Whop welcome DM to free-kit lead(s) (1 lead -> $2 Tip = $1.59 net or $6 Pack = $5.36 net)",
         "Pinned 2-post zero-hashtag X thread + 2-3 helpful Python/SQLite replies/day"
       ],
-      "honest_assessment": "With 28 verified posts (361 tracked views, 1.66% CTR) and 29 warm Patreon followers over the next 23.9h until 3:30 PM IST, expect 60-380 impressions (base 153), 0-16 new followers (base 6), and ~32.2% base odds (11.7%-62.8%) of clearing $1.00 net via 1 x $2 Tip ($1.59 net) or 1 x $6 Code Pack ($5.36 net); cold views alone need ~3,009 views for 1 sale."
+      "honest_assessment": "With 28 verified posts (361 tracked views, 1.66% CTR) and 29 warm Patreon followers over the next 23.7h until 3:30 PM IST, expect 60-376 impressions (base 152), 0-16 new followers (base 6), and ~32.2% base odds (11.7%-62.8%) of clearing $2.00 net via 1 x $2 Tip ($1.59 net) or 1 x $6 Code Pack ($5.36 net); cold views alone need ~3,009 views for 1 sale."
     }
   }
 }

@@ -77,6 +77,9 @@ jobs:
       SUBSTACK_PUBLICATION_URL: ${{ vars.SUBSTACK_PUBLICATION_URL || 'https://faultlessai.substack.com' }}
       EXPERIMENT_START_DATE: ${{ vars.EXPERIMENT_START_DATE || '2026-11-18' }}
       EXPERIMENT_END_DATE: ${{ vars.EXPERIMENT_END_DATE || '2026-12-18' }}
+      DAILY_BUDGET_START_ISO: ${{ vars.DAILY_BUDGET_START_ISO || '2026-12-06T15:30:00+05:30' }}
+      DAILY_BUDGET_TARGET_CENTS: ${{ vars.DAILY_BUDGET_TARGET_CENTS || '200' }}
+      DAILY_VIEWS_TARGET: ${{ vars.DAILY_VIEWS_TARGET || '1000' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

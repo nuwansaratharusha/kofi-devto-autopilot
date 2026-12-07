@@ -13,7 +13,8 @@ from engine.models import StoreOrderRecord
 
 COLOMBO_TZ = timezone(timedelta(hours=5, minutes=30))
 DEFAULT_DAILY_BUDGET_START_ISO = "2026-12-06T15:30:00+05:30"
-DEFAULT_DAILY_BUDGET_TARGET_CENTS = 100  # $1.00 net USD / 24h cycle
+DEFAULT_DAILY_BUDGET_TARGET_CENTS = 100  # configurable via DAILY_BUDGET_TARGET_CENTS (e.g. 200 = $2.00/day)
+DEFAULT_DAILY_VIEWS_TARGET = 1000  # configurable via DAILY_VIEWS_TARGET (1,000+ views/day)
 
 
 def _parse_iso_dt(raw: str) -> Optional[datetime]:
@@ -280,6 +281,7 @@ def compute_daily_budget_status(
         "anchor_start_iso": anchor_ist.isoformat(),
         "target_cents": target_cents,
         "target_usd": target_usd,
+        "daily_views_target": max(1, int(getattr(config, "daily_views_target", DEFAULT_DAILY_VIEWS_TARGET))),
         "active_cycle": {
             "cycle_num": active_cycle_num,
             "window_start_iso": active_start_ist.isoformat(),
@@ -331,23 +333,81 @@ def compute_daily_budget_status(
     }
 
 
+def compute_daily_views_status(
+    db: PipelineDatabase,
+    config: AppConfig,
+    *,
+    active_cycle_num: int,
+) -> dict[str, Any]:
+    """Track 24h (3:30 PM -> 3:30 PM IST) new cross-platform views against `daily_views_target` (default 1,000)."""
+    target_views = max(1, int(getattr(config, "daily_views_target", DEFAULT_DAILY_VIEWS_TARGET)))
+    current_total_views = sum(max(0, int(m.views or 0)) for m in db.list_channel_metrics())
+
+    ledger_path = config.project_root / "state" / "daily_views_ledger.json"
+    baselines: dict[str, int] = {}
+    if ledger_path.is_file():
+        try:
+            raw = json.loads(ledger_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("cycle_baselines"), dict):
+                baselines = {str(k): max(0, int(v)) for k, v in raw["cycle_baselines"].items()}
+        except (OSError, ValueError, TypeError):
+            baselines = {}
+
+    c_key = str(max(1, int(active_cycle_num)))
+    if c_key not in baselines:
+        baselines[c_key] = 0 if int(active_cycle_num) <= 1 else current_total_views
+        try:
+            ledger_path.parent.mkdir(parents=True, exist_ok=True)
+            ledger_path.write_text(
+                json.dumps({"cycle_baselines": baselines, "updated_at": utc_now_iso()}, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        except OSError:
+            pass
+
+    baseline_views = min(baselines.get(c_key, 0), current_total_views)
+    gained_views = max(0, current_total_views - baseline_views)
+    remaining_views = max(0, target_views - gained_views)
+    progress_pct = round(min(100.0, (gained_views / float(target_views)) * 100.0), 1)
+    met_directly = gained_views >= target_views
+
+    return {
+        "target_views": target_views,
+        "cycle_num": max(1, int(active_cycle_num)),
+        "cycle_baseline_views": baseline_views,
+        "current_total_views": current_total_views,
+        "cycle_views_gained": gained_views,
+        "remaining_views": remaining_views,
+        "progress_pct": progress_pct,
+        "met_directly": met_directly,
+        "verdict": "MET DIRECTLY" if met_directly else "IN PROGRESS",
+        "badge_class": "badge-verified" if met_directly else "badge-warn",
+    }
+
+
 def persist_daily_budget_checkpoint(
     db: PipelineDatabase,
     config: AppConfig,
     *,
     now_utc: Optional[datetime] = None,
 ) -> dict[str, Any]:
-    """Compute and persist the Daily $1.00 Budget Target ledger + 24h reach forecast to state/ and exports/."""
+    """Compute and persist the Daily Revenue & Views Target ledger + 24h reach forecast to state/ and exports/."""
     from engine.reach_forecast import compute_24h_reach_forecast
 
     orders = db.list_store_orders()
     status = compute_daily_budget_status(orders, config, now_utc=now_utc)
+    views_status = compute_daily_views_status(
+        db,
+        config,
+        active_cycle_num=int(status["active_cycle"]["cycle_num"]),
+    )
     reach_forecast = compute_24h_reach_forecast(db, config, now_utc=now_utc, daily_budget=status)
     state_path = config.project_root / "state" / "daily_budget_target.json"
     export_path = config.exports_dir / "reports" / "daily_budget_target.json"
     payload = {
         "updated_at": utc_now_iso(),
         **status,
+        "views_target": views_status,
         "reach_forecast": reach_forecast,
     }
     for path in (state_path, export_path):

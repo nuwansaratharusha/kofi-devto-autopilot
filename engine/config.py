@@ -108,6 +108,7 @@ class AppConfig:
     experiment_end_date: str = "2026-12-18"
     daily_budget_start_iso: str = "2026-12-06T15:30:00+05:30"
     daily_budget_target_cents: int = 100
+    daily_views_target: int = 1000
     daily_budget_cutoff_hour: int = 15
     daily_budget_cutoff_minute: int = 30
 
@@ -310,6 +311,8 @@ class AppConfig:
 
         raw_budget_cents = env_map.get("DAILY_BUDGET_TARGET_CENTS", "100").strip()
         budget_cents = int(raw_budget_cents) if raw_budget_cents.isdigit() and int(raw_budget_cents) > 0 else 100
+        raw_views_target = env_map.get("DAILY_VIEWS_TARGET", "1000").strip()
+        views_target = int(raw_views_target) if raw_views_target.isdigit() and int(raw_views_target) > 0 else 1000
         raw_cut_hr = env_map.get("DAILY_BUDGET_CUTOFF_HOUR", "15").strip()
         cut_hr = int(raw_cut_hr) if raw_cut_hr.isdigit() and 0 <= int(raw_cut_hr) <= 23 else 15
         raw_cut_min = env_map.get("DAILY_BUDGET_CUTOFF_MINUTE", "30").strip()
@@ -373,6 +376,7 @@ class AppConfig:
             experiment_end_date=env_map.get("EXPERIMENT_END_DATE", "2026-12-18").strip() or "2026-12-18",
             daily_budget_start_iso=budget_start_iso,
             daily_budget_target_cents=budget_cents,
+            daily_views_target=views_target,
             daily_budget_cutoff_hour=cut_hr,
             daily_budget_cutoff_minute=cut_min,
         )

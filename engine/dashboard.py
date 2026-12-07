@@ -3119,6 +3119,27 @@ def render_insights_dashboard_html(
         for wp in (rf_conv.get("warm_conversion_paths") or [])
     )
 
+    tgt_u = float(db_budget.get("target_usd", 1.0))
+    vt_stat = db_budget.get("views_target") or {
+        "target_views": int(db_budget.get("daily_views_target", 1000)),
+        "cycle_num": int(db_budget["active_cycle"]["cycle_num"]),
+        "cycle_baseline_views": int(rf_obs.get("total_views", 0)),
+        "current_total_views": int(rf_obs.get("total_views", 0)),
+        "cycle_views_gained": 0,
+        "remaining_views": int(db_budget.get("daily_views_target", 1000)),
+        "progress_pct": 0.0,
+        "met_directly": False,
+        "verdict": "IN PROGRESS",
+        "badge_class": "badge-warn",
+    }
+    vt_target = int(vt_stat["target_views"])
+    vt_gained = int(vt_stat["cycle_views_gained"])
+    vt_total = int(vt_stat["current_total_views"])
+    vt_rem = int(vt_stat["remaining_views"])
+    vt_pct = float(vt_stat["progress_pct"])
+    vt_verdict = str(vt_stat["verdict"])
+    vt_badge = str(vt_stat["badge_class"])
+
     reach_forecast_overview_html = f"""        <section id="reach-forecast-band" class="cf-band" aria-labelledby="reach-forecast-heading">
           <div class="cf-panel">
             <div class="cf-panel-head">
@@ -3128,7 +3149,7 @@ def render_insights_dashboard_html(
                   <span class="badge tabular">{rf_hours:.1f}h UNTIL 3:30 PM IST CUTOFF</span>
                   <span class="badge tabular">BASELINE: {int(rf_obs.get("total_views", 0))} VIEWS · {float(rf_obs.get("observed_ctr_pct", 0.0)):.2f}% CTR · {int(rf_obs.get("patreon_followers_baseline", 29))} PATREON FOLLOWERS</span>
                 </div>
-                <h2 id="reach-forecast-heading" class="cf-panel-title">Expected 24h Reach, Follower Growth &amp; $1.00 Conversion Math</h2>
+                <h2 id="reach-forecast-heading" class="cf-panel-title">Expected 24h Reach, {vt_target:,}+ Daily Views Target &amp; ${tgt_u:.2f} Conversion Math</h2>
                 <p class="cf-panel-subtitle">{html.escape(rf_assess)}</p>
               </div>
               <div class="cta-row">
@@ -3140,7 +3161,7 @@ def render_insights_dashboard_html(
               <div class="cf-kpi-cell">
                 <span class="cf-kpi-kicker">Expected Views (Cons / Base / Up)</span>
                 <span class="cf-kpi-number tabular">{rf_imp["conservative"]} – {rf_imp["upside"]}</span>
-                <span class="cf-kpi-sub">Base projection: <strong>{rf_imp["base"]}</strong> across 7 channels</span>
+                <span class="cf-kpi-sub">Base projection: <strong>{rf_imp["base"]}</strong> vs <strong>{vt_target:,}/day</strong> goal</span>
               </div>
               <div class="cf-kpi-cell">
                 <span class="cf-kpi-kicker">Expected Clicks</span>
@@ -3153,7 +3174,7 @@ def render_insights_dashboard_html(
                 <span class="cf-kpi-sub">Base: <strong>+{rf_fol["base"]}</strong> net new followers/subs</span>
               </div>
               <div class="cf-kpi-cell">
-                <span class="cf-kpi-kicker">$1.00 Hit Probability</span>
+                <span class="cf-kpi-kicker">${tgt_u:.2f} Hit Probability</span>
                 <span class="cf-kpi-number tabular">{rf_prob["base"]:.1f}%</span>
                 <span class="cf-kpi-sub">Range: {rf_prob["conservative"]:.1f}% – {rf_prob["upside"]:.1f}% (needs ~{rf_req_v["base"]:,} cold views or 1 warm sale)</span>
               </div>
@@ -3193,11 +3214,11 @@ def render_insights_dashboard_html(
           <div class="cf-panel">
             <div class="cf-panel-head">
               <div>
-                <span class="topic-label" style="margin-bottom:0.15rem;">Traffic-to-$1.00-Net Conversion Math</span>
-                <h2 id="revenue-forecast-heading" class="cf-panel-title">24h Reach Forecast &amp; Required Traffic to Clear $1.00 Net</h2>
+                <span class="topic-label" style="margin-bottom:0.15rem;">Traffic-to-${tgt_u:.2f}-Net &amp; {vt_target:,}+ Views Conversion Math</span>
+                <h2 id="revenue-forecast-heading" class="cf-panel-title">24h Reach Forecast &amp; Required Traffic to Clear ${tgt_u:.2f} Net + {vt_target:,} Views</h2>
                 <p class="cf-panel-subtitle">{html.escape(rf_assess)}</p>
               </div>
-              <span class="badge badge-verified tabular">$1.00 Hit Odds: {rf_prob["conservative"]:.1f}% / {rf_prob["base"]:.1f}% / {rf_prob["upside"]:.1f}%</span>
+              <span class="badge badge-verified tabular">${tgt_u:.2f} Hit Odds: {rf_prob["conservative"]:.1f}% / {rf_prob["base"]:.1f}% / {rf_prob["upside"]:.1f}%</span>
             </div>
             <div class="cf-two-col" style="margin-top:0.85rem;">
               <div class="card">
@@ -3226,10 +3247,21 @@ def render_insights_dashboard_html(
         else f"${abs(float(rw_stat['surplus_usd'])):.2f} needed today"
     )
     active_rem_label = (
-        "Today's $1.00 net target cleared!"
+        f"Today's ${tgt_u:.2f} net target cleared!"
         if ac_cyc["met_directly"]
         else f"${ac_cyc['remaining_usd']:.2f} net needed before {ac_cyc['window_end_label']}"
     )
+    views_rem_label = (
+        f"Today's {vt_target:,}+ views target cleared!"
+        if vt_stat["met_directly"]
+        else f"{vt_rem:,} new views needed in Cycle #{ac_cyc['cycle_num']} (cumulative: {vt_total:,})"
+    )
+    pack_days = round(5.36 / max(0.01, tgt_u), 2)
+    tip_days = round(1.59 / max(0.01, tgt_u), 2)
+    pt_days = round(4.35 / max(0.01, tgt_u), 2)
+    pro_days = round(12.90 / max(0.01, tgt_u), 2)
+    ch_days = round(13.85 / max(0.01, tgt_u), 2)
+    whop_cashout_days = round(10.0 / max(0.01, tgt_u), 1)
     cycle_rows_html: list[str] = []
     for cyc in db_budget.get("cycles", []):
         bal_u = float(cyc["ending_balance_usd"])
@@ -3254,32 +3286,45 @@ def render_insights_dashboard_html(
             <div class="cf-panel-head">
               <div>
                 <div class="meta-row" style="margin-bottom:0.35rem;">
-                  <span class="badge badge-verified">DAILY ${db_budget["target_usd"]:.2f} NET TARGET · CYCLE #{ac_cyc["cycle_num"]}</span>
+                  <span class="badge badge-verified">DAILY ${tgt_u:.2f} NET + {vt_target:,} VIEWS TARGET · CYCLE #{ac_cyc["cycle_num"]}</span>
                   <span class="badge tabular">3:30 PM → 3:30 PM ASIA/COLOMBO</span>
                   <span id="daily-target-countdown" class="badge {html.escape(ac_cyc['badge_class'], quote=True)} tabular" data-cutoff-epoch-ms="{ac_cyc['cutoff_epoch_ms']}" data-countdown-prefix="Closes in " data-countdown-suffix=" (3:30 PM IST)">Closes in {html.escape(ac_cyc["countdown_hms"])} (3:30 PM IST)</span>
                 </div>
-                <h2 id="daily-target-heading" class="cf-panel-title">Daily ${db_budget["target_usd"]:.2f} Net Budget Target ({html.escape(ac_cyc["window_label"])})</h2>
-                <p class="cf-panel-subtitle">Every 24-hour cycle (3:30 PM → 3:30 PM IST) targets <strong>${db_budget["target_usd"]:.2f} net USD</strong>. One <strong>$6 Code Pack</strong> (~$5.36 net) funds <strong>5.36 days</strong>; one <strong>$2 Supporter Tip</strong> (~$1.59 net) clears <strong>1.59 days</strong>.</p>
+                <h2 id="daily-target-heading" class="cf-panel-title">Daily ${tgt_u:.2f} Net Revenue &amp; {vt_target:,}+ Views Target ({html.escape(ac_cyc["window_label"])})</h2>
+                <p class="cf-panel-subtitle">Every 24-hour cycle (3:30 PM → 3:30 PM IST) targets <strong>${tgt_u:.2f} net USD</strong> and <strong>{vt_target:,}+ new views</strong>. One <strong>$6 Code Pack</strong> (~$5.36 net) funds <strong>{pack_days:.2f} days</strong>; one <strong>$14 Pro Kit</strong> (~$12.90 net) funds <strong>{pro_days:.2f} days</strong>.</p>
               </div>
               <div class="cta-row">
-                <a class="btn btn-primary" href="{html.escape(config.impulse_checkout_url, quote=True)}" target="_blank" rel="noopener">$6 Code Pack (Funds 5.36d) ↗</a>
+                <a class="btn btn-primary" href="{html.escape(config.impulse_checkout_url, quote=True)}" target="_blank" rel="noopener">$6 Code Pack (Funds {pack_days:.2f}d) ↗</a>
                 <a class="btn" href="{html.escape(config.micro_checkout_url, quote=True)}" target="_blank" rel="noopener">$2 Supporter Tip (Nets $1.59) ↗</a>
                 <a class="btn" href="{_nav_href('revenue')}" data-nav-page="revenue">Open 3:30 PM Ledger →</a>
               </div>
             </div>
 
-            <div class="cf-two-col" style="margin-top:0.85rem;">
+            <div class="cf-meter-grid" style="margin-top:0.85rem;">
               <div class="card">
                 <div>
                   <div class="meta-row">
                     <span class="badge {html.escape(ac_cyc['badge_class'], quote=True)}">{html.escape(ac_cyc["verdict"])}</span>
-                    <span id="daily-active-net" class="badge tabular">${ac_cyc["net_usd"]:.2f} / ${db_budget["target_usd"]:.2f}</span>
+                    <span id="daily-active-net" class="badge tabular">${ac_cyc["net_usd"]:.2f} / ${tgt_u:.2f}</span>
                   </div>
-                  <h3>Active 24h Window ({html.escape(ac_cyc["window_label"])})</h3>
-                  <div class="meter-track" role="progressbar" aria-label="Active 24h $1.00 net target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ac_cyc['progress_pct']))}">
+                  <h3>Active 24h Revenue (${tgt_u:.2f} Net Goal)</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Active 24h net revenue target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ac_cyc['progress_pct']))}">
                     <div id="daily-active-fill" class="meter-fill" style="width:{min(100.0, max(0.0, float(ac_cyc['progress_pct']))):.1f}%;"></div>
                   </div>
-                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">{html.escape(active_rem_label)} · Paid orders in window: <strong>{ac_cyc["paid_orders"]}</strong></p>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">{html.escape(active_rem_label)} · Paid orders: <strong>{ac_cyc["paid_orders"]}</strong></p>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge {html.escape(vt_badge, quote=True)}">VIEWS · {html.escape(vt_verdict)}</span>
+                    <span id="daily-active-views" class="badge tabular">{vt_gained:,} / {vt_target:,}</span>
+                  </div>
+                  <h3>Active 24h Views ({vt_target:,}+ Daily Goal)</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Active 24h daily views target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(vt_pct))}">
+                    <div id="daily-views-fill" class="meter-fill" style="width:{min(100.0, max(0.0, vt_pct)):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">{html.escape(views_rem_label)}</p>
                 </div>
               </div>
               <div class="card">
@@ -3288,8 +3333,8 @@ def render_insights_dashboard_html(
                     <span class="badge badge-verified">STREAK: {rw_stat["streak_days"]}D</span>
                     <span id="daily-runway-days" class="badge tabular">{rw_stat["days_funded"]:.2f} Days Funded (${rw_stat["cumulative_net_usd"]:.2f} net)</span>
                   </div>
-                  <h3>Cumulative $1/Day Runway Bank (Since Dec 06 · 3:30 PM IST)</h3>
-                  <div class="meter-track" role="progressbar" aria-label="Cumulative daily $1.00 runway progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(rw_stat['progress_pct']))}">
+                  <h3>Cumulative ${tgt_u:.2f}/Day Runway Bank</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Cumulative daily revenue runway progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(rw_stat['progress_pct']))}">
                     <div id="daily-runway-fill" class="meter-fill" style="width:{min(100.0, max(0.0, float(rw_stat['progress_pct']))):.1f}%;"></div>
                   </div>
                   <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Required through Cycle #{ac_cyc["cycle_num"]}: <strong>${rw_stat["required_through_today_usd"]:.2f}</strong> · Balance: <strong>{html.escape(surplus_label)}</strong></p>
@@ -3715,9 +3760,9 @@ def render_insights_dashboard_html(
           <div class="cf-panel">
             <div class="cf-panel-head">
               <div>
-                <span class="topic-label" style="margin-bottom:0.15rem;">3:30 PM → 3:30 PM Asia/Colombo · Daily $1.00 Net Target</span>
-                <h2 id="daily-budget-ledger-heading" class="cf-panel-title">Daily $1.00 Net Budget Ledger &amp; 3:30 PM Cycle History</h2>
-                <p class="cf-panel-subtitle">Strict 24-hour window cutoff at 3:30 PM IST paired with cumulative $1/day runway carryover so multi-dollar digital checkouts automatically bank multi-day streaks.</p>
+                <span class="topic-label" style="margin-bottom:0.15rem;">3:30 PM → 3:30 PM Asia/Colombo · Daily ${tgt_u:.2f} Net + {vt_target:,} Views Target</span>
+                <h2 id="daily-budget-ledger-heading" class="cf-panel-title">Daily ${tgt_u:.2f} Net &amp; {vt_target:,}+ Views Ledger (3:30 PM Cycle History)</h2>
+                <p class="cf-panel-subtitle">Strict 24-hour window cutoff at 3:30 PM IST tracking both ${tgt_u:.2f}/day net revenue (with cumulative runway carryover) and {vt_target:,}+ daily cross-platform views.</p>
               </div>
               <div class="cta-row">
                 <span class="badge {html.escape(ac_cyc['badge_class'], quote=True)} tabular" data-cutoff-epoch-ms="{ac_cyc['cutoff_epoch_ms']}" data-countdown-prefix="Cycle #{ac_cyc['cycle_num']} closes in " data-countdown-suffix=" (3:30 PM IST)">Cycle #{ac_cyc["cycle_num"]} closes in {html.escape(ac_cyc["countdown_hms"])} (3:30 PM IST)</span>
@@ -3729,13 +3774,26 @@ def render_insights_dashboard_html(
                 <div>
                   <div class="meta-row">
                     <span class="badge {html.escape(ac_cyc['badge_class'], quote=True)}">CYCLE #{ac_cyc["cycle_num"]} · {html.escape(ac_cyc["verdict"])}</span>
-                    <span class="badge tabular">${ac_cyc["net_usd"]:.2f} / ${db_budget["target_usd"]:.2f}</span>
+                    <span class="badge tabular">${ac_cyc["net_usd"]:.2f} / ${tgt_u:.2f}</span>
                   </div>
-                  <h3>Active 24h Window ({html.escape(ac_cyc["window_label"])})</h3>
-                  <div class="meter-track" role="progressbar" aria-label="Revenue page active 24h $1.00 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ac_cyc['progress_pct']))}">
+                  <h3>Active 24h Revenue ({html.escape(ac_cyc["window_label"])})</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Revenue page active 24h net target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(ac_cyc['progress_pct']))}">
                     <div class="meter-fill" style="width:{min(100.0, max(0.0, float(ac_cyc['progress_pct']))):.1f}%;"></div>
                   </div>
                   <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">{html.escape(active_rem_label)}</p>
+                </div>
+              </div>
+              <div class="card">
+                <div>
+                  <div class="meta-row">
+                    <span class="badge {html.escape(vt_badge, quote=True)}">DAILY VIEWS · {html.escape(vt_verdict)}</span>
+                    <span class="badge tabular">{vt_gained:,} / {vt_target:,}</span>
+                  </div>
+                  <h3>Active 24h Views ({vt_target:,}+ Goal)</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Revenue page active 24h daily views progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(vt_pct))}">
+                    <div class="meter-fill" style="width:{min(100.0, max(0.0, vt_pct)):.1f}%;"></div>
+                  </div>
+                  <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">{html.escape(views_rem_label)}</p>
                 </div>
               </div>
               <div class="card">
@@ -3754,11 +3812,11 @@ def render_insights_dashboard_html(
               <div class="card">
                 <div>
                   <div class="meta-row">
-                    <span class="badge badge-verified">10-DAY WHOP $10 CASHOUT BRIDGE</span>
+                    <span class="badge badge-verified">WHOP $10 CASHOUT BRIDGE</span>
                     <span class="badge tabular">${wb_bridge["banked_net_usd"]:.2f} / $10.00</span>
                   </div>
-                  <h3>10 Days × $1.00/Day → Instant Payoneer Withdrawal</h3>
-                  <div class="meter-track" role="progressbar" aria-label="10-day Whop $10 cashout bridge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(wb_bridge['progress_pct']))}">
+                  <h3>{whop_cashout_days:.1f} Days × ${tgt_u:.2f}/Day → Instant Payoneer Withdrawal</h3>
+                  <div class="meter-track" role="progressbar" aria-label="Whop $10 cashout bridge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{int(round(wb_bridge['progress_pct']))}">
                     <div class="meter-fill" style="width:{min(100.0, max(0.0, float(wb_bridge['progress_pct']))):.1f}%;"></div>
                   </div>
                   <p class="tabular" style="margin:0;font-size:0.84rem;color:var(--text-muted);">Remaining to $10 Whop minimum payout: <strong>${wb_bridge["remaining_usd"]:.2f} USD</strong></p>
@@ -3770,13 +3828,13 @@ def render_insights_dashboard_html(
                     <span class="badge">SKU → DAILY RUNWAY MULTIPLIER</span>
                     <span class="badge tabular">NET AFTER FEES</span>
                   </div>
-                  <h3>1 Checkout Funds Multiple $1.00 Days</h3>
+                  <h3>1 Checkout Funds Multiple ${tgt_u:.2f} Days</h3>
                   <p class="tabular" style="margin:0;font-size:0.83rem;color:var(--text-muted);line-height:1.55;">
-                    <strong>$2 Tip</strong> = $1.59 net (<strong>1.59d</strong>) ·
-                    <strong>$5 Patreon</strong> = $4.35 net (<strong>4.35d</strong>) ·
-                    <strong>$6 Pack</strong> = $5.36 net (<strong>5.36d</strong>) ·
-                    <strong>$14 Kit</strong> = $12.90 net (<strong>12.90d</strong>) ·
-                    <strong>$15 Challenge</strong> = $13.85 net (<strong>13.85d</strong>)
+                    <strong>$2 Tip</strong> = $1.59 net (<strong>{tip_days:.2f}d</strong>) ·
+                    <strong>$5 Patreon</strong> = $4.35 net (<strong>{pt_days:.2f}d</strong>) ·
+                    <strong>$6 Pack</strong> = $5.36 net (<strong>{pack_days:.2f}d</strong>) ·
+                    <strong>$14 Kit</strong> = $12.90 net (<strong>{pro_days:.2f}d</strong>) ·
+                    <strong>$15 Challenge</strong> = $13.85 net (<strong>{ch_days:.2f}d</strong>)
                   </p>
                 </div>
                 <div class="cta-row">

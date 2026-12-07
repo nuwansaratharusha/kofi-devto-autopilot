@@ -144,6 +144,56 @@ class DailyBudgetTargetTests(unittest.TestCase):
             saved = json.loads(Path(res["state_path"]).read_text(encoding="utf-8"))
             self.assertEqual(saved["target_usd"], 1.0)
             self.assertEqual(saved["cutoff_label"], "3:30 PM Asia/Colombo")
+            self.assertEqual(saved["views_target"]["target_views"], 1000)
+
+    def test_2usd_daily_revenue_and_1000_daily_views_dual_target(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = AppConfig.load(
+                Path(tmp),
+                environ={
+                    "BRAND_NAME": "Faultless AI",
+                    "TIMEZONE": "Asia/Colombo",
+                    "DAILY_BUDGET_START_ISO": "2026-12-06T15:30:00+05:30",
+                    "DAILY_BUDGET_TARGET_CENTS": "200",
+                    "DAILY_VIEWS_TARGET": "1000",
+                },
+            )
+            self.assertEqual(cfg.daily_budget_target_cents, 200)
+            self.assertEqual(cfg.daily_views_target, 1000)
+
+            db = PipelineDatabase(cfg.db_path)
+            db.upsert_channel_metrics(slug="s1", channel="devto", views=361, clicks=6)
+
+            # Rollover into Cycle #2 records 361 as Cycle #2 baseline
+            now_c2_start = datetime(2026, 12, 7, 15, 45, 0, tzinfo=COLOMBO_TZ).astimezone(timezone.utc)
+            chk_start = persist_daily_budget_checkpoint(db, cfg, now_utc=now_c2_start)
+            self.assertEqual(chk_start["target_usd"], 2.0)
+            self.assertEqual(chk_start["views_target"]["cycle_num"], 2)
+            self.assertEqual(chk_start["views_target"]["cycle_baseline_views"], 361)
+            self.assertEqual(chk_start["views_target"]["cycle_views_gained"], 0)
+            self.assertFalse(chk_start["views_target"]["met_directly"])
+
+            # Add +1,050 new views and 1 x $6 Code Pack ($5.36 net -> funds 2.68 days at $2/day)
+            db.upsert_channel_metrics(slug="s1", channel="devto", views=1411, clicks=22)
+            db.upsert_store_orders(
+                [
+                    StoreOrderRecord(
+                        storefront="whop",
+                        order_id="pay_6pack_c2",
+                        sku="complete-18day-python-reliability-code-pack",
+                        gross_cents=600,
+                        fee_cents=64,
+                        net_cents=536,
+                        created_at="2026-12-07T11:00:00Z",  # 16:30 IST -> Cycle #2
+                    )
+                ]
+            )
+            chk_after = persist_daily_budget_checkpoint(db, cfg, now_utc=now_c2_start)
+            self.assertTrue(chk_after["active_cycle"]["met_directly"])
+            self.assertEqual(chk_after["runway"]["days_funded"], 2.68)
+            self.assertEqual(chk_after["views_target"]["cycle_views_gained"], 1050)
+            self.assertTrue(chk_after["views_target"]["met_directly"])
+            self.assertEqual(chk_after["views_target"]["verdict"], "MET DIRECTLY")
 
 
 if __name__ == "__main__":
