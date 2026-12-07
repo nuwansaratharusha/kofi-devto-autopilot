@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:52:29Z",
+  "generated_at": "2026-12-07T08:38:22Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -139,7 +139,7 @@
       "channel": "patreon",
       "posts_prepared": 27,
       "posts_remote_id_logged": 27,
-      "views": 0,
+      "views": 42,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -148,10 +148,10 @@
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "blogger": {
       "channel": "blogger",
@@ -196,7 +196,7 @@
       "channel": "canonical_site",
       "posts_prepared": 27,
       "posts_remote_id_logged": 27,
-      "views": 68,
+      "views": 71,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -205,10 +205,10 @@
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (68 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (71 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (68 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (71 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     },
     "pinterest": {
       "channel": "pinterest",
@@ -270,8 +270,8 @@
     "x": {
       "channel": "x",
       "posts_prepared": 27,
-      "posts_remote_id_logged": 4,
-      "views": 4,
+      "posts_remote_id_logged": 5,
+      "views": 5,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 0,
@@ -280,10 +280,10 @@
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (4 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
+      "action_note": "Low reach & zero conversions (5 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Low reach & zero conversions (4 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "diagnostic_note": "Low reach & zero conversions (5 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "pillars": {
@@ -291,15 +291,15 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 12,
-      "views": 160,
+      "views": 206,
       "clicks": 5,
-      "ctr_pct": 3.12,
+      "ctr_pct": 2.43,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (160 views, 5 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (206 views, 5 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -361,9 +361,9 @@
         "missing_env_keys": [],
         "posts_prepared": 27,
         "posts_remote_id_logged": 27,
-        "views": 0,
+        "views": 42,
         "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (0 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Low reach & zero conversions (42 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "blogger": {
         "channel": "blogger",
@@ -394,9 +394,9 @@
         "missing_env_keys": [],
         "posts_prepared": 27,
         "posts_remote_id_logged": 27,
-        "views": 68,
+        "views": 71,
         "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (68 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Low reach & zero conversions (71 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       },
       "pinterest": {
         "channel": "pinterest",
@@ -436,10 +436,10 @@
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
         "posts_prepared": 27,
-        "posts_remote_id_logged": 4,
-        "views": 4,
+        "posts_remote_id_logged": 5,
+        "views": 5,
         "clicks": 0,
-        "diagnostic_note": "Low reach & zero conversions (4 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+        "diagnostic_note": "Low reach & zero conversions (5 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
       }
     },
     "recommended_actions": [
@@ -461,9 +461,9 @@
           "ai"
         ],
         "age_days": 1,
-        "total_views": 15,
+        "total_views": 18,
         "total_clicks": 0,
-        "views_per_day": 15.0,
+        "views_per_day": 18.0,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -548,28 +548,34 @@
         "avg_views_per_article": 25.0
       },
       {
+        "tag": "architecture",
+        "articles": 7,
+        "total_views": 163,
+        "avg_views_per_article": 23.29
+      },
+      {
         "tag": "performance",
         "articles": 2,
         "total_views": 39,
         "avg_views_per_article": 19.5
       },
       {
-        "tag": "architecture",
-        "articles": 7,
-        "total_views": 120,
-        "avg_views_per_article": 17.14
+        "tag": "backend",
+        "articles": 10,
+        "total_views": 192,
+        "avg_views_per_article": 19.2
       },
       {
         "tag": "llms",
         "articles": 1,
-        "total_views": 15,
-        "avg_views_per_article": 15.0
+        "total_views": 18,
+        "avg_views_per_article": 18.0
       },
       {
-        "tag": "backend",
-        "articles": 10,
-        "total_views": 149,
-        "avg_views_per_article": 14.9
+        "tag": "ai",
+        "articles": 12,
+        "total_views": 205,
+        "avg_views_per_article": 17.08
       },
       {
         "tag": "sqlite",
@@ -578,16 +584,10 @@
         "avg_views_per_article": 13.78
       },
       {
-        "tag": "database",
-        "articles": 3,
-        "total_views": 40,
+        "tag": "python",
+        "articles": 27,
+        "total_views": 360,
         "avg_views_per_article": 13.33
-      },
-      {
-        "tag": "ai",
-        "articles": 12,
-        "total_views": 159,
-        "avg_views_per_article": 13.25
       }
     ],
     "underperforming_tags": [
@@ -595,7 +595,7 @@
     ],
     "underperforming_pillars": [],
     "trending_recommendations": [
-      "Double down on highest-velocity tags (#automation, #performance, #architecture) via live DEV.to & HN trend harvesting.",
+      "Double down on highest-velocity tags (#automation, #architecture, #performance) via live DEV.to & HN trend harvesting.",
       "Auto-demoted low-CTR static tags (#fintech) below live AI/MCP/SQLite trending signals."
     ]
   }
