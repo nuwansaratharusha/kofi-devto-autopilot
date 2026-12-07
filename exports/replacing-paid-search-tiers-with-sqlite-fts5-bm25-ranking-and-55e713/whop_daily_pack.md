@@ -22,7 +22,7 @@ Today's lab tackles Delivering sub-millisecond BM25 relevance ranking and snippe
 
 What we verified inside an isolated `python3 -I` sandbox (127.79 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (26/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (28/30 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/

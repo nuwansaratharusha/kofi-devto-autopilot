@@ -1,0 +1,255 @@
+{
+  "slug": "bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92",
+  "series_day": 28,
+  "series_denominator": 30,
+  "day_badge": "Day 28/30",
+  "pillar": "pillar_b",
+  "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+  "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+  "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+  "max_storefront_links_allowed": 2,
+  "max_storefront_links_observed": 2,
+  "channels": {
+    "canonical_web_hub": {
+      "channel": "canonical_web_hub",
+      "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "whop_site_url": "https://faultlessai.whop.site/article/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92",
+      "seo_geo_ready": true,
+      "copy": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nCanonical Hub: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nWhop Reader Mirror: https://faultlessai.whop.site/article/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "whop_forum": {
+      "channel": "whop_forum",
+      "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "whop_url": "https://whop.com/tharusha-nuwansara",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "copy": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning (Zero-Cost Backend, SQLite WAL Queues & Cron Automation)\n\nSandbox verified (2 blocks in 129 ms, 0 third-party pip packages): Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull runnable walkthrough: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nToolkit download: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_drop&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "devto": {
+      "channel": "devto",
+      "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "tags": [
+        "python",
+        "sqlite",
+        "monitoring",
+        "devops"
+      ],
+      "series": null,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "copy": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nCanonical reference: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=syndication&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=syndication&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "substack": {
+      "channel": "substack",
+      "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "substack_url": "https://faultlessai.substack.com",
+      "rss_feed": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+      "table_free": true,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "copy": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nVerified in python3 -I (129 ms across 2 blocks). Read full issue: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=newsletter&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=newsletter&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "patreon": {
+      "channel": "patreon",
+      "public_title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "paid_title": "[Members & Shop \u00b7 Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "patreon_url": "https://www.patreon.com/NuwansaraT",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "copy": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Zero-Cost Backend, SQLite WAL Queues & Cron Automation\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\nCanonical archive: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nFull kit & member ZIPs: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=tier_drop&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "medium": {
+      "channel": "medium",
+      "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "import_url": "https://medium.com/p/import",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
+      "unmetered": true,
+      "copy": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+      "x_profile_url": "https://x.com/NuwansaraT",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "single_post": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 verified 2 python3...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "thread_post_1": "1/2 [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning. Verified 2...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "thread_post_2": "2/2 Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day28&slug=bounded-disk-telemetry-m&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 276,
+        "thread_post_1": 271,
+        "thread_post_2": 273,
+        "whop_single_post": 277,
+        "whop_thread_post_1": 274
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning. Verified 2...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\n\n2/2 Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day28&slug=bounded-disk-telemetry-m&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
+    }
+  },
+  "discovery_signals": {
+    "sitemap": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml",
+      "article_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/"
+    },
+    "rss": {
+      "feeds": [
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pinterest_feed.xml"
+      ]
+    },
+    "indexnow": {
+      "endpoint": "https://api.indexnow.org/indexnow",
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+      "key_location_pattern": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/<indexnow_key>.txt"
+    },
+    "llms": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms.txt"
+    },
+    "llms_full": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt"
+    }
+  },
+  "publications_and_radar": {
+    "publications": [
+      {
+        "publication": "The Repo",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Production Python engineering, standard-library architecture & reproducible benchmarks",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for The Repo (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (129 ms).",
+        "body_excerpt": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Production Python engineering, standard-library architecture & reproducible benchmarks\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_the_repo&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Stackademic",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Software engineering deep-dives, backend resilience & SQLite WAL concurrency",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Stackademic (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (129 ms).",
+        "body_excerpt": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Software engineering deep-dives, backend resilience & SQLite WAL concurrency\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_stackademic&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Towards AI",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Towards AI (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (129 ms).",
+        "body_excerpt": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_towards_ai&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Level Up Coding",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Systems debugging, API security, HMAC webhooks & zero-dependency engineering",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Level Up Coding (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (129 ms).",
+        "body_excerpt": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Systems debugging, API security, HMAC webhooks & zero-dependency engineering\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_level_up_coding&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Python in Plain English",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Python in Plain English (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (129 ms).",
+        "body_excerpt": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_python_in_plain_english&utm_campaign=bounded-disk-telemetry-minute-bucket-sqlite-roll&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      }
+    ],
+    "radar_threads": [
+      {
+        "community": "Hacker News",
+        "thread_type": "Show HN / Technical Benchmark",
+        "community_url": "https://news.ycombinator.com/submit",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "Show HN: Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning (100% Python Stdlib, 129 ms Sandbox Benchmark)",
+        "post_body": "Built and benchmarked a zero-dependency Python 3.11+ solution for zero-cost backend, sqlite wal queues & cron automation.\n\nKey finding: Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nVerified 2 isolated python3 -I test blocks in 129 ms. Full teardown and reproducible code: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/Python",
+        "thread_type": "Stdlib Benchmark & Reliability Discussion",
+        "community_url": "https://www.reddit.com/r/Python/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 129 ms, zero external packages).\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/LocalLLaMA",
+        "thread_type": "AI Agent Routing & Failover Guardrails",
+        "community_url": "https://www.reddit.com/r/LocalLLaMA/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 129 ms, zero external packages).\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/MachineLearning",
+        "thread_type": "Reproducible LLM Systems Reliability",
+        "community_url": "https://www.reddit.com/r/MachineLearning/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 129 ms, zero external packages).\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/backend",
+        "thread_type": "SQLite WAL Queues, Idempotency & Webhooks",
+        "community_url": "https://www.reddit.com/r/backend/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 129 ms, zero external packages).\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/programming",
+        "thread_type": "Zero-Dependency Production Teardown",
+        "community_url": "https://www.reddit.com/r/programming/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 129 ms, zero external packages).\n\nRecording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning \u2014 Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent vol\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning",
+  "description": "Day 28/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 128.68 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #monitoring #devops",
+  "alt_text": "1000x1500 technical infographic for Day 28 of 30 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning \u2014 verified in Python 3.11+ stdlib sandbox (811 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/pinterest_pin.svg",
+  "png_size_bytes": 10712,
+  "png_sha256": "5b678168ef760c503363cbdcf8829e50ee327db30a98d0fe7dcb08ab249043d2",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14284
+  }
+}
