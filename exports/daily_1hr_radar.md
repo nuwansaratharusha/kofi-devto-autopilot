@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `50-315` impressions (base `127`), `+0-14` new followers (base `+6`), `$1.00` hit probability `32.2%` (`11.7%-62.8%`)
+- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `43-280` impressions (base `112`), `+0-13` new followers (base `+6`), `$1.00` hit probability `26.1%` (`9.2%-53.8%`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (7 pts · 12 comments)
+### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (8 pts · 14 comments)
 - Open Thread: https://dev.to/galadev/i-let-an-ai-agent-fix-my-public-data-pipeline-it-quietly-dropped-38-of-rows-57ol
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -60,18 +60,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 3. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (10 pts · 2 comments)
-- Open Thread: https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Two subtle failure modes bite hard here in production Python:
-
-1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
-2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
-```
-
-### 4. [DEV.to #python] Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands (6 pts · 4 comments)
+### 3. [DEV.to #python] Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands (7 pts · 4 comments)
 - Open Thread: https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -82,8 +71,19 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 ```
 
-### 5. [DEV.to #python] A Python set in Your Tool List Can Break Prompt Caching on Every Restart (4 pts · 5 comments)
-- Open Thread: https://dev.to/gabrielanhaia/a-python-set-in-your-tool-list-can-break-prompt-caching-on-every-restart-49n2
+### 4. [DEV.to #python] One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared (10 pts · 2 comments)
+- Open Thread: https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
+```
+
+### 5. [DEV.to #python] gc.collect() after every task held the GIL 61–81% of the time. (7 pts · 1 comments)
+- Open Thread: https://dev.to/harishteens/gccollect-after-every-task-held-the-gil-61-81-of-the-time-5g1e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text

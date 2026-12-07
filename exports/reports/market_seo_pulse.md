@@ -1,11 +1,11 @@
 # Faultless AI — Always-On Market Analysis, Trend Research & SEO/GEO Pulse
 
-- **Generated At (UTC):** `2026-12-07T15:45:27Z`
+- **Generated At (UTC):** `2026-12-07T17:45:30Z`
 - **Mode:** `live`
 - **Verified Curriculum Articles:** `30`
 - **Winning Market Pillar:** `pillar_a` (Fault-Tolerant AI & API Guardrails)
 - **SEO/GEO Audit:** `PASS` (`30/30` posts, `llms.txt=True`, `sitemap.xml=True`)
-- **IndexNow Status:** `submitted` (`submitted=34`, `url_count=34`)
+- **IndexNow Status:** `unchanged_cached` (`submitted=0`, `url_count=34`)
 
 ## 1. 3-Pillar Market Demand & Funnel Split
 

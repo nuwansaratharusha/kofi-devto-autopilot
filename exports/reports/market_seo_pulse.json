@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:45:27Z",
+  "generated_at": "2026-12-07T17:45:30Z",
   "date_colombo": "2026-12-07",
   "offline": false,
   "verified_articles": 30,
@@ -63,7 +63,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
         "score": 0,
-        "composite_score": 87.8251
+        "composite_score": 87.9951
       },
       {
         "pillar": "pillar_a",
@@ -246,9 +246,9 @@
   },
   "indexnow": {
     "ok": true,
-    "status": "submitted",
-    "status_code": 200,
-    "submitted": 34,
+    "status": "unchanged_cached",
+    "status_code": 0,
+    "submitted": 0,
     "url_count": 34,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
@@ -256,7 +256,7 @@
     "cycle_num": 2,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "18h 13m",
+    "countdown_short": "16h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
