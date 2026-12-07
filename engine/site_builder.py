@@ -2185,7 +2185,8 @@ def _render_article_page(
                 fallback_day_num = idx_pos
                 break
 
-    safe_title_clean = _strip_backticks(formatted_day_title(article))
+    clean_standalone_title = re.sub(r"^\s*\[Day\s+\d+\s*/\s*\d+\]\s*", "", article.title.strip(), flags=re.IGNORECASE)
+    safe_title_clean = _strip_backticks(clean_standalone_title or article.title.strip())
     safe_sub_clean = _strip_backticks(article.subtitle)
     art_meta = get_article_art_metadata(article, config, fallback_day=fallback_day_num)
     cover_og_url = str(art_meta["cover_url"])
@@ -2239,10 +2240,10 @@ def _render_article_page(
               <img src="{lead_img_src}" width="1200" height="675" alt="{html.escape(safe_title_clean, quote=True)}" />
               <figcaption>{lead_caption}</figcaption>
             </figure>
-{seo_geo_payload["citation_summary_html"]}
 {rendered_body}
-{seo_geo_payload["faq_html"]}
           </div>
+{seo_geo_payload["citation_summary_html"]}
+{seo_geo_payload["faq_html"]}
         </article>
         <div class="article-end-callout">
           <h2>Drop-in Python modules from this article</h2>

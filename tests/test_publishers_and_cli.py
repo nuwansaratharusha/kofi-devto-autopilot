@@ -147,9 +147,10 @@ class TestPublishersAndCli(unittest.TestCase):
                 series_articles=[art_day2, art_day1],
                 impulse_checkout_url="https://whop.com/checkout/plan_impulse6/",
             )
-            self.assertEqual(ordered_payload["article"]["title"], "[Day 02/30] SQLite WAL Leases")
+            self.assertEqual(ordered_payload["article"]["title"], "SQLite WAL Leases")
             self.assertIsNone(ordered_payload["article"]["series"])
             body_out = ordered_payload["article"]["body_markdown"]
+            self.assertTrue(body_out.startswith("Body 2"))
             self.assertLess(body_out.index("Day 01 — Circuit Breakers"), body_out.index("Day 02 — SQLite WAL Leases"))
             self.assertIn("plan_impulse6", body_out)
 

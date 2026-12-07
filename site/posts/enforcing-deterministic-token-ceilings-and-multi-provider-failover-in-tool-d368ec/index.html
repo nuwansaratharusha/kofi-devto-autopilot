@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI</title>
+  <title>Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI</title>
   <meta name="description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
+  <meta property="og:title" content="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
   <meta property="og:description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
+  <meta name="twitter:title" content="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops — Faultless AI" />
   <meta name="twitter:description" content="Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg" />
   <meta property="article:published_time" content="2026-11-20T09:00:00Z" />
@@ -69,7 +69,7 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</h1>
+            <h1 class="p-name">Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</h1>
             <p class="p-summary article-subtitle">Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
@@ -82,19 +82,9 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg" width="1200" height="675" alt="[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day07.jpg" width="1200" height="675" alt="Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops" />
               <figcaption>Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection</figcaption>
             </figure>
-<section class="geo-citation-summary" aria-label="GEO Citation Summary">
-  <div class="geo-summary-kicker">Fault-Tolerant AI &amp; API Guardrails · Day 07/30 · Python 3.11+ Stdlib</div>
-  <h2>Key Engineering Summary</h2>
-  <p>Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.</p>
-  <dl class="geo-summary-facts">
-    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 106.8 ms)</dd></div>
-    <div><dt>Length</dt><dd>834 words</dd></div>
-    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/</a></dd></div>
-  </dl>
-</section>
 <h2 id="sec-1-why-unbounded-tool-calling-loops-quietly-b">Why Unbounded Tool-Calling Loops Quietly Burn Hundreds of Dollars Overnight</h2>
 <p>Autonomous tool-calling scripts rarely fail with a clean crash during development; they fail at 03:00 UTC when an upstream schema change or cyclic prompt triggers a silent retry loop that runs until your API credit card hits its monthly hard limit. Even small scheduled workflows suffer three recurring reliability hazards when calling external LLM or JSON endpoints:</p>
 <ol><li><strong>Missing Cumulative Token &amp; Cost Ceilings:</strong> Per-request <code>max_tokens</code> parameters only cap a single HTTP call—they do nothing to stop a malfunctioning <code>while</code> loop from issuing 400 sequential 300-token tool calls in ten minutes.</li><li><strong>Python's <code>isinstance(True, int)</code> Trap:</strong> When validating structured tool arguments in Python, <code>bool</code> is a subclass of <code>int</code>. A hallucinated JSON payload <code>{"limit": true}</code> passes <code>isinstance(val, int)</code> unless booleans are explicitly rejected before arithmetic or SQL binding.</li><li><strong>Treating Validation Errors and <code>502</code> Outages Identically:</strong> Retrying a <code>502 Bad Gateway</code> against the same broken primary model wastes latency, whereas failing over to a secondary model on a minor JSON syntax typo throws away context that a 1-turn <code>REPAIR_JSON</code> hint fixes locally.</li></ol>
@@ -240,6 +230,17 @@ Verified hard token ceiling: halted runaway loop at 3900 tokens ($0.0525) with 2
 <p>Want production-ready Python (<code>llm_circuit_breaker.py</code>) and Node/TypeScript (<code>agent_guardrails.mjs</code> + <code>.d.ts</code>) routers paired with a transactional SQLite WAL job queue, constant-time HMAC webhook guards, double-entry SQL ledgers, and 4 GitHub Actions workflows? Pick up the <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a>.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+          </div>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Fault-Tolerant AI &amp; API Guardrails · Day 07/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>Preventing runaway overnight API bills and silent Python bool-as-int schema bugs with hard per-run token budgets, repair hints, and instant secondary model failover.</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 106.8 ms)</dd></div>
+    <div><dt>Length</dt><dd>834 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/</a></dd></div>
+  </dl>
+</section>
 <section class="geo-faq" aria-label="Frequently Asked Questions">
   <h2>Frequently Asked Questions</h2>
   <dl class="geo-faq-list">
@@ -261,7 +262,6 @@ Verified hard token ceiling: halted runaway loop at 3900 tokens ($0.0525) with 2
     </div>
   </dl>
 </section>
-          </div>
         </article>
         <div class="article-end-callout">
           <h2>Drop-in Python modules from this article</h2>
@@ -277,12 +277,12 @@ Verified hard token ceiling: halted runaway loop at 3900 tokens ($0.0525) with 2
   <ul>
     <li><a href="../zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/index.html">[Day 01/30] Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
     <li><a href="../why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
-    <li><a href="../idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">[Day 10/30] Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
+    <li><a href="../idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">[Day 10/30] Why LLM SSE Streams Hang Forever in Production (Idle-Chunk Watchdogs &amp; Partial JSON Recovery in Python)</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
     <li><a href="../cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">[Day 13/30] Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
     <li><a href="../../index.html?topic=pillar_a">Explore all AI Agents reliability dispatches</a></li>
   </ul>
 </nav>
-        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python</a></h3></div><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+</a></h3></div></div></nav>
+        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python</a></h3></div><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">One Leaky MCP Tool Subprocess Can Freeze Your AI Agent: Hardening Stdio JSON-RPC in Python</a></h3></div></div></nav>
       </div>
     </div>
   </main>

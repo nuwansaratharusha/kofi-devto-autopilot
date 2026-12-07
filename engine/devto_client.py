@@ -158,24 +158,22 @@ def build_devto_payload(
 
     clean_base_title = _DAY_PREFIX_RE.sub("", article.title.strip())
     if article.series_day is not None and int(article.series_day) > 0:
-        d_val = int(article.series_day)
-        denom = series_day_denominator(d_val)
-        effective_title = f"[Day {d_val:02d}/{denom}] {clean_base_title}"
+        effective_title = clean_base_title
         series_value: Optional[str] = None
     else:
-        effective_title = article.title
+        effective_title = clean_base_title or article.title
         series_value = meta["series"]
 
-    body_md = article.markdown_body
+    body_md = article.markdown_body.rstrip()
     if series_articles:
-        nav_prefix = format_ordered_curriculum_navigator(
+        nav_footer = format_ordered_curriculum_navigator(
             article,
             series_articles,
             impulse_checkout_url=impulse_checkout_url,
             configured_ls_url=configured_ls_url,
         )
-        if nav_prefix and "Ordered Python &amp; AI Reliability Curriculum" not in body_md:
-            body_md = nav_prefix + body_md
+        if nav_footer and "Ordered Python &amp; AI Reliability Curriculum" not in body_md:
+            body_md = f"{body_md}\n\n---\n\n{nav_footer.strip()}\n"
 
     article_obj: dict[str, Any] = {
         "title": effective_title,

@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning — Faultless AI</title>
+  <title>Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) — Faultless AI</title>
   <meta name="description" content="Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning — Faultless AI" />
+  <meta property="og:title" content="Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) — Faultless AI" />
   <meta property="og:description" content="Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day28.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning — Faultless AI" />
+  <meta name="twitter:title" content="Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) — Faultless AI" />
   <meta name="twitter:description" content="Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day28.jpg" />
   <meta property="article:published_time" content="2026-11-27T09:00:00Z" />
@@ -30,9 +30,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Gilda+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning", "description": "Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning.", "datePublished": "2026-11-27T09:00:00Z", "dateModified": "2026-12-07T20:41:17Z", "wordCount": 811, "articleSection": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "keywords": "python, sqlite, monitoring, devops", "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day28.jpg"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What production reliability failure does [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning address?", "acceptedAnswer": {"@type": "Answer", "text": "Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning — Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent volumes and slowing down dashboard queries. Pre-aggregating metrics into... This guide is part of the Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation track (Day 28/30) in 30 Days of Zero-Cost Production Python \u0026 AI Reliability."}}, {"@type": "Question", "name": "Does [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning require external pip dependencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers."}}, {"@type": "Question", "name": "How is the sample code in this article verified?", "acceptedAnswer": {"@type": "Answer", "text": "All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 128.7 ms across 811 prose words."}}, {"@type": "Question", "name": "How does this dispatch connect to the SQLite \u0026 Queues pillar?", "acceptedAnswer": {"@type": "Answer", "text": "It is Day 28/30 under Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation (SQLite \u0026 Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/ with sibling patterns linked in the topic cluster."}}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"}, {"@type": "ListItem", "position": 2, "name": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend"}, {"@type": "ListItem", "position": 3, "name": "[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "[Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python)", "description": "Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning.", "datePublished": "2026-11-27T09:00:00Z", "dateModified": "2026-12-07T20:41:17Z", "wordCount": 811, "articleSection": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "keywords": "python, sqlite, monitoring, devops", "author": {"@type": "Person", "name": "Tharusha Nuwansara"}, "publisher": {"@type": "Organization", "name": "Faultless AI", "logo": {"@type": "ImageObject", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png"}}, "mainEntityOfPage": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/", "image": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day28.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What production reliability failure does [Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) address?", "acceptedAnswer": {"@type": "Answer", "text": "Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning — Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent volumes and slowing down dashboard queries. Pre-aggregating metrics into... This guide is part of the Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation track (Day 28/30) in 30 Days of Zero-Cost Production Python \u0026 AI Reliability."}}, {"@type": "Question", "name": "Does [Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) require external pip dependencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers."}}, {"@type": "Question", "name": "How is the sample code in this article verified?", "acceptedAnswer": {"@type": "Answer", "text": "All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 128.7 ms across 811 prose words."}}, {"@type": "Question", "name": "How does this dispatch connect to the SQLite \u0026 Queues pillar?", "acceptedAnswer": {"@type": "Answer", "text": "It is Day 28/30 under Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation (SQLite \u0026 Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/ with sibling patterns linked in the topic cluster."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"}, {"@type": "ListItem", "position": 2, "name": "Zero-Cost Backend, SQLite WAL Queues \u0026 Cron Automation", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend"}, {"@type": "ListItem", "position": 3, "name": "[Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python)", "item": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Faultless AI", "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/", "logo": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png", "founder": {"@type": "Person", "name": "Tharusha Nuwansara"}}</script>
 </head>
 <body>
@@ -69,7 +69,7 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning</h1>
+            <h1 class="p-name">Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python)</h1>
             <p class="p-summary article-subtitle">Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
@@ -82,19 +82,9 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day28.jpg" width="1200" height="675" alt="[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning" />
-              <figcaption>Plate XXVIII — Skylit Prism Atelier · Oil &amp; Gouache · Faultless AI Collection</figcaption>
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day28.jpg" width="1200" height="675" alt="Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python)" />
+              <figcaption>Plate XXVIII — Twelve-Cube Apothecary Archive &amp; Brass Telemetry Shears · Woodblock &amp; Risograph · Faultless AI Collection</figcaption>
             </figure>
-<section class="geo-citation-summary" aria-label="GEO Citation Summary">
-  <div class="geo-summary-kicker">Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation · Day 28/30 · Python 3.11+ Stdlib</div>
-  <h2>Key Engineering Summary</h2>
-  <p>Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning — Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent volumes and slowing down dashboard queries. Pre-aggregating metrics into...</p>
-  <dl class="geo-summary-facts">
-    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 128.7 ms)</dd></div>
-    <div><dt>Length</dt><dd>811 words</dd></div>
-    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/</a></dd></div>
-  </dl>
-</section>
 <h2 id="sec-1-why-raw-event-logging-fills-0-free-tier-di">Why Raw Event Logging Fills $0 Free-Tier Disks in Days</h2>
 <p>Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent volumes and slowing down dashboard queries. Pre-aggregating metrics into 60-second UTC epoch buckets (<code>epoch // 60 * 60</code>) via <code>ON CONFLICT DO UPDATE</code> bounds storage to a constant <code>1,440</code> rows per route per day regardless of traffic spikes!</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
@@ -218,15 +208,26 @@ Verified minute-bucket rollups: 600 active events compressed into 3 SQLite rows 
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+          </div>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation · Day 28/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning — Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent volumes and slowing down dashboard queries. Pre-aggregating metrics into...</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 128.7 ms)</dd></div>
+    <div><dt>Length</dt><dd>811 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/</a></dd></div>
+  </dl>
+</section>
 <section class="geo-faq" aria-label="Frequently Asked Questions">
   <h2>Frequently Asked Questions</h2>
   <dl class="geo-faq-list">
     <div class="geo-faq-item">
-      <dt>What production reliability failure does [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning address?</dt>
+      <dt>What production reliability failure does [Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) address?</dt>
       <dd>Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning — Appending one SQLite row per HTTP request at 50 requests/second writes 4.32 million rows per day, rapidly exhausting small persistent volumes and slowing down dashboard queries. Pre-aggregating metrics into... This guide is part of the Zero-Cost Backend, SQLite WAL Queues &amp; Cron Automation track (Day 28/30) in 30 Days of Zero-Cost Production Python &amp; AI Reliability.</dd>
     </div>
     <div class="geo-faq-item">
-      <dt>Does [Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning require external pip dependencies?</dt>
+      <dt>Does [Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) require external pip dependencies?</dt>
       <dd>No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.</dd>
     </div>
     <div class="geo-faq-item">
@@ -239,7 +240,6 @@ Verified minute-bucket rollups: 600 active events compressed into 3 SQLite rows 
     </div>
   </dl>
 </section>
-          </div>
         </article>
         <div class="article-end-callout">
           <h2>Drop-in Python modules from this article</h2>
@@ -255,12 +255,12 @@ Verified minute-bucket rollups: 600 active events compressed into 3 SQLite rows 
   <ul>
     <li><a href="../replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/index.html">[Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker &amp; Dead-Letter CLI</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
     <li><a href="../eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/index.html">[Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
-    <li><a href="../poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">[Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
+    <li><a href="../poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/index.html">[Day 08/30] How One Poison-Pill Job Crashes Background Workers (Exponential NACK &amp; Dead-Letter Replay in SQLite)</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
     <li><a href="../atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/index.html">[Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts</a> <span class="geo-cluster-pill">(SQLite &amp; Queues)</span></li>
     <li><a href="../../index.html?topic=backend">Explore all SQLite &amp; Queues reliability dispatches</a></li>
   </ul>
 </nav>
-        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Optimistic Compare-And-Swap Saga State Machines in SQLite Without Long Write Locks</a></h3></div><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers</a></h3></div></div></nav>
+        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Running Multi-Step AI Workflows in SQLite Without Long Write Locks (Optimistic Compare-And-Swap Sagas)</a></h3></div><div><div class="stream-meta"><span class="stream-topic">SQLite &amp; Queues</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">How We Replaced a $99/mo Search Service With 140 Lines of SQLite FTS5 and BM25</a></h3></div></div></nav>
       </div>
     </div>
   </main>

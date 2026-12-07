@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI</title>
+  <title>Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI</title>
   <meta name="description" content="Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI" />
+  <meta property="og:title" content="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI" />
   <meta property="og:description" content="Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI" />
+  <meta name="twitter:title" content="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification — Faultless AI" />
   <meta name="twitter:description" content="Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg" />
   <meta property="article:published_time" content="2026-11-22T01:00:00Z" />
@@ -69,7 +69,7 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</h1>
+            <h1 class="p-name">Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification</h1>
             <p class="p-summary article-subtitle">Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
@@ -82,19 +82,9 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg" width="1200" height="675" alt="[Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification" />
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day12.jpg" width="1200" height="675" alt="Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification" />
               <figcaption>Plate XII — Hilltop Rotunda Duet · Oil &amp; Gouache · Faultless AI Collection</figcaption>
             </figure>
-<section class="geo-citation-summary" aria-label="GEO Citation Summary">
-  <div class="geo-summary-kicker">Idempotent Webhooks &amp; Double-Entry Ledger Teardowns · Day 12/30 · Python 3.11+ Stdlib</div>
-  <h2>Key Engineering Summary</h2>
-  <p>Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time — Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single WEBHOOK_SECRET env var, rolling the secret in Lemon...</p>
-  <dl class="geo-summary-facts">
-    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 48.0 ms)</dd></div>
-    <div><dt>Length</dt><dd>811 words</dd></div>
-    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/</a></dd></div>
-  </dl>
-</section>
 <h2 id="sec-1-why-single-string-webhook-secret-configs-d">Why Single-String <code>WEBHOOK_SECRET</code> Configs Drop Orders During Key Rotation</h2>
 <p>Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single <code>WEBHOOK_SECRET</code> env var, rolling the secret in Lemon Squeezy, Gumroad, or Stripe creates an unavoidable race window where in-flight retries signed with the retiring key fail with <code>HTTP 401</code>, dropping real customer fulfillments.</p>
 <p>Across production Python services running without dedicated SRE teams or expensive managed middleware, three concrete failure patterns trigger silent data loss, latency stalls, or financial drift whenever this boundary is left unguarded:</p>
@@ -197,6 +187,17 @@ Verified zero-downtime HMAC key rotation: accepted key_dec_primary + key_nov_ret
 <p>Building autonomous Python or TypeScript workflows, webhook processors, or SaaS backends without monthly Redis/broker bills? The complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> bundles the transactional SQLite WAL job queue + dead-letter CLI (<code>wal_queue.py</code>), Python and Node/TypeScript structured-output circuit breakers, constant-time HMAC webhook guards, portable double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+          </div>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Idempotent Webhooks &amp; Double-Entry Ledger Teardowns · Day 12/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time — Security hygiene requires rotating webhook signing secrets periodically or immediately after an employee offboarding. When your app only reads a single WEBHOOK_SECRET env var, rolling the secret in Lemon...</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 48.0 ms)</dd></div>
+    <div><dt>Length</dt><dd>811 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/</a></dd></div>
+  </dl>
+</section>
 <section class="geo-faq" aria-label="Frequently Asked Questions">
   <h2>Frequently Asked Questions</h2>
   <dl class="geo-faq-list">
@@ -218,7 +219,6 @@ Verified zero-downtime HMAC key rotation: accepted key_dec_primary + key_nov_ret
     </div>
   </dl>
 </section>
-          </div>
         </article>
         <div class="article-end-callout">
           <h2>Drop-in Python modules from this article</h2>
@@ -234,7 +234,7 @@ Verified zero-downtime HMAC key rotation: accepted key_dec_primary + key_nov_ret
   <ul>
     <li><a href="../constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/index.html">[Day 03/30] Constant-Time HMAC Webhook Verification &amp; Integer-Cent Double-Entry SQL Ledgers in Python</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
     <li><a href="../why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/index.html">[Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
-    <li><a href="../zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">[Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
+    <li><a href="../zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/index.html">[Day 09/30] Why Payment Webhook Balances Quietly Drift in Production (Zero-Drift SQL Reconciliation in Python)</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
     <li><a href="../modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/index.html">[Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL</a> <span class="geo-cluster-pill">(Webhooks &amp; Ledgers)</span></li>
     <li><a href="../../index.html?topic=backend">Explore all Webhooks &amp; Ledgers reliability dispatches</a></li>
   </ul>

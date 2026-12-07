@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T20:45:17Z",
+  "generated_at": "2026-12-07T21:10:02Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -470,7 +470,7 @@
       {
         "slug": "shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3",
         "series_day": 27,
-        "title": "Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+",
+        "title": "One Leaky MCP Tool Subprocess Can Freeze Your AI Agent: Hardening Stdio JSON-RPC in Python",
         "pillar": "pillar_a",
         "tags": [
           "agents",
@@ -488,7 +488,7 @@
       {
         "slug": "replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713",
         "series_day": 26,
-        "title": "Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers",
+        "title": "How We Replaced a $99/mo Search Service With 140 Lines of SQLite FTS5 and BM25",
         "pillar": "pillar_b",
         "tags": [
           "python",

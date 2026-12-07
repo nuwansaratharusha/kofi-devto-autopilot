@@ -327,7 +327,8 @@ def render_channel_rich_html(
         if days_present:
             max_day = max(max_day, max(days_present))
     denom = series_day_denominator(max(day_num, max_day))
-    full_title = formatted_day_title(article)
+    clean_standalone_title = _DAY_PREFIX_RE.sub("", article.title.strip())
+    full_title = clean_standalone_title if source == "medium" else formatted_day_title(article)
     cover_url = html.escape(str(art_meta["cover_url"]), quote=True)
     caption = html.escape(str(art_meta["plate_caption"]))
     sub_esc = html.escape(article.subtitle)
@@ -371,8 +372,8 @@ def render_channel_rich_html(
         f"<p><em>{sub_esc}</em></p>\n"
         f'<figure><img src="{cover_url}" alt="{html.escape(full_title, quote=True)}" />'
         f"<figcaption>{caption}</figcaption></figure>\n"
-        f"{curriculum_line}\n"
         f"{body_html}\n"
+        f"{curriculum_line}\n"
         f"<hr />\n"
         f'<p><em>Originally published at <a href="{canon_esc}">{html.escape(article.canonical_url)}</a>.</em></p>\n'
     )

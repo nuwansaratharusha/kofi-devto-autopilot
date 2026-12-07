@@ -11,58 +11,54 @@ from engine.config import AppConfig
 from engine.models import ArticleRecord
 
 DAY_CAPTIONS: dict[int, str] = {
-    1: "Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection",
-    2: "Plate II — Parallel Canal Artisans · Colored Pencil & Gouache · Faultless AI Collection",
+    1: "Plate I — Knife-Switch Telegraph Shunt & Fuse Arc · Chiaroscuro Impasto Oil · Faultless AI Collection",
+    2: "Plate II — Walnut Gravity Chute & Brass Quarantine Gate · Isometric Gouache Maquette · Faultless AI Collection",
     3: "Plate III — Glass-Domed Loggia Balance · Oil & Gouache · Faultless AI Collection",
-    4: "Plate IV — Alpine Mirror-Lake Scullers · Plein-Air Oil · Faultless AI Collection",
+    4: "Plate IV — Desynchronized Brass Metronomes Before the Surge · Editorial Print & Gouache · Faultless AI Collection",
     5: "Plate V — Aqueduct Baton Relay · Colored Pencil on Cotton Rag · Faultless AI Collection",
-    6: "Plate VI — Sunlit Botanical Conservatory · Gouache & Oil · Faultless AI Collection",
+    6: "Plate VI — Wax-Seal Vault Cylinder & Anti-Replay Ratchet Cutaway · Chiaroscuro Oil & Ink · Faultless AI Collection",
     7: "Plate VII — High-Pass Cartographers · Plein-Air Oil · Faultless AI Collection",
     8: "Plate VIII — Greenhouse Water Conduits · Colored Pencil & Gouache · Faultless AI Collection",
     9: "Plate IX — Mediterranean Quay Tallies · Plein-Air Oil · Faultless AI Collection",
     10: "Plate X — Lantern Gallery Watch · Impasto Oil · Faultless AI Collection",
-    11: "Plate XI — Terraced Water-Clock Courtyard · Colored Pencil · Faultless AI Collection",
+    11: "Plate XI — Copper Clepsydra & Measured Droplet Escapement · Sculptural Oil & Gouache · Faultless AI Collection",
     12: "Plate XII — Hilltop Rotunda Duet · Oil & Gouache · Faultless AI Collection",
     13: "Plate XIII — Silk Kites in Cumulus Wind · Impasto Oil · Faultless AI Collection",
     14: "Plate XIV — Parisian Skylight Printmakers · Colored Pencil · Faultless AI Collection",
     15: "Plate XV — Monarch & Crystal Equilibrium · Chiaroscuro Oil · Faultless AI Collection",
     16: "Plate XVI — Glass Pavilion Architects · Colored Pencil & Gouache · Faultless AI Collection",
-    17: "Plate XVII — Marble Aqueduct Guardians · Plein-Air Oil · Faultless AI Collection",
+    17: "Plate XVII — Crystal Loupe & Counterfeit Mask Balance · Chiaroscuro Oil Still-Life · Faultless AI Collection",
     18: "Plate XVIII — Tuscan Loggia Luthiers · Impasto Oil · Faultless AI Collection",
-    19: "Plate XIX — Cerulean Bay Sailors · Plein-Air Oil · Faultless AI Collection",
+    19: "Plate XIX — Radial Brass-Nib Aperture Ledger · Prussian Ink & Gold Leaf · Faultless AI Collection",
     20: "Plate XX — Oculus Rotunda Scholars · Oil & Gouache · Faultless AI Collection",
-    21: "Plate XXI — Hillside Veranda Silk Weavers · Colored Pencil · Faultless AI Collection",
-    22: "Plate XXII — Sandstone Plateau Balloonists · Plein-Air Oil · Faultless AI Collection",
+    21: "Plate XXI — Clockwork Vine Inside a Wardian Glass Terrarium · Oil & Gouache · Faultless AI Collection",
+    22: "Plate XXII — Acyclic Terraced Brass Aqueduct Maquette · Tactile Risograph & Ink · Faultless AI Collection",
     23: "Plate XXIII — Lakeside Pavilion Painter · Impasto Oil · Faultless AI Collection",
-    24: "Plate XXIV — Mountain Dome Astronomers · Oil & Gouache · Faultless AI Collection",
-    25: "Plate XXV — Colonnade Sea Cartographers · Colored Pencil · Faultless AI Collection",
-    26: "Plate XXVI — Botanical Pavilion Chess · Colored Pencil & Pastel · Faultless AI Collection",
-    27: "Plate XXVII — Stepped Limestone Fountains · Colored Pencil · Faultless AI Collection",
-    28: "Plate XXVIII — Skylit Prism Atelier · Oil & Gouache · Faultless AI Collection",
-    29: "Plate XXIX — Travertine Keystone Masons · Plein-Air Oil · Faultless AI Collection",
-    30: "Plate XXX — Hilltop Glass Pavilion Ensemble · Plein-Air Oil · Faultless AI Collection",
+    24: "Plate XXIV — Diamond-Cutter's Vernier Caliper & Remainder Coin · Macro Chiaroscuro Oil · Faultless AI Collection",
+    25: "Plate XXV — Master Copper Intaglio Matrix & Wax Seal · Sepia Printmaking Study · Faultless AI Collection",
+    26: "Plate XXVI — Optical Crystal Prism & Walnut Card-Catalog Study · Chiaroscuro Oil & Gouache · Faultless AI Collection",
+    27: "Plate XXVII — Clockwork Automaton Hand Under Specimen Bell-Jar Airlock · Scientific Gouache & Ink · Faultless AI Collection",
+    28: "Plate XXVIII — Twelve-Cube Apothecary Archive & Brass Telemetry Shears · Woodblock & Risograph · Faultless AI Collection",
+    29: "Plate XXIX — Fractured Hourglass & Brass Budget Governor Nocturne · Chiaroscuro Impasto Oil · Faultless AI Collection",
+    30: "Plate XXX — Lock-Free Swiss Escapement Blueprint on Vellum · Horological Ink & Gouache · Faultless AI Collection",
 }
 
 _ARCHIVAL_PALETTES: tuple[tuple[str, str, str, str, str], ...] = (
-    ("#0f172a", "#1e293b", "#0f766e", "#2dd4bf", "#f8fafc"),
-    ("#1c1917", "#292524", "#b45309", "#f59e0b", "#fafaf9"),
-    ("#0c1a2b", "#16304d", "#1d4ed8", "#60a5fa", "#f8fafc"),
-    ("#14261c", "#1f3a2c", "#15803d", "#4ade80", "#f8fafc"),
-    ("#22182b", "#352445", "#7e22ce", "#c084fc", "#faf5ff"),
-    ("#2b1518", "#442228", "#be123c", "#fb7185", "#fff1f2"),
-    ("#18222d", "#243546", "#0369a1", "#38bdf8", "#f0f9ff"),
-    ("#232016", "#383222", "#a16207", "#eab308", "#fefce8"),
+    ("#12161f", "#1e2636", "#b45309", "#f59e0b", "#f8f5ee"),  # Midnight Chiaroscuro & Brass
+    ("#f6f1e7", "#ebe3d3", "#1e3a5f", "#c2410c", "#1f242d"),  # Cotton-Rag Risograph & Vermilion
+    ("#13201c", "#1d312b", "#0f766e", "#5eead4", "#f4f7f5"),  # Wardian Emerald & Verdigris
+    ("#f7f3eb", "#ede5d5", "#854d0e", "#b45309", "#26221e"),  # Horological Vellum & Brushed Gold
+    ("#1a1625", "#2a233b", "#6d28d9", "#e9d5ff", "#faf7ff"),  # Celestial Astrolabe Nocturne
+    ("#231917", "#382723", "#9f1239", "#fda4af", "#fbf5f3"),  # Venetian Wax-Seal & Walnut
 )
 
 _STYLE_TITLES: tuple[str, ...] = (
-    "Meridian Rotunda Geometry",
-    "Archival Astrolabe Grid",
-    "Tessellated Loggia Study",
-    "Cobalt Horizon Cadence",
-    "Monolith Equilibrium Plate",
-    "Verdigris Aqueduct Arc",
-    "Saffron Cantilever Lattice",
-    "Ochre Skylight Quadrant",
+    "Horological Escapement Blueprint",
+    "Chiaroscuro Hourglass Governor",
+    "Specimen Bell-Jar Containment",
+    "Optical Prism Card-Catalog",
+    "Desynchronized Metronome Study",
+    "Risograph Apothecary Matrix",
 )
 
 
@@ -93,65 +89,95 @@ def _to_roman(num: int) -> str:
 
 def _render_archival_svg_plate(day_num: int, roman_label: str, style_title: str) -> str:
     digest = hashlib.sha256(f"faultless-plate-{day_num}".encode("utf-8")).digest()
+    archetype = (day_num + digest[0]) % 6
     bg_dark, bg_mid, accent_deep, accent_bright, ink_light = _ARCHIVAL_PALETTES[
-        digest[0] % len(_ARCHIVAL_PALETTES)
+        archetype % len(_ARCHIVAL_PALETTES)
     ]
 
-    cx = 420 + (digest[1] % 360)
-    cy = 240 + (digest[2] % 195)
-    r_main = 150 + (digest[3] % 95)
-    r_inner = max(56, r_main // 2 + (digest[4] % 28))
-    angle = (digest[5] % 180)
-    bar_offset = 140 + (digest[6] % 220)
-    grid_step = 48 + (digest[7] % 24)
+    cx = 600 + (int(digest[1] % 56) - 28)
+    cy = 337 + (int(digest[2] % 44) - 22)
+    r_main = 148 + (digest[3] % 42)
+    r_inner = max(54, r_main // 2 + (digest[4] % 22))
+    angle = int(digest[5] % 180)
+    grid_step = 56 + (digest[7] % 20)
 
     grid_lines: list[str] = []
-    for x in range(120, 1100, grid_step):
+    for x in range(300, 920, grid_step):
         grid_lines.append(
-            f'<line x1="{x}" y1="48" x2="{x}" y2="627" stroke="{ink_light}" stroke-opacity="0.06" stroke-width="1" />'
+            f'<line x1="{x}" y1="72" x2="{x}" y2="603" stroke="{ink_light}" stroke-opacity="0.08" stroke-width="1" />'
         )
-    for y in range(72, 610, grid_step):
+    for y in range(96, 590, grid_step):
         grid_lines.append(
-            f'<line x1="60" y1="{y}" x2="1140" y2="{y}" stroke="{ink_light}" stroke-opacity="0.06" stroke-width="1" />'
+            f'<line x1="270" y1="{y}" x2="930" y2="{y}" stroke="{ink_light}" stroke-opacity="0.08" stroke-width="1" />'
         )
 
-    orbit_nodes: list[str] = []
-    for idx in range(5):
-        nx = 180 + ((digest[(8 + idx) % len(digest)] * 4 + idx * 170) % 840)
-        ny = 120 + ((digest[(14 + idx) % len(digest)] * 3 + idx * 95) % 430)
-        nr = 10 + (digest[(20 + idx) % len(digest)] % 18)
-        fill = accent_bright if idx % 2 == 0 else ink_light
-        opacity = "0.85" if idx % 2 == 0 else "0.45"
-        orbit_nodes.append(
-            f'<circle cx="{nx}" cy="{ny}" r="{nr}" fill="{fill}" fill-opacity="{opacity}" />'
+    if archetype == 0:  # Horological Escapement Gears (center-framed 1:1)
+        motif = (
+            f'<circle cx="{cx}" cy="{cy}" r="{r_main}" fill="none" stroke="{accent_bright}" stroke-width="3" stroke-dasharray="10 6" />'
+            f'<circle cx="{cx - 92}" cy="{cy + 68}" r="74" fill="none" stroke="{ink_light}" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="8 5" />'
+            f'<circle cx="{cx + 96}" cy="{cy + 62}" r="68" fill="none" stroke="{accent_bright}" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="7 5" />'
+            f'<circle cx="{cx}" cy="{cy}" r="{r_inner}" fill="{accent_deep}" fill-opacity="0.22" stroke="{ink_light}" stroke-width="2" />'
+            f'<circle cx="{cx}" cy="{cy}" r="14" fill="{accent_bright}" />'
         )
+    elif archetype == 1:  # Chiaroscuro Hourglass & Brass Governor Valve
+        motif = (
+            f'<polygon points="{cx - 98},{cy - 165} {cx + 98},{cy - 165} {cx + 16},{cy} {cx - 16},{cy}" fill="{accent_bright}" fill-opacity="0.18" stroke="{ink_light}" stroke-opacity="0.68" stroke-width="2.5" />'
+            f'<polygon points="{cx - 16},{cy} {cx + 16},{cy} {cx + 104},{cy + 168} {cx - 104},{cy + 168}" fill="{accent_deep}" fill-opacity="0.26" stroke="{ink_light}" stroke-opacity="0.68" stroke-width="2.5" />'
+            f'<rect x="{cx - 64}" y="{cy - 14}" width="128" height="28" rx="6" fill="{accent_bright}" stroke="{bg_dark}" stroke-width="2" />'
+            f'<circle cx="{cx - 76}" cy="{cy}" r="14" fill="{accent_bright}" />'
+            f'<circle cx="{cx + 76}" cy="{cy}" r="14" fill="{accent_bright}" />'
+        )
+    elif archetype == 2:  # Specimen Bell-Jar Containment Dome
+        motif = (
+            f'<path d="M {cx - 120} {cy + 130} L {cx - 120} {cy - 30} A 120 120 0 0 1 {cx + 120} {cy - 30} L {cx + 120} {cy + 130} Z" fill="{accent_bright}" fill-opacity="0.12" stroke="{ink_light}" stroke-opacity="0.75" stroke-width="3" />'
+            f'<rect x="{cx - 148}" y="{cy + 130}" width="296" height="32" rx="8" fill="{accent_deep}" stroke="{accent_bright}" stroke-width="2" />'
+            f'<polygon points="{cx},{cy - 92} {cx + 58},{cy + 14} {cx},{cy + 88} {cx - 58},{cy + 14}" fill="none" stroke="{accent_bright}" stroke-width="2.5" />'
+            f'<circle cx="{cx}" cy="{cy - 10}" r="24" fill="{accent_bright}" fill-opacity="0.85" />'
+        )
+    elif archetype == 3:  # Optical Prism Refraction Study
+        motif = (
+            f'<line x1="{cx - 220}" y1="{cy + 40}" x2="{cx - 46}" y2="{cy - 10}" stroke="{ink_light}" stroke-opacity="0.7" stroke-width="3" />'
+            f'<polygon points="{cx},{cy - 128} {cx + 118},{cy + 86} {cx - 118},{cy + 86}" fill="{accent_bright}" fill-opacity="0.18" stroke="{ink_light}" stroke-width="3" />'
+            f'<line x1="{cx + 54}" y1="{cy - 12}" x2="{cx + 230}" y2="{cy - 68}" stroke="{accent_bright}" stroke-width="3.5" />'
+            f'<line x1="{cx + 62}" y1="{cy + 8}" x2="{cx + 230}" y2="{cy + 16}" stroke="{accent_deep}" stroke-width="3.5" />'
+            f'<line x1="{cx + 70}" y1="{cy + 28}" x2="{cx + 230}" y2="{cy + 96}" stroke="{ink_light}" stroke-opacity="0.65" stroke-width="2.5" />'
+        )
+    elif archetype == 4:  # Desynchronized Metronome Equilibrium
+        motif = (
+            f'<polygon points="{cx - 95},{cy + 150} {cx + 95},{cy + 150} {cx + 34},{cy - 145} {cx - 34},{cy - 145}" fill="{accent_deep}" fill-opacity="0.24" stroke="{ink_light}" stroke-opacity="0.72" stroke-width="2.5" />'
+            f'<line x1="{cx}" y1="{cy + 126}" x2="{cx + 78}" y2="{cy - 112}" stroke="{accent_bright}" stroke-width="4" />'
+            f'<polygon points="{cx + 56},{cy - 62} {cx + 76},{cy - 48} {cx + 62},{cy - 28} {cx + 42},{cy - 42}" fill="{accent_bright}" />'
+            f'<path d="M 320 {cy + 170} Q {cx} {cy + 115} 880 {cy + 170}" fill="none" stroke="{accent_bright}" stroke-opacity="0.55" stroke-width="2.5" />'
+        )
+    else:  # Risograph Twelve-Cube Apothecary Matrix
+        cells: list[str] = []
+        for row_i in range(3):
+            for col_i in range(3):
+                bx = cx - 132 + col_i * 92
+                by = cy - 132 + row_i * 92
+                c_fill = accent_bright if (row_i + col_i + day_num) % 3 == 0 else accent_deep
+                c_op = "0.78" if (row_i == 1 and col_i == 1) else "0.28"
+                cells.append(
+                    f'<rect x="{bx}" y="{by}" width="76" height="76" rx="6" fill="{c_fill}" fill-opacity="{c_op}" stroke="{ink_light}" stroke-opacity="0.55" stroke-width="2" />'
+                    f'<circle cx="{bx + 38}" cy="{by + 38}" r="9" fill="none" stroke="{ink_light}" stroke-opacity="0.75" stroke-width="2" />'
+                )
+        motif = "".join(cells)
 
-    safe_label = html.escape(f"PLATE {roman_label} · DAY {day_num:02d}")
-    safe_style = html.escape(style_title.upper())
+    safe_aria = html.escape(f"Plate {roman_label} — {style_title}")
 
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="{safe_label} — {safe_style}">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="{safe_aria}">
   <defs>
     <linearGradient id="bgGrad-{day_num}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{bg_dark}" />
-      <stop offset="55%" stop-color="{bg_mid}" />
-      <stop offset="100%" stop-color="{accent_deep}" />
+      <stop offset="65%" stop-color="{bg_mid}" />
+      <stop offset="100%" stop-color="{bg_dark}" />
     </linearGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#bgGrad-{day_num})" />
   {''.join(grid_lines)}
-  <rect x="40" y="40" width="1120" height="595" rx="14" fill="none" stroke="{accent_bright}" stroke-opacity="0.32" stroke-width="2" />
-  <path d="M 80 {bar_offset + 180} Q {cx} {cy - r_main} 1120 {675 - bar_offset}" fill="none" stroke="{accent_bright}" stroke-opacity="0.45" stroke-width="3" />
-  <g transform="rotate({angle} {cx} {cy})">
-    <rect x="{cx - r_main}" y="{cy - r_main}" width="{r_main * 2}" height="{r_main * 2}" rx="18" fill="none" stroke="{ink_light}" stroke-opacity="0.22" stroke-width="2" />
-    <polygon points="{cx},{cy - r_main} {cx + r_main},{cy} {cx},{cy + r_main} {cx - r_main},{cy}" fill="{accent_deep}" fill-opacity="0.24" stroke="{accent_bright}" stroke-opacity="0.55" stroke-width="2" />
-  </g>
-  <circle cx="{cx}" cy="{cy}" r="{r_main}" fill="none" stroke="{accent_bright}" stroke-width="3" stroke-opacity="0.72" />
-  <circle cx="{cx}" cy="{cy}" r="{r_inner}" fill="{bg_dark}" fill-opacity="0.55" stroke="{ink_light}" stroke-width="2" stroke-opacity="0.48" />
-  {''.join(orbit_nodes)}
-  <rect x="76" y="544" width="420" height="56" rx="8" fill="{bg_dark}" fill-opacity="0.78" stroke="{accent_bright}" stroke-opacity="0.45" stroke-width="1.5" />
-  <text x="98" y="579" fill="{ink_light}" font-family="Georgia, serif" font-size="22" letter-spacing="2">{safe_label}</text>
-  <text x="1120" y="582" text-anchor="end" fill="{accent_bright}" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2">{safe_style}</text>
+  <circle cx="{cx}" cy="{cy}" r="{r_main + 64}" fill="none" stroke="{ink_light}" stroke-opacity="0.14" stroke-width="1.5" transform="rotate({angle} {cx} {cy})" />
+  {motif}
 </svg>
 """
 

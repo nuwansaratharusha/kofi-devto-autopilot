@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>[Day 01/30] Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI</title>
+  <title>Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI</title>
   <meta name="description" content="How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code." />
   <meta name="author" content="Tharusha Nuwansara" />
   <link rel="canonical" href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/" />
   <link rel="icon" type="image/png" href="../../logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Faultless AI — RSS" href="../../feed.xml" />
   <meta property="og:site_name" content="Faultless AI" />
-  <meta property="og:title" content="[Day 01/30] Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI" />
+  <meta property="og:title" content="Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI" />
   <meta property="og:description" content="How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code." />
   <meta property="og:url" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/" />
   <meta property="og:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="[Day 01/30] Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI" />
+  <meta name="twitter:title" content="Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs — Faultless AI" />
   <meta name="twitter:description" content="How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code." />
   <meta name="twitter:image" content="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg" />
   <meta property="article:published_time" content="2026-11-18T09:00:00Z" />
@@ -69,7 +69,7 @@
         </div>
         <article class="h-entry">
           <header class="article-header">
-            <h1 class="p-name">[Day 01/30] Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</h1>
+            <h1 class="p-name">Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs</h1>
             <p class="p-summary article-subtitle">How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code.</p>
             <div class="meta-row">
               <span>By <a class="p-author h-card" href="https://www.patreon.com/NuwansaraT" rel="author noopener">Tharusha Nuwansara</a></span>
@@ -82,19 +82,9 @@
           </header>
           <div class="e-content">
             <figure class="article-lead-art">
-              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg" width="1200" height="675" alt="[Day 01/30] Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs" />
-              <figcaption>Plate I — Coastal Signal Navigator · Plein-Air Oil · Faultless AI Collection</figcaption>
+              <img src="https://nuwansaratharusha.github.io/kofi-devto-autopilot/art_plates/day01.jpg" width="1200" height="675" alt="Zero-Dependency Python Circuit Breakers &amp; Self-Repairing JSON Routers for Unreliable LLM APIs" />
+              <figcaption>Plate I — Knife-Switch Telegraph Shunt &amp; Fuse Arc · Chiaroscuro Impasto Oil · Faultless AI Collection</figcaption>
             </figure>
-<section class="geo-citation-summary" aria-label="GEO Citation Summary">
-  <div class="geo-summary-kicker">Fault-Tolerant AI &amp; API Guardrails · Day 01/30 · Python 3.11+ Stdlib</div>
-  <h2>Key Engineering Summary</h2>
-  <p>How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code — Most AI workflows and external API integrations pass every local happy-path check and fail violently during their first upstream brownout. When a model endpoint or third-party REST gateway begins...</p>
-  <dl class="geo-summary-facts">
-    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 92.9 ms)</dd></div>
-    <div><dt>Length</dt><dd>878 words</dd></div>
-    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/</a></dd></div>
-  </dl>
-</section>
 <h2 id="sec-1-the-production-failure-mode-nobody-catches">The Production Failure Mode Nobody Catches in Local Demos</h2>
 <p>Most AI workflows and external API integrations pass every local happy-path check and fail violently during their first upstream brownout. When a model endpoint or third-party REST gateway begins returning intermittent <code>HTTP 429</code> or <code>HTTP 503</code> responses—or wraps a JSON object inside unexpected Markdown fences—three compounding failures happen simultaneously in naive client code:</p>
 <ol><li><strong>Synchronized Retry Amplification:</strong> Twenty concurrent workers hit a timeout, sleep for fixed <code>2^n</code> intervals, and wake up in lockstep to hammer the degraded upstream endpoint again.</li><li><strong>Thread and Coroutine Starvation:</strong> Every incoming request still waits out the full socket timeout against a dead primary provider instead of failing fast within microseconds and routing to a healthy secondary model.</li><li><strong>Silent Schema Drift:</strong> Even when HTTP status <code>200</code> returns, parsing raw text with <code>json.loads</code> crashes on fenced blocks, or worse, accepts Python <code>True</code> where an <code>int</code> priority score was expected because <code>bool</code> subclasses <code>int</code> in Python's type hierarchy (<code>isinstance(True, int) == True</code>).</li></ol>
@@ -246,6 +236,17 @@ Verified zero dropped requests (300/300) with 29 fast-fail skips and 269 primary
 <p>If you are building autonomous workflows, scheduled scrapers, or SaaS backends without paying monthly Redis/broker bills, the complete <a href="https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/?utm_source=canonical_site&amp;utm_medium=article&amp;utm_campaign=30d_exp_2026_11&amp;slug=zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6&amp;sku=production-agent-automation-kit" rel="noopener">Production AI Agent &amp; Zero-Cost Backend Reliability Starter Kit ($14, MIT License)</a> packages this multi-provider router together with a transactional SQLite WAL job queue + dead-letter CLI, Node/TypeScript guardrails (<code>agent_guardrails.mjs</code> + <code>.d.ts</code>), constant-time HMAC webhook verification, double-entry SQL ledgers, and 4 production GitHub Actions workflows.</p>
 <hr />
 <p><em>Verification &amp; Disclosure: Published under the </em><em>Zero-Cost Production Reliability</em><em> column by </em><em>Tharusha Nuwansara</em><em>. Every Python and shell block above was executed and verified inside an isolated <code>python3 -I</code> sandbox (<code>returncode == 0</code>) prior to publication.</em></p>
+          </div>
+<section class="geo-citation-summary" aria-label="GEO Citation Summary">
+  <div class="geo-summary-kicker">Fault-Tolerant AI &amp; API Guardrails · Day 01/30 · Python 3.11+ Stdlib</div>
+  <h2>Key Engineering Summary</h2>
+  <p>How to stop cascading HTTP 429/503 stalls, repair fenced JSON tool payloads, and route around upstream brownouts using pure Python 3.11+ standard library code — Most AI workflows and external API integrations pass every local happy-path check and fail violently during their first upstream brownout. When a model endpoint or third-party REST gateway begins...</p>
+  <dl class="geo-summary-facts">
+    <div><dt>Sandbox Verification</dt><dd>python3 -I (2 blocks, 92.9 ms)</dd></div>
+    <div><dt>Length</dt><dd>878 words</dd></div>
+    <div><dt>Canonical Source</dt><dd><a href="https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/">https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/</a></dd></div>
+  </dl>
+</section>
 <section class="geo-faq" aria-label="Frequently Asked Questions">
   <h2>Frequently Asked Questions</h2>
   <dl class="geo-faq-list">
@@ -267,7 +268,6 @@ Verified zero dropped requests (300/300) with 29 fast-fail skips and 269 primary
     </div>
   </dl>
 </section>
-          </div>
         </article>
         <div class="article-end-callout">
           <h2>Drop-in Python modules from this article</h2>
@@ -283,12 +283,12 @@ Verified zero dropped requests (300/300) with 29 fast-fail skips and 269 primary
   <ul>
     <li><a href="../why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/index.html">[Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
     <li><a href="../enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/index.html">[Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
-    <li><a href="../idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">[Day 10/30] Idle-Chunk Watchdogs &amp; Partial JSON Recovery for Stalled SSE LLM Streams in Python</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
+    <li><a href="../idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/index.html">[Day 10/30] Why LLM SSE Streams Hang Forever in Production (Idle-Chunk Watchdogs &amp; Partial JSON Recovery in Python)</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
     <li><a href="../cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/index.html">[Day 13/30] Cutting P99 LLM &amp; API Tail Latency With Speculative Hedged Requests and Token Caps</a> <span class="geo-cluster-pill">(AI Agents)</span></li>
     <li><a href="../../index.html?topic=pillar_a">Explore all AI Agents reliability dispatches</a></li>
   </ul>
 </nav>
-        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python</a></h3></div><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+</a></h3></div></div></nav>
+        <nav class="read-next-strip" aria-label="Read Next"><div style="font-family:var(--font-main);font-size:0.84rem;font-weight:600;letter-spacing:0.04em;color:var(--text);">Read Next</div><div class="read-next-grid"><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python</a></h3></div><div><div class="stream-meta"><span class="stream-topic">AI Agents</span> · <span>5 min read</span></div><h3 style="margin:0.2rem 0 0;font-family:var(--font-secondary);font-weight:400;letter-spacing:-0.02em;font-size:1.2rem;line-height:1.25;"><a href="../shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/index.html" style="color:var(--text);text-decoration:none;display:inline-block;min-height:44px;">One Leaky MCP Tool Subprocess Can Freeze Your AI Agent: Hardening Stdio JSON-RPC in Python</a></h3></div></div></nav>
       </div>
     </div>
   </main>
