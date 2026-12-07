@@ -8,6 +8,7 @@
 - **Constant-Time HMAC Webhooks, Double-Entry Ledgers & API Security (`pillar_c`)**: Idempotent Webhooks & Double-Entry Ledger Teardowns — https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend
 
 ## Discovery Feeds & Sitemaps
+- [Interactive Reader Hub (Whop Site)](https://faultlessai.whop.site/): Live interactive reader mirror for all ordered Python 3.11+ & AI reliability dispatches.
 - [Full LLM Knowledge Index](https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt): Complete article summaries, metrics, and FAQs.
 - [XML Sitemap](https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml): Canonical URL index for search and AI crawlers.
 - [RSS 2.0 Feed](https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml): Latest Python & AI reliability dispatches.

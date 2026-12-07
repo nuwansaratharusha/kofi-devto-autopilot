@@ -178,6 +178,11 @@ class XChannelAndReachForecastTests(unittest.TestCase):
                 self.assertNotIn("`", txt, f"{key} had raw backtick")
             self.assertIn("utm_source=x", x_pkt["thread_post_2"])
             self.assertIn(art.canonical_url, x_pkt["thread_post_1"])
+            self.assertIn("https://faultlessai.whop.site/article/", x_pkt["whop_thread_post_1"])
+            self.assertLessEqual(len(x_pkt["whop_thread_post_1"]), 280)
+            self.assertLessEqual(len(x_pkt["whop_single_post"]), 280)
+            self.assertNotIn("#", x_pkt["whop_thread"])
+            self.assertNotIn("`", x_pkt["whop_thread"])
 
             packets = build_article_distribution_packets(art, cfg, cfg.canonical_base_url)
             self.assertEqual(
@@ -188,11 +193,13 @@ class XChannelAndReachForecastTests(unittest.TestCase):
             self.assertEqual(packets["channels"]["x"]["hashtag_count"], 0)
 
             studio_html = build_syndication_studio_html([art], cfg)
+            self.assertIn("Copy X Thread (whop.site)", studio_html)
             self.assertIn("1-Click Copy X Thread", studio_html)
             self.assertIn("Copy X Single Post", studio_html)
             self.assertIn("Copy Rich Patreon Body", studio_html)
             self.assertIn("substack_feed.xml", studio_html)
             self.assertIn('"x_thread"', studio_html)
+            self.assertIn('"x_whop_thread"', studio_html)
 
     def test_reach_forecast_empty_db_bounds_and_scaling(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

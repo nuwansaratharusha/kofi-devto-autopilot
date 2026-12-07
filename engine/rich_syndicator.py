@@ -571,16 +571,27 @@ def build_x_thread_copy(
     thread_post_2 = _fit_x_post(p2_prose, cta_url, max_chars=max_chars)
     copy_text = f"{thread_post_1}\n\n{thread_post_2}"
 
+    whop_site_url = f"https://faultlessai.whop.site/article/{article.slug}"
+    whop_single_post = _fit_x_post(single_prose, whop_site_url, max_chars=max_chars)
+    whop_thread_post_1 = _fit_x_post(p1_prose, whop_site_url, max_chars=max_chars)
+    whop_thread_copy = f"{whop_thread_post_1}\n\n{thread_post_2}"
+
     return {
         "single_post": single_post,
         "thread_post_1": thread_post_1,
         "thread_post_2": thread_post_2,
         "copy": copy_text,
         "thread_copy": copy_text,
+        "whop_site_url": whop_site_url,
+        "whop_single_post": whop_single_post,
+        "whop_thread_post_1": whop_thread_post_1,
+        "whop_thread": whop_thread_copy,
         "char_counts": {
             "single_post": len(single_post),
             "thread_post_1": len(thread_post_1),
             "thread_post_2": len(thread_post_2),
+            "whop_single_post": len(whop_single_post),
+            "whop_thread_post_1": len(whop_thread_post_1),
         },
         "hashtag_count": copy_text.count("#") + single_post.count("#"),
         "x_profile_url": getattr(config, "x_profile_url", "") or "https://x.com",
@@ -624,9 +635,12 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
             "substack_html": substack_html,
             "plain": f"{full_title}\n\n{art.subtitle}\n\n{plain_fallback}",
             "x_thread": x_pkt["copy"],
+            "x_whop_thread": x_pkt["whop_thread"],
             "x_post_1": x_pkt["thread_post_1"],
+            "x_whop_post_1": x_pkt["whop_thread_post_1"],
             "x_post_2": x_pkt["thread_post_2"],
             "x_single": x_pkt["single_post"],
+            "x_whop_single": x_pkt["whop_single_post"],
         }
         esc_slug = html.escape(art.slug, quote=True)
         clean_title_disp = full_title.replace("`", "")
@@ -644,6 +658,7 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
             f'<button type="button" class="sbtn" data-action="copy-rich" data-channel="medium" data-slug="{esc_slug}">Copy Rich Medium Body</button>'
             f'<button type="button" class="sbtn" data-action="copy-url" data-slug="{esc_slug}">Copy Medium /p/import URL</button>'
             f'<button type="button" class="sbtn" data-action="copy-rich" data-channel="substack" data-slug="{esc_slug}">Copy Rich Substack Body</button>'
+            f'<button type="button" class="sbtn sbtn-accent" data-action="copy-x-whop-thread" data-slug="{esc_slug}">Copy X Thread (whop.site)</button>'
             f'<button type="button" class="sbtn" data-action="copy-x-thread" data-slug="{esc_slug}">1-Click Copy X Thread</button>'
             f'<button type="button" class="sbtn" data-action="copy-x-single" data-slug="{esc_slug}">Copy X Single Post</button>'
             f'<a class="sbtn" href="{html.escape(cover_url, quote=True)}" target="_blank" rel="noopener">Open Cover Art</a>'
@@ -766,6 +781,8 @@ def build_syndication_studio_html(articles: list[ArticleRecord], config: AppConf
         copyPlain(entry.title, entry.title);
       }} else if (act === 'copy-url') {{
         copyPlain(entry.canonical, 'Medium /p/import URL');
+      }} else if (act === 'copy-x-whop-thread') {{
+        copyPlain(entry.x_whop_thread, '2-Post X Thread -> faultlessai.whop.site (' + entry.x_whop_post_1.length + 'c / ' + entry.x_post_2.length + 'c)');
       }} else if (act === 'copy-x-thread') {{
         copyPlain(entry.x_thread, '2-Post X Thread (' + entry.x_post_1.length + 'c / ' + entry.x_post_2.length + 'c)');
       }} else if (act === 'copy-x-single') {{

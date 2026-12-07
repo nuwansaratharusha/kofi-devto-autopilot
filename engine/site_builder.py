@@ -2647,11 +2647,51 @@ def _build_articles_catalog_json(
         if config.is_legacy_nasio_mode
         else config.challenge_checkout_url
     )
+    ordered_asc = sorted(
+        articles,
+        key=lambda a: (int(a.series_day or 9999), a.created_at or "", a.slug),
+    )
+    pos_by_slug = {a.slug: idx_zero for idx_zero, a in enumerate(ordered_asc)}
+    total_days = max(
+        [len(ordered_asc)] + [int(a.series_day or 0) for a in ordered_asc]
+    )
+
     items: list[dict[str, Any]] = []
     for idx, art in enumerate(reversed(articles), start=1):
         meta = PILLAR_META.get(art.pillar, PILLAR_META["pillar_a"])
         raw_html, toc_entries = render_markdown_with_toc(art.markdown_body)
         clean_html = _rewrite_html_utm_for_canonical_site(raw_html, art.slug, config)
+        day_num = art.series_day or (len(articles) - idx + 1)
+        denom_num = series_day_denominator(max(day_num, total_days))
+
+        ord_idx = pos_by_slug.get(art.slug, 0)
+        prev_art = ordered_asc[ord_idx - 1] if ord_idx > 0 else None
+        next_art = ordered_asc[ord_idx + 1] if (ord_idx + 1) < len(ordered_asc) else None
+
+        nav_parts: list[str] = []
+        if prev_art is not None:
+            p_day = int(prev_art.series_day or ord_idx)
+            nav_parts.append(
+                f'<a href="/article/{html.escape(prev_art.slug, quote=True)}">&larr; Day {p_day:02d}</a>'
+            )
+        nav_parts.append(f'<a href="/">All {len(ordered_asc)} Ordered Lessons</a>')
+        if next_art is not None:
+            n_day = int(next_art.series_day or (ord_idx + 2))
+            nav_parts.append(
+                f'<a href="/article/{html.escape(next_art.slug, quote=True)}">Day {n_day:02d} &rarr;</a>'
+            )
+        nav_bar_html = " &middot; ".join(nav_parts)
+
+        imp_top_url = html.escape(
+            _canonical_store_url(
+                config.impulse_checkout_url,
+                config,
+                medium="whop_site_top",
+                slug=art.slug,
+                sku="complete-18day-python-reliability-code-pack",
+            ),
+            quote=True,
+        )
         imp_json_url = html.escape(
             _canonical_store_url(
                 config.impulse_checkout_url,
@@ -2662,12 +2702,71 @@ def _build_articles_catalog_json(
             ),
             quote=True,
         )
-        clean_html = (
-            clean_html
-            + f'\n<hr /><p><strong>⚡ Complete 18-Day Python &amp; SQLite Reliability Code Pack ($6 · MIT License):</strong> '
-            f'<a href="{imp_json_url}" rel="noopener">Download all 18 verified <code>.py</code> modules, unit tests &amp; curriculum cheat sheet →</a></p>'
+        free_top_url = html.escape(
+            _canonical_store_url(
+                config.free_checkout_url,
+                config,
+                medium="whop_site_top_free",
+                slug=art.slug,
+                sku="free-idempotent-cron-mini-kit",
+            ),
+            quote=True,
         )
-        day_num = art.series_day or (len(articles) - idx + 1)
+        tip_raw = (config.whop_micro_checkout_url or config.micro_checkout_url or "").strip()
+        tip_top_html = ""
+        tip_bot_html = ""
+        if tip_raw:
+            tip_top_url = html.escape(
+                _canonical_store_url(
+                    tip_raw,
+                    config,
+                    medium="whop_site_tip_top",
+                    slug=art.slug,
+                    sku="whop-2usd-supporter-tip",
+                ),
+                quote=True,
+            )
+            tip_bot_url = html.escape(
+                _canonical_store_url(
+                    tip_raw,
+                    config,
+                    medium="whop_site_tip_bottom",
+                    slug=art.slug,
+                    sku="whop-2usd-supporter-tip",
+                ),
+                quote=True,
+            )
+            tip_top_html = f' &middot; <a href="{tip_top_url}" rel="noopener">Support $2 Tip &rarr;</a>'
+            tip_bot_html = (
+                f'<p><strong>☕ Found this benchmark useful?</strong> '
+                f'<a href="{tip_bot_url}" rel="noopener">Send a $2 One-Time Supporter Tip on Whop &rarr;</a> '
+                f'or grab the <a href="{free_top_url}" rel="noopener">Free $0 Starter Mini-Kit &rarr;</a></p>'
+            )
+
+        next_callout_html = ""
+        if next_art is not None:
+            n_day = int(next_art.series_day or (ord_idx + 2))
+            n_title = html.escape(_strip_backticks(next_art.title))
+            next_callout_html = (
+                f'<p><strong>Continue Curriculum (Day {n_day:02d}/{denom_num}):</strong> '
+                f'<a href="/article/{html.escape(next_art.slug, quote=True)}">{n_title} &rarr;</a></p>'
+            )
+
+        top_banner_html = (
+            f'<blockquote><p><strong>Ordered Curriculum (Day {day_num:02d}/{denom_num}):</strong> {nav_bar_html}<br />'
+            f'<strong>Runnable Code:</strong> '
+            f'<a href="{imp_top_url}" rel="noopener">Get Complete {total_days}-Day Python &amp; SQLite Code Pack ($6 MIT) &rarr;</a>'
+            f'{tip_top_html} &middot; '
+            f'<a href="{free_top_url}" rel="noopener">Free $0 Mini-Kit</a></p></blockquote>\n'
+        )
+        clean_html = (
+            top_banner_html
+            + clean_html
+            + f'\n<hr /><p><strong>⚡ Complete {total_days}-Day Python &amp; SQLite Reliability Code Pack ($6 &middot; MIT License):</strong> '
+            f'<a href="{imp_json_url}" rel="noopener">Download all verified <code>.py</code> modules, unit tests &amp; curriculum cheat sheet &rarr;</a></p>'
+            + tip_bot_html
+            + next_callout_html
+        )
         art_meta = get_article_art_metadata(art, config, fallback_day=day_num)
         items.append(
             {
@@ -2721,10 +2820,12 @@ def _build_articles_catalog_json(
         "telemetry": telemetry,
         "storefronts": {
             "free_checkout_url": config.free_checkout_url,
+            "micro_checkout_url": config.whop_micro_checkout_url or config.micro_checkout_url,
             "impulse_checkout_url": config.impulse_checkout_url,
             "paid_checkout_url": config.paid_checkout_url,
             "challenge_checkout_url": challenge_base,
             "whop_store_url": config.whop_store_url,
+            "whop_site_url": "https://faultlessai.whop.site/",
             "affiliate_portal_url": "https://whop.com/affiliates/buyers/biz_Af4z3lgivbct7t/",
             "products": [
                 {

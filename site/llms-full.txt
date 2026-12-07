@@ -8,6 +8,7 @@
 - **Constant-Time HMAC Webhooks, Double-Entry Ledgers & API Security (`pillar_c`)**: Idempotent Webhooks & Double-Entry Ledger Teardowns — https://nuwansaratharusha.github.io/kofi-devto-autopilot/?topic=backend
 
 ## Discovery Feeds & Sitemaps
+- [Interactive Reader Hub (Whop Site)](https://faultlessai.whop.site/): Live interactive reader mirror for all ordered Python 3.11+ & AI reliability dispatches.
 - [Full LLM Knowledge Index](https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt): Complete article summaries, metrics, and FAQs.
 - [XML Sitemap](https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml): Canonical URL index for search and AI crawlers.
 - [RSS 2.0 Feed](https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml): Latest Python & AI reliability dispatches.
@@ -52,6 +53,7 @@
 
 ### [Day 01/30] Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6/
+- Interactive Reader URL: https://faultlessai.whop.site/article/zero-dependency-python-circuit-breakers-self-repairing-json-routers-for-04a7e6
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 01/30
 - Tags: python, ai, architecture, backend
@@ -69,6 +71,7 @@
 
 ### [Day 02/30] Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679/
+- Interactive Reader URL: https://faultlessai.whop.site/article/replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679
 - Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
 - Series Position: Day 02/30
 - Tags: python, sqlite, database, backend
@@ -86,6 +89,7 @@
 
 ### [Day 03/30] Constant-Time HMAC Webhook Verification & Integer-Cent Double-Entry SQL Ledgers in Python
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f/
+- Interactive Reader URL: https://faultlessai.whop.site/article/constant-time-hmac-webhook-verification-integer-cent-double-entry-sql-cd295f
 - Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
 - Series Position: Day 03/30
 - Tags: python, security, sql, backend
@@ -103,6 +107,7 @@
 
 ### [Day 04/30] Why Naive Exponential Backoff Causes Retry Storms (And Fixing HTTP 429 With Full Jitter in Pure Python)
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e/
+- Interactive Reader URL: https://faultlessai.whop.site/article/why-naive-exponential-backoff-causes-retry-storms-and-fixing-http-ee531e
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 04/30
 - Tags: python, api, reliability, webdev
@@ -120,6 +125,7 @@
 
 ### [Day 05/30] Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4/
+- Interactive Reader URL: https://faultlessai.whop.site/article/eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4
 - Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
 - Series Position: Day 05/30
 - Tags: python, devops, sqlite, automation
@@ -137,6 +143,7 @@
 
 ### [Day 06/30] Why Timestamp Windows Alone Fail Webhook Security (Atomic SQLite Nonce Deduplication Under Load)
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a/
+- Interactive Reader URL: https://faultlessai.whop.site/article/why-timestamp-windows-alone-fail-webhook-security-atomic-sqlite-nonce-64887a
 - Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
 - Series Position: Day 06/30
 - Tags: security, python, api, database
@@ -154,6 +161,7 @@
 
 ### [Day 07/30] Enforcing Deterministic Token Ceilings and Multi-Provider Failover in Tool-Calling Loops
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec/
+- Interactive Reader URL: https://faultlessai.whop.site/article/enforcing-deterministic-token-ceilings-and-multi-provider-failover-in-tool-d368ec
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 07/30
 - Tags: python, ai, security, programming
@@ -171,6 +179,7 @@
 
 ### [Day 08/30] Poison-Pill Isolation: Designing Exponential NACK Backoff and Dead-Letter Replay in SQLite
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47/
+- Interactive Reader URL: https://faultlessai.whop.site/article/poison-pill-isolation-designing-exponential-nack-backoff-and-dead-letter-433b47
 - Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
 - Series Position: Day 08/30
 - Tags: python, sqlite, architecture, devops
@@ -188,6 +197,7 @@
 
 ### [Day 09/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/
+- Interactive Reader URL: https://faultlessai.whop.site/article/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3
 - Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
 - Series Position: Day 09/30
 - Tags: sql, python, fintech, architecture
@@ -205,6 +215,7 @@
 
 ### [Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/
+- Interactive Reader URL: https://faultlessai.whop.site/article/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 10/30
 - Tags: python, ai, reliability, backend
@@ -222,6 +233,7 @@
 
 ### [Day 11/30] Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea/
+- Interactive Reader URL: https://faultlessai.whop.site/article/atomic-token-bucket-api-rate-limiting-in-sqlite-wal-without-0389ea
 - Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
 - Series Position: Day 11/30
 - Tags: python, sqlite, backend, api
@@ -239,6 +251,7 @@
 
 ### [Day 12/30] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91/
+- Interactive Reader URL: https://faultlessai.whop.site/article/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91
 - Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
 - Series Position: Day 12/30
 - Tags: security, python, api, backend
@@ -256,6 +269,7 @@
 
 ### [Day 13/30] Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42/
+- Interactive Reader URL: https://faultlessai.whop.site/article/cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 13/30
 - Tags: python, performance, ai, architecture
@@ -273,6 +287,7 @@
 
 ### [Day 14/30] Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42/
+- Interactive Reader URL: https://faultlessai.whop.site/article/eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42
 - Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
 - Series Position: Day 14/30
 - Tags: python, sqlite, architecture, backend
@@ -290,6 +305,7 @@
 
 ### [Day 15/30] Modeling Two-Phase Payment Holds, Partial Captures, and Releases in Double-Entry SQL
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9/
+- Interactive Reader URL: https://faultlessai.whop.site/article/modeling-two-phase-payment-holds-partial-captures-and-releases-in-2d0cf9
 - Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
 - Series Position: Day 15/30
 - Tags: sql, python, fintech, backend
@@ -307,6 +323,7 @@
 
 ### [Day 16/30] Per-Tenant Bulkhead Semaphores: Stopping One Noisy API Key From Starving Worker Pools
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/
+- Interactive Reader URL: https://faultlessai.whop.site/article/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 16/30
 - Tags: python, architecture, backend, security
@@ -324,6 +341,7 @@
 
 ### [Day 17/30] What Happens When Scripts Farm Multi-Account AI Quotas (Pure Python Guardrails)
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c/
+- Interactive Reader URL: https://faultlessai.whop.site/article/what-happens-when-scripts-farm-multi-account-ai-quotas-pure-5a532c
 - Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
 - Series Position: Day 17/30
 - Tags: ai, python, security, webdev
@@ -341,6 +359,7 @@
 
 ### [Day 18/30] Zero Repeat AI Agent Regressions: Deterministic Shadow-Eval Scoring in Python
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304/
+- Interactive Reader URL: https://faultlessai.whop.site/article/zero-repeat-ai-agent-regressions-deterministic-shadow-eval-scoring-in-2ab304
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 18/30
 - Tags: ai, python, programming, testing
@@ -358,6 +377,7 @@
 
 ### [Day 19/30] What SQLite Actually Does When 10 AI Agents Write Shared State at Once
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f/
+- Interactive Reader URL: https://faultlessai.whop.site/article/what-sqlite-actually-does-when-10-ai-agents-write-shared-b58b3f
 - Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
 - Series Position: Day 19/30
 - Tags: ai, python, sqlite, agents
@@ -375,6 +395,7 @@
 
 ### [Day 20/30] Stopping HTTP 429 Retry Storms Across Parallel AI Workers With AIMD Control
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db/
+- Interactive Reader URL: https://faultlessai.whop.site/article/stopping-http-429-retry-storms-across-parallel-ai-workers-with-c281db
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 20/30
 - Tags: ai, python, api, programming
@@ -392,6 +413,7 @@
 
 ### [Day 21/30] How to Stop Hallucinated MCP Tool Calls From Escaping Your Python Sandbox
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce/
+- Interactive Reader URL: https://faultlessai.whop.site/article/how-to-stop-hallucinated-mcp-tool-calls-from-escaping-your-f327ce
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 21/30
 - Tags: ai, python, agents, programming
@@ -409,6 +431,7 @@
 
 ### [Day 22/30] Running Multi-Step AI Agent Tool Pipelines Without Cyclic Deadlocks in Python
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b/
+- Interactive Reader URL: https://faultlessai.whop.site/article/running-multi-step-ai-agent-tool-pipelines-without-cyclic-deadlocks-c19e1b
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 22/30
 - Tags: ai, python, agents, architecture
@@ -426,6 +449,7 @@
 
 ### [Day 23/30] Zero-Downtime SQLite WAL Hot Snapshots With sqlite3.backup and PRAGMA quick_check
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10/
+- Interactive Reader URL: https://faultlessai.whop.site/article/zero-downtime-sqlite-wal-hot-snapshots-with-sqlite3-backup-and-6acc10
 - Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
 - Series Position: Day 23/30
 - Tags: python, sqlite, devops, database
@@ -443,6 +467,7 @@
 
 ### [Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/
+- Interactive Reader URL: https://faultlessai.whop.site/article/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323
 - Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
 - Series Position: Day 24/30
 - Tags: python, fintech, sql, programming
@@ -460,6 +485,7 @@
 
 ### [Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication
 - Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/
+- Interactive Reader URL: https://faultlessai.whop.site/article/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709
 - Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
 - Series Position: Day 25/30
 - Tags: python, sqlite, ai, performance

@@ -1715,7 +1715,7 @@ class TestE2ETier1GroupFDashboardSidecarsBudget(unittest.TestCase):
                 ws,
                 ["check-daily-target", "--json"],
                 env_overrides={
-                    "DAILY_BUDGET_START_ISO": (datetime.now(COLOMBO_TZ) - timedelta(hours=1)).replace(
+                    "DAILY_BUDGET_START_ISO": (datetime.now(COLOMBO_TZ) - timedelta(days=2)).replace(
                         hour=15, minute=30, second=0, microsecond=0
                     ).isoformat()
                 },
@@ -2718,7 +2718,7 @@ class TestE2ETier3CrossFeature(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ws, cfg = _create_isolated_workspace(tmp, name="t3_14", copy_code=True)
             now_ist = datetime.now(COLOMBO_TZ)
-            anchor = (now_ist - timedelta(hours=1)).replace(hour=15, minute=30, second=0, microsecond=0).isoformat()
+            anchor = (now_ist - timedelta(days=2)).replace(hour=15, minute=30, second=0, microsecond=0).isoformat()
             env_ov = {"DAILY_BUDGET_START_ISO": anchor}
             self.assertEqual(
                 _run_cli_subprocess(
