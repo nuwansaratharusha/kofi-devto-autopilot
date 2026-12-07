@@ -1,13 +1,23 @@
 {
-  "generated_at": "2026-12-07T05:01:26Z",
+  "generated_at": "2026-12-07T05:33:44Z",
   "date_colombo": "2026-12-07",
   "offline": false,
-  "verified_articles": 26,
+  "verified_articles": 27,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
     "devto_error": "'DevtoClient' object has no attribute 'sync_analytics'",
-    "whop_error": "type object 'WhopClient' has no attribute 'from_config'",
+    "whop": {
+      "status": "synced",
+      "company_id": "biz_Af4z3lgivbct7t",
+      "experience_id": "exp_PZIkF3VfAuEVXy",
+      "remote_posts_checked": 58,
+      "posts_matched": 27,
+      "views_total": 33,
+      "engagement_total": 0,
+      "pinned_views_total": 2,
+      "pinned_likes_total": 0
+    },
     "substack": {
       "status": "synced",
       "publication_url": "https://faultlessai.substack.com",
@@ -82,32 +92,32 @@
       "pillar_a": {
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
-        "articles_count": 11,
+        "articles_count": 12,
         "views": 145,
         "clicks": 5,
         "engagement": 5,
         "ctr_pct": 3.45,
         "net_usd": 0.0,
         "live_trend_candidates": 14,
-        "market_demand_share_pct": 93.9
+        "market_demand_share_pct": 94.2
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 8,
-        "views": 102,
+        "views": 104,
         "clicks": 0,
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
         "live_trend_candidates": 1,
-        "market_demand_share_pct": 6.1
+        "market_demand_share_pct": 5.8
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
         "articles_count": 7,
-        "views": 37,
+        "views": 47,
         "clicks": 0,
         "engagement": 0,
         "ctr_pct": 0.0,
@@ -119,7 +129,7 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 185,
+        "views": 197,
         "clicks": 5,
         "reactions": 1,
         "comments": 4
@@ -203,7 +213,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.9% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.2% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 05 ('Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover', 25 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 71 views) on X and Substack Notes."
     ]
@@ -215,30 +225,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 26,
+    "checked_posts": 27,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 26,
-      "posts_total": 26
+      "posts_passed": 27,
+      "posts_total": 27
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 30,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 31,
+    "url_count": 31,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
     "cycle_num": 1,
     "net_usd": 0.0,
     "target_usd": 1.0,
-    "countdown_short": "4h 57m",
+    "countdown_short": "4h 25m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

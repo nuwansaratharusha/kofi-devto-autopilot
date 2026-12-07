@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$5+` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$1.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`4.9h` until 3:30 PM IST):** `12-73` impressions (base `30`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
+- **24h Reach Forecast (`4.4h` until 3:30 PM IST):** `11-67` impressions (base `27`), `+0-6` new followers (base `+1`), `$1.00` hit probability `3.9%` (`1.3%-9.7%`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
+Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
-Just verified [Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
+Just verified [Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://nuwansaratharusha.github.io/kofi-devto-autopilot/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers. Verified 2 python3 -I blocks in 128 ms, zero...
+1/2 [Day 27/30] Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+. Verified 2 python3 -I blocks in 72...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/
 
-2/2 Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of...
+2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day26&slug=replacing-paid-search-ti&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day27&slug=shubhamsaboo-awesome-llm&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -46,7 +46,7 @@ Two subtle failure modes bite hard here in production Python:
 1. Fixed `2^n` retries wake throttled workers up in lockstep (`HTTP 429` retry storms). Using TCP-style AIMD (`+1` slot on clean rounds, `×0.6` backoff on `429`, `min_limit=1` floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for `isinstance(True, int) == True` (`bool` subclasses `int`), so always guard with `not isinstance(val, bool) and isinstance(val, int)` alongside `Path.resolve()` root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/)
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/)
 ```
 
 ### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (6 pts · 6 comments)
@@ -97,13 +97,13 @@ Pair `hmac.compare_digest` (supporting both `active_secret` and `previous_secret
 - Anti-Ban Rule: Post full runnable stdlib breakdown + benchmark numbers in text body; put ONLY 1 ad-free GitHub Pages canonical link at the bottom (never a raw whop.com link).
 
 ```text
-Title Idea: Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+ (Pure Python 3.11+ Stdlib Benchmark)
 
-Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
+Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-07
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-07
 ```

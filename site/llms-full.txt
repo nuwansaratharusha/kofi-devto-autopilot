@@ -49,6 +49,7 @@
 - [[Day 24/30] Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/): Splitting affiliate, platform, and creator payouts in pure integer cents using Hamilton's Largest-Remainder method so sum(shares) == gross_cents on every order.
 - [[Day 25/30] Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709/): Cutting redundant LLM & embedding spend with canonical JSON key sorting, SHA-256 content addressing, and TTL-pruned SQLite WAL cache tables.
 - [[Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
+- [[Day 27/30] Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 ## Full Article Dossiers
 
@@ -519,3 +520,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 127.8 ms across 813 prose words.
   - Q: How does this dispatch connect to the SQLite & Queues pillar?
     A: It is Day 26/30 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/ with sibling patterns linked in the topic cluster.
+
+### [Day 27/30] Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/
+- Interactive Reader URL: https://faultlessai.whop.site/article/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 27/30
+- Tags: agents, llms, python, ai
+- Metrics: 857 words | 2 verified blocks | 71.5 ms
+- Summary: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- FAQs:
+  - Q: What production reliability failure does [Day 27/30] Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+ address?
+    A: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 27/30) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 27/30] Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+ require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 71.5 ms across 857 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 27/30 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/ with sibling patterns linked in the topic cluster.

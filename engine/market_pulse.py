@@ -232,7 +232,7 @@ def run_market_seo_pulse(
         except Exception as exc:  # noqa: BLE001
             analytics_sync["devto_error"] = str(exc)
         try:
-            whop_client = WhopClient.from_config(config)
+            whop_client = WhopClient(config)
             if whop_client.has_live_credentials():
                 analytics_sync["whop"] = whop_client.sync_forum_metrics(db)
         except Exception as exc:  # noqa: BLE001

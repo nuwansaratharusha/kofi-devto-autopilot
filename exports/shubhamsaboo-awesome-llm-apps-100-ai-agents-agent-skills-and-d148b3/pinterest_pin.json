@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 27/30] Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+",
+  "description": "Day 27/30 of 30 Days of Zero-Cost Production Python & AI Reliability: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 71.53 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #agents #llms #python #ai",
+  "alt_text": "1000x1500 technical infographic for Day 27 of 30 (Fault-Tolerant AI & API Guardrails): Sandboxing MCP Stdio JSON-RPC Tool Calls and Preventing Subprocess Leaks in Python 3.11+ \u2014 verified in Python 3.11+ stdlib sandbox (857 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3/pinterest_pin.svg",
+  "png_size_bytes": 11015,
+  "png_sha256": "22928561cab17a6692e56ad15efe3bf83317cb232999bdc6761a87e1cd0ef3d9",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14688
+  }
+}

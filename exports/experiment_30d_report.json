@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:08:24Z",
+  "generated_at": "2026-12-07T05:33:03Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -9,7 +9,7 @@
     "days_elapsed": 20,
     "days_remaining": 11,
     "target_daily_articles": 30,
-    "verified_articles_built": 26
+    "verified_articles_built": 27
   },
   "totals": {
     "paid_orders": 0,
@@ -119,8 +119,8 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 26,
-      "posts_remote_id_logged": 27,
+      "posts_prepared": 27,
+      "posts_remote_id_logged": 28,
       "views": 33,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -137,7 +137,7 @@
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 26,
+      "posts_prepared": 27,
       "posts_remote_id_logged": 26,
       "views": 0,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 26,
+      "posts_prepared": 27,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,8 +176,8 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 26,
-      "posts_remote_id_logged": 26,
+      "posts_prepared": 27,
+      "posts_remote_id_logged": 27,
       "views": 197,
       "clicks": 5,
       "ctr_pct": 2.54,
@@ -194,8 +194,8 @@
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 26,
-      "posts_remote_id_logged": 26,
+      "posts_prepared": 27,
+      "posts_remote_id_logged": 27,
       "views": 63,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 26,
+      "posts_prepared": 27,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -233,7 +233,7 @@
     },
     "medium": {
       "channel": "medium",
-      "posts_prepared": 26,
+      "posts_prepared": 27,
       "posts_remote_id_logged": 12,
       "views": 0,
       "clicks": 0,
@@ -251,7 +251,7 @@
     },
     "substack": {
       "channel": "substack",
-      "posts_prepared": 26,
+      "posts_prepared": 27,
       "posts_remote_id_logged": 26,
       "views": 0,
       "clicks": 0,
@@ -269,7 +269,7 @@
     },
     "x": {
       "channel": "x",
-      "posts_prepared": 26,
+      "posts_prepared": 27,
       "posts_remote_id_logged": 3,
       "views": 3,
       "clicks": 0,
@@ -290,7 +290,7 @@
     "pillar_a": {
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
-      "articles_verified": 11,
+      "articles_verified": 12,
       "views": 145,
       "clicks": 5,
       "ctr_pct": 3.45,
@@ -349,8 +349,8 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 26,
-        "posts_remote_id_logged": 27,
+        "posts_prepared": 27,
+        "posts_remote_id_logged": 28,
         "views": 33,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (33 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -359,7 +359,7 @@
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 26,
+        "posts_prepared": 27,
         "posts_remote_id_logged": 26,
         "views": 0,
         "clicks": 0,
@@ -372,7 +372,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 26,
+        "posts_prepared": 27,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -382,8 +382,8 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 26,
-        "posts_remote_id_logged": 26,
+        "posts_prepared": 27,
+        "posts_remote_id_logged": 27,
         "views": 197,
         "clicks": 5,
         "diagnostic_note": "Top-of-funnel reach confirmed (197 views, 5 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -392,8 +392,8 @@
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 26,
-        "posts_remote_id_logged": 26,
+        "posts_prepared": 27,
+        "posts_remote_id_logged": 27,
         "views": 63,
         "clicks": 0,
         "diagnostic_note": "Low reach & zero conversions (63 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
@@ -405,7 +405,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 26,
+        "posts_prepared": 27,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -415,7 +415,7 @@
         "channel": "medium",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 26,
+        "posts_prepared": 27,
         "posts_remote_id_logged": 12,
         "views": 0,
         "clicks": 0,
@@ -425,7 +425,7 @@
         "channel": "substack",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 26,
+        "posts_prepared": 27,
         "posts_remote_id_logged": 26,
         "views": 0,
         "clicks": 0,
@@ -435,7 +435,7 @@
         "channel": "x",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 26,
+        "posts_prepared": 27,
         "posts_remote_id_logged": 3,
         "views": 3,
         "clicks": 0,
@@ -578,16 +578,16 @@
         "avg_views_per_article": 13.33
       },
       {
-        "tag": "ai",
-        "articles": 11,
-        "total_views": 144,
-        "avg_views_per_article": 13.09
-      },
-      {
         "tag": "devops",
         "articles": 3,
         "total_views": 39,
         "avg_views_per_article": 13.0
+      },
+      {
+        "tag": "ai",
+        "articles": 12,
+        "total_views": 144,
+        "avg_views_per_article": 12.0
       }
     ],
     "underperforming_tags": [
