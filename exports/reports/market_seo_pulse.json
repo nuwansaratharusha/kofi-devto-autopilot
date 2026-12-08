@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:50:04Z",
+  "generated_at": "2026-12-08T05:35:44Z",
   "date_colombo": "2026-12-08",
   "offline": false,
   "verified_articles": 30,
@@ -8,14 +8,23 @@
     "mode": "live",
     "devto_error": "'DevtoClient' object has no attribute 'sync_analytics'",
     "whop_error": "The read operation timed out",
-    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 0,
-      "boosted": 0,
+      "inserted": 4,
+      "boosted": 1,
       "demoted_static": 0
     },
     "top_signals": [
@@ -35,7 +44,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
         "score": 0,
-        "composite_score": 89.376
+        "composite_score": 89.5998
       },
       {
         "pillar": "pillar_a",
@@ -44,7 +53,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
         "score": 0,
-        "composite_score": 87.9951
+        "composite_score": 88.0
       },
       {
         "pillar": "pillar_a",
@@ -53,7 +62,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e",
         "score": 0,
-        "composite_score": 58.3713
+        "composite_score": 57.2294
       },
       {
         "pillar": "pillar_a",
@@ -79,8 +88,8 @@
         "engagement": 6,
         "ctr_pct": 2.5,
         "net_usd": 0.0,
-        "live_trend_candidates": 14,
-        "market_demand_share_pct": 94.2
+        "live_trend_candidates": 13,
+        "market_demand_share_pct": 92.1
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -91,8 +100,8 @@
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
-        "live_trend_candidates": 1,
-        "market_demand_share_pct": 5.8
+        "live_trend_candidates": 2,
+        "market_demand_share_pct": 7.9
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -208,14 +217,14 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (94.2% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (92.1% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 29 ('One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python', 33 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes."
     ]
   },
   "radar": {
     "date": "2026-12-08",
-    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
@@ -243,9 +252,9 @@
     "cycle_num": 2,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "12h 09m",
+    "countdown_short": "4h 23m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }
