@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`4.4h` until 3:30 PM IST):** `11-78` impressions (base `31`), `0-7` est. clicks (base `0`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`4.2h` until 3:30 PM IST):** `11-73` impressions (base `30`), `0-7` est. clicks (base `0`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,8 +36,8 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts. (63 pts · 34 comments)
-- Open Thread: https://dev.to/necoz/should-ai-argue-small-claims-cases-16-ai-agents-wanted-receipts-2chj
+### 1. [DEV.to #python] Why except Exception isn't enough: 6 ways LLM output crashed my parser (9 pts · 21 comments)
+- Open Thread: https://dev.to/vedant_brahmbhatt_7be1822/why-except-exception-isnt-enough-6-ways-llm-output-crashed-my-parser-18fc
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
@@ -48,8 +48,8 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #python] Why except Exception isn't enough: 6 ways LLM output crashed my parser (9 pts · 21 comments)
-- Open Thread: https://dev.to/vedant_brahmbhatt_7be1822/why-except-exception-isnt-enough-6-ways-llm-output-crashed-my-parser-18fc
+### 2. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (8 pts · 17 comments)
+- Open Thread: https://dev.to/galadev/i-let-an-ai-agent-fix-my-public-data-pipeline-it-quietly-dropped-38-of-rows-57ol
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,18 +59,19 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #ai] From Self-Sustaining Agents to "Binge Building": Are We Entering Software’s Avatar Era? (24 pts · 12 comments)
-- Open Thread: https://dev.to/amananandrai/from-self-sustaining-agents-to-binge-building-are-we-entering-softwares-avatar-era-16ci
+### 3. [DEV.to #python] My Multi-Tenant Vector Search Was Correct but Broken: Debugging HNSW Filtering in pgvector (6 pts · 7 comments)
+- Open Thread: https://dev.to/sneha_kumari/my-multi-tenant-vector-search-was-correct-but-broken-debugging-hnsw-filtering-in-pgvector-1hjm
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
+If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
 
-Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
+1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
+2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
 ```
 
-### 4. [DEV.to #ai] I Just Wanted to Experiment With AI... But Somehow Ended Up Releasing NinjaDuel V2💀 (Part 2) (37 pts · 4 comments)
-- Open Thread: https://dev.to/necoz/i-just-wanted-to-experiment-with-ai-but-somehow-ended-up-releasing-ninjaduel-v2-part-2-mn3
+### 4. [DEV.to #python] Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands (7 pts · 6 comments)
+- Open Thread: https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,14 +81,14 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] I Let an AI Agent Fix My Public Data Pipeline. It Quietly Dropped 38% of Rows (8 pts · 17 comments)
-- Open Thread: https://dev.to/galadev/i-let-an-ai-agent-fix-my-public-data-pipeline-it-quietly-dropped-38-of-rows-57ol
+### 5. [DEV.to #python] Agentic AI vs a Single LLM Call: Real Numbers on 240 Invoice Checks (4 pts · 3 comments)
+- Open Thread: https://dev.to/rit_the_coder/agentic-ai-vs-a-single-llm-call-real-numbers-on-240-invoice-checks-38k
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
+Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
 
-Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
+Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:35:44Z",
+  "generated_at": "2026-12-08T05:47:32Z",
   "date_colombo": "2026-12-08",
   "offline": false,
   "verified_articles": 30,
@@ -7,27 +7,46 @@
   "analytics_sync": {
     "mode": "live",
     "devto_error": "'DevtoClient' object has no attribute 'sync_analytics'",
-    "whop_error": "The read operation timed out",
-    "substack": {
+    "whop": {
       "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
+      "company_id": "biz_Af4z3lgivbct7t",
+      "experience_id": "exp_PZIkF3VfAuEVXy",
+      "remote_posts_checked": 64,
       "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+      "views_total": 35,
+      "engagement_total": 0,
+      "pinned_views_total": 2,
+      "pinned_likes_total": 0
+    },
+    "substack_error": "The read operation timed out"
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 4,
-      "boosted": 1,
+      "inserted": 9,
+      "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
+      {
+        "pillar": "pillar_c",
+        "blueprint_key": "pillar_c_ai_api_abuse_guard",
+        "title": "Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/ipaddress.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
+      {
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_multi_agent_sqlite_wal",
+        "title": "Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/wal.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
@@ -40,38 +59,20 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
+        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/subprocess.html",
         "score": 0,
-        "composite_score": 89.5998
+        "composite_score": 98.2762
       },
       {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots \ud83d\ude08",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_fts5_bm25_hybrid_search",
+        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/fts5.html",
         "score": 0,
-        "composite_score": 88.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e",
-        "score": 0,
-        "composite_score": 57.2294
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
-        "source": "github_rest",
-        "source_url": "https://github.com/langgenius/dify",
-        "score": 0,
-        "composite_score": 54.0
+        "composite_score": 95.1611
       }
     ]
   },
@@ -88,8 +89,8 @@
         "engagement": 6,
         "ctr_pct": 2.5,
         "net_usd": 0.0,
-        "live_trend_candidates": 13,
-        "market_demand_share_pct": 92.1
+        "live_trend_candidates": 8,
+        "market_demand_share_pct": 49.3
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -100,8 +101,8 @@
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
-        "live_trend_candidates": 2,
-        "market_demand_share_pct": 7.9
+        "live_trend_candidates": 4,
+        "market_demand_share_pct": 27.4
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -112,8 +113,8 @@
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 23.3
       }
     },
     "top_channel": "devto",
@@ -217,7 +218,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (92.1% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (49.3% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 29 ('One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python', 33 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes."
     ]
@@ -252,7 +253,7 @@
     "cycle_num": 2,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "4h 23m",
+    "countdown_short": "4h 08m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
