@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 9/30
 
-- **Article:** `Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings` (`838` words · `2` blocks verified in `135.55 ms`)
+- **Article:** `Why Payment Webhook Balances Quietly Drift in Production (Zero-Drift SQL Reconciliation in Python)` (`838` words · `2` blocks verified in `135.55 ms`)
 - **Pillar Track:** Idempotent Webhooks & Double-Entry Ledger Teardowns (Friday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)
@@ -12,7 +12,7 @@
 **Where to Post:** Open `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` -> **Announcements** app (push notification + email alert to all free & paid Whop members) and cross-post the discussion prompt in your **Forum / Chat** app.
 
 **Announcement Headline:**
-`[Day 9/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings (Verified Python 3.11+ Benchmark)`
+`[Day 9/30] Why Payment Webhook Balances Quietly Drift in Production (Zero-Drift SQL Reconciliation in Python) (Verified Python 3.11+ Benchmark)`
 
 **Whop Announcements & Forum Body (Copy & Paste):**
 ```markdown
@@ -22,7 +22,7 @@ Today's lab tackles Detecting dropped payment webhooks, recording append-only co
 
 What we verified inside an isolated `python3 -I` sandbox (135.55 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (30/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (31/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-drift-payment-reconciliation-auditing-payment-webhooks-against-immutable-sql-13a5a3/
@@ -40,7 +40,7 @@ Ready to ship all 7 production guardrails hands-on with unit tests?
 
 **Ready-to-Post Social Value Hook (2 Links Exact):**
 ```text
-[Day 9/30] Zero-Drift Payment Reconciliation: Auditing Payment Webhooks Against Immutable SQL Postings
+[Day 9/30] Why Payment Webhook Balances Quietly Drift in Production (Zero-Drift SQL Reconciliation in Python)
 
 Detecting dropped payment webhooks, recording append-only compensating refunds, and proving zero-cent balance invariants with pure SQL views.
 

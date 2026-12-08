@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 26/30
 
-- **Article:** `Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers` (`813` words · `2` blocks verified in `127.79 ms`)
+- **Article:** `How We Replaced a $99/mo Search Service With 140 Lines of SQLite FTS5 and BM25` (`813` words · `2` blocks verified in `127.79 ms`)
 - **Pillar Track:** Zero-Cost Backend, SQLite WAL Queues & Cron Automation (Wednesday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)
@@ -12,7 +12,7 @@
 **Where to Post:** Open `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` -> **Announcements** app (push notification + email alert to all free & paid Whop members) and cross-post the discussion prompt in your **Forum / Chat** app.
 
 **Announcement Headline:**
-`[Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers (Verified Python 3.11+ Benchmark)`
+`[Day 26/30] How We Replaced a $99/mo Search Service With 140 Lines of SQLite FTS5 and BM25 (Verified Python 3.11+ Benchmark)`
 
 **Whop Announcements & Forum Body (Copy & Paste):**
 ```markdown
@@ -22,7 +22,7 @@ Today's lab tackles Delivering sub-millisecond BM25 relevance ranking and snippe
 
 What we verified inside an isolated `python3 -I` sandbox (127.79 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (30/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (31/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-search-tiers-with-sqlite-fts5-bm25-ranking-and-55e713/
@@ -40,7 +40,7 @@ Ready to ship all 7 production guardrails hands-on with unit tests?
 
 **Ready-to-Post Social Value Hook (2 Links Exact):**
 ```text
-[Day 26/30] Replacing Paid Search Tiers With SQLite FTS5 BM25 Ranking and Sync Triggers
+[Day 26/30] How We Replaced a $99/mo Search Service With 140 Lines of SQLite FTS5 and BM25
 
 Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 

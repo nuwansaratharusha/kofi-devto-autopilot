@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 10/30
 
-- **Article:** `Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python` (`880` words · `2` blocks verified in `92.67 ms`)
+- **Article:** `Why LLM SSE Streams Hang Forever in Production (Idle-Chunk Watchdogs & Partial JSON Recovery in Python)` (`880` words · `2` blocks verified in `92.67 ms`)
 - **Pillar Track:** Fault-Tolerant AI & API Guardrails (Monday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)
@@ -12,7 +12,7 @@
 **Where to Post:** Open `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` -> **Announcements** app (push notification + email alert to all free & paid Whop members) and cross-post the discussion prompt in your **Forum / Chat** app.
 
 **Announcement Headline:**
-`[Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python (Verified Python 3.11+ Benchmark)`
+`[Day 10/30] Why LLM SSE Streams Hang Forever in Production (Idle-Chunk Watchdogs & Partial JSON Recovery in Python) (Verified Python 3.11+ Benchmark)`
 
 **Whop Announcements & Forum Body (Copy & Paste):**
 ```markdown
@@ -22,7 +22,7 @@ Today's lab tackles Detecting mid-stream SSE socket stalls in 1.5 seconds instea
 
 What we verified inside an isolated `python3 -I` sandbox (92.67 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (30/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (31/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-watchdogs-partial-json-recovery-for-stalled-sse-llm-e98e07/
@@ -40,7 +40,7 @@ Ready to ship all 7 production guardrails hands-on with unit tests?
 
 **Ready-to-Post Social Value Hook (2 Links Exact):**
 ```text
-[Day 10/30] Idle-Chunk Watchdogs & Partial JSON Recovery for Stalled SSE LLM Streams in Python
+[Day 10/30] Why LLM SSE Streams Hang Forever in Production (Idle-Chunk Watchdogs & Partial JSON Recovery in Python)
 
 Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
 

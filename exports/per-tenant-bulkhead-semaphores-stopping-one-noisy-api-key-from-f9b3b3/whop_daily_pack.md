@@ -22,7 +22,7 @@ Today's lab tackles Partitioning shared worker pools with non-blocking per-tenan
 
 What we verified inside an isolated `python3 -I` sandbox (110.67 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (30/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (31/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/per-tenant-bulkhead-semaphores-stopping-one-noisy-api-key-from-f9b3b3/

@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 31/60] Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers",
+  "description": "Day 31/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining each row's SHA-256 digest to its predecessor. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 126.38 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #security #sqlite #backend",
+  "alt_text": "1000x1500 technical infographic for Day 31 of 60 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers \u2014 verified in Python 3.11+ stdlib sandbox (809 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/pinterest_pin.svg",
+  "png_size_bytes": 11024,
+  "png_sha256": "10dcdecbd038f3a60b09f6d8163116508a60c52aff5230ccdf7f981f07a368a2",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14700
+  }
+}

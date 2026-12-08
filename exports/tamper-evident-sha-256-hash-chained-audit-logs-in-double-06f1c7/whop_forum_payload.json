@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 31/60] Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQ...",
+  "content": "**[Day 31/60] Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers**\n*Track: Idempotent Webhooks & Double-Entry Ledger Teardowns \u00b7 809 words \u00b7 2 Python 3.11+ blocks verified in 126.38 ms*\n\nTurning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining each row's SHA-256 digest to its predecessor.\n\n- **Read Full Ordered Tutorial (`Day 31/60`):** https://faultlessai.whop.site/article/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day31&slug=tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}

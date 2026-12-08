@@ -22,7 +22,7 @@ Today's lab tackles Splitting affiliate, platform, and creator payouts in pure i
 
 What we verified inside an isolated `python3 -I` sandbox (49.08 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (30/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (31/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323/

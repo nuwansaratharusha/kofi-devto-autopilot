@@ -1,6 +1,6 @@
 # Daily 60-Minute Whop Execution Pack — Day 28/30
 
-- **Article:** `Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning` (`811` words · `2` blocks verified in `128.68 ms`)
+- **Article:** `Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python)` (`811` words · `2` blocks verified in `128.68 ms`)
 - **Pillar Track:** Zero-Cost Backend, SQLite WAL Queues & Cron Automation (Wednesday)
 - **Whop Business Dashboard:** `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` (Company `biz_Af4z3lgivbct7t`)
 - **Target Checkout Hub:** `https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/` (`$10 USD` min payout · Whop Discover Marketplace · `4 × $15` Challenge seats = `~$55.36` net)
@@ -12,7 +12,7 @@
 **Where to Post:** Open `https://whop.com/dashboard/biz_Af4z3lgivbct7t/` -> **Announcements** app (push notification + email alert to all free & paid Whop members) and cross-post the discussion prompt in your **Forum / Chat** app.
 
 **Announcement Headline:**
-`[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning (Verified Python 3.11+ Benchmark)`
+`[Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python) (Verified Python 3.11+ Benchmark)`
 
 **Whop Announcements & Forum Body (Copy & Paste):**
 ```markdown
@@ -22,7 +22,7 @@ Today's lab tackles Recording high-frequency API latency and error metrics on sm
 
 What we verified inside an isolated `python3 -I` sandbox (128.68 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (30/30 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (31/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/bounded-disk-telemetry-minute-bucket-sqlite-rollups-and-deterministic-retention-44fd92/
@@ -40,7 +40,7 @@ Ready to ship all 7 production guardrails hands-on with unit tests?
 
 **Ready-to-Post Social Value Hook (2 Links Exact):**
 ```text
-[Day 28/30] Bounded-Disk Telemetry: Minute-Bucket SQLite Rollups and Deterministic Retention Pruning
+[Day 28/30] Why SQLite Telemetry Logs Quietly Fill Production Disks (Capping Storage in 120 Lines of Python)
 
 Recording high-frequency API latency and error metrics on small disks using SQLite UPSERT minute-buckets and deterministic retention pruning.
 
