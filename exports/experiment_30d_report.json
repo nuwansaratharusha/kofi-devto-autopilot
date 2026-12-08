@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T06:27:49Z",
+  "generated_at": "2026-12-08T13:17:57Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -179,18 +179,18 @@
       "posts_prepared": 31,
       "posts_remote_id_logged": 31,
       "views": 258,
-      "clicks": 6,
-      "ctr_pct": 2.33,
+      "clicks": 7,
+      "ctr_pct": 2.71,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (258 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (258 views, 7 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (258 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (258 views, 7 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -320,14 +320,14 @@
       "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
       "articles_verified": 8,
       "views": 67,
-      "clicks": 0,
-      "ctr_pct": 0.0,
+      "clicks": 1,
+      "ctr_pct": 1.49,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "NOT WORKING \u2014 PAUSE & REALLOCATE",
-      "action_note": "Low reach & zero conversions (67 views, 0 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
+      "action_note": "Low reach & zero conversions (67 views, 1 clicks, 0 orders) \u2014 pause manual effort here if unchanged by Day 30 and reallocate to top channel."
     }
   },
   "diagnostics": {
@@ -385,8 +385,8 @@
         "posts_prepared": 31,
         "posts_remote_id_logged": 31,
         "views": 258,
-        "clicks": 6,
-        "diagnostic_note": "Top-of-funnel reach confirmed (258 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "clicks": 7,
+        "diagnostic_note": "Top-of-funnel reach confirmed (258 views, 7 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",
