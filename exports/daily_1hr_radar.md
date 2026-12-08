@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-08 · Tuesday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-09 · Wednesday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `58-367` impressions (base `146`), `3-28` est. clicks (base `10`), `+0-15` new followers (base `+6`)
+- **24h Reach Forecast (`10.5h` until 3:30 PM IST):** `30-189` impressions (base `76`), `1-14` est. clicks (base `5`), `+0-9` new followers (base `+4`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,30 +36,20 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts. (78 pts · 41 comments)
-- Open Thread: https://dev.to/necoz/should-ai-argue-small-claims-cases-16-ai-agents-wanted-receipts-2chj
-- Reply Angle (Includes 1 Canonical Benchmark Link):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
-```
-
-### 2. [DEV.to #ai] Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First) (64 pts · 22 comments)
+### 1. [DEV.to #ai] Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First) (97 pts · 55 comments)
 - Open Thread: https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1
-- Reply Angle (ZERO-LINK Profile Magnet):
+- Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 3. [DEV.to #ai] The Third Cup: 30 Seconds to Write, 3 Hours to Debug (56 pts · 19 comments)
+### 2. [DEV.to #ai] The Third Cup: 30 Seconds to Write, 3 Hours to Debug (61 pts · 43 comments)
 - Open Thread: https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] Why except Exception isn't enough: 6 ways LLM output crashed my parser (11 pts · 25 comments)
-- Open Thread: https://dev.to/vedant_brahmbhatt_7be1822/why-except-exception-isnt-enough-6-ways-llm-output-crashed-my-parser-18fc
+### 3. [DEV.to #ai] What's the One Thing You Never Let AI Touch in Your Codebase? (36 pts · 36 comments)
+- Open Thread: https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,7 +70,17 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] Who Tests the Tests? Building an Open Source Test Quality Analyzer (44 pts · 7 comments)
+### 4. [DEV.to #ai] Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session (27 pts · 31 comments)
+- Open Thread: https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+```
+
+### 5. [DEV.to #ai] Who Tests the Tests? Building an Open Source Test Quality Analyzer (45 pts · 10 comments)
 - Open Thread: https://dev.to/m4rri4nne/who-tests-the-tests-building-an-open-source-test-quality-analyzer-1hm4
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Hacker News — Show HN
-- Submit Page: https://news.ycombinator.com/submit
-- Anti-Ban Rule: Submit ad-free canonical GitHub Pages URL (`?utm_source=hackernews&utm_medium=show_hn`). Post a calm 4-line technical context comment immediately after submitting.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/LLMDevs or r/LocalLLaMA
+- Submit Page: https://www.reddit.com/r/LLMDevs/submit
+- Anti-Ban Rule: Focus on multi-agent SQLite state contention, AIMD 429 control, or MCP tool sandboxing; zero commercial links in the Reddit post itself.
 
 ```text
 Title Idea: Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit lo
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-08
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-09
 ```
