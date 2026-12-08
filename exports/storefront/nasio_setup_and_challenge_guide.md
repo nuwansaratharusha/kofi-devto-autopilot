@@ -48,8 +48,8 @@ python3 day07_end_to_end_agent_pipeline.py --demo
 ```
 
 ### Step C — Complete Pro Architecture Upsell (`$14 USD` Digital Product)
-- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`22,193` bytes • SHA-256 `f5e5946e2a939465`)
-- **Title:** `Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)`
+- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`45,862` bytes • SHA-256 `a6879e6f34a987d0`)
+- **Title:** `Production AI Agent Stack: Gateway Admin UI, Python, Node/TS, SQL & CI`
 - **Price:** **`$14.00 USD`** (Includes Node/TypeScript guardrails, double-entry SQL ledger schemas, and 4 production GitHub Actions workflows).
 
 ---

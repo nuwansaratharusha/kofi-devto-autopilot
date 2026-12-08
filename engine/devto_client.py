@@ -17,7 +17,7 @@ from engine.config import AppConfig
 from engine.models import PILLAR_META, ArticleRecord, series_day_denominator
 
 DEVTO_BASE_URL = "https://dev.to/api/articles"
-USER_AGENT = "KofiDevtoAutopilot/1.0 (+https://ko-fi.com/tharushanuwansara)"
+USER_AGENT = "FaultlessAI-Publisher/2.0 (+https://faultlessai.whop.site)"
 
 TAG_SYNONYMS = {
     "c++": "cpp",

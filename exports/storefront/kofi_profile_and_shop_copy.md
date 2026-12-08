@@ -34,7 +34,7 @@ Every tutorial code block is executed inside an isolated `python3 -I` sandbox be
 
 Start here:
 - Free ($0+ Pay-What-You-Want): **Free Idempotent Cron & API Circuit-Breaker Mini-Kit (Python 3.11+ Zero-Dep)** (`free-idempotent-cron-mini-kit.zip`)
-- Full Production Kit ($14 USD, MIT Commercial License): **Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)** (`production-agent-automation-kit.zip`)
+- Full Production Kit ($14 USD, MIT Commercial License): **Production AI Agent Stack: Gateway Admin UI, Python, Node/TS, SQL & CI** (`production-agent-automation-kit.zip`)
 
 Both kits are 100% stdlib-first, unit-tested, and ready in the Shop tab!
 ```
@@ -68,21 +68,21 @@ Unzip and run:
 
 ## 4. Ko-fi Shop Listing #2 — Flagship Revenue Driver ($14 USD • 4 Sales = ~$52 Net)
 
-- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`22,193` bytes • SHA-256 `f5e5946e2a939465...`)
-- **Item Name:** `Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)`
+- **Upload File:** `products/dist/production-agent-automation-kit.zip` (`45,862` bytes • SHA-256 `a6879e6f34a987d0...`)
+- **Item Name:** `Production AI Agent Stack: Gateway Admin UI, Python, Node/TS, SQL & CI`
 - **Price:** `$14 USD` (Fixed or $14+ Pay-What-You-Want)
 - **Summary / Description:**
 ```markdown
-Ship fault-tolerant AI workflows, transactional SQLite WAL queues, HMAC webhooks, and double-entry ledgers on $0 infrastructure.
+Ship a runnable AI Cost-Firewall Gateway + /admin UI, transactional SQLite WAL queues, Node/TS guardrails, HMAC webhooks, and double-entry ledgers on $0 infrastructure.
 
-Complete MIT-licensed engineering starter kit combining a transactional SQLite WAL job queue + dead-letter CLI, Python & Node/TypeScript LLM structured-output circuit breakers, constant-time HMAC webhook replay guards, 4 production GitHub Actions workflows, and double-entry idempotent SQL schemas.
+Complete MIT-licensed production starter stack combining the runnable `faultless_gateway.py` AI Cost-Firewall Gateway & live `/admin` web dashboard (`--port` / `--self-test`, SQLite WAL cent/token hard caps, TCP-AIMD 429 control, dual-key HMAC, DLQ replay, 4 decorators) with `wal_queue.py`, Python & Node/TypeScript LLM circuit breakers, `webhook_hmac.py`, 4 GitHub Actions workflows, and double-entry idempotent SQL schemas.
 
 ### Included Production Modules & Blueprints (`production-agent-automation-kit.zip`)
+- Runnable AI Cost-Firewall Gateway + Live `/admin` Web Dashboard (`faultless_gateway.py --port 8090` / `--self-test`) with SQLite WAL `BEGIN IMMEDIATE` cent/token hard caps, TCP-AIMD 429 control, and 4 drop-in decorators
 - Transactional SQLite WAL Job Queue + Dead-Letter CLI (`wal_queue.py`) achieving thousands of atomic leases/sec without Redis
 - Python (`llm_circuit_breaker.py`) + Node/TypeScript (`agent_guardrails.mjs` & `.d.ts`) structured JSON schema validators, token-budget caps, and multi-provider failover routers
-- Constant-time SHA-256 HMAC Webhook Verifier (`webhook_hmac.py`) with replay-window enforcement & SQLite nonce deduplication
-- Double-entry idempotent ledger schema (`sql/idempotent_ledger.sql`) + 4 copy-paste GitHub Actions YAML automation blueprints
-- Full automated unit test suites in both Python (`unittest`) and Node (`node --test`) + MIT Commercial License
+- Constant-time SHA-256 HMAC Webhook Verifier (`webhook_hmac.py`) + double-entry idempotent ledger schema (`sql/idempotent_ledger.sql`) + 4 GitHub Actions YAML workflows
+- Full automated unit & live HTTP `/admin` test suites in Python (`unittest`) and Node (`node --test`) + MIT Commercial License
 
 ### Instant Local Verification
 Unzip and run:

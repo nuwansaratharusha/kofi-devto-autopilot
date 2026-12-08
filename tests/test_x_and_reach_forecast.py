@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import http.client
 import io
 import json
 import re
@@ -20,7 +21,7 @@ from engine.dashboard import build_insights_payload, render_insights_dashboard_h
 from engine.db import PipelineDatabase
 from engine.distribution_packets import build_article_distribution_packets
 from engine.experiment import build_experiment_report, normalize_utm_channel
-from engine.growth_radar import generate_daily_growth_radar
+from engine.growth_radar import RADAR_USER_AGENT, _parse_reddit_rss, discover_live_developer_threads, generate_daily_growth_radar
 from engine.models import VALID_CHANNELS, ArticleRecord, StoreOrderRecord, TopicSignal
 from engine.reach_forecast import compute_24h_reach_forecast
 from engine.rich_syndicator import build_syndication_studio_html, build_x_thread_copy
@@ -268,10 +269,35 @@ class XChannelAndReachForecastTests(unittest.TestCase):
 
             radar_res = generate_daily_growth_radar(db, cfg, as_of_date="2026-12-06", offline=True)
             self.assertIn("reach_forecast", radar_res)
-            radar_html = Path(radar_res["radar_html"]).read_text(encoding="utf-8")
+            self.assertEqual(len(radar_res["x_search_queries"]), 4)
+            self.assertEqual(RADAR_USER_AGENT, "FaultlessAI-Radar/2.0 (+https://faultlessai.whop.site)")
+            self.assertNotIn("kofi-devto-autopilot", RADAR_USER_AGENT)
+
+            radar_html_path = Path(radar_res["radar_html"])
+            radar_html = radar_html_path.read_text(encoding="utf-8")
+            radar_md = Path(radar_res["radar_md"]).read_text(encoding="utf-8")
+            self.assertLess(radar_html_path.stat().st_size, 110_000)
+            radar_no_scripts = re.sub(r"<script.*?</script>", "", radar_html, flags=re.DOTALL)
+            self.assertNotIn("`", radar_no_scripts, "Raw backtick outside <script> in radar.html")
+
             self.assertIn("https://x.com/compose/post", radar_html)
             self.assertIn("Copy X 2-Post Thread", radar_html)
             self.assertIn("24h Reach", radar_html)
+            self.assertIn("1x/day flagship cadence", radar_html)
+            self.assertIn("https://faultlessai.whop.site/", radar_md)
+            self.assertIn("https://faultlessai.whop.site/", radar_html)
+            for forbidden in ("3 new verified posts/day on autopilot", "$1 odds", "$1.00 hit probability", "hit probability"):
+                self.assertNotIn(forbidden, radar_html.lower())
+                self.assertNotIn(forbidden, radar_md.lower())
+
+            for x_url in (
+                "https://x.com/search?q=%22OpenAI%20bill%22&f=live",
+                "https://x.com/search?q=%22MCP%20stdio%22&f=live",
+                "https://x.com/search?q=%22HTTP%20429%22&f=live",
+                "https://x.com/search?q=%22SQLite%20locked%22&f=live",
+            ):
+                self.assertIn(x_url.replace("&", "&amp;"), radar_html)
+                self.assertIn(x_url, radar_md)
 
             insights = build_insights_payload(cfg, db=db)
             self.assertIn("reach_forecast", insights)
@@ -305,6 +331,283 @@ class XChannelAndReachForecastTests(unittest.TestCase):
                 self.assertTrue(all("*" not in g for g in sc["agent_permissions"]["access_grants"]))
                 self.assertIn("reach_forecast", sc["args"][-1])
                 self.assertIn("1-Click Copy X Thread", sc["args"][-1])
+
+    def test_discover_live_developer_threads_multiplatform_balance_and_reddit_rss_fallback(self) -> None:
+        atom_rss = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <title>Securing local MCP stdio tool servers against runaway tool loops</title>
+    <link href="https://www.reddit.com/r/LocalLLaMA/comments/abc123/mcp_stdio_guard/" />
+  </entry>
+</feed>"""
+
+        def fake_fetcher(url: str, _timeout: float) -> object:
+            if "hn.algolia.com" in url:
+                return {
+                    "hits": [
+                        {"objectID": "9001", "title": "SQLite WAL BEGIN IMMEDIATE in Python workers", "points": 18, "num_comments": 4},
+                        {"objectID": "9002", "title": "Handling HTTP 429 backoff without lockstep", "points": 12, "num_comments": 2},
+                    ]
+                }
+            if "dev.to/api/articles" in url:
+                return [
+                    {
+                        "url": "https://dev.to/other/high-score-1",
+                        "title": "High reaction DEV.to post #1",
+                        "public_reactions_count": 200,
+                        "comments_count": 40,
+                        "tag_list": ["python"],
+                        "user": {"username": "someone_else"},
+                        "organization": {},
+                    },
+                    {
+                        "url": "https://dev.to/other/high-score-2",
+                        "title": "High reaction DEV.to post #2",
+                        "public_reactions_count": 150,
+                        "comments_count": 30,
+                        "tag_list": ["ai"],
+                        "user": {"username": "another_dev"},
+                        "organization": {},
+                    },
+                    {
+                        "url": "https://dev.to/tharushanuwansara/own-post",
+                        "title": "Own post must be filtered out",
+                        "public_reactions_count": 999,
+                        "comments_count": 99,
+                        "tag_list": ["python"],
+                        "user": {"username": "tharushanuwansara"},
+                        "organization": {"slug": "faultlessai"},
+                    },
+                ]
+            if "r/LocalLLaMA/hot.json" in url:
+                raise OSError("403 Blocked")
+            if "r/LocalLLaMA/hot.rss" in url:
+                return atom_rss
+            if "r/Python/hot.json" in url or "r/LLMDevs/hot.json" in url:
+                return {"data": {"children": []}}
+            if ".rss" in url:
+                return ""
+            return {}
+
+        threads = discover_live_developer_threads(offline=False, fetcher=fake_fetcher, max_items=5)
+        self.assertEqual(len(threads), 5)
+        platforms = [t["platform"] for t in threads]
+        self.assertTrue(any(p == "Hacker News" for p in platforms))
+        self.assertTrue(any(p.startswith("DEV.to") for p in platforms))
+        self.assertTrue(any(p == "Reddit r/LocalLLaMA" for p in platforms))
+        urls = {t["url"] for t in threads}
+        self.assertNotIn("https://dev.to/tharushanuwansara/own-post", urls)
+        self.assertIn("https://www.reddit.com/r/LocalLLaMA/comments/abc123/mcp_stdio_guard/", urls)
+
+    def test_discover_live_developer_threads_rejects_unsafe_url_schemes_and_sanitizes_outputs(self) -> None:
+        unsafe_rss = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <title>Unsafe RSS Link</title>
+    <link href="javascript:alert(2)" />
+  </entry>
+  <entry>
+    <title>Safe RSS Link</title>
+    <link href="https://www.reddit.com/r/Python/comments/safe123/wal_locks/" />
+  </entry>
+</feed>"""
+
+        def mixed_unsafe_fetcher(url: str, _timeout: float) -> object:
+            if "hn.algolia.com" in url:
+                return {"hits": [{"objectID": "12345", "title": "Valid HN story", "points": 10, "num_comments": 2}]}
+            if "dev.to/api/articles" in url:
+                return [
+                    {
+                        "url": "javascript:alert(document.domain)",
+                        "title": "XSS DEV.to payload",
+                        "public_reactions_count": 999,
+                        "comments_count": 99,
+                        "tag_list": ["python"],
+                        "user": {"username": "attacker"},
+                    },
+                    {
+                        "url": "data:text/html,<script>alert(1)</script>",
+                        "title": "Data URI payload",
+                        "public_reactions_count": 500,
+                        "comments_count": 50,
+                        "tag_list": ["ai"],
+                        "user": {"username": "attacker2"},
+                    },
+                    {
+                        "url": "vbscript:msgbox(1)",
+                        "title": "VBScript URI payload",
+                        "public_reactions_count": 400,
+                        "comments_count": 40,
+                        "tag_list": ["ai"],
+                        "user": {"username": "attacker3"},
+                    },
+                    {
+                        "url": "https://dev.to/valid_user/safe-stdlib-post",
+                        "title": "Safe DEV.to post",
+                        "public_reactions_count": 25,
+                        "comments_count": 5,
+                        "tag_list": ["python"],
+                        "user": {"username": "valid_user"},
+                    },
+                ]
+            if "r/Python/hot.json" in url:
+                return {
+                    "data": {
+                        "children": [
+                            {"data": {"permalink": "javascript:alert(9)", "title": "Unsafe Reddit JSON", "score": 100, "num_comments": 20}},
+                            {"data": {"permalink": "//evil.com/phish", "title": "Protocol-relative phish", "score": 100, "num_comments": 20}},
+                            {"data": {"permalink": "/r/Python/comments/ok1/valid/", "title": "Safe Reddit JSON", "score": 15, "num_comments": 3}},
+                        ]
+                    }
+                }
+            if "r/LocalLLaMA/hot.json" in url:
+                raise OSError("403")
+            if "r/LocalLLaMA/hot.rss" in url:
+                return unsafe_rss
+            if "r/LLMDevs/hot.json" in url:
+                return {"data": {"children": []}}
+            return {}
+
+        threads = discover_live_developer_threads(offline=False, fetcher=mixed_unsafe_fetcher, max_items=8)
+        self.assertGreaterEqual(len(threads), 3)
+        for th in threads:
+            self.assertTrue(th["url"].startswith(("https://", "http://")), f"Unsafe URL leaked: {th['url']}")
+            self.assertNotIn("javascript:", th["url"].lower())
+            self.assertNotIn("data:", th["url"].lower())
+            self.assertNotIn("vbscript:", th["url"].lower())
+
+        # All-unsafe feeds must fall back cleanly to offline defaults
+        def only_unsafe_fetcher(url: str, _timeout: float) -> object:
+            if "dev.to/api/articles" in url:
+                return [{"url": "javascript:alert(1)", "title": "Bad", "user": {"username": "x"}}]
+            if ".rss" in url:
+                return '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Bad</title><link href="javascript:alert(2)"/></entry></feed>'
+            return {}
+
+        fallback = discover_live_developer_threads(offline=False, fetcher=only_unsafe_fetcher, max_items=5)
+        self.assertEqual(len(fallback), 5)
+        self.assertTrue(all(t["url"].startswith("https://") for t in fallback))
+
+        # Render-time defense-in-depth if an upstream caller injects an unsafe URL
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = self._make_cfg(tmp)
+            db = PipelineDatabase(cfg.db_path)
+            _seed_article(db, cfg, 1)
+            poisoned = [
+                {
+                    "platform": "DEV.to #python",
+                    "title": "Injected thread",
+                    "url": "javascript:alert(1)",
+                    "points": 10,
+                    "comments": 2,
+                    "pillar": "pillar_a",
+                }
+            ]
+            with mock.patch("engine.growth_radar.discover_live_developer_threads", return_value=poisoned):
+                res = generate_daily_growth_radar(db, cfg, as_of_date="2026-12-08", offline=False)
+            r_html = Path(res["radar_html"]).read_text(encoding="utf-8")
+            r_md = Path(res["radar_md"]).read_text(encoding="utf-8")
+            self.assertNotIn("javascript:", r_html.lower())
+            self.assertNotIn("javascript:", r_md.lower())
+            self.assertIn("Thread Link Unavailable", r_html)
+            self.assertIn("(omitted: unsafe URL)", r_md)
+
+    def test_discover_live_developer_threads_resilient_to_http_exceptions_and_malformed_json(self) -> None:
+        # 1. http.client.IncompleteRead & BadStatusLine fall back cleanly to 5 defaults
+        def incomplete_fetcher(url: str, _timeout: float) -> object:
+            if "hn.algolia.com" in url:
+                raise http.client.IncompleteRead(b"partial")
+            raise http.client.BadStatusLine("HTTP/1.1 ???")
+
+        threads_err = discover_live_developer_threads(offline=False, fetcher=incomplete_fetcher, max_items=5)
+        self.assertEqual(len(threads_err), 5)
+        self.assertTrue(all(t["url"].startswith("https://") for t in threads_err))
+
+        # 2. Unexpected JSON container shapes and per-item bad types never raise AttributeError/TypeError/ValueError
+        def malformed_shape_fetcher(url: str, _timeout: float) -> object:
+            if "hn.algolia.com" in url:
+                return {"hits": "not-a-list"}
+            if "dev.to/api/articles" in url:
+                return [
+                    None,
+                    "bad-str",
+                    {
+                        "url": "https://dev.to/ok/valid-post",
+                        "title": "Valid DEV.to post after malformed entries",
+                        "user": "str-user",
+                        "organization": None,
+                        "tag_list": "python",
+                        "public_reactions_count": "NaN",
+                        "comments_count": True,
+                    },
+                ]
+            if "r/Python/hot.json" in url:
+                return {"data": []}
+            if "r/LocalLLaMA/hot.json" in url:
+                return {"data": {"children": "bad-children"}}
+            if "r/LLMDevs/hot.json" in url:
+                return {"data": {"children": [None, {"data": "not-a-dict"}]}}
+            return ""
+
+        threads_shape = discover_live_developer_threads(offline=False, fetcher=malformed_shape_fetcher, max_items=5)
+        self.assertGreaterEqual(len(threads_shape), 1)
+        self.assertTrue(any(t["url"] == "https://dev.to/ok/valid-post" for t in threads_shape))
+        valid_item = next(t for t in threads_shape if t["url"] == "https://dev.to/ok/valid-post")
+        self.assertEqual(valid_item["points"], 0)
+        self.assertEqual(valid_item["comments"], 0)
+
+    def test_discover_live_threads_handles_json_infinity_and_multi_link_atom_entries(self) -> None:
+        multi_link_atom = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <title>Multi-link entry with unsafe self before safe alternate</title>
+    <link rel="self" href="javascript:alert(1)" />
+    <link rel="alternate" href="https://www.reddit.com/r/Python/comments/xyz/ok/" />
+  </entry>
+  <entry>
+    <title>Multi-link entry preferring alternate over safe self</title>
+    <link rel="self" href="https://www.reddit.com/r/Python/self.rss" />
+    <link rel="alternate" href="https://www.reddit.com/r/Python/comments/alt123/preferred/" />
+  </entry>
+</feed>"""
+
+        parsed_rss = _parse_reddit_rss(multi_link_atom, "Python")
+        self.assertEqual(len(parsed_rss), 2)
+        self.assertEqual(parsed_rss[0]["url"], "https://www.reddit.com/r/Python/comments/xyz/ok/")
+        self.assertEqual(parsed_rss[1]["url"], "https://www.reddit.com/r/Python/comments/alt123/preferred/")
+
+        def inf_and_rss_fetcher(url: str, _timeout: float) -> object:
+            if "hn.algolia.com" in url:
+                return json.loads(
+                    '{"hits": [{"objectID": "777", "title": "JSON Infinity points test", "points": Infinity, "num_comments": -Infinity}]}'
+                )
+            if "dev.to/api/articles" in url:
+                return [
+                    {
+                        "url": "https://dev.to/ok/nan-inf-post",
+                        "title": "DEV.to float NaN and Inf metrics",
+                        "public_reactions_count": float("inf"),
+                        "comments_count": float("nan"),
+                        "tag_list": ["python"],
+                        "user": {"username": "other_dev"},
+                    }
+                ]
+            if "r/Python/hot.json" in url:
+                raise OSError("403 Blocked")
+            if "r/Python/hot.rss" in url:
+                return multi_link_atom
+            return {}
+
+        threads = discover_live_developer_threads(offline=False, fetcher=inf_and_rss_fetcher, max_items=8)
+        urls = {t["url"]: t for t in threads}
+        self.assertIn("https://news.ycombinator.com/item?id=777", urls)
+        self.assertEqual(urls["https://news.ycombinator.com/item?id=777"]["points"], 0)
+        self.assertEqual(urls["https://news.ycombinator.com/item?id=777"]["comments"], 0)
+        self.assertIn("https://dev.to/ok/nan-inf-post", urls)
+        self.assertEqual(urls["https://dev.to/ok/nan-inf-post"]["points"], 0)
+        self.assertEqual(urls["https://dev.to/ok/nan-inf-post"]["comments"], 0)
+        self.assertIn("https://www.reddit.com/r/Python/comments/xyz/ok/", urls)
+        self.assertIn("https://www.reddit.com/r/Python/comments/alt123/preferred/", urls)
 
 
 if __name__ == "__main__":

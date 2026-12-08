@@ -176,7 +176,7 @@ def compute_24h_reach_forecast(
                 "clicks": d_clk,
                 "new_followers": d_fol,
                 "expected_paid_orders_base": round(d_clk["base"] * 0.018, 3),
-                "rationale": f"{devto_assets} live posts ({d_views} cumulative views, {d_clicks} clicks); 3x/day tag feed discovery.",
+                "rationale": f"{devto_assets} live posts ({d_views} cumulative views, {d_clicks} clicks); 1x/day flagship tag feed discovery.",
             }
         )
 
@@ -400,10 +400,10 @@ def compute_24h_reach_forecast(
     honest_assessment = (
         f"With {n_articles} verified posts ({total_obs_views} tracked views, {observed_ctr_pct:.2f}% CTR) and "
         f"{eff_patreon_followers} warm Patreon followers over the next {hours_remaining:.1f}h until 3:30 PM IST, "
-        f"expect {tot_imp['conservative']}-{tot_imp['upside']} impressions (base {tot_imp['base']}), "
-        f"{tot_fol['conservative']}-{tot_fol['upside']} new followers (base {tot_fol['base']}), and "
-        f"~{hit_prob['base']:.1f}% base odds ({hit_prob['conservative']:.1f}%-{hit_prob['upside']:.1f}%) of clearing ${target_net_usd:.2f} net "
-        f"{clear_via_clause}; cold views alone need ~{req_views['base']:,} views for 1 sale."
+        f"projected reach is {tot_imp['conservative']}-{tot_imp['upside']} impressions (base {tot_imp['base']}), "
+        f"{tot_clk['conservative']}-{tot_clk['upside']} clicks (base {tot_clk['base']}), and "
+        f"{tot_fol['conservative']}-{tot_fol['upside']} new followers (base {tot_fol['base']}); "
+        f"clearing ${target_net_usd:.2f} net works {clear_via_clause}, whereas cold views alone need ~{req_views['base']:,} views for 1 sale."
         if n_articles > 0
         else "No verified articles in SQLite yet; publish and distribute verified tutorials to activate 24h reach forecasting."
     )

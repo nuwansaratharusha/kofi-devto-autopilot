@@ -31,23 +31,24 @@
     },
     {
       "slug": "production-agent-automation-kit",
-      "title": "Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)",
+      "title": "Production AI Agent Stack: Gateway Admin UI, Python, Node/TS, SQL & CI",
       "tier": "flagship_paid",
       "price_usd": 14,
       "suggested_price_usd": 14,
       "license": "MIT",
       "source_dir": "products/toolkits/pro_agent_automation_kit",
       "zip_filename": "production-agent-automation-kit.zip",
-      "tagline": "Ship fault-tolerant AI workflows, transactional SQLite WAL queues, HMAC webhooks, and double-entry ledgers on $0 infrastructure.",
-      "summary": "Complete MIT-licensed engineering starter kit combining a transactional SQLite WAL job queue + dead-letter CLI, Python & Node/TypeScript LLM structured-output circuit breakers, constant-time HMAC webhook replay guards, 4 production GitHub Actions workflows, and double-entry idempotent SQL schemas.",
+      "tagline": "Ship a runnable AI Cost-Firewall Gateway + /admin UI, transactional SQLite WAL queues, Node/TS guardrails, HMAC webhooks, and double-entry ledgers on $0 infrastructure.",
+      "summary": "Complete MIT-licensed production starter stack combining the runnable `faultless_gateway.py` AI Cost-Firewall Gateway & live `/admin` web dashboard (`--port` / `--self-test`, SQLite WAL cent/token hard caps, TCP-AIMD 429 control, dual-key HMAC, DLQ replay, 4 decorators) with `wal_queue.py`, Python & Node/TypeScript LLM circuit breakers, `webhook_hmac.py`, 4 GitHub Actions workflows, and double-entry idempotent SQL schemas.",
       "highlights": [
+        "Runnable AI Cost-Firewall Gateway + Live `/admin` Web Dashboard (`faultless_gateway.py --port 8090` / `--self-test`) with SQLite WAL `BEGIN IMMEDIATE` cent/token hard caps, TCP-AIMD 429 control, and 4 drop-in decorators",
         "Transactional SQLite WAL Job Queue + Dead-Letter CLI (`wal_queue.py`) achieving thousands of atomic leases/sec without Redis",
         "Python (`llm_circuit_breaker.py`) + Node/TypeScript (`agent_guardrails.mjs` & `.d.ts`) structured JSON schema validators, token-budget caps, and multi-provider failover routers",
-        "Constant-time SHA-256 HMAC Webhook Verifier (`webhook_hmac.py`) with replay-window enforcement & SQLite nonce deduplication",
-        "Double-entry idempotent ledger schema (`sql/idempotent_ledger.sql`) + 4 copy-paste GitHub Actions YAML automation blueprints",
-        "Full automated unit test suites in both Python (`unittest`) and Node (`node --test`) + MIT Commercial License"
+        "Constant-time SHA-256 HMAC Webhook Verifier (`webhook_hmac.py`) + double-entry idempotent ledger schema (`sql/idempotent_ledger.sql`) + 4 GitHub Actions YAML workflows",
+        "Full automated unit & live HTTP `/admin` test suites in Python (`unittest`) and Node (`node --test`) + MIT Commercial License"
       ],
       "required_files": [
+        "faultless_gateway.py",
         "wal_queue.py",
         "llm_circuit_breaker.py",
         "webhook_hmac.py",
@@ -101,22 +102,23 @@
     },
     {
       "slug": "complete-18day-python-reliability-code-pack",
-      "title": "Complete 21-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
+      "title": "Complete 30-Day Python Reliability Suite + AI Cost-Firewall Gateway & Admin UI",
       "tier": "impulse_paid",
       "price_usd": 6,
       "suggested_price_usd": 6,
       "license": "MIT",
       "source_dir": "products/toolkits/complete_18day_code_pack",
       "zip_filename": "complete-18day-python-reliability-code-pack.zip",
-      "tagline": "All 21 days of sandbox-verified Python 3.11+, SQLite WAL, AIMD 429 & MCP security primitives in one zero-dependency .py pack.",
-      "summary": "Instant developer code pack bundling the unified Python 3.11+ reliability module (`faultless_18day_pack.py` — covering multi-agent SQLite CAS, AIMD 429 concurrency control, MCP path-traversal sandboxing, quota abuse guards, double-entry escrow, and dual-key HMAC), full `unittest` verification suite (`test_18day_code_pack.py`), and the architecture cheat sheet (`CURRICULUM_INDEX_01_18.md`) under a commercial MIT license.",
+      "tagline": "Stop runaway AI API bills, overlapping cron runs, and HTTP 429 storms with a runnable stdlib gateway, live /admin UI, and 30-day verified .py suite.",
+      "summary": "Instant developer software & code pack bundling `faultless_gateway.py` (a runnable Python 3.11+ AI Cost-Firewall Gateway + live ThreadingHTTPServer `/admin` dashboard with SQLite WAL `BEGIN IMMEDIATE` cent/token hard caps, TCP-AIMD HTTP 429 control, dual-key HMAC + nonce deduplication, transactional WAL job queue + DLQ replay, and 4 drop-in decorators), the unified reliability suite (`faultless_18day_pack.py`), full `unittest` suite (`test_18day_code_pack.py`), and `CURRICULUM_INDEX_01_18.md` under a commercial MIT license.",
       "highlights": [
-        "Unified zero-dependency Python 3.11+ library covering Multi-Agent SQLite WAL CAS, AIMD HTTP 429 limiters, MCP tool path-traversal sandboxes, subnet quota guards, dual-key HMAC, and two-phase SQL escrow",
-        "Ordered Curriculum Reference & Architecture Cheat Sheet (`CURRICULUM_INDEX_01_18.md`) mapping every production failure mode to its stdlib fix",
-        "100% deterministic `python3 -I -m unittest` test suite (`test_18day_code_pack.py`) — zero pip packages required",
-        "MIT Commercial & Personal License — drop directly into FastAPI, Django, MCP servers, CLI agents, cron workers, or GitHub Actions"
+        "Runnable AI Cost-Firewall Gateway + Live `/admin` Web Dashboard (`faultless_gateway.py --port 8090` / `--self-test`) enforcing SQLite WAL `BEGIN IMMEDIATE` per-key cent & token hard caps",
+        "Drop-in stdlib decorators (`@token_budget_guard`, `@aimd_breaker`, `@sqlite_cron_lease`, `@hmac_webhook_guard`), TCP-AIMD 429 limiter, dual-key HMAC + nonce dedup, and DLQ replay",
+        "Unified zero-dependency Python 3.11+ library (`faultless_18day_pack.py`) covering Multi-Agent SQLite WAL CAS, MCP path-traversal sandboxes, subnet quota guards, and two-phase SQL escrow",
+        "Ordered Curriculum Reference (`CURRICULUM_INDEX_01_18.md`), deterministic `unittest` suite including live HTTP `/admin` & budget-cutoff tests (`test_18day_code_pack.py`), and MIT Commercial License"
       ],
       "required_files": [
+        "faultless_gateway.py",
         "faultless_18day_pack.py",
         "test_18day_code_pack.py",
         "CURRICULUM_INDEX_01_18.md",

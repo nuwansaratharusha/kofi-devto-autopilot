@@ -4,8 +4,9 @@
   "canonical_base_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot",
   "logo_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/logo.png",
   "banner_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/banner.png",
+  "playground_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/playground.html",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
-  "generated_at": "2026-12-07T22:26:33Z",
+  "generated_at": "2026-12-08T02:03:30Z",
   "telemetry": {
     "published_count": 30,
     "target_count": 30,
@@ -31,10 +32,10 @@
       },
       {
         "slug": "production-agent-automation-kit",
-        "title": "Production AI Agent & Zero-Cost Backend Reliability Starter Kit (Python + Node/TS + SQL + CI)",
+        "title": "Production AI Agent Stack: Gateway Admin UI, Python, Node/TS, SQL & CI",
         "price_usd": 14,
         "zip_filename": "production-agent-automation-kit.zip",
-        "size_bytes": 22193
+        "size_bytes": 45862
       },
       {
         "slug": "nasio-7day-ai-automation-challenge-pack",
@@ -45,10 +46,10 @@
       },
       {
         "slug": "complete-18day-python-reliability-code-pack",
-        "title": "Complete 21-Day Python & SQLite Reliability Code Pack (Verified .py Suite)",
+        "title": "Complete 30-Day Python Reliability Suite + AI Cost-Firewall Gateway & Admin UI",
         "price_usd": 6,
         "zip_filename": "complete-18day-python-reliability-code-pack.zip",
-        "size_bytes": 8216
+        "size_bytes": 32327
       }
     ]
   },

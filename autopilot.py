@@ -32,6 +32,7 @@ from engine.dashboard import (
 from engine.db import PipelineDatabase, utc_now_iso
 from engine.devto_client import DevtoClient, DevtoPublishError
 from engine.experiment import (
+    COLOMBO_TZ,
     build_experiment_report,
     colombo_today_iso,
     compute_content_velocity_insights,
@@ -355,6 +356,7 @@ def cmd_run_daily(
     max_new_articles: int = 1,
     slot_cooldown_minutes: int = 90,
     clamp_30d: Optional[bool] = None,
+    once_per_day: bool = False,
     as_json: bool = False,
 ) -> dict[str, Any]:
     """Execute daily/multi-slot omnichannel publishing (up to 3 new verified [Day NN] articles/day)."""
@@ -371,6 +373,66 @@ def cmd_run_daily(
     )
 
     db = PipelineDatabase(config.db_path)
+    if once_per_day:
+        existing_today: Any = None
+        for art in db.list_articles(verified_only=False):
+            dt_utc = _parse_iso_utc(art.created_at)
+            if dt_utc is None:
+                continue
+            if dt_utc.astimezone(COLOMBO_TZ).strftime("%Y-%m-%d") == effective_date:
+                existing_today = art
+        if existing_today is not None:
+            existing_day = int(existing_today.series_day or day_num)
+            denom_out = series_day_denominator(existing_day)
+            skip_msg = (
+                f"Skipped --once-per-day: article '{existing_today.slug}' already created on "
+                f"{effective_date} (Asia/Colombo)"
+            )
+            skipped_channel: dict[str, Any] = {
+                "status": "skipped_once_per_day",
+                "reason": skip_msg,
+            }
+            finished_at = utc_now_iso()
+            db.record_publish_run(
+                run_id=run_id,
+                started_at=started_at,
+                finished_at=finished_at,
+                mode=f"daily:{effective_date}:once_per_day_skip",
+                articles_verified=0,
+                articles_staged=0,
+                status="ok",
+                details={
+                    "date": effective_date,
+                    "series_day": existing_day,
+                    "existing_article_slug": existing_today.slug,
+                    "once_per_day_skipped": True,
+                    "skipped_reason": skip_msg,
+                },
+            )
+            skip_result: dict[str, Any] = {
+                "run_id": run_id,
+                "date": effective_date,
+                "series_day": existing_day,
+                "series_denominator": denom_out,
+                "composed_fresh": False,
+                "slot_dedup_reused": False,
+                "once_per_day_skipped": True,
+                "existing_article_slug": existing_today.slug,
+                "skipped_reason": skip_msg,
+                "articles_batch": [],
+                "article": None,
+                "blogger": dict(skipped_channel),
+                "patreon": dict(skipped_channel),
+                "whop": dict(skipped_channel),
+                "nasio": dict(skipped_channel),
+                "pinterest": dict(skipped_channel),
+                "devto": dict(skipped_channel),
+            }
+            if as_json:
+                print(json.dumps(skip_result, indent=2))
+            else:
+                print(f"[{run_id}] {skip_msg}")
+            return skip_result
     product_info = _load_or_build_products(config, force_rebuild=False)
     discovered = harvest_signals(offline=offline)
     if offline:
@@ -738,6 +800,7 @@ def cmd_run_daily(
         "series_denominator": denom_out,
         "composed_fresh": composed_fresh,
         "slot_dedup_reused": slot_dedup_reused,
+        "once_per_day_skipped": False,
         "articles_batch": articles_batch,
         "article": {
             "slug": saved.slug,
@@ -2510,6 +2573,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Allow calendar series_day computation past Day 30 even without --advance-series",
     )
+    p_daily.add_argument(
+        "--once-per-day",
+        action="store_true",
+        help="Skip composing/publishing if an article was already created today in Asia/Colombo (YYYY-MM-DD)",
+    )
     p_daily.add_argument("--json", action="store_true", help="Emit JSON summary")
 
     p_batch_pt = sub.add_parser(
@@ -2685,6 +2753,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 max_new_articles=args.max_new_articles,
                 slot_cooldown_minutes=args.slot_cooldown_minutes,
                 clamp_30d=False if args.unclamped else None,
+                once_per_day=args.once_per_day,
                 as_json=args.json,
             )
             art_info = res_daily.get("article") or {}

@@ -1644,7 +1644,7 @@ class TestE2ETier1GroupFDashboardSidecarsBudget(unittest.TestCase):
         sc_path = SIDECAR_ROOT / "kofi-content-autopilot" / "sidecar.json"
         self.assertTrue(sc_path.is_file(), sc_path)
         sc = json.loads(sc_path.read_text(encoding="utf-8"))
-        self.assertEqual(sc["args"][0], "CRON_TZ=Asia/Colombo 30 8,14,20 * * *")
+        self.assertEqual(sc["args"][0], "CRON_TZ=Asia/Colombo 30 8 * * *")
         self.assertEqual(sc["restart_policy"], "always")
         grants = sc["agent_permissions"]["access_grants"]
         self.assertTrue(all("*" not in g for g in grants))
@@ -1840,8 +1840,9 @@ class TestE2ETier1GroupFDashboardSidecarsBudget(unittest.TestCase):
         self.assertTrue(rule_path.is_file())
         txt = rule_path.read_text(encoding="utf-8")
         self.assertIn("Day 01 -> Day N", txt)
-        self.assertIn("series_day_denominator", txt)
-        self.assertIn("day31.svg", txt)
+        self.assertIn("[Day NN/{denom}]", txt)
+        self.assertIn("day31.jpg", txt)
+        self.assertIn("day43.svg", txt)
         self.assertIn("pillar_a", txt)
 
 
@@ -1915,7 +1916,9 @@ class TestE2ETier2Boundaries(unittest.TestCase):
             _, cfg, arts = self._build_minimal_site(tmp)
             p = cfg.site_dir / "posts" / arts[0].slug / "index.html"
             txt = p.read_text(encoding="utf-8")
-            p.write_text(txt.replace("</div>\n        </article>", "<article>nested</article></div>\n        </article>"), encoding="utf-8")
+            mutated = txt.replace("</article>", "<article>nested</article></article>", 1)
+            self.assertNotEqual(mutated, txt)
+            p.write_text(mutated, encoding="utf-8")
             audit = audit_site_seo_geo(cfg.site_dir, articles=arts, base_url=cfg.canonical_base_url)
             self.assertFalse(audit["passed"])
             self.assertTrue(any("<article" in e for e in audit["errors"]))
@@ -1925,7 +1928,9 @@ class TestE2ETier2Boundaries(unittest.TestCase):
             _, cfg, arts = self._build_minimal_site(tmp)
             p = cfg.site_dir / "posts" / arts[0].slug / "index.html"
             txt = p.read_text(encoding="utf-8")
-            p.write_text(txt.replace("</div>\n        </article>", "<table><tr><td>x</td></tr></table></div>\n        </article>"), encoding="utf-8")
+            mutated = txt.replace("</article>", "<table><tr><td>x</td></tr></table></article>", 1)
+            self.assertNotEqual(mutated, txt)
+            p.write_text(mutated, encoding="utf-8")
             audit = audit_site_seo_geo(cfg.site_dir, articles=arts, base_url=cfg.canonical_base_url)
             self.assertFalse(audit["passed"])
             self.assertTrue(any("<table>" in e for e in audit["errors"]))
@@ -2567,7 +2572,7 @@ class TestE2ETier3CrossFeature(unittest.TestCase):
 
     def test_t3_06_day31_plus_art_catalog_to_pin_renderer_png_svg(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            _, cfg = _create_isolated_workspace(tmp, name="t3_06")
+            _, cfg = _create_isolated_workspace(tmp, name="t3_06", copy_art_plates=True)
             art31 = ArticleRecord(
                 slug="day-31-pin",
                 signal_fingerprint="fp31",

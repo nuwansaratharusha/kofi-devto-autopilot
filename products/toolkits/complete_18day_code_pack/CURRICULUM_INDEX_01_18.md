@@ -1,12 +1,30 @@
-# Complete 18-Day Python & SQLite Reliability Code Pack (`Days 01 → 18`)
+# Complete Python & SQLite Reliability Suite + AI Cost-Firewall Gateway (`Days 01 → 18`)
 
-Zero-dependency **Python 3.11+ standard library** reference implementations and cheat-sheet patterns from **Faultless AI** (*Founded by Tharusha Nuwansara* — `https://faultlessai.whop.site/`).
+Zero-dependency **Python 3.11+ standard library** runnable AI Cost-Firewall Gateway (`faultless_gateway.py`), live `/admin` web dashboard, and reference implementations (`faultless_18day_pack.py`) from **Faultless AI** (*Founded by Tharusha Nuwansara* — `https://faultlessai.whop.site/`).
 
 ## Quick Verification (`0` Third-Party Packages Required)
 
 ```bash
+# Run unit & live HTTP /admin + runaway cutoff test suite
 python3 -m unittest test_18day_code_pack -v
+
+# Run isolated Gateway end-to-end self-test
+python3 faultless_gateway.py --self-test
+
+# Launch live Cost-Firewall Gateway & /admin Dashboard UI on http://127.0.0.1:8090/admin
+python3 faultless_gateway.py --port 8090
 ```
+
+## Runnable AI Cost-Firewall Gateway (`faultless_gateway.py`)
+
+- **HTTP Endpoints (`ThreadingHTTPServer`)**:
+  - `GET /admin` — Live HTML dashboard showing API key budgets, blocked-loop savings, AIMD concurrency limit, WAL job queue, and dead-letter replay
+  - `GET /api/metrics` & `GET /health` — Live JSON telemetry
+  - `POST /v1/guard/check` & `POST /v1/guard/commit` — SQLite WAL `BEGIN IMMEDIATE` cent/token hard caps (`402` cutoff) + TCP-AIMD `HTTP 429` control
+  - `POST /api/keys/cap` — Update per-API-key cent and token ceilings
+  - `POST /v1/webhooks/ingest` — Dual-key constant-time SHA-256 HMAC verification (`401`) + atomic nonce deduplication (`409`)
+  - `POST /api/replay-dead-letter` — Requeue failed jobs from dead-letter back into WAL execution
+- **Drop-In Decorators**: `@token_budget_guard`, `@aimd_breaker`, `@sqlite_cron_lease`, `@hmac_webhook_guard` (backed by `GatewayState`).
 
 ## Ordered 18-Day Curriculum Map (`01 → 18`)
 

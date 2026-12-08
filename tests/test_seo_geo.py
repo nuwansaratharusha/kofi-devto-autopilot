@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -301,12 +302,12 @@ class TestSeoGeoEngine(unittest.TestCase):
                 )
                 build_res = build_static_site(live_articles, products, cfg)
 
-            for key in ("robots_txt", "llms_txt", "llms_full_txt", "sitemap_xml", "indexnow_key_file"):
+            for key in ("robots_txt", "llms_txt", "llms_full_txt", "sitemap_xml", "indexnow_key_file", "playground_html"):
                 self.assertTrue(build_res.get(key), f"Missing return key {key}")
                 self.assertTrue(Path(build_res[key]).is_file(), f"Missing built file for {key}")
 
             style_css = (cfg.site_dir / "style.css").read_text(encoding="utf-8")
-            for css_cls in (".geo-citation-summary", ".geo-faq", ".geo-faq-list", ".geo-cluster-links"):
+            for css_cls in (".geo-citation-summary", ".geo-faq", ".geo-faq-list", ".geo-cluster-links", ".pg-hero", ".pg-split"):
                 self.assertIn(css_cls, style_css)
 
             audit = audit_site_seo_geo(
@@ -332,9 +333,14 @@ class TestSeoGeoEngine(unittest.TestCase):
                 self.assertNotIn("`", no_scripts, f"Raw backtick found outside script in {art.slug}")
                 self.assertIn('property="article:modified_time"', post_html)
                 self.assertIn('property="article:section"', post_html)
+                self.assertIn('href="../../playground.html"', post_html)
 
-            # Verify articles.json contains all 10 new fields
+            index_html = (cfg.site_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="./playground.html"', index_html)
+
+            # Verify articles.json contains playground_url + all 10 article fields
             catalog = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))
+            self.assertEqual(catalog.get("playground_url"), f"{cfg.canonical_base_url}/playground.html")
             self.assertEqual(len(catalog["articles"]), len(live_articles))
             required_catalog_keys = (
                 "series_denominator",
@@ -643,6 +649,266 @@ class TestSeoGeoEngine(unittest.TestCase):
             # Also verify _compute_telemetry_summary target_count scales cleanly past Day 30
             cat_json = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))
             self.assertEqual(cat_json["telemetry"]["target_count"], 60)
+
+    def test_playground_page_renders_simulators_gateway_explorer_ctas_and_nav_modes(self) -> None:
+        base = "https://nuwansaratharusha.github.io/kofi-devto-autopilot"
+        art = ArticleRecord(
+            slug="day-01-playground-nav",
+            signal_fingerprint="fp-pg-1",
+            pillar="pillar_a",
+            scheduled_slot="monday",
+            title="[Day 01/30] Budget Firewall & AIMD",
+            subtitle="Hard cent caps and 429 control.",
+            tags=["python", "ai"],
+            canonical_url=f"{base}/posts/day-01-playground-nav/",
+            markdown_body="Atomic SQLite WAL budget caps with [Kit](https://whop.com/tharusha-nuwansara/).\n",
+            word_count=805,
+            status="published_live",
+            verification={"code_blocks_tested": 2, "total_duration_ms": 40.0},
+            created_at="2026-11-18T09:00:00Z",
+            updated_at="2026-11-18T09:10:00Z",
+            series_day=1,
+        )
+        products = _load_products_for_test(PROJECT_ROOT)
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = AppConfig.load(
+                Path(tmp) / "ws",
+                environ={"CANONICAL_BASE_URL": base},
+            )
+            build_res = build_static_site([art], products, cfg)
+            pg_path = Path(build_res["playground_html"])
+            self.assertTrue(pg_path.is_file())
+            self.assertLess(pg_path.stat().st_size, 110_000)
+
+            pg_html = pg_path.read_text(encoding="utf-8")
+            no_scripts = re.sub(r"<script\b[^>]*>.*?</script>", "", pg_html, flags=re.DOTALL | re.IGNORECASE)
+            self.assertNotIn("`", no_scripts)
+            self.assertNotIn("`", pg_html)
+            self.assertNotIn("<table", pg_html.lower())
+
+            for font_name in ("Cinzel", "Gilda+Display", "Inter"):
+                self.assertIn(font_name, pg_html)
+            style_css = (cfg.site_dir / "style.css").read_text(encoding="utf-8")
+            for font_name in ("Cinzel", "Gilda Display", "Inter"):
+                self.assertIn(font_name, style_css)
+
+            self.assertIn("plan_xZHuNiWiiXNuQ", pg_html)
+            self.assertIn("https://zipsolutions.lk", pg_html)
+            self.assertIn('id="sim-budget"', pg_html)
+            self.assertIn('id="sim-aimd"', pg_html)
+            self.assertIn('id="sim-explorer"', pg_html)
+            self.assertIn("402", pg_html)
+            self.assertIn("budget_cap_exceeded", pg_html)
+
+            # All 7 M2 endpoints, CLI flags, and 4 decorators
+            for endpoint in (
+                "/admin",
+                "/api/metrics",
+                "/v1/guard/check",
+                "/v1/guard/commit",
+                "/api/keys/cap",
+                "/v1/webhooks/ingest",
+                "/api/replay-dead-letter",
+            ):
+                self.assertIn(endpoint, pg_html)
+
+            for marker in (
+                "--port 8090",
+                "--self-test",
+                "@token_budget_guard",
+                "@aimd_breaker",
+                "@sqlite_cron_lease",
+                "@hmac_webhook_guard",
+            ):
+                self.assertIn(marker, pg_html)
+
+            # Exact $6 (6 files) and $14 (17 files) entries
+            for fname in (
+                "faultless_gateway.py",
+                "faultless_18day_pack.py",
+                "test_18day_code_pack.py",
+                "CURRICULUM_INDEX_01_18.md",
+                "LICENSE",
+                "RECOMMENDED_STACK.md",
+                "wal_queue.py",
+                "llm_circuit_breaker.py",
+                "webhook_hmac.py",
+                "test_pro_kit.py",
+                "agent_guardrails.mjs",
+                "agent_guardrails.d.ts",
+                "test_guardrails.mjs",
+                "sql/idempotent_ledger.sql",
+                "github_actions/01-scheduled-idempotent-cron.yml",
+                "github_actions/02-sqlite-artifact-state-sync.yml",
+                "github_actions/03-verified-syndication-pipeline.yml",
+                "github_actions/04-canary-healthcheck-rollback.yml",
+                "CHEATSHEET_ARCHITECTURE.md",
+                "README.md",
+            ):
+                self.assertIn(fname, pg_html)
+
+            # Playground nav mode checks
+            self.assertIn('aria-current="page"', pg_html)
+            self.assertIn("ed-desk-tab is-active", pg_html)
+            self.assertIn('href="./logo.png"', pg_html)
+            self.assertIn('href="./playground.html"', pg_html)
+            self.assertNotIn('id="dispatch-search"', no_scripts)
+            self.assertNotIn("data-desk-filter", no_scripts)
+
+            # Hub & article nav checks
+            hub_html = (cfg.site_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="./playground.html"', hub_html)
+            self.assertIn('id="dispatch-search"', hub_html)
+            post_html = (cfg.site_dir / "posts" / art.slug / "index.html").read_text(encoding="utf-8")
+            post_no_scripts = re.sub(r"<script\b[^>]*>.*?</script>", "", post_html, flags=re.DOTALL | re.IGNORECASE)
+            self.assertIn('href="../../playground.html"', post_html)
+            self.assertIn('href="../../logo.png"', post_html)
+            self.assertNotIn('id="dispatch-search"', post_no_scripts)
+            self.assertNotIn("data-desk-filter", post_no_scripts)
+
+            # articles.json & sitemap.xml invariants
+            cat_json = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))
+            self.assertEqual(cat_json.get("playground_url"), f"{base}/playground.html")
+            sm_root = ET.fromstring((cfg.site_dir / "sitemap.xml").read_text(encoding="utf-8"))
+            sm_locs = [el.text.strip() for el in sm_root.iter() if el.tag.endswith("loc") and el.text]
+            self.assertEqual(len(sm_locs), 8)
+            self.assertNotIn("playground.html", (cfg.site_dir / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_playground_tolerates_empty_articles_products_and_missing_dist_db(self) -> None:
+        base = "https://nuwansaratharusha.github.io/kofi-devto-autopilot"
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = AppConfig.load(
+                Path(tmp) / "empty_ws",
+                environ={"CANONICAL_BASE_URL": base},
+            )
+            self.assertFalse(cfg.dist_dir.exists())
+            self.assertFalse(cfg.db_path.exists())
+
+            build_res = build_static_site([], [], cfg)
+            pg_path = Path(build_res["playground_html"])
+            self.assertTrue(pg_path.is_file())
+            self.assertLess(pg_path.stat().st_size, 110_000)
+            pg_html = pg_path.read_text(encoding="utf-8")
+            self.assertNotIn("`", pg_html)
+            self.assertNotIn("<table", pg_html.lower())
+            self.assertIn("plan_xZHuNiWiiXNuQ", pg_html)
+            self.assertIn("https://zipsolutions.lk", pg_html)
+
+            cat_json = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))
+            self.assertEqual(cat_json.get("playground_url"), f"{base}/playground.html")
+            self.assertEqual(cat_json["articles"], [])
+            sm_root = ET.fromstring((cfg.site_dir / "sitemap.xml").read_text(encoding="utf-8"))
+            sm_locs = [el.text.strip() for el in sm_root.iter() if el.tag.endswith("loc") and el.text]
+            self.assertEqual(len(sm_locs), 7)
+
+    def test_playground_aimd_simulator_js_handles_under_at_and_over_ceiling(self) -> None:
+        base = "https://nuwansaratharusha.github.io/kofi-devto-autopilot"
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = AppConfig.load(
+                Path(tmp) / "pg_js_ws",
+                environ={"CANONICAL_BASE_URL": base},
+            )
+            build_res = build_static_site([], [], cfg)
+            pg_html = Path(build_res["playground_html"]).read_text(encoding="utf-8")
+            scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", pg_html, flags=re.DOTALL | re.IGNORECASE)
+            self.assertTrue(scripts, "Expected inline script in playground.html")
+            pg_script = max(scripts, key=len)
+
+            start_idx = pg_script.index("function simulateStorm(")
+            brace_idx = pg_script.index("{", start_idx)
+            depth = 0
+            end_idx = brace_idx
+            for idx in range(brace_idx, len(pg_script)):
+                ch = pg_script[idx]
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        end_idx = idx + 1
+                        break
+            sim_fn_src = pg_script[start_idx:end_idx]
+
+            # Harness executes the rendered playground script with minimal DOM mocks
+            # and exercises simulateStorm + updateAimd DOM bar width checks via Node.js.
+            harness = """
+const elements = {};
+function makeEl(id, initialValue) {
+  return {
+    id,
+    value: initialValue || '',
+    textContent: '',
+    className: '',
+    style: { width: '' },
+    attrs: {},
+    listeners: {},
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k]; },
+    addEventListener(ev, fn) { this.listeners[ev] = fn; },
+    appendChild() {},
+  };
+}
+const defaults = {
+  'pg-budget-calls': '2100',
+  'pg-budget-cost': '20',
+  'pg-budget-cap': '200',
+  'pg-aimd-workers': '60',
+  'pg-aimd-ceiling': '12',
+  'pg-aimd-ticks': '24',
+};
+global.document = {
+  getElementById(id) {
+    if (!elements[id]) elements[id] = makeEl(id, defaults[id] || '');
+    return elements[id];
+  },
+  querySelectorAll() { return []; },
+  createElement(tag) { return makeEl(tag, ''); },
+};
+""" + pg_script + "\n" + sim_fn_src + """
+const w10 = simulateStorm(10, 12, 24);
+const w12 = simulateStorm(12, 12, 24);
+const w60 = simulateStorm(60, 12, 24);
+
+function runDom(workers, ceiling, ticks) {
+  elements['pg-aimd-workers'].value = String(workers);
+  elements['pg-aimd-ceiling'].value = String(ceiling);
+  elements['pg-aimd-ticks'].value = String(ticks);
+  elements['pg-aimd-run'].listeners.click();
+  return {
+    naive429: elements['pg-aimd-naive-429'].textContent,
+    aimd429: elements['pg-aimd-smart-429'].textContent,
+    naiveWidth: elements['pg-bar-naive'].style.width,
+    smartWidth: elements['pg-bar-smart'].style.width,
+    status: elements['pg-aimd-status'].textContent,
+  };
+}
+const dom10 = runDom(10, 12, 24);
+const dom12 = runDom(12, 12, 24);
+const dom60 = runDom(60, 12, 24);
+console.log(JSON.stringify({ w10, w12, w60, dom10, dom12, dom60 }));
+"""
+            proc = subprocess.run(
+                ["node", "-e", harness],
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=True,
+            )
+            out = json.loads(proc.stdout)
+            self.assertEqual(out["w10"]["naive429"], 0)
+            self.assertEqual(out["w10"]["aimd429"], 0)
+            self.assertEqual(out["w12"]["naive429"], 0)
+            self.assertEqual(out["w12"]["aimd429"], 0)
+            self.assertGreater(out["w60"]["naive429"], 0)
+            self.assertLess(out["w60"]["aimd429"], out["w60"]["naive429"])
+            self.assertGreater(out["w60"]["reduction"], 90.0)
+
+            self.assertEqual(out["dom10"]["naiveWidth"], "0%")
+            self.assertEqual(out["dom10"]["smartWidth"], "0%")
+            self.assertEqual(out["dom12"]["naiveWidth"], "0%")
+            self.assertEqual(out["dom12"]["smartWidth"], "0%")
+            self.assertEqual(out["dom60"]["naiveWidth"], "100%")
+            self.assertEqual(out["dom60"]["smartWidth"], "3%")
 
 
 if __name__ == "__main__":

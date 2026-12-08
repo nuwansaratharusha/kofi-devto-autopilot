@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import shutil
@@ -12,6 +13,8 @@ import sys
 import tempfile
 import threading
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 import urllib.error
 import urllib.request
 
@@ -24,10 +27,11 @@ _PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
-from autopilot import cmd_run_pipeline, create_dashboard_handler
+from autopilot import cmd_run_daily, cmd_run_pipeline, create_dashboard_handler, main as autopilot_main
 from engine.config import AppConfig
+from engine.db import PipelineDatabase
 from engine.devto_client import DevtoClient, DevtoPublishError, HttpResult, sanitize_devto_tags
-from engine.models import ArticleRecord
+from engine.models import ArticleRecord, TopicSignal
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -251,6 +255,278 @@ class TestPublishersAndCli(unittest.TestCase):
             finally:
                 server.shutdown()
                 server.server_close()
+
+    def test_run_daily_once_per_day_skips_when_colombo_article_exists_today(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp) / "ws"
+            shutil.copytree(PROJECT_ROOT / "products", workspace / "products")
+            cfg = AppConfig.load(workspace, environ={"DEVTO_API_KEY": ""})
+
+            first = cmd_run_daily(
+                cfg,
+                offline=True,
+                advance_series=True,
+                slot_cooldown_minutes=0,
+            )
+            self.assertTrue(first["composed_fresh"])
+            self.assertFalse(first["once_per_day_skipped"])
+            first_slug = first["article"]["slug"]
+
+            skipped = cmd_run_daily(
+                cfg,
+                offline=True,
+                advance_series=True,
+                slot_cooldown_minutes=0,
+                once_per_day=True,
+            )
+            self.assertTrue(skipped["once_per_day_skipped"])
+            self.assertFalse(skipped["composed_fresh"])
+            self.assertFalse(skipped["slot_dedup_reused"])
+            self.assertEqual(skipped["existing_article_slug"], first_slug)
+            self.assertEqual(skipped["articles_batch"], [])
+            self.assertIsNone(skipped["article"])
+            for ch in ("blogger", "patreon", "whop", "nasio", "pinterest", "devto"):
+                self.assertEqual(skipped[ch]["status"], "skipped_once_per_day")
+
+            buf = io.StringIO()
+            with patch("autopilot.AppConfig.load", return_value=cfg), redirect_stdout(buf):
+                rc = autopilot_main(["run-daily", "--advance-series", "--offline", "--once-per-day", "--json"])
+            self.assertEqual(rc, 0)
+            cli_out = json.loads(buf.getvalue())
+            self.assertTrue(cli_out["once_per_day_skipped"])
+            self.assertFalse(cli_out["composed_fresh"])
+            self.assertEqual(cli_out["existing_article_slug"], first_slug)
+            self.assertIsNone(cli_out["article"])
+            for ch in ("blogger", "patreon", "whop", "nasio", "pinterest", "devto"):
+                self.assertEqual(cli_out[ch]["status"], "skipped_once_per_day")
+
+            db = PipelineDatabase(cfg.db_path)
+            self.assertEqual(len(db.list_articles(verified_only=False)), 1)
+            runs = db.list_publish_runs(limit=5)
+            self.assertTrue(any(":once_per_day_skip" in r["mode"] for r in runs))
+
+    def test_run_daily_once_per_day_colombo_utc_boundary_and_edge_cases(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp) / "ws"
+            shutil.copytree(PROJECT_ROOT / "products", workspace / "products")
+            cfg = AppConfig.load(workspace, environ={"DEVTO_API_KEY": ""})
+            db = PipelineDatabase(cfg.db_path)
+
+            sigs = [
+                TopicSignal(
+                    pillar="pillar_a",
+                    title="Boundary Before Midnight IST",
+                    source="test",
+                    source_url="https://example.com/1",
+                    score=90,
+                    tags=["python"],
+                    summary="s1",
+                    blueprint_key="bp1",
+                    fingerprint="fp_ist_prev",
+                ),
+                TopicSignal(
+                    pillar="pillar_b",
+                    title="Malformed Timestamp Article",
+                    source="test",
+                    source_url="https://example.com/2",
+                    score=90,
+                    tags=["python"],
+                    summary="s2",
+                    blueprint_key="bp2",
+                    fingerprint="fp_ist_bad",
+                ),
+                TopicSignal(
+                    pillar="pillar_c",
+                    title="Failed Verification Across Midnight IST",
+                    source="test",
+                    source_url="https://example.com/3",
+                    score=90,
+                    tags=["python"],
+                    summary="s3",
+                    blueprint_key="bp3",
+                    fingerprint="fp_ist_fail",
+                ),
+                TopicSignal(
+                    pillar="pillar_a",
+                    title="Explicit Offset Across Midnight IST",
+                    source="test",
+                    source_url="https://example.com/4",
+                    score=90,
+                    tags=["python"],
+                    summary="s4",
+                    blueprint_key="bp4",
+                    fingerprint="fp_ist_offset",
+                ),
+                TopicSignal(
+                    pillar="pillar_b",
+                    title="Naive UTC Across Midnight IST",
+                    source="test",
+                    source_url="https://example.com/5",
+                    score=90,
+                    tags=["python"],
+                    summary="s5",
+                    blueprint_key="bp5",
+                    fingerprint="fp_ist_naive",
+                ),
+            ]
+            db.upsert_signals(sigs)
+
+            # 18:29:59Z == 23:59:59+05:30 on 2026-12-07 (should NOT match 2026-12-08)
+            db.save_article(
+                ArticleRecord(
+                    slug="prev-colombo-day",
+                    signal_fingerprint="fp_ist_prev",
+                    pillar="pillar_a",
+                    scheduled_slot="Mon",
+                    title="Prev Day",
+                    subtitle="Sub",
+                    tags=["python"],
+                    canonical_url="https://example.com/posts/prev-colombo-day/",
+                    markdown_body="Body",
+                    status="code_verified",
+                    created_at="2026-12-07T18:29:59Z",
+                    series_day=1,
+                )
+            )
+            # Malformed timestamp must be safely ignored without raising
+            db.save_article(
+                ArticleRecord(
+                    slug="malformed-created-at",
+                    signal_fingerprint="fp_ist_bad",
+                    pillar="pillar_b",
+                    scheduled_slot="Wed",
+                    title="Malformed",
+                    subtitle="Sub",
+                    tags=["python"],
+                    canonical_url="https://example.com/posts/malformed-created-at/",
+                    markdown_body="Body",
+                    status="code_verified",
+                    created_at="not-a-valid-timestamp",
+                    series_day=2,
+                )
+            )
+
+            res_dec08 = cmd_run_daily(
+                cfg,
+                date_str="2026-12-08",
+                offline=True,
+                advance_series=True,
+                slot_cooldown_minutes=0,
+                once_per_day=True,
+            )
+            self.assertFalse(res_dec08["once_per_day_skipped"])
+            self.assertTrue(res_dec08["composed_fresh"])
+
+            # 19:00:00Z on Dec 8 == 00:30:00+05:30 on Dec 9; even verification_failed must skip
+            db.save_article(
+                ArticleRecord(
+                    slug="failed-crossed-midnight",
+                    signal_fingerprint="fp_ist_fail",
+                    pillar="pillar_c",
+                    scheduled_slot="Fri",
+                    title="Failed Midnight",
+                    subtitle="Sub",
+                    tags=["python"],
+                    canonical_url="https://example.com/posts/failed-crossed-midnight/",
+                    markdown_body="Body",
+                    status="verification_failed",
+                    created_at="2026-12-08T19:00:00Z",
+                    series_day=4,
+                )
+            )
+            res_dec09 = cmd_run_daily(
+                cfg,
+                date_str="2026-12-09",
+                offline=True,
+                advance_series=True,
+                once_per_day=True,
+            )
+            self.assertTrue(res_dec09["once_per_day_skipped"])
+            self.assertFalse(res_dec09["composed_fresh"])
+            self.assertEqual(res_dec09["existing_article_slug"], "failed-crossed-midnight")
+
+            # +00:00 offset crossing midnight -> Colombo 2026-12-10
+            db.save_article(
+                ArticleRecord(
+                    slug="offset-crossed-midnight",
+                    signal_fingerprint="fp_ist_offset",
+                    pillar="pillar_a",
+                    scheduled_slot="Mon",
+                    title="Offset Midnight",
+                    subtitle="Sub",
+                    tags=["python"],
+                    canonical_url="https://example.com/posts/offset-crossed-midnight/",
+                    markdown_body="Body",
+                    status="code_verified",
+                    created_at="2026-12-09T19:00:00+00:00",
+                    series_day=5,
+                )
+            )
+            res_dec10 = cmd_run_daily(
+                cfg,
+                date_str="2026-12-10",
+                offline=True,
+                once_per_day=True,
+            )
+            self.assertTrue(res_dec10["once_per_day_skipped"])
+            self.assertEqual(res_dec10["existing_article_slug"], "offset-crossed-midnight")
+
+            # Naive timestamp treated as UTC -> Colombo 2026-12-11
+            db.save_article(
+                ArticleRecord(
+                    slug="naive-crossed-midnight",
+                    signal_fingerprint="fp_ist_naive",
+                    pillar="pillar_b",
+                    scheduled_slot="Wed",
+                    title="Naive Midnight",
+                    subtitle="Sub",
+                    tags=["python"],
+                    canonical_url="https://example.com/posts/naive-crossed-midnight/",
+                    markdown_body="Body",
+                    status="code_verified",
+                    created_at="2026-12-10T19:00:00",
+                    series_day=6,
+                )
+            )
+            res_dec11 = cmd_run_daily(
+                cfg,
+                date_str="2026-12-11",
+                offline=True,
+                once_per_day=True,
+            )
+            self.assertTrue(res_dec11["once_per_day_skipped"])
+            self.assertEqual(res_dec11["existing_article_slug"], "naive-crossed-midnight")
+
+    def test_run_daily_default_once_per_day_false_preserves_multislot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp) / "ws"
+            shutil.copytree(PROJECT_ROOT / "products", workspace / "products")
+            cfg = AppConfig.load(workspace, environ={"DEVTO_API_KEY": ""})
+
+            slot1 = cmd_run_daily(
+                cfg,
+                date_str="2026-12-08",
+                offline=True,
+                advance_series=True,
+                max_new_articles=1,
+                slot_cooldown_minutes=0,
+            )
+            slot2 = cmd_run_daily(
+                cfg,
+                date_str="2026-12-08",
+                offline=True,
+                advance_series=True,
+                max_new_articles=1,
+                slot_cooldown_minutes=0,
+            )
+            self.assertTrue(slot1["composed_fresh"])
+            self.assertTrue(slot2["composed_fresh"])
+            self.assertFalse(slot1["once_per_day_skipped"])
+            self.assertFalse(slot2["once_per_day_skipped"])
+            self.assertEqual(slot1["series_day"], 1)
+            self.assertEqual(slot2["series_day"], 2)
+            db = PipelineDatabase(cfg.db_path)
+            self.assertEqual(len(db.list_articles(verified_only=False)), 2)
 
 
 if __name__ == "__main__":

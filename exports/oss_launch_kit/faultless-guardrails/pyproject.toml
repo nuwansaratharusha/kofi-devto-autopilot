@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faultless-guardrails"
+version = "0.1.0"
+description = "Zero-dependency Python 3.11+ stdlib guardrails for AI agents: SQLite WAL token/cent budget caps, TCP-AIMD HTTP 429 rate control, cron leases, and dual-key HMAC nonce replay protection."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Tharusha Nuwansara" },
+]
+keywords = [
+  "ai-agents",
+  "guardrails",
+  "sqlite",
+  "rate-limiter",
+  "aimd",
+  "hmac",
+  "budget",
+  "stdlib",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/nuwansaratharusha/faultless-guardrails"
+Repository = "https://github.com/nuwansaratharusha/faultless-guardrails"
+Documentation = "https://faultlessai.whop.site/"
+Consulting = "https://zipsolutions.lk"
+
+[tool.setuptools.packages.find]
+include = ["faultless_guardrails*"]
