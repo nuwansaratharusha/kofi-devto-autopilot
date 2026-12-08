@@ -25,9 +25,9 @@
 | `patreon` | 31 | 42 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 | `blogger` | 31 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 | `devto` | 31 | 258 | 7 | 2.71% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `canonical_site` | 31 | 81 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `canonical_site` | 31 | 126 | 0 | 0.0% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 | `pinterest` | 31 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `medium` | 31 | 17 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `medium` | 31 | 19 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 | `substack` | 31 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 | `x` | 31 | 6 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 
@@ -37,9 +37,9 @@
 
 | Pillar Track | Verified Posts | Views | Clicks | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 13 | 241 | 6 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 13 | 243 | 6 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 | `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 10 | 131 | 0 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 8 | 67 | 1 | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 8 | 112 | 1 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 
 ---
 
@@ -51,9 +51,9 @@
 | `patreon` | `LIVE_ACTIVE` | 30 / 31 | None | Low reach & zero conversions (42 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `blogger` | `UNCONFIGURED_DRY_RUN` | 0 / 31 | `BLOGGER_BLOG_ID`, `BLOGGER_REFRESH_TOKEN` | Running in dry_run mode (missing BLOGGER_BLOG_ID, BLOGGER_REFRESH_TOKEN). |
 | `devto` | `LIVE_ACTIVE` | 31 / 31 | None | Top-of-funnel reach confirmed (258 views, 7 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
-| `canonical_site` | `LIVE_ACTIVE` | 31 / 31 | None | Low reach & zero conversions (81 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `canonical_site` | `LIVE_ACTIVE` | 31 / 31 | None | Top-of-funnel reach confirmed (126 views, 0 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
 | `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 31 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
-| `medium` | `LIVE_ACTIVE` | 19 / 31 | None | Low reach & zero conversions (17 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `medium` | `LIVE_ACTIVE` | 19 / 31 | None | Low reach & zero conversions (19 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `substack` | `LIVE_ACTIVE` | 30 / 31 | None | Low reach & zero conversions (0 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `x` | `LIVE_ACTIVE` | 6 / 31 | None | Low reach & zero conversions (6 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 
@@ -67,12 +67,12 @@
 
 | Tag | Verified Posts | Total Views | Avg Views / Post |
 | :--- | :--- | :--- | :--- |
-| `#llm` | `1` | `33` | `33.00` |
-| `#tutorial` | `1` | `33` | `33.00` |
+| `#llm` | `1` | `35` | `35.00` |
+| `#tutorial` | `1` | `35` | `35.00` |
 | `#automation` | `1` | `25` | `25.00` |
+| `#backend` | `11` | `253` | `23.00` |
 | `#architecture` | `8` | `167` | `20.88` |
 | `#performance` | `2` | `39` | `19.50` |
-| `#ai` | `13` | `249` | `19.15` |
 
 ### Trend Harvester Directives
 - Double down on highest-velocity tags (#llm, #tutorial, #automation) via live DEV.to & HN trend harvesting.
