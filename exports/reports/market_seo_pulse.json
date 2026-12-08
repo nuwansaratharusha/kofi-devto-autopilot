@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T05:47:32Z",
+  "generated_at": "2026-12-08T07:45:41Z",
   "date_colombo": "2026-12-08",
   "offline": false,
-  "verified_articles": 30,
+  "verified_articles": 31,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,42 +11,33 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 64,
-      "posts_matched": 30,
+      "remote_posts_checked": 66,
+      "posts_matched": 31,
       "views_total": 35,
       "engagement_total": 0,
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack_error": "The read operation timed out"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 9,
+      "inserted": 5,
       "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
-      {
-        "pillar": "pillar_c",
-        "blueprint_key": "pillar_c_ai_api_abuse_guard",
-        "title": "Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
-        "source": "offline_trend_seed",
-        "source_url": "https://docs.python.org/3/library/ipaddress.html",
-        "score": 0,
-        "composite_score": 100.0
-      },
-      {
-        "pillar": "pillar_b",
-        "blueprint_key": "pillar_b_multi_agent_sqlite_wal",
-        "title": "Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
-        "source": "offline_trend_seed",
-        "source_url": "https://www.sqlite.org/wal.html",
-        "score": 0,
-        "composite_score": 100.0
-      },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
@@ -59,20 +50,38 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
-        "source": "offline_trend_seed",
-        "source_url": "https://docs.python.org/3/library/subprocess.html",
+        "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
         "score": 0,
-        "composite_score": 98.2762
+        "composite_score": 89.7107
       },
       {
-        "pillar": "pillar_b",
-        "blueprint_key": "pillar_b_fts5_bm25_hybrid_search",
-        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
-        "source": "offline_trend_seed",
-        "source_url": "https://www.sqlite.org/fts5.html",
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots \ud83d\ude08",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
         "score": 0,
-        "composite_score": 95.1611
+        "composite_score": 88.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e",
+        "score": 0,
+        "composite_score": 57.2294
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
+        "source": "github_rest",
+        "source_url": "https://github.com/langgenius/dify",
+        "score": 0,
+        "composite_score": 54.0
       }
     ]
   },
@@ -84,43 +93,43 @@
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
         "articles_count": 13,
-        "views": 240,
+        "views": 241,
         "clicks": 6,
         "engagement": 6,
-        "ctr_pct": 2.5,
+        "ctr_pct": 2.49,
         "net_usd": 0.0,
-        "live_trend_candidates": 8,
-        "market_demand_share_pct": 49.3
+        "live_trend_candidates": 12,
+        "market_demand_share_pct": 84.1
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 10,
-        "views": 121,
-        "clicks": 0,
-        "engagement": 0,
-        "ctr_pct": 0.0,
-        "net_usd": 0.0,
-        "live_trend_candidates": 4,
-        "market_demand_share_pct": 27.4
-      },
-      "pillar_c": {
-        "pillar": "pillar_c",
-        "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
-        "articles_count": 7,
-        "views": 57,
+        "views": 131,
         "clicks": 0,
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.3
+        "market_demand_share_pct": 15.9
+      },
+      "pillar_c": {
+        "pillar": "pillar_c",
+        "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "articles_count": 8,
+        "views": 67,
+        "clicks": 0,
+        "engagement": 0,
+        "ctr_pct": 0.0,
+        "net_usd": 0.0,
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 237,
+        "views": 258,
         "clicks": 6,
         "reactions": 2,
         "comments": 4
@@ -171,6 +180,20 @@
         "clicks": 0
       },
       {
+        "slug": "replacing-redis-queue-with-a-180-line-transactional-sqlite-wal-48c679",
+        "series_day": 2,
+        "title": "Replacing Redis Queue With a 180-Line Transactional SQLite WAL Job Broker & Dead-Letter CLI",
+        "views": 26,
+        "clicks": 0
+      },
+      {
+        "slug": "zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323",
+        "series_day": 24,
+        "title": "Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python",
+        "views": 26,
+        "clicks": 0
+      },
+      {
         "slug": "eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4",
         "series_day": 5,
         "title": "Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover",
@@ -182,20 +205,6 @@
         "series_day": 11,
         "title": "Atomic Token-Bucket API Rate Limiting in SQLite WAL Without Redis Lua Scripts",
         "views": 22,
-        "clicks": 0
-      },
-      {
-        "slug": "cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42",
-        "series_day": 13,
-        "title": "Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
-        "views": 22,
-        "clicks": 0
-      },
-      {
-        "slug": "content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709",
-        "series_day": 25,
-        "title": "Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication",
-        "views": 17,
         "clicks": 0
       }
     ],
@@ -218,7 +227,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (49.3% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (84.1% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 29 ('One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python', 33 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes."
     ]
@@ -230,30 +239,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 30,
+    "checked_posts": 31,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 30,
-      "posts_total": 30
+      "posts_passed": 31,
+      "posts_total": 31
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 34,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 35,
+    "url_count": 35,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
     "cycle_num": 2,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "4h 08m",
+    "countdown_short": "2h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

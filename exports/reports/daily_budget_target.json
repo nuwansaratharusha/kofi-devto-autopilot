@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-08T06:45:32Z",
-  "evaluated_at_utc": "2026-12-08T06:45:32Z",
-  "evaluated_at_colombo": "Dec 8, 2026 \u00b7 12:15 PM IST",
+  "updated_at": "2026-12-08T07:46:55Z",
+  "evaluated_at_utc": "2026-12-08T07:46:55Z",
+  "evaluated_at_colombo": "Dec 8, 2026 \u00b7 1:16 PM IST",
   "timezone": "Asia/Colombo",
   "cutoff_label": "3:30 PM Asia/Colombo",
   "anchor_start_iso": "2026-12-06T15:30:00+05:30",
@@ -15,9 +15,9 @@
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
     "window_label": "Dec 7 \u00b7 3:30 PM \u2192 Dec 8 \u00b7 3:30 PM IST",
     "cutoff_epoch_ms": 1796724000000,
-    "seconds_remaining": 11667,
-    "countdown_hms": "03h 14m 27s",
-    "countdown_short": "3h 14m",
+    "seconds_remaining": 7984,
+    "countdown_hms": "02h 13m 04s",
+    "countdown_short": "2h 13m",
     "paid_orders": 0,
     "free_orders": 0,
     "gross_usd": 0.0,
@@ -153,11 +153,11 @@
     "badge_class": "badge-warn"
   },
   "reach_forecast": {
-    "evaluated_at_utc": "2026-12-08T06:45:32Z",
+    "evaluated_at_utc": "2026-12-08T07:46:55Z",
     "cutoff_label": "3:30 PM Asia/Colombo",
     "window_end_label": "Dec 8, 2026 \u00b7 3:30 PM IST",
-    "hours_remaining": 3.24,
-    "window_scale": 0.135,
+    "hours_remaining": 2.22,
+    "window_scale": 0.0925,
     "observed_baseline": {
       "verified_articles": 31,
       "total_views": 439,
@@ -188,8 +188,8 @@
         "observed_clicks": 6,
         "impressions": {
           "conservative": 2,
-          "base": 5,
-          "upside": 10
+          "base": 3,
+          "upside": 7
         },
         "clicks": {
           "conservative": 0,
@@ -214,7 +214,7 @@
         "impressions": {
           "conservative": 1,
           "base": 2,
-          "upside": 6
+          "upside": 4
         },
         "clicks": {
           "conservative": 0,
@@ -239,12 +239,12 @@
         "impressions": {
           "conservative": 1,
           "base": 2,
-          "upside": 5
+          "upside": 3
         },
         "clicks": {
           "conservative": 0,
           "base": 0,
-          "upside": 1
+          "upside": 0
         },
         "new_followers": {
           "conservative": 0,
@@ -263,8 +263,8 @@
         "observed_clicks": 0,
         "impressions": {
           "conservative": 1,
-          "base": 3,
-          "upside": 7
+          "base": 2,
+          "upside": 5
         },
         "clicks": {
           "conservative": 0,
@@ -288,8 +288,8 @@
         "observed_clicks": 0,
         "impressions": {
           "conservative": 1,
-          "base": 3,
-          "upside": 7
+          "base": 2,
+          "upside": 5
         },
         "clicks": {
           "conservative": 0,
@@ -314,7 +314,7 @@
         "impressions": {
           "conservative": 0,
           "base": 1,
-          "upside": 4
+          "upside": 3
         },
         "clicks": {
           "conservative": 0,
@@ -337,9 +337,9 @@
         "observed_views": 6,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 3,
-          "base": 8,
-          "upside": 20
+          "conservative": 2,
+          "base": 5,
+          "upside": 14
         },
         "clicks": {
           "conservative": 0,
@@ -357,14 +357,14 @@
     ],
     "totals": {
       "impressions": {
-        "conservative": 9,
-        "base": 24,
-        "upside": 59
+        "conservative": 8,
+        "base": 17,
+        "upside": 41
       },
       "clicks": {
         "conservative": 0,
         "base": 0,
-        "upside": 6
+        "upside": 5
       },
       "new_followers": {
         "conservative": 0,
@@ -407,7 +407,7 @@
         "1 personal Whop welcome DM to free-kit lead(s) (1 lead -> $2 Tip = $1.59 net or $6 Pack = $5.36 net)",
         "Pinned 2-post zero-hashtag X thread + 2-3 helpful Python/SQLite replies/day"
       ],
-      "honest_assessment": "With 31 verified posts (439 tracked views, 1.37% CTR) and 29 warm Patreon followers over the next 3.2h until 3:30 PM IST, projected reach is 9-59 impressions (base 24), 0-6 clicks (base 0), and 0-6 new followers (base 1); clearing $2.00 net works via 1 x $6 Code Pack ($5.36 net), 1 x $5 Patreon tier ($4.35 net), or 2 x $2 Tips ($3.18 net), whereas cold views alone need ~3,659 views for 1 sale."
+      "honest_assessment": "With 31 verified posts (439 tracked views, 1.37% CTR) and 29 warm Patreon followers over the next 2.2h until 3:30 PM IST, projected reach is 8-41 impressions (base 17), 0-5 clicks (base 0), and 0-6 new followers (base 1); clearing $2.00 net works via 1 x $6 Code Pack ($5.36 net), 1 x $5 Patreon tier ($4.35 net), or 2 x $2 Tips ($3.18 net), whereas cold views alone need ~3,659 views for 1 sale."
     }
   }
 }
