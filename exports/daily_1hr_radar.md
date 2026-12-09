@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`10.5h` until 3:30 PM IST):** `30-189` impressions (base `76`), `1-14` est. clicks (base `5`), `+0-9` new followers (base `+4`)
+- **24h Reach Forecast (`22.8h` until 3:30 PM IST):** `65-410` impressions (base `164`), `3-29` est. clicks (base `10`), `+0-17` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First) (97 pts · 55 comments)
+### 1. [DEV.to #ai] Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First) (122 pts · 89 comments)
 - Open Thread: https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #ai] The Third Cup: 30 Seconds to Write, 3 Hours to Debug (61 pts · 43 comments)
+### 2. [DEV.to #ai] The Third Cup: 30 Seconds to Write, 3 Hours to Debug (62 pts · 54 comments)
 - Open Thread: https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,7 +59,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] What's the One Thing You Never Let AI Touch in Your Codebase? (36 pts · 36 comments)
+### 3. [DEV.to #ai] What's the One Thing You Never Let AI Touch in Your Codebase? (38 pts · 62 comments)
 - Open Thread: https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -70,7 +70,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session (27 pts · 31 comments)
+### 4. [DEV.to #ai] Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session (28 pts · 32 comments)
 - Open Thread: https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 5. [DEV.to #ai] Who Tests the Tests? Building an Open Source Test Quality Analyzer (45 pts · 10 comments)
+### 5. [DEV.to #ai] Who Tests the Tests? Building an Open Source Test Quality Analyzer (46 pts · 13 comments)
 - Open Thread: https://dev.to/m4rri4nne/who-tests-the-tests-building-an-open-source-test-quality-analyzer-1hm4
 - Reply Angle (ZERO-LINK Profile Magnet):
 
