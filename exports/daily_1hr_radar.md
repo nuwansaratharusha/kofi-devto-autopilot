@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `52-329` impressions (base `131`), `3-25` est. clicks (base `10`), `+0-14` new followers (base `+6`)
+- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `45-293` impressions (base `119`), `3-20` est. clicks (base `9`), `+0-13` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Why my developer agent never runs tests, and the rules that keep it on task (21 pts · 110 comments)
+### 1. [DEV.to #ai] Why my developer agent never runs tests, and the rules that keep it on task (21 pts · 112 comments)
 - Open Thread: https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -48,7 +48,7 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #ai] The 36 Stratagems: Beyond the Final Page (84 pts · 29 comments)
+### 2. [DEV.to #ai] The 36 Stratagems: Beyond the Final Page (91 pts · 29 comments)
 - Open Thread: https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,7 +59,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #ai] More Tests, Less Confidence: Unit Testing in the AI Age (55 pts · 38 comments)
+### 3. [DEV.to #ai] More Tests, Less Confidence: Unit Testing in the AI Age (59 pts · 40 comments)
 - Open Thread: https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] Write Human Feedback to an MLflow Trace from TypeScript and Read It Back (26 pts · 7 comments)
-- Open Thread: https://dev.to/gde/write-human-feedback-to-an-mlflow-trace-from-typescript-and-read-it-back-4696
+### 5. [DEV.to #python] 🫣️ Losing to the Terminal: Situational Executions 🤣️ (30 pts · 10 comments)
+- Open Thread: https://dev.to/annavi11arrea1/losing-to-the-terminal-situational-executions-3cd9
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
