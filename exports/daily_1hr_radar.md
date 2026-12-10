@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`7.0h` until 3:30 PM IST):** `20-128` impressions (base `51`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `52-329` impressions (base `131`), `3-25` est. clicks (base `10`), `+0-14` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,21 +36,31 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First) (133 pts · 157 comments)
-- Open Thread: https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1
+### 1. [DEV.to #ai] Why my developer agent never runs tests, and the rules that keep it on task (21 pts · 110 comments)
+- Open Thread: https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg
 - Reply Angle (Includes 1 Canonical Benchmark Link):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
+```
+
+### 2. [DEV.to #ai] The 36 Stratagems: Beyond the Final Page (84 pts · 29 comments)
+- Open Thread: https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0
+- Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #ai] The Third Cup: 30 Seconds to Write, 3 Hours to Debug (68 pts · 72 comments)
-- Open Thread: https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om
+### 3. [DEV.to #ai] More Tests, Less Confidence: Unit Testing in the AI Age (55 pts · 38 comments)
+- Open Thread: https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] What's the One Thing You Never Let AI Touch in Your Codebase? (42 pts · 66 comments)
-- Open Thread: https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken
+### 4. [DEV.to #ai] What Actually Determines AI Agent Runtime (54 pts · 36 comments)
+- Open Thread: https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -70,18 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] Why my developer agent never runs tests, and the rules that keep it on task (14 pts · 58 comments)
-- Open Thread: https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-```
-
-### 5. [DEV.to #ai] What Actually Determines AI Agent Runtime (49 pts · 28 comments)
-- Open Thread: https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8
+### 5. [DEV.to #ai] Write Human Feedback to an MLflow Trace from TypeScript and Read It Back (26 pts · 7 comments)
+- Open Thread: https://dev.to/gde/write-human-feedback-to-an-mlflow-trace-from-typescript-and-read-it-back-4696
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
