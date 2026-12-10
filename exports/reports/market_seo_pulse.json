@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T11:14:25Z",
-  "date_colombo": "2026-12-09",
+  "generated_at": "2026-12-10T02:57:45Z",
+  "date_colombo": "2026-12-10",
   "offline": false,
   "verified_articles": 31,
   "rebuilt_site": false,
@@ -18,23 +18,14 @@
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 5,
-      "boosted": 3,
+      "inserted": 6,
+      "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
@@ -63,7 +54,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e",
         "score": 0,
-        "composite_score": 68.2468
+        "composite_score": 61.0098
       },
       {
         "pillar": "pillar_a",
@@ -241,7 +232,7 @@
     ]
   },
   "radar": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
@@ -270,7 +261,7 @@
     "cycle_num": 4,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "22h 45m",
+    "countdown_short": "7h 02m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
