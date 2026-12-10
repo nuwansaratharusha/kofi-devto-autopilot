@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-10 · Thursday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-11 · Friday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `45-293` impressions (base `119`), `3-20` est. clicks (base `9`), `+0-13` new followers (base `+6`)
+- **24h Reach Forecast (`14.3h` until 3:30 PM IST):** `41-259` impressions (base `103`), `3-19` est. clicks (base `6`), `+0-13` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Why my developer agent never runs tests, and the rules that keep it on task (21 pts · 112 comments)
+### 1. [DEV.to #ai] Why my developer agent never runs tests, and the rules that keep it on task (22 pts · 114 comments)
 - Open Thread: https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -48,7 +48,7 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #ai] The 36 Stratagems: Beyond the Final Page (91 pts · 29 comments)
+### 2. [DEV.to #ai] The 36 Stratagems: Beyond the Final Page (91 pts · 30 comments)
 - Open Thread: https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,7 +59,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #ai] More Tests, Less Confidence: Unit Testing in the AI Age (59 pts · 40 comments)
+### 3. [DEV.to #ai] More Tests, Less Confidence: Unit Testing in the AI Age (60 pts · 44 comments)
 - Open Thread: https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] What Actually Determines AI Agent Runtime (54 pts · 36 comments)
+### 4. [DEV.to #ai] What Actually Determines AI Agent Runtime (54 pts · 37 comments)
 - Open Thread: https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — X (x.com) + LinkedIn Engineering Thread
-- Submit Page: https://x.com/compose/post
-- Anti-Ban Rule: Post a 2-part zero-hashtag X thread (<= 280 chars/post: Post 1 benchmark hook + canonical link, Post 2 takeaway + 1 utm_source=x CTA) and mirror on LinkedIn.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/madeinpython or r/FastAPI
+- Submit Page: https://www.reddit.com/r/madeinpython/submit
+- Anti-Ban Rule: Share open stdlib architecture pattern + unit-test snippet; answer every technical comment within 2 hours to maximize weekend top-feed placement.
 
 ```text
 Title Idea: Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit lo
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-10
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-11
 ```
