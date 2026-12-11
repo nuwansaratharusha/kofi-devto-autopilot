@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:38:46Z",
+  "generated_at": "2026-12-11T10:13:07Z",
   "date_colombo": "2026-12-11",
   "offline": false,
   "verified_articles": 31,
@@ -24,11 +24,29 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 2,
+      "inserted": 1,
       "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
+      {
+        "pillar": "pillar_c",
+        "blueprint_key": "pillar_c_ai_api_abuse_guard",
+        "title": "Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/ipaddress.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
+      {
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_multi_agent_sqlite_wal",
+        "title": "Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/wal.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
@@ -41,38 +59,20 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots \ud83d\ude08",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
+        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/subprocess.html",
         "score": 0,
-        "composite_score": 88.0
+        "composite_score": 98.2762
       },
       {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Build a Production E-Commerce AI Agent with MCP, Claude, and AWS Strands",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/aws-builders/build-a-production-e-commerce-ai-agent-with-mcp-claude-and-aws-strands-214e",
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_fts5_bm25_hybrid_search",
+        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/fts5.html",
         "score": 0,
-        "composite_score": 64.1384
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
-        "source": "github_rest",
-        "source_url": "https://github.com/langgenius/dify",
-        "score": 0,
-        "composite_score": 54.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
-        "source": "github_rest",
-        "source_url": "https://github.com/Panniantong/Agent-Reach",
-        "score": 0,
-        "composite_score": 52.0
+        "composite_score": 95.1611
       }
     ]
   },
@@ -89,8 +89,8 @@
         "engagement": 6,
         "ctr_pct": 2.47,
         "net_usd": 0.0,
-        "live_trend_candidates": 15,
-        "market_demand_share_pct": 100.0
+        "live_trend_candidates": 9,
+        "market_demand_share_pct": 55.2
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -101,8 +101,8 @@
         "engagement": 0,
         "ctr_pct": 0.0,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 22.5
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -113,8 +113,8 @@
         "engagement": 1,
         "ctr_pct": 0.89,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 22.2
       }
     },
     "top_channel": "devto",
@@ -226,7 +226,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (55.2% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 29 ('One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python', 35 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes."
     ]
@@ -258,10 +258,10 @@
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 5,
+    "cycle_num": 6,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "14h 21m",
+    "countdown_short": "23h 46m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
