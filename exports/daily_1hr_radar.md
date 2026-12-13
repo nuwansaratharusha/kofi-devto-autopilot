@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `58-367` impressions (base `146`), `3-28` est. clicks (base `10`), `+0-15` new followers (base `+6`)
+- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `52-329` impressions (base `131`), `3-25` est. clicks (base `10`), `+0-14` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (12 pts · 44 comments)
+### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (12 pts · 45 comments)
 - Open Thread: https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] The Research Colony: Pheromones, Genomes, and Negative Memory (39 pts · 10 comments)
+### 4. [DEV.to #python] The Research Colony: Pheromones, Genomes, and Negative Memory (39 pts · 11 comments)
 - Open Thread: https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] I Built a Neuroplastic AI from Scratch in Pure Python (No PyTorch). Here’s How It Learns on the Fly. (31 pts · 7 comments)
-- Open Thread: https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26
+### 5. [DEV.to #ai] Your AI Gateway Has a Fallback. Does It Have Permission? (25 pts · 17 comments)
+- Open Thread: https://dev.to/le_beltagy/your-ai-gateway-has-a-fallback-does-it-have-permission-3n6d
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
