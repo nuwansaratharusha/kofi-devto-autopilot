@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.6h` until 3:30 PM IST):** `58-372` impressions (base `150`), `3-28` est. clicks (base `10`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `58-367` impressions (base `146`), `3-28` est. clicks (base `10`), `+0-15` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
 ```
 
-### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (12 pts · 40 comments)
+### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (12 pts · 44 comments)
 - Open Thread: https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op
 - Reply Angle (ZERO-LINK Profile Magnet):
 

@@ -50,7 +50,7 @@
       <div class="kpi">
         <div class="kpi-lbl">Daily $2.00 Target (3:30 PM IST)</div>
         <div class="kpi-val">$0.00 / $2.00</div>
-        <div class="kpi-sub">Runway: 0.00d · $2.00 left (20h 36m)</div>
+        <div class="kpi-sub">Runway: 0.00d · $2.00 left (20h 13m)</div>
       </div>
       <div class="kpi">
         <div class="kpi-lbl">30-Day $100+ Net Target</div>
@@ -64,8 +64,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-lbl">24h Reach &amp; Follower Forecast</div>
-        <div class="kpi-val">58–372 Views</div>
-        <div class="kpi-sub">Base 150 views · 10 est. clicks · +0–16 followers</div>
+        <div class="kpi-val">58–367 Views</div>
+        <div class="kpi-sub">Base 146 views · 10 est. clicks · +0–15 followers</div>
       </div>
     </div>
 
@@ -117,7 +117,7 @@ Just verified [Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQ
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/akhourianmolkumar/my-two-dev-badges-wont-stop-fighting-which-one-is-your-favourite-1g3k" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_1">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_2" /> <span><strong>[DEV.to #python]</strong> I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes.</span></label><div class="rmeta"><span>Runaway Agent Cost Guardrails</span> · <span>12 reactions/pts · 40 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/akhourianmolkumar/my-two-dev-badges-wont-stop-fighting-which-one-is-your-favourite-1g3k" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_1">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_2" /> <span><strong>[DEV.to #python]</strong> I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes.</span></label><div class="rmeta"><span>Runaway Agent Cost Guardrails</span> · <span>12 reactions/pts · 44 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
 
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_2">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_3" /> <span><strong>[DEV.to #ai]</strong> I built a tool that reads Arabic freelance contracts, and the hard part was not the model</span></label><div class="rmeta"><span>HTTP 429 / AIMD Rate Control</span> · <span>4 reactions/pts · 42 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
 

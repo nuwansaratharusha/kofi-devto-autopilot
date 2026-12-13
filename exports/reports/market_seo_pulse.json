@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:23:01Z",
+  "generated_at": "2026-12-13T13:45:44Z",
   "date_colombo": "2026-12-13",
   "offline": false,
   "verified_articles": 31,
@@ -18,13 +18,22 @@
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 4,
+      "inserted": 3,
       "boosted": 1,
       "demoted_static": 0
     },
@@ -89,8 +98,8 @@
         "engagement": 6,
         "ctr_pct": 2.47,
         "net_usd": 0.0,
-        "live_trend_candidates": 14,
-        "market_demand_share_pct": 95.1
+        "live_trend_candidates": 15,
+        "market_demand_share_pct": 100.0
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -113,8 +122,8 @@
         "engagement": 1,
         "ctr_pct": 0.89,
         "net_usd": 0.0,
-        "live_trend_candidates": 1,
-        "market_demand_share_pct": 4.9
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
       }
     },
     "top_channel": "devto",
@@ -226,14 +235,14 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (95.1% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 29 ('One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python', 35 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 114 views) on X and Substack Notes."
     ]
   },
   "radar": {
     "date": "2026-12-13",
-    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
@@ -261,9 +270,9 @@
     "cycle_num": 8,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "20h 36m",
+    "countdown_short": "20h 13m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }
