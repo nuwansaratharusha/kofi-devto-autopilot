@@ -50,7 +50,7 @@
       <div class="kpi">
         <div class="kpi-lbl">Daily $2.00 Target (3:30 PM IST)</div>
         <div class="kpi-val">$0.00 / $2.00</div>
-        <div class="kpi-sub">Runway: 0.00d · $2.00 left (18h 13m)</div>
+        <div class="kpi-sub">Runway: 0.00d · $2.00 left (16h 13m)</div>
       </div>
       <div class="kpi">
         <div class="kpi-lbl">30-Day $100+ Net Target</div>
@@ -64,8 +64,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-lbl">24h Reach &amp; Follower Forecast</div>
-        <div class="kpi-val">52–329 Views</div>
-        <div class="kpi-sub">Base 131 views · 10 est. clicks · +0–14 followers</div>
+        <div class="kpi-val">45–293 Views</div>
+        <div class="kpi-sub">Base 119 views · 9 est. clicks · +0–13 followers</div>
       </div>
     </div>
 
@@ -121,12 +121,12 @@ Just verified [Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQ
 
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_2">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_3" /> <span><strong>[DEV.to #ai]</strong> I built a tool that reads Arabic freelance contracts, and the hard part was not the model</span></label><div class="rmeta"><span>HTTP 429 / AIMD Rate Control</span> · <span>4 reactions/pts · 42 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
 
-Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/ahmed_talaat/i-built-a-tool-that-reads-arabic-freelance-contracts-and-the-hard-part-was-not-the-model-34of" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_3">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_4" /> <span><strong>[DEV.to #python]</strong> The Research Colony: Pheromones, Genomes, and Negative Memory</span></label><div class="rmeta"><span>MCP Stdio &amp; Tool Sandboxing</span> · <span>39 reactions/pts · 11 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two production rules that save MCP stdio servers from silent breakage:
+Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/ahmed_talaat/i-built-a-tool-that-reads-arabic-freelance-contracts-and-the-hard-part-was-not-the-model-34of" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_3">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_4" /> <span><strong>[DEV.to #ai]</strong> Your AI Gateway Has a Fallback. Does It Have Permission?</span></label><div class="rmeta"><span>MCP Stdio &amp; Tool Sandboxing</span> · <span>25 reactions/pts · 17 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two production rules that save MCP stdio servers from silent breakage:
 
 1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
-2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_4">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_5" /> <span><strong>[DEV.to #ai]</strong> Your AI Gateway Has a Fallback. Does It Have Permission?</span></label><div class="rmeta"><span>SQLite WAL &amp; Single-Node Leases</span> · <span>25 reactions/pts · 17 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
+2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/le_beltagy/your-ai-gateway-has-a-fallback-does-it-have-permission-3n6d" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_4">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_5" /> <span><strong>[DEV.to #ai]</strong> The Keynote Had Me at Hello</span></label><div class="rmeta"><span>SQLite WAL &amp; Single-Node Leases</span> · <span>31 reactions/pts · 10 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
 
-Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/le_beltagy/your-ai-gateway-has-a-fallback-does-it-have-permission-3n6d" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_5">2. Copy Technical Reply</button></div></div>
+Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_5">2. Copy Technical Reply</button></div></div>
     </section>
 
     <section class="block-sec">
