@@ -24,7 +24,7 @@
 | `whop` | 32 | 35 | 0 | 0.0% | 1 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 | `patreon` | 32 | 42 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 | `blogger` | 32 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `devto` | 32 | 468 | 8 | 1.71% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `devto` | 32 | 493 | 9 | 1.83% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 | `canonical_site` | 32 | 126 | 0 | 0.0% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 | `pinterest` | 32 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 | `medium` | 32 | 19 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
@@ -37,7 +37,7 @@
 
 | Pillar Track | Verified Posts | Views | Clicks | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 14 | 356 | 6 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 14 | 381 | 7 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 | `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 10 | 183 | 1 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 | `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 8 | 157 | 1 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 
@@ -50,7 +50,7 @@
 | `whop` | `LIVE_ACTIVE` | 33 / 32 | None | Top-of-funnel reach confirmed (35 views, 0 clicks, 1 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
 | `patreon` | `LIVE_ACTIVE` | 30 / 32 | None | Low reach & zero conversions (42 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 | `blogger` | `UNCONFIGURED_DRY_RUN` | 0 / 32 | `BLOGGER_BLOG_ID`, `BLOGGER_REFRESH_TOKEN` | Running in dry_run mode (missing BLOGGER_BLOG_ID, BLOGGER_REFRESH_TOKEN). |
-| `devto` | `LIVE_ACTIVE` | 32 / 32 | None | Top-of-funnel reach confirmed (468 views, 8 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
+| `devto` | `LIVE_ACTIVE` | 32 / 32 | None | Top-of-funnel reach confirmed (493 views, 9 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
 | `canonical_site` | `LIVE_ACTIVE` | 32 / 32 | None | Top-of-funnel reach confirmed (126 views, 0 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
 | `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 32 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
 | `medium` | `LIVE_ACTIVE` | 19 / 32 | None | Low reach & zero conversions (19 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |

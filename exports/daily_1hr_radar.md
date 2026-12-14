@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`2.2h` until 3:30 PM IST):** `8-41` impressions (base `17`), `0-5` est. clicks (base `0`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`23.8h` until 3:30 PM IST):** `69-439` impressions (base `176`), `3-32` est. clicks (base `12`), `+0-19` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? (65 pts · 83 comments)
+### 1. [DEV.to #python] My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? (65 pts · 86 comments)
 - Open Thread: https://dev.to/akhourianmolkumar/my-two-dev-badges-wont-stop-fighting-which-one-is-your-favourite-1g3k
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,18 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (13 pts · 63 comments)
-- Open Thread: https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-```
-
-### 3. [DEV.to #ai] I built a tool that reads Arabic freelance contracts, and the hard part was not the model (4 pts · 44 comments)
-- Open Thread: https://dev.to/ahmed_talaat/i-built-a-tool-that-reads-arabic-freelance-contracts-and-the-hard-part-was-not-the-model-34of
+### 2. [DEV.to #ai] The Keynote Had Me at Hello (46 pts · 24 comments)
+- Open Thread: https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] The Keynote Had Me at Hello (39 pts · 22 comments)
-- Open Thread: https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk
+### 3. [DEV.to #ai] I built a tool that reads Arabic freelance contracts, and the hard part was not the model (4 pts · 44 comments)
+- Open Thread: https://dev.to/ahmed_talaat/i-built-a-tool-that-reads-arabic-freelance-contracts-and-the-hard-part-was-not-the-model-34of
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +70,18 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] I Built a Neuroplastic AI from Scratch in Pure Python (No PyTorch). Here’s How It Learns on the Fly. (31 pts · 9 comments)
-- Open Thread: https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26
+### 4. [DEV.to #ai] Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers (44 pts · 4 comments)
+- Open Thread: https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+```
+
+### 5. [DEV.to #ai] NeurIPS 2026: 10 Papers Worth Your Time (and What the Conference Was Really About) (29 pts · 8 comments)
+- Open Thread: https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text

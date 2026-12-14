@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T03:15:29Z",
+  "generated_at": "2026-12-14T10:13:18Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -178,19 +178,19 @@
       "channel": "devto",
       "posts_prepared": 32,
       "posts_remote_id_logged": 32,
-      "views": 468,
-      "clicks": 8,
-      "ctr_pct": 1.71,
+      "views": 493,
+      "clicks": 9,
+      "ctr_pct": 1.83,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (468 views, 8 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (493 views, 9 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (468 views, 8 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (493 views, 9 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -291,15 +291,15 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 14,
-      "views": 356,
-      "clicks": 6,
-      "ctr_pct": 1.69,
+      "views": 381,
+      "clicks": 7,
+      "ctr_pct": 1.84,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (356 views, 6 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (381 views, 7 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -384,9 +384,9 @@
         "missing_env_keys": [],
         "posts_prepared": 32,
         "posts_remote_id_logged": 32,
-        "views": 468,
-        "clicks": 8,
-        "diagnostic_note": "Top-of-funnel reach confirmed (468 views, 8 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "views": 493,
+        "clicks": 9,
+        "diagnostic_note": "Top-of-funnel reach confirmed (493 views, 9 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",
@@ -449,6 +449,24 @@
   "content_velocity": {
     "as_of_date": "2026-12-14",
     "top_articles": [
+      {
+        "slug": "mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39",
+        "series_day": 32,
+        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
+        "pillar": "pillar_a",
+        "tags": [
+          "python",
+          "ai",
+          "agents",
+          "security"
+        ],
+        "age_days": 1,
+        "total_views": 25,
+        "total_clicks": 1,
+        "views_per_day": 25.0,
+        "engagement_rate_pct": 4.0,
+        "devto_live": true
+      },
       {
         "slug": "tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7",
         "series_day": 31,
@@ -520,24 +538,6 @@
         "views_per_day": 4.33,
         "engagement_rate_pct": 0.0,
         "devto_live": true
-      },
-      {
-        "slug": "zero-penny-lost-revenue-splits-largest-remainder-integer-cent-allocation-499323",
-        "series_day": 24,
-        "title": "Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python",
-        "pillar": "pillar_c",
-        "tags": [
-          "python",
-          "fintech",
-          "sql",
-          "programming"
-        ],
-        "age_days": 9,
-        "total_views": 36,
-        "total_clicks": 0,
-        "views_per_day": 4.0,
-        "engagement_rate_pct": 0.0,
-        "devto_live": true
       }
     ],
     "top_performing_tags": [
@@ -580,8 +580,8 @@
       {
         "tag": "ai",
         "articles": 14,
-        "total_views": 344,
-        "avg_views_per_article": 24.57
+        "total_views": 369,
+        "avg_views_per_article": 26.36
       },
       {
         "tag": "sqlite",
