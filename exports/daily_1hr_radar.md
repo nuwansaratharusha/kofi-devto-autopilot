@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`3.6h` until 3:30 PM IST):** `11-66` impressions (base `28`), `0-6` est. clicks (base `0`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`2.2h` until 3:30 PM IST):** `8-41` impressions (base `17`), `0-5` est. clicks (base `0`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? (64 pts · 83 comments)
+### 1. [DEV.to #python] My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? (65 pts · 83 comments)
 - Open Thread: https://dev.to/akhourianmolkumar/my-two-dev-badges-wont-stop-fighting-which-one-is-your-favourite-1g3k
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (13 pts · 58 comments)
+### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (13 pts · 63 comments)
 - Open Thread: https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] The Keynote Had Me at Hello (38 pts · 21 comments)
+### 4. [DEV.to #ai] The Keynote Had Me at Hello (39 pts · 22 comments)
 - Open Thread: https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk
 - Reply Angle (ZERO-LINK Profile Magnet):
 
