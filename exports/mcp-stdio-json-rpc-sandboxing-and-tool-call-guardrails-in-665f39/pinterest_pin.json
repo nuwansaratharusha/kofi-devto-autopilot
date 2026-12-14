@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
+  "description": "Day 32/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 117.46 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #ai #agents #security",
+  "alt_text": "1000x1500 technical infographic for Day 32 of 60 (Fault-Tolerant AI & API Guardrails): MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python \u2014 verified in Python 3.11+ stdlib sandbox (861 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/pinterest_pin.svg",
+  "png_size_bytes": 10811,
+  "png_sha256": "d0c7d047c4e7c9e85c526c9a88e74236c8072c44072228361255e3289066b615",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14416
+  }
+}

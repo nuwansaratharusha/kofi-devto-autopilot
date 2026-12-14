@@ -54,6 +54,7 @@
 - [[Day 29/30] One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
 - [[Day 30/30] Running Multi-Step AI Workflows in SQLite Without Long Write Locks (Optimistic Compare-And-Swap Sagas)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/): Advancing multi-step fulfillment sagas safely across worker threads using monotonic version Compare-And-Swap updates instead of holding long write locks.
 - [[Day 31/60] Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/): Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining each row's SHA-256 digest to its predecessor.
+- [[Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 ## Full Article Dossiers
 
@@ -614,3 +615,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 126.4 ms across 809 prose words.
   - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
     A: It is Day 31/60 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/ with sibling patterns linked in the topic cluster.
+
+### [Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/
+- Interactive Reader URL: https://faultlessai.whop.site/article/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 32/60
+- Tags: python, ai, agents, security
+- Metrics: 861 words | 2 verified blocks | 117.5 ms
+- Summary: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- FAQs:
+  - Q: What production reliability failure does [Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python address?
+    A: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 32/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 117.5 ms across 861 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 32/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/ with sibling patterns linked in the topic cluster.

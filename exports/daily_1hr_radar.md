@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-13 · Sunday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-14 · Monday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `45-293` impressions (base `119`), `3-20` est. clicks (base `9`), `+0-13` new followers (base `+6`)
+- **24h Reach Forecast (`6.7h` until 3:30 PM IST):** `19-125` impressions (base `50`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining each row's SHA-256 digest to its predecessor.
+Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
-Just verified [Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 31/60] Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers. Verified 2 python3 -I blocks in 126 ms, zero...
+1/2 [Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python. Verified 2 python3 -I blocks in 117 ms, zero third-party...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/
 
-2/2 Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining...
+2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day31&slug=tamper-evident-sha-256-h&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day32&slug=mcp-stdio-json-rpc-sandb&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? (57 pts · 80 comments)
+### 1. [DEV.to #python] My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? (64 pts · 82 comments)
 - Open Thread: https://dev.to/akhourianmolkumar/my-two-dev-badges-wont-stop-fighting-which-one-is-your-favourite-1g3k
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -46,10 +46,10 @@ Two subtle failure modes bite hard here in production Python:
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817/)
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (12 pts · 45 comments)
+### 2. [DEV.to #python] I let an AI agent into my ERP's accounting. It couldn't move money without a human saying yes. (12 pts · 56 comments)
 - Open Thread: https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,7 +59,7 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 3. [DEV.to #ai] I built a tool that reads Arabic freelance contracts, and the hard part was not the model (4 pts · 42 comments)
+### 3. [DEV.to #ai] I built a tool that reads Arabic freelance contracts, and the hard part was not the model (4 pts · 43 comments)
 - Open Thread: https://dev.to/ahmed_talaat/i-built-a-tool-that-reads-arabic-freelance-contracts-and-the-hard-part-was-not-the-model-34of
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] Your AI Gateway Has a Fallback. Does It Have Permission? (25 pts · 17 comments)
-- Open Thread: https://dev.to/le_beltagy/your-ai-gateway-has-a-fallback-does-it-have-permission-3n6d
+### 4. [DEV.to #ai] The Keynote Had Me at Hello (38 pts · 21 comments)
+- Open Thread: https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] The Keynote Had Me at Hello (31 pts · 10 comments)
-- Open Thread: https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk
+### 5. [DEV.to #python] I Built a Neuroplastic AI from Scratch in Pure Python (No PyTorch). Here’s How It Learns on the Fly. (31 pts · 9 comments)
+- Open Thread: https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -132,18 +132,18 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Patreon (29 Warm Subscribers) + Substack Weekly Digest
-- Submit Page: https://www.patreon.com/NuwansaraT
-- Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/Python (1.2M devs)
+- Submit Page: https://www.reddit.com/r/Python/submit
+- Anti-Ban Rule: Post full runnable stdlib breakdown + benchmark numbers in text body; put ONLY 1 ad-free GitHub Pages canonical link at the bottom (never a raw whop.com link).
 
 ```text
-Title Idea: Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python (Pure Python 3.11+ Stdlib Benchmark)
 
-Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining each row's SHA-256 digest to its predecessor.
+Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-13
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-14
 ```

@@ -1,6 +1,6 @@
 {
   "status": "provisioned",
-  "synced_at": "2026-12-08T05:54:37Z",
+  "synced_at": "2026-12-14T03:13:27Z",
   "company_id": "biz_Af4z3lgivbct7t",
   "forum_experience_id": "exp_PZIkF3VfAuEVXy,exp_vnkaw8jVVwdlhz",
   "chat_experience_id": "exp_9vBHP5tAgRVzDk",
@@ -22,9 +22,9 @@
       "title": "Production AI Agent Stack: Gateway Admin UI, Python, Node/TS, SQL & CI",
       "price_usd": 14,
       "product_id": "prod_0bLb0gE6HNz2t",
-      "product_operation": "created",
+      "product_operation": "reused",
       "plan_id": "plan_8NRqG1uPwgTlt",
-      "plan_operation": "created",
+      "plan_operation": "reused",
       "checkout_url": "https://whop.com/checkout/plan_8NRqG1uPwgTlt/",
       "product_url": "https://whop.com/tharusha-nuwansara/production-agent-automation-kit/",
       "zip_filename": "production-agent-automation-kit.zip"
