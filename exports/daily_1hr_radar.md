@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-15 · Tuesday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-16 · Wednesday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`5.0h` until 3:30 PM IST):** `15-92` impressions (base `37`), `0-7` est. clicks (base `2`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`6.3h` until 3:30 PM IST):** `19-116` impressions (base `47`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I Just Wanted a Browser Translator That Felt Right ☕ (86 pts · 47 comments)
+### 1. [DEV.to #ai] I Just Wanted a Browser Translator That Felt Right ☕ (95 pts · 63 comments)
 - Open Thread: https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #ai] The Keynote Had Me at Hello (55 pts · 33 comments)
-- Open Thread: https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk
+### 2. [DEV.to #ai] The Third Cup: My AI Fixed the Test by Skipping It (61 pts · 60 comments)
+- Open Thread: https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers (54 pts · 9 comments)
-- Open Thread: https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30
+### 3. [DEV.to #ai] I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It. (24 pts · 26 comments)
+- Open Thread: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -70,7 +70,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] Trace One Agent Decision Back to Two Independent Events (21 pts · 11 comments)
+### 4. [DEV.to #ai] Trace One Agent Decision Back to Two Independent Events (25 pts · 19 comments)
 - Open Thread: https://dev.to/gde/trace-one-agent-decision-back-to-two-independent-events-2loe
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,8 +80,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 5. [DEV.to #python] My Rate Limiter Is Slower Than My Document Search. Here's My Plan to Fix It. (5 pts · 16 comments)
-- Open Thread: https://dev.to/vicarioy/my-rate-limiter-is-slower-than-my-document-search-heres-my-plan-to-fix-it-4c6j
+### 5. [DEV.to #ai] Organizing Parallel Coding Agents Without Drowning in Reviews (10 pts · 14 comments)
+- Open Thread: https://dev.to/tomerbendavid/organizing-parallel-coding-agents-without-drowning-in-reviews-3ke2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Hacker News — Show HN
-- Submit Page: https://news.ycombinator.com/submit
-- Anti-Ban Rule: Submit ad-free canonical GitHub Pages URL (`?utm_source=hackernews&utm_medium=show_hn`). Post a calm 4-line technical context comment immediately after submitting.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/LLMDevs or r/LocalLLaMA
+- Submit Page: https://www.reddit.com/r/LLMDevs/submit
+- Anti-Ban Rule: Focus on multi-agent SQLite state contention, AIMD 429 control, or MCP tool sandboxing; zero commercial links in the Reddit post itself.
 
 ```text
 Title Idea: MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and 
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-15
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-16
 ```
