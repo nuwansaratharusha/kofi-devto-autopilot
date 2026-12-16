@@ -1,6 +1,6 @@
 # Faultless AI — Always-On Market Analysis, Trend Research & SEO/GEO Pulse
 
-- **Generated At (UTC):** `2026-12-16T15:21:55Z`
+- **Generated At (UTC):** `2026-12-16T23:02:19Z`
 - **Mode:** `live`
 - **Verified Curriculum Articles:** `32`
 - **Winning Market Pillar:** `pillar_a` (Fault-Tolerant AI & API Guardrails)
@@ -9,9 +9,9 @@
 
 ## 1. 3-Pillar Market Demand & Funnel Split
 
-- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `52.4%` · `9` live signals · `14` articles · `381` views · `7` clicks (`1.84%` CTR) · `$0.00` net
-- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `24.0%` · `3` live signals · `10` articles · `183` views · `1` clicks (`0.55%` CTR) · `$0.00` net
-- **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `23.7%` · `3` live signals · `8` articles · `157` views · `1` clicks (`0.64%` CTR) · `$0.00` net
+- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `53.5%` · `9` live signals · `14` articles · `382` views · `7` clicks (`1.83%` CTR) · `$0.00` net
+- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `23.4%` · `3` live signals · `10` articles · `183` views · `1` clicks (`0.55%` CTR) · `$0.00` net
+- **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `23.1%` · `3` live signals · `8` articles · `158` views · `1` clicks (`0.63%` CTR) · `$0.00` net
 
 ## 2. Top Scored Developer & AI Trend Signals
 
@@ -23,6 +23,6 @@
 
 ## 3. Actionable Funnel & Conversion Recommendations
 
-- Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (52.4% live developer demand share).
+- Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.5% live developer demand share).
 - Tighten above-the-fold whop.site/$2 Tip CTA on Day 29 ('One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python', 45 views with 0 clicks).
 - Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes.
