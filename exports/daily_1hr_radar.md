@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-17 · Thursday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-18 · Friday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`18.9h` until 3:30 PM IST):** `54-349` impressions (base `139`), `3-25` est. clicks (base `9`), `+0-15` new followers (base `+6`)
+- **24h Reach Forecast (`13.4h` until 3:30 PM IST):** `40-249` impressions (base `99`), `2-18` est. clicks (base `5`), `+0-13` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀) (108 pts · 96 comments)
+### 1. [DEV.to #ai] Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀) (109 pts · 102 comments)
 - Open Thread: https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #ai] The Third Cup: Less Is More (86 pts · 44 comments)
+### 2. [DEV.to #ai] The Third Cup: Less Is More (90 pts · 45 comments)
 - Open Thread: https://dev.to/thethirdcup/the-third-cup-less-is-more-2005
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -60,7 +60,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #python] I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug (58 pts · 33 comments)
+### 3. [DEV.to #python] I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug (64 pts · 33 comments)
 - Open Thread: https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -70,8 +70,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] I ask this question 1 year ago and still no one is able to answer it: "We Automated Writing Code. But WHO Is Going to Understand the System?" (32 pts · 25 comments)
-- Open Thread: https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb
+### 4. [DEV.to #ai] No Flights Found, or Did One Search Source Never Answer? (28 pts · 31 comments)
+- Open Thread: https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — X (x.com) + LinkedIn Engineering Thread
-- Submit Page: https://x.com/compose/post
-- Anti-Ban Rule: Post a 2-part zero-hashtag X thread (<= 280 chars/post: Post 1 benchmark hook + canonical link, Post 2 takeaway + 1 utm_source=x CTA) and mirror on LinkedIn.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/madeinpython or r/FastAPI
+- Submit Page: https://www.reddit.com/r/madeinpython/submit
+- Anti-Ban Rule: Share open stdlib architecture pattern + unit-test snippet; answer every technical comment within 2 hours to maximize weekend top-feed placement.
 
 ```text
 Title Idea: MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and 
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-17
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-18
 ```
