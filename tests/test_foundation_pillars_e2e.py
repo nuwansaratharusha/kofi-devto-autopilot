@@ -416,6 +416,10 @@ class TestTier1PillarR1(unittest.TestCase):
         self.assertIn("DAILY_VIEWS_TARGET", wf_text)
         self.assertIn("'1000'", wf_text)
 
+    @unittest.skipUnless(
+        (SIDECAR_ROOT / "kofi-content-autopilot" / "sidecar.json").is_file(),
+        "Host Antigravity sidecar directory is not present on CI runners",
+    )
     def test_r1_sidecars_schedule_and_zero_wildcard_grants(self) -> None:
         daily_sc_path = SIDECAR_ROOT / "kofi-content-autopilot" / "sidecar.json"
         target_sc_path = SIDECAR_ROOT / "faultless-daily-1usd-target" / "sidecar.json"
@@ -1482,6 +1486,15 @@ class TestTier4RealWorldScenarios(unittest.TestCase):
             self.assertTrue(day1["composed_fresh"])
             self.assertEqual(day1["series_day"], 1)
 
+            # Align Day 1's created_at to 2026-12-08 in Colombo before testing same-day skip and Day 2 advance
+            db = PipelineDatabase(cfg.db_path)
+            conn = sqlite3.connect(cfg.db_path)
+            try:
+                conn.execute("UPDATE articles SET created_at = '2026-12-08T03:00:00Z'")
+                conn.commit()
+            finally:
+                conn.close()
+
             day1_dup = cmd_run_daily(
                 cfg,
                 date_str="2026-12-08",
@@ -1491,15 +1504,6 @@ class TestTier4RealWorldScenarios(unittest.TestCase):
                 once_per_day=True,
             )
             self.assertTrue(day1_dup["once_per_day_skipped"])
-
-            # Align Day 1's created_at to 2026-12-08 in Colombo, then advance to 2026-12-09
-            db = PipelineDatabase(cfg.db_path)
-            conn = sqlite3.connect(cfg.db_path)
-            try:
-                conn.execute("UPDATE articles SET created_at = '2026-12-08T03:00:00Z'")
-                conn.commit()
-            finally:
-                conn.close()
 
             day2 = cmd_run_daily(
                 cfg,
