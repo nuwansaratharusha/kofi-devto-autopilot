@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `61-382` impressions (base `153`), `3-28` est. clicks (base `9`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`19.0h` until 3:30 PM IST):** `55-359` impressions (base `143`), `3-27` est. clicks (base `9`), `+0-15` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -69,8 +69,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 4. [DEV.to #ai] No Flights Found, or Did One Search Source Never Answer? (30 pts · 35 comments)
-- Open Thread: https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2
+### 4. [DEV.to #ai] How to Make ANY Free Chatbot Work With Your Multi-File Codebase (58 pts · 9 comments)
+- Open Thread: https://dev.to/reptclip/how-to-make-any-free-chatbot-work-with-your-multi-file-codebase-1h5n
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] How to Make ANY Free Chatbot Work With Your Multi-File Codebase (58 pts · 9 comments)
-- Open Thread: https://dev.to/reptclip/how-to-make-any-free-chatbot-work-with-your-multi-file-codebase-1h5n
+### 5. [DEV.to #ai] Your Type Is Not Your Contract (22 pts · 25 comments)
+- Open Thread: https://dev.to/kenwalger/your-type-is-not-your-contract-5c4j
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
