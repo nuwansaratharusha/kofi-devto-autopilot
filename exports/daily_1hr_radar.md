@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.2h` until 3:30 PM IST):** `18-115` impressions (base `47`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`5.3h` until 3:30 PM IST):** `15-99` impressions (base `39`), `0-9` est. clicks (base `2`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and enforcing bounded wal_checkpoint(TRUNCATE) maintenance.
 
-Just verified [MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python. Verified 2 python3 -I blocks in 117 ms, zero third-party...
+1/2 [Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards. Verified 2 python3 -I...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/
 
-2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...
+2/2 Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day32&slug=mcp-stdio-json-rpc-sandb&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day33&slug=preventing-multi-gigabyt&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,20 +36,32 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [Hacker News] Ask HN: Lightweight alternatives to Redis/Celery for single-node Python background jobs? (42 pts · 29 comments)
-- Open Thread: https://news.ycombinator.com/from?site=sqlite.org
+### 1. [DEV.to #ai] Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀) (117 pts · 109 comments)
+- Open Thread: https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
-Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
+Two production rules that save MCP stdio servers from silent breakage:
 
-Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
+1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
+2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/)
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #python] Handling OpenAI & Anthropic HTTP 429 rate limits cleanly in async/threaded Python agents (28 pts · 11 comments)
-- Open Thread: https://dev.to/t/python
+### 2. [DEV.to #ai] The Third Cup: Less Is More (97 pts · 49 comments)
+- Open Thread: https://dev.to/thethirdcup/the-third-cup-less-is-more-2005
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
+```
+
+### 3. [DEV.to #python] I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug (68 pts · 34 comments)
+- Open Thread: https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -58,36 +70,24 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [Reddit r/LocalLLaMA] Securing local MCP tool servers against prompt-injected file reads and runaway tool loops (35 pts · 18 comments)
-- Open Thread: https://www.reddit.com/r/LocalLLaMA/hot/
+### 4. [DEV.to #ai] No Flights Found, or Did One Search Source Never Answer? (29 pts · 35 comments)
+- Open Thread: https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-Two production rules that save MCP stdio servers from silent breakage:
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
 
-1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
-2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 4. [Reddit r/Python] SQLite WAL concurrency gotchas when multiple worker processes write simultaneously (51 pts · 34 comments)
-- Open Thread: https://www.reddit.com/r/Python/hot/
+### 5. [DEV.to #ai] Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop (14 pts · 32 comments)
+- Open Thread: https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
+Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
 
-1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
-2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
-```
-
-### 5. [DEV.to #security] Idempotent webhook processing & secret rotation without dropping in-flight Stripe/Whop events (19 pts · 7 comments)
-- Open Thread: https://dev.to/t/security
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Checking abs(now - ts) <= 300 still leaves a 5-minute replay window on provider retries.
-
-Validate dual-key hmac.compare_digest (active + previous secret) and the timestamp window BEFORE touching your webhook_nonces table (so forged headers can't poison valid IDs), then set nonce expiry to max(now, event_ts) + ttl.
+Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
@@ -137,13 +137,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Share open stdlib architecture pattern + unit-test snippet; answer every technical comment within 2 hours to maximize weekend top-feed placement.
 
 ```text
-Title Idea: MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards (Pure Python 3.11+ Stdlib Benchmark)
 
-Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and enforcing bounded wal_checkpoint(TRUNCATE) maintenance.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-18
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-18
 ```

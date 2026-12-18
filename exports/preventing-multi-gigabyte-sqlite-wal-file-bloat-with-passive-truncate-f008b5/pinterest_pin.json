@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint\u2026",
+  "description": "Day 33/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound\u2014and enforcing bounded wal_checkpoint(TRUNCATE) maintenance. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 54.29 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #database #devops",
+  "alt_text": "1000x1500 technical infographic for Day 33 of 60 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards \u2014 verified in Python 3.11+ stdlib sandbox (818 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/pinterest_pin.svg",
+  "png_size_bytes": 11574,
+  "png_sha256": "ac9d8463652de191156c94f9b7a2e6c9cad2db9e8dc7d8d37a7c6d684f228d27",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 15432
+  }
+}

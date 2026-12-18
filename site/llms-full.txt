@@ -55,6 +55,7 @@
 - [[Day 30/30] Running Multi-Step AI Workflows in SQLite Without Long Write Locks (Optimistic Compare-And-Swap Sagas)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/optimistic-compare-and-swap-saga-state-machines-in-sqlite-without-4f94ec/): Advancing multi-step fulfillment sagas safely across worker threads using monotonic version Compare-And-Swap updates instead of holding long write locks.
 - [[Day 31/60] Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/): Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining each row's SHA-256 digest to its predecessor.
 - [[Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- [[Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/): Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and enforcing bounded wal_checkpoint(TRUNCATE) maintenance.
 
 ## Full Article Dossiers
 
@@ -633,3 +634,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 117.5 ms across 861 prose words.
   - Q: How does this dispatch connect to the AI Agents pillar?
     A: It is Day 32/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/ with sibling patterns linked in the topic cluster.
+
+### [Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/
+- Interactive Reader URL: https://faultlessai.whop.site/article/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 33/60
+- Tags: python, sqlite, database, devops
+- Metrics: 818 words | 2 verified blocks | 54.3 ms
+- Summary: Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and enforcing bounded wal_checkpoint(TRUNCATE) maintenance — SQLite's default wal_autocheckpoint = 1000 passively copies WAL frames back into the main .db file, but it can only reset writing back to byte zero of .db-wal when zero connections hold a read snapshot...
+- FAQs:
+  - Q: What production reliability failure does [Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards address?
+    A: Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and enforcing bounded wal_checkpoint(TRUNCATE) maintenance — SQLite's default wal_autocheckpoint = 1000 passively copies WAL frames back into the main .db file, but it can only reset writing back to byte zero of .db-wal when zero connections hold a read snapshot... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 33/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 54.3 ms across 818 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 33/60 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/ with sibling patterns linked in the topic cluster.
