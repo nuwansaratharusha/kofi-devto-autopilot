@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`21.8h` until 3:30 PM IST):** `63-410` impressions (base `165`), `3-28` est. clicks (base `10`), `+0-18` new followers (base `+6`)
+- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `61-382` impressions (base `153`), `3-28` est. clicks (base `9`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #ai] Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop (15 pts · 46 comments)
-- Open Thread: https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7
+### 2. [DEV.to #python] I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug (73 pts · 35 comments)
+- Open Thread: https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,7 +59,17 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] No Flights Found, or Did One Search Source Never Answer? (30 pts · 35 comments)
+### 3. [DEV.to #ai] Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop (15 pts · 49 comments)
+- Open Thread: https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+```
+
+### 4. [DEV.to #ai] No Flights Found, or Did One Search Source Never Answer? (30 pts · 35 comments)
 - Open Thread: https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -70,18 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] How to Make ANY Free Chatbot Work With Your Multi-File Codebase (58 pts · 9 comments)
+### 5. [DEV.to #ai] How to Make ANY Free Chatbot Work With Your Multi-File Codebase (58 pts · 9 comments)
 - Open Thread: https://dev.to/reptclip/how-to-make-any-free-chatbot-work-with-your-multi-file-codebase-1h5n
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-```
-
-### 5. [DEV.to #ai] Your Type Is Not Your Contract (21 pts · 23 comments)
-- Open Thread: https://dev.to/kenwalger/your-type-is-not-your-contract-5c4j
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
