@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`5.3h` until 3:30 PM IST):** `15-99` impressions (base `39`), `0-9` est. clicks (base `2`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`4.7h` until 3:30 PM IST):** `14-88` impressions (base `37`), `0-7` est. clicks (base `2`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -60,7 +60,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #python] I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug (68 pts · 34 comments)
+### 3. [DEV.to #python] I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug (69 pts · 34 comments)
 - Open Thread: https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 5. [DEV.to #ai] Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop (14 pts · 32 comments)
+### 5. [DEV.to #ai] Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop (14 pts · 34 comments)
 - Open Thread: https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7
 - Reply Angle (ZERO-LINK Profile Magnet):
 
