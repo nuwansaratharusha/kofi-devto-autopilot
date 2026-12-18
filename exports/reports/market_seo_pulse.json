@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T07:45:31Z",
+  "generated_at": "2026-12-18T10:17:59Z",
   "date_colombo": "2026-12-18",
   "offline": false,
   "verified_articles": 33,
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 2,
+      "inserted": 0,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -283,10 +283,10 @@
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 12,
+    "cycle_num": 13,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "2h 10m",
+    "countdown_short": "23h 38m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
