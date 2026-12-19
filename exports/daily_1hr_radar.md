@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `61-386` impressions (base `155`), `3-28` est. clicks (base `9`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`19.9h` until 3:30 PM IST):** `61-379` impressions (base `153`), `3-28` est. clicks (base `9`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told (71 pts · 53 comments)
+### 1. [DEV.to #ai] AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told (71 pts · 58 comments)
 - Open Thread: https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -48,7 +48,7 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/)
 ```
 
-### 2. [DEV.to #ai] When You Forget What You Coded Yesterday (A Small Chat Between Me and Claude) (55 pts · 42 comments)
+### 2. [DEV.to #ai] When You Forget What You Coded Yesterday (A Small Chat Between Me and Claude) (55 pts · 44 comments)
 - Open Thread: https://dev.to/thethirdcup/when-you-forget-what-you-coded-yesterday-a-small-chat-between-me-and-claude-4jf5
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] Your Type Is Not Your Contract (28 pts · 41 comments)
-- Open Thread: https://dev.to/kenwalger/your-type-is-not-your-contract-5c4j
+### 4. [DEV.to #ai] My agent's PR passed every test. A human still found the bug. (18 pts · 25 comments)
+- Open Thread: https://dev.to/kidkender/my-agents-pr-passed-every-test-a-human-still-found-the-bug-2jom
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
