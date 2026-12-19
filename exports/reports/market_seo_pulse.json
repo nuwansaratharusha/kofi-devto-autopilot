@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:45:44Z",
+  "generated_at": "2026-12-19T17:45:26Z",
   "date_colombo": "2026-12-19",
   "offline": false,
   "verified_articles": 34,
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 4,
+      "inserted": 2,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -286,7 +286,7 @@
     "cycle_num": 14,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "18h 12m",
+    "countdown_short": "16h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
