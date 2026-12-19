@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T14:07:04Z",
+  "generated_at": "2026-12-19T15:45:44Z",
   "date_colombo": "2026-12-19",
   "offline": false,
   "verified_articles": 34,
@@ -18,13 +18,22 @@
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 2,
+      "inserted": 4,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -45,7 +54,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid",
         "score": 0,
-        "composite_score": 75.8226
+        "composite_score": 65.713
       },
       {
         "pillar": "pillar_a",
@@ -249,7 +258,7 @@
   },
   "radar": {
     "date": "2026-12-19",
-    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
@@ -277,9 +286,9 @@
     "cycle_num": 14,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "19h 52m",
+    "countdown_short": "18h 12m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }
