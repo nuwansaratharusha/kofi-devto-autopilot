@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:49:07Z",
+  "generated_at": "2026-12-19T22:59:37Z",
   "date_colombo": "2026-12-20",
   "offline": false,
   "verified_articles": 34,
@@ -89,8 +89,8 @@
         "engagement": 7,
         "ctr_pct": 1.74,
         "net_usd": 0.0,
-        "live_trend_candidates": 14,
-        "market_demand_share_pct": 98.3
+        "live_trend_candidates": 15,
+        "market_demand_share_pct": 100.0
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -113,8 +113,8 @@
         "engagement": 1,
         "ctr_pct": 0.56,
         "net_usd": 0.0,
-        "live_trend_candidates": 1,
-        "market_demand_share_pct": 1.7
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
       }
     },
     "top_channel": "devto",
@@ -242,7 +242,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (98.3% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -277,7 +277,7 @@
     "cycle_num": 14,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "14h 10m",
+    "countdown_short": "11h 00m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

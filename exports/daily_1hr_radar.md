@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`14.2h` until 3:30 PM IST):** `43-270` impressions (base `107`), `3-18` est. clicks (base `7`), `+0-13` new followers (base `+6`)
+- **24h Reach Forecast (`11.0h` until 3:30 PM IST):** `33-210` impressions (base `85`), `1-15` est. clicks (base `5`), `+0-9` new followers (base `+4`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told (74 pts · 74 comments)
+### 1. [DEV.to #ai] AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told (76 pts · 77 comments)
 - Open Thread: https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -69,7 +69,17 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] My agent's PR passed every test. A human still found the bug. (19 pts · 28 comments)
+### 4. [DEV.to #ai] I Fed My OpenClaw Agent a Prompt-Injected PR: It Fixed CI and Blocked 3/3 Secret-Stealing Attacks (14 pts · 35 comments)
+- Open Thread: https://dev.to/robinamirbahar/i-fed-my-openclaw-agent-a-prompt-injected-pr-it-fixed-ci-and-blocked-33-secret-stealing-attacks-3c52
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
+
+Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
+```
+
+### 5. [DEV.to #ai] My agent's PR passed every test. A human still found the bug. (19 pts · 28 comments)
 - Open Thread: https://dev.to/kidkender/my-agents-pr-passed-every-test-a-human-still-found-the-bug-2jom
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -78,16 +88,6 @@ Two production rules that save MCP stdio servers from silent breakage:
 
 1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
-```
-
-### 5. [DEV.to #python] How SynthID hides a watermark in AI text (and why it skips code) (39 pts · 11 comments)
-- Open Thread: https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
-
-Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
