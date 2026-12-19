@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 34/60] Stateless Offline Digital Product License Verification With Canonical Signed Claims",
+  "description": "Day 34/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Issuing compact, URL-safe signed entitlement tokens for CLI & desktop toolkits that verify offline in microseconds without phoning home on every run. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 103.85 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #security #python #backend #programming",
+  "alt_text": "1000x1500 technical infographic for Day 34 of 60 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Stateless Offline Digital Product License Verification With Canonical Signed Claims \u2014 verified in Python 3.11+ stdlib sandbox (813 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/pinterest_pin.svg",
+  "png_size_bytes": 11707,
+  "png_sha256": "aa1f26d563fd10a3f8275d414c8789bf3d69b529b9b59484504798684c71558f",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 15612
+  }
+}

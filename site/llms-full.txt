@@ -56,6 +56,7 @@
 - [[Day 31/60] Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/): Turning ordinary SQLite ledger tables into tamper-evident cryptographic audit logs by chaining each row's SHA-256 digest to its predecessor.
 - [[Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 - [[Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/): Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and enforcing bounded wal_checkpoint(TRUNCATE) maintenance.
+- [[Day 34/60] Stateless Offline Digital Product License Verification With Canonical Signed Claims](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/): Issuing compact, URL-safe signed entitlement tokens for CLI & desktop toolkits that verify offline in microseconds without phoning home on every run.
 
 ## Full Article Dossiers
 
@@ -652,3 +653,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 54.3 ms across 818 prose words.
   - Q: How does this dispatch connect to the SQLite & Queues pillar?
     A: It is Day 33/60 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/ with sibling patterns linked in the topic cluster.
+
+### [Day 34/60] Stateless Offline Digital Product License Verification With Canonical Signed Claims
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/
+- Interactive Reader URL: https://faultlessai.whop.site/article/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 34/60
+- Tags: security, python, backend, programming
+- Metrics: 813 words | 2 verified blocks | 103.8 ms
+- Summary: Issuing compact, URL-safe signed entitlement tokens for CLI & desktop toolkits that verify offline in microseconds without phoning home on every run — When developers buy a CLI or code toolkit on Lemon Squeezy or Gumroad and run it inside air-gapped CI pipelines, requiring a synchronous HTTP check against your license server on every invocation adds...
+- FAQs:
+  - Q: What production reliability failure does [Day 34/60] Stateless Offline Digital Product License Verification With Canonical Signed Claims address?
+    A: Issuing compact, URL-safe signed entitlement tokens for CLI & desktop toolkits that verify offline in microseconds without phoning home on every run — When developers buy a CLI or code toolkit on Lemon Squeezy or Gumroad and run it inside air-gapped CI pipelines, requiring a synchronous HTTP check against your license server on every invocation adds... This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 34/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 34/60] Stateless Offline Digital Product License Verification With Canonical Signed Claims require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 103.8 ms across 813 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 34/60 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/ with sibling patterns linked in the topic cluster.
