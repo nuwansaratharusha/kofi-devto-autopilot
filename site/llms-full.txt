@@ -57,6 +57,7 @@
 - [[Day 32/60] MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 - [[Day 33/60] Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5/): Understanding why forgotten open read cursors make SQLite .db-wal files grow without bound—and enforcing bounded wal_checkpoint(TRUNCATE) maintenance.
 - [[Day 34/60] Stateless Offline Digital Product License Verification With Canonical Signed Claims](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/): Issuing compact, URL-safe signed entitlement tokens for CLI & desktop toolkits that verify offline in microseconds without phoning home on every run.
+- [[Day 35/60] Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
 
 ## Full Article Dossiers
 
@@ -671,3 +672,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 103.8 ms across 813 prose words.
   - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
     A: It is Day 34/60 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/ with sibling patterns linked in the topic cluster.
+
+### [Day 35/60] Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/
+- Interactive Reader URL: https://faultlessai.whop.site/article/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 35/60
+- Tags: python, ai, backend, reliability
+- Metrics: 876 words | 2 verified blocks | 109.5 ms
+- Summary: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly — Streaming Server-Sent Events (text/event-stream) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns HTTP 200 OK and flushes the first four...
+- FAQs:
+  - Q: What production reliability failure does [Day 35/60] Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers address?
+    A: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly — Streaming Server-Sent Events (text/event-stream) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns HTTP 200 OK and flushes the first four... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 35/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 35/60] Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 109.5 ms across 876 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 35/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/ with sibling patterns linked in the topic cluster.

@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-19T10:20:48Z",
+  "generated_at": "2026-12-20T03:38:43Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
     "end_date": "2026-12-18",
-    "as_of_date": "2026-12-19",
+    "as_of_date": "2026-12-20",
     "timezone": "Asia/Colombo",
     "days_elapsed": 30,
     "days_remaining": 0,
     "target_daily_articles": 30,
-    "verified_articles_built": 34
+    "verified_articles_built": 35
   },
   "totals": {
     "paid_orders": 0,
@@ -119,8 +119,8 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 34,
-      "posts_remote_id_logged": 35,
+      "posts_prepared": 35,
+      "posts_remote_id_logged": 36,
       "views": 37,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -137,7 +137,7 @@
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 34,
+      "posts_prepared": 35,
       "posts_remote_id_logged": 30,
       "views": 42,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 34,
+      "posts_prepared": 35,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,7 +176,7 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 34,
+      "posts_prepared": 35,
       "posts_remote_id_logged": 34,
       "views": 573,
       "clicks": 9,
@@ -194,8 +194,8 @@
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 34,
-      "posts_remote_id_logged": 34,
+      "posts_prepared": 35,
+      "posts_remote_id_logged": 35,
       "views": 126,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 34,
+      "posts_prepared": 35,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -233,7 +233,7 @@
     },
     "medium": {
       "channel": "medium",
-      "posts_prepared": 34,
+      "posts_prepared": 35,
       "posts_remote_id_logged": 19,
       "views": 19,
       "clicks": 0,
@@ -251,7 +251,7 @@
     },
     "substack": {
       "channel": "substack",
-      "posts_prepared": 34,
+      "posts_prepared": 35,
       "posts_remote_id_logged": 30,
       "views": 0,
       "clicks": 0,
@@ -269,7 +269,7 @@
     },
     "x": {
       "channel": "x",
-      "posts_prepared": 34,
+      "posts_prepared": 35,
       "posts_remote_id_logged": 6,
       "views": 6,
       "clicks": 0,
@@ -290,7 +290,7 @@
     "pillar_a": {
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
-      "articles_verified": 14,
+      "articles_verified": 15,
       "views": 402,
       "clicks": 7,
       "ctr_pct": 1.74,
@@ -349,8 +349,8 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 34,
-        "posts_remote_id_logged": 35,
+        "posts_prepared": 35,
+        "posts_remote_id_logged": 36,
         "views": 37,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (37 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -359,7 +359,7 @@
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 34,
+        "posts_prepared": 35,
         "posts_remote_id_logged": 30,
         "views": 42,
         "clicks": 0,
@@ -372,7 +372,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 34,
+        "posts_prepared": 35,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -382,7 +382,7 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 34,
+        "posts_prepared": 35,
         "posts_remote_id_logged": 34,
         "views": 573,
         "clicks": 9,
@@ -392,8 +392,8 @@
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 34,
-        "posts_remote_id_logged": 34,
+        "posts_prepared": 35,
+        "posts_remote_id_logged": 35,
         "views": 126,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (126 views, 0 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -405,7 +405,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 34,
+        "posts_prepared": 35,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -415,7 +415,7 @@
         "channel": "medium",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 34,
+        "posts_prepared": 35,
         "posts_remote_id_logged": 19,
         "views": 19,
         "clicks": 0,
@@ -425,7 +425,7 @@
         "channel": "substack",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 34,
+        "posts_prepared": 35,
         "posts_remote_id_logged": 30,
         "views": 0,
         "clicks": 0,
@@ -435,7 +435,7 @@
         "channel": "x",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 34,
+        "posts_prepared": 35,
         "posts_remote_id_logged": 6,
         "views": 6,
         "clicks": 0,
@@ -447,7 +447,7 @@
     ]
   },
   "content_velocity": {
-    "as_of_date": "2026-12-19",
+    "as_of_date": "2026-12-20",
     "top_articles": [
       {
         "slug": "mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39",
@@ -460,29 +460,11 @@
           "agents",
           "security"
         ],
-        "age_days": 6,
+        "age_days": 7,
         "total_views": 36,
         "total_clicks": 1,
-        "views_per_day": 6.0,
+        "views_per_day": 5.14,
         "engagement_rate_pct": 2.78,
-        "devto_live": true
-      },
-      {
-        "slug": "preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5",
-        "series_day": 33,
-        "title": "Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards",
-        "pillar": "pillar_b",
-        "tags": [
-          "python",
-          "sqlite",
-          "database",
-          "devops"
-        ],
-        "age_days": 2,
-        "total_views": 10,
-        "total_clicks": 0,
-        "views_per_day": 5.0,
-        "engagement_rate_pct": 0.0,
         "devto_live": true
       },
       {
@@ -496,10 +478,10 @@
           "sqlite",
           "backend"
         ],
-        "age_days": 12,
+        "age_days": 13,
         "total_views": 51,
         "total_clicks": 1,
-        "views_per_day": 4.25,
+        "views_per_day": 3.92,
         "engagement_rate_pct": 1.96,
         "devto_live": true
       },
@@ -514,11 +496,29 @@
           "architecture",
           "backend"
         ],
-        "age_days": 31,
+        "age_days": 32,
         "total_views": 125,
         "total_clicks": 5,
-        "views_per_day": 4.03,
+        "views_per_day": 3.91,
         "engagement_rate_pct": 4.0,
+        "devto_live": true
+      },
+      {
+        "slug": "preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5",
+        "series_day": 33,
+        "title": "Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards",
+        "pillar": "pillar_b",
+        "tags": [
+          "python",
+          "sqlite",
+          "database",
+          "devops"
+        ],
+        "age_days": 3,
+        "total_views": 10,
+        "total_clicks": 0,
+        "views_per_day": 3.33,
+        "engagement_rate_pct": 0.0,
         "devto_live": true
       },
       {
@@ -532,10 +532,10 @@
           "python",
           "ai"
         ],
-        "age_days": 13,
+        "age_days": 14,
         "total_views": 45,
         "total_clicks": 0,
-        "views_per_day": 3.46,
+        "views_per_day": 3.21,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       }
@@ -572,22 +572,22 @@
         "avg_views_per_article": 29.88
       },
       {
-        "tag": "backend",
-        "articles": 12,
-        "total_views": 352,
-        "avg_views_per_article": 29.33
-      },
-      {
         "tag": "llms",
         "articles": 1,
         "total_views": 29,
         "avg_views_per_article": 29.0
       },
       {
+        "tag": "backend",
+        "articles": 13,
+        "total_views": 352,
+        "avg_views_per_article": 27.08
+      },
+      {
         "tag": "ai",
-        "articles": 14,
+        "articles": 15,
         "total_views": 390,
-        "avg_views_per_article": 27.86
+        "avg_views_per_article": 26.0
       }
     ],
     "underperforming_tags": [

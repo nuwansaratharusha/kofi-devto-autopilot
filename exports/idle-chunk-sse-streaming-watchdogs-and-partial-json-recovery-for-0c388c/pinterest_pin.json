@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 35/60] Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers",
+  "description": "Day 35/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes\u2014and recovering valid partial payloads cleanly. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 109.54 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #ai #backend #reliability",
+  "alt_text": "1000x1500 technical infographic for Day 35 of 60 (Fault-Tolerant AI & API Guardrails): Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers \u2014 verified in Python 3.11+ stdlib sandbox (876 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/pinterest_pin.svg",
+  "png_size_bytes": 10651,
+  "png_sha256": "58f6baa86db7f9c956f2f1be0441903bbe11acf2e19f7ab3f805200b45fb8240",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14204
+  }
+}
