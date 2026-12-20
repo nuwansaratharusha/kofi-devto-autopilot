@@ -599,8 +599,8 @@ def cmd_run_daily(
                         d_res = DevtoClient(config).stage_or_publish(cur_art, series_articles=all_verified_cur)
                         if d_res.get("operation") == "created":
                             live_devto_posts_created += 1
-                    except DevtoPublishError as d_exc:
-                        d_res = {"status": "rate_limited_deferred", "error": str(d_exc)}
+                    except (DevtoPublishError, OSError) as d_exc:
+                        d_res = {"status": "network_deferred" if isinstance(d_exc, OSError) else "rate_limited_deferred", "error": str(d_exc)}
                 cur_art = db.save_article(cur_art)
             elif not offline and config.devto_api_key and cur_art.devto_article_id is None:
                 if live_devto_posts_created > 0:
@@ -610,8 +610,8 @@ def cmd_run_daily(
                     d_res = DevtoClient(config).stage_or_publish(cur_art, series_articles=all_verified_cur)
                     if d_res.get("operation") == "created":
                         live_devto_posts_created += 1
-                except DevtoPublishError as d_exc:
-                    d_res = {"status": "rate_limited_deferred", "error": str(d_exc)}
+                except (DevtoPublishError, OSError) as d_exc:
+                    d_res = {"status": "network_deferred" if isinstance(d_exc, OSError) else "rate_limited_deferred", "error": str(d_exc)}
                 cur_art = db.save_article(cur_art)
             else:
                 d_res = {
@@ -667,7 +667,7 @@ def cmd_run_daily(
                 if c_res.get("operation") == "created":
                     live_devto_posts_created += 1
                 db.save_article(catchup_art)
-            except DevtoPublishError:
+            except (DevtoPublishError, OSError):
                 break
 
     # Incrementally refresh ONLY Day 01 (anchor) + immediate predecessor on DEV.to & Pinned Master Index on Whop
@@ -685,7 +685,7 @@ def cmd_run_daily(
                         _time.sleep(4.0)
                         DevtoClient(config).stage_or_publish(ref_art, series_articles=ordered_after)
                         db.save_article(ref_art)
-                    except DevtoPublishError:
+                    except (DevtoPublishError, OSError):
                         pass
         whop_live = WhopClient(config)
         if whop_live.has_live_credentials():
