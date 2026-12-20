@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-20 · Sunday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-21 · Monday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`19.5h` until 3:30 PM IST):** `59-373` impressions (base `150`), `3-27` est. clicks (base `9`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`14.0h` until 3:30 PM IST):** `43-269` impressions (base `107`), `3-18` est. clicks (base `8`), `+0-13` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,30 +36,20 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told (95 pts · 86 comments)
-- Open Thread: https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430
-- Reply Angle (Includes 1 Canonical Benchmark Link):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/)
-```
-
-### 2. [DEV.to #ai] Can you prove why your AI declined a customer? (69 pts · 68 comments)
+### 1. [DEV.to #ai] Can you prove why your AI declined a customer? (73 pts · 88 comments)
 - Open Thread: https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00
-- Reply Angle (ZERO-LINK Profile Magnet):
+- Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/)
 ```
 
-### 3. [DEV.to #python] I Built An Immutable Hashmap That Outperforms Python 3.15 Native Frozendict (36 pts · 29 comments)
+### 2. [DEV.to #python] I Built An Immutable Hashmap That Outperforms Python 3.15 Native Frozendict (38 pts · 29 comments)
 - Open Thread: https://dev.to/wiseai/i-built-an-immutable-hashmap-that-outperforms-python-315-native-frozendict-355m
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] Offline SMS Buddy: Explaining Confusing SMS to Older Users, 100% On-Device (18 pts · 21 comments)
-- Open Thread: https://dev.to/abhisekroy169/offline-sms-buddy-explaining-confusing-sms-to-older-users-100-on-device-15ej
+### 3. [DEV.to #ai] Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead (17 pts · 35 comments)
+- Open Thread: https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +70,18 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead (15 pts · 20 comments)
-- Open Thread: https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb
+### 4. [DEV.to #ai] I got tired of my AI chatbot either knowing too much or too little about my project (65 pts · 7 comments)
+- Open Thread: https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+```
+
+### 5. [DEV.to #ai] Offline SMS Buddy: Explaining Confusing SMS to Older Users, 100% On-Device (19 pts · 24 comments)
+- Open Thread: https://dev.to/abhisekroy169/offline-sms-buddy-explaining-confusing-sms-to-older-users-100-on-device-15ej
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Patreon (29 Warm Subscribers) + Substack Weekly Digest
-- Submit Page: https://www.patreon.com/NuwansaraT
-- Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/Python (1.2M devs)
+- Submit Page: https://www.reddit.com/r/Python/submit
+- Anti-Ban Rule: Post full runnable stdlib breakdown + benchmark numbers in text body; put ONLY 1 ad-free GitHub Pages canonical link at the bottom (never a raw whop.com link).
 
 ```text
 Title Idea: Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker 
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-20
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-21
 ```

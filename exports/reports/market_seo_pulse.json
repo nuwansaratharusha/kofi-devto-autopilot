@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T14:29:52Z",
-  "date_colombo": "2026-12-20",
+  "generated_at": "2026-12-20T20:00:57Z",
+  "date_colombo": "2026-12-21",
   "offline": false,
   "verified_articles": 35,
   "rebuilt_site": false,
@@ -89,8 +89,8 @@
         "engagement": 7,
         "ctr_pct": 1.74,
         "net_usd": 0.0,
-        "live_trend_candidates": 13,
-        "market_demand_share_pct": 90.3
+        "live_trend_candidates": 15,
+        "market_demand_share_pct": 100.0
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -101,8 +101,8 @@
         "engagement": 1,
         "ctr_pct": 0.45,
         "net_usd": 0.0,
-        "live_trend_candidates": 2,
-        "market_demand_share_pct": 9.7
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -242,13 +242,13 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (90.3% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
@@ -277,7 +277,7 @@
     "cycle_num": 15,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "19h 30m",
+    "countdown_short": "13h 58m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
