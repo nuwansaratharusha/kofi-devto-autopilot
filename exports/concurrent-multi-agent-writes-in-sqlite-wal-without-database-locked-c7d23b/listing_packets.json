@@ -1,0 +1,255 @@
+{
+  "slug": "concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b",
+  "series_day": 36,
+  "series_denominator": 60,
+  "day_badge": "Day 36/60",
+  "pillar": "pillar_b",
+  "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+  "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+  "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+  "max_storefront_links_allowed": 2,
+  "max_storefront_links_observed": 2,
+  "channels": {
+    "canonical_web_hub": {
+      "channel": "canonical_web_hub",
+      "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "whop_site_url": "https://faultlessai.whop.site/article/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b",
+      "seo_geo_ready": true,
+      "copy": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nCanonical Hub: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nWhop Reader Mirror: https://faultlessai.whop.site/article/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "whop_forum": {
+      "channel": "whop_forum",
+      "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "whop_url": "https://whop.com/tharusha-nuwansara",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "copy": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors (Zero-Cost Backend, SQLite WAL Queues & Cron Automation)\n\nSandbox verified (2 blocks in 89 ms, 0 third-party pip packages): What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull runnable walkthrough: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nToolkit download: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_drop&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "devto": {
+      "channel": "devto",
+      "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "tags": [
+        "python",
+        "sqlite",
+        "ai",
+        "agents"
+      ],
+      "series": null,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "copy": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nCanonical reference: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=syndication&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=syndication&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "substack": {
+      "channel": "substack",
+      "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "substack_url": "https://faultlessai.substack.com",
+      "rss_feed": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+      "table_free": true,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "copy": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nVerified in python3 -I (89 ms across 2 blocks). Read full issue: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=newsletter&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=newsletter&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "patreon": {
+      "channel": "patreon",
+      "public_title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "paid_title": "[Members & Shop \u00b7 Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "patreon_url": "https://www.patreon.com/NuwansaraT",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "copy": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Zero-Cost Backend, SQLite WAL Queues & Cron Automation\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\nCanonical archive: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nFull kit & member ZIPs: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=tier_drop&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "medium": {
+      "channel": "medium",
+      "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "import_url": "https://medium.com/p/import",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
+      "unmetered": true,
+      "copy": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "single_post": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 verified 2 python3 -I checks in 89 ms (0 pip deps).\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "thread_post_1": "1/2 [Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors. Verified 2 python3 -I blocks in 89 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "thread_post_2": "2/2 What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day36&slug=concurrent-multi-agent-w&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 280,
+        "thread_post_1": 278,
+        "thread_post_2": 278,
+        "whop_single_post": 254,
+        "whop_thread_post_1": 271
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors. Verified 2 python3 -I blocks in 89 ms, zero...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\n\n2/2 What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day36&slug=concurrent-multi-agent-w&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
+    }
+  },
+  "discovery_signals": {
+    "sitemap": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml",
+      "article_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/"
+    },
+    "rss": {
+      "feeds": [
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pinterest_feed.xml"
+      ]
+    },
+    "indexnow": {
+      "endpoint": "https://api.indexnow.org/indexnow",
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+      "key_location_pattern": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/<indexnow_key>.txt"
+    },
+    "llms": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms.txt"
+    },
+    "llms_full": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt"
+    }
+  },
+  "publications_and_radar": {
+    "publications": [
+      {
+        "publication": "The Repo",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Production Python engineering, standard-library architecture & reproducible benchmarks",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for The Repo (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (89 ms).",
+        "body_excerpt": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Production Python engineering, standard-library architecture & reproducible benchmarks\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_the_repo&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Stackademic",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Software engineering deep-dives, backend resilience & SQLite WAL concurrency",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Stackademic (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (89 ms).",
+        "body_excerpt": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Software engineering deep-dives, backend resilience & SQLite WAL concurrency\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_stackademic&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Towards AI",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Towards AI (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (89 ms).",
+        "body_excerpt": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_towards_ai&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Level Up Coding",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Systems debugging, API security, HMAC webhooks & zero-dependency engineering",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Level Up Coding (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (89 ms).",
+        "body_excerpt": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Systems debugging, API security, HMAC webhooks & zero-dependency engineering\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_level_up_coding&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Python in Plain English",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "focus": "Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Python in Plain English (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): [Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (89 ms).",
+        "body_excerpt": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_python_in_plain_english&utm_campaign=concurrent-multi-agent-writes-in-sqlite-wal-with&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      }
+    ],
+    "radar_threads": [
+      {
+        "community": "Hacker News",
+        "thread_type": "Show HN / Technical Benchmark",
+        "community_url": "https://news.ycombinator.com/submit",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "Show HN: Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors (100% Python Stdlib, 89 ms Sandbox Benchmark)",
+        "post_body": "Built and benchmarked a zero-dependency Python 3.11+ solution for zero-cost backend, sqlite wal queues & cron automation.\n\nKey finding: What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nVerified 2 isolated python3 -I test blocks in 89 ms. Full teardown and reproducible code: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/Python",
+        "thread_type": "Stdlib Benchmark & Reliability Discussion",
+        "community_url": "https://www.reddit.com/r/Python/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 89 ms, zero external packages).\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/LocalLLaMA",
+        "thread_type": "AI Agent Routing & Failover Guardrails",
+        "community_url": "https://www.reddit.com/r/LocalLLaMA/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 89 ms, zero external packages).\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/MachineLearning",
+        "thread_type": "Reproducible LLM Systems Reliability",
+        "community_url": "https://www.reddit.com/r/MachineLearning/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 89 ms, zero external packages).\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/backend",
+        "thread_type": "SQLite WAL Queues, Idempotency & Webhooks",
+        "community_url": "https://www.reddit.com/r/backend/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 89 ms, zero external packages).\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/programming",
+        "thread_type": "Zero-Dependency Production Teardown",
+        "community_url": "https://www.reddit.com/r/programming/",
+        "pillar": "pillar_b",
+        "pillar_label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
+        "headline": "[Zero-Cost Backend, SQLite WAL Queues & Cron Automation] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 89 ms, zero external packages).\n\nWhat actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE. This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 36/60\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      }
+    ]
+  }
+}

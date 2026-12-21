@@ -1,7 +1,7 @@
 # 30-Day Omnichannel Experiment Report (`2026-11-18` → `2026-12-18`)
 
-- **As-Of Date (`Asia/Colombo`):** `2026-12-20` (Day `30` / `30` · `0` days remaining)
-- **Verified Series Articles Built:** `35 / 30`
+- **As-Of Date (`Asia/Colombo`):** `2026-12-21` (Day `30` / `30` · `0` days remaining)
+- **Verified Series Articles Built:** `36 / 30`
 - **Total Net Revenue (Refunds Excluded):** `$0.00 USD` (`0` paid orders, `1` free leads, `0` refunded excluded)
 
 ---
@@ -21,15 +21,15 @@
 
 | Channel | Assets Ready | Views | Clicks | CTR | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `whop` | 35 | 37 | 0 | 0.0% | 1 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `patreon` | 35 | 42 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `blogger` | 35 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `devto` | 35 | 573 | 9 | 1.57% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `canonical_site` | 35 | 126 | 0 | 0.0% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `pinterest` | 35 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `medium` | 35 | 19 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `substack` | 35 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
-| `x` | 35 | 6 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `whop` | 36 | 37 | 0 | 0.0% | 1 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `patreon` | 36 | 42 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `blogger` | 36 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `devto` | 36 | 653 | 9 | 1.38% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `canonical_site` | 36 | 126 | 0 | 0.0% | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `pinterest` | 36 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `medium` | 36 | 19 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `substack` | 36 | 0 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
+| `x` | 36 | 6 | 0 | 0.0% | 0 | 0 | $0.00 | **NOT WORKING — PAUSE & REALLOCATE** |
 
 ---
 
@@ -37,9 +37,9 @@
 
 | Pillar Track | Verified Posts | Views | Clicks | Free Kits | Paid Orders | Net USD | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 15 | 402 | 7 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 11 | 223 | 1 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
-| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 9 | 178 | 1 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `pillar_a` (Fault-Tolerant AI & API Guardrails) | 15 | 432 | 7 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `pillar_b` (Zero-Cost Backend, SQLite WAL Queues & Cron Automation) | 12 | 263 | 1 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
+| `pillar_c` (Idempotent Webhooks & Double-Entry Ledger Teardowns) | 9 | 188 | 1 | 0 | 0 | $0.00 | **BOTTLENECK — KEEP CHANNEL, FIX CTA** |
 
 ---
 
@@ -47,15 +47,15 @@
 
 | Channel | Integration Mode | Live Remote / Staged | Missing Credentials | Root-Cause Diagnostic |
 | :--- | :--- | :--- | :--- | :--- |
-| `whop` | `LIVE_ACTIVE` | 36 / 35 | None | Top-of-funnel reach confirmed (37 views, 0 clicks, 1 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
-| `patreon` | `LIVE_ACTIVE` | 30 / 35 | None | Low reach & zero conversions (42 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
-| `blogger` | `UNCONFIGURED_DRY_RUN` | 0 / 35 | `BLOGGER_BLOG_ID`, `BLOGGER_REFRESH_TOKEN` | Running in dry_run mode (missing BLOGGER_BLOG_ID, BLOGGER_REFRESH_TOKEN). |
-| `devto` | `LIVE_ACTIVE` | 34 / 35 | None | Top-of-funnel reach confirmed (573 views, 9 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
-| `canonical_site` | `LIVE_ACTIVE` | 35 / 35 | None | Top-of-funnel reach confirmed (126 views, 0 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
-| `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 35 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
-| `medium` | `LIVE_ACTIVE` | 19 / 35 | None | Low reach & zero conversions (19 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
-| `substack` | `LIVE_ACTIVE` | 30 / 35 | None | Low reach & zero conversions (0 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
-| `x` | `LIVE_ACTIVE` | 6 / 35 | None | Low reach & zero conversions (6 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `whop` | `LIVE_ACTIVE` | 37 / 36 | None | Top-of-funnel reach confirmed (37 views, 0 clicks, 1 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
+| `patreon` | `LIVE_ACTIVE` | 30 / 36 | None | Low reach & zero conversions (42 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `blogger` | `UNCONFIGURED_DRY_RUN` | 0 / 36 | `BLOGGER_BLOG_ID`, `BLOGGER_REFRESH_TOKEN` | Running in dry_run mode (missing BLOGGER_BLOG_ID, BLOGGER_REFRESH_TOKEN). |
+| `devto` | `LIVE_ACTIVE` | 36 / 36 | None | Top-of-funnel reach confirmed (653 views, 9 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
+| `canonical_site` | `LIVE_ACTIVE` | 36 / 36 | None | Top-of-funnel reach confirmed (126 views, 0 clicks, 0 free downloads) with $0 paid checkout — keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA. |
+| `pinterest` | `UNCONFIGURED_DRY_RUN` | 0 / 36 | `PINTEREST_ACCESS_TOKEN`, `PINTEREST_BOARD_ID` | Running in dry_run mode (missing PINTEREST_ACCESS_TOKEN, PINTEREST_BOARD_ID). |
+| `medium` | `LIVE_ACTIVE` | 19 / 36 | None | Low reach & zero conversions (19 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `substack` | `LIVE_ACTIVE` | 30 / 36 | None | Low reach & zero conversions (0 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
+| `x` | `LIVE_ACTIVE` | 6 / 36 | None | Low reach & zero conversions (6 views, 0 clicks, 0 orders) — pause manual effort here if unchanged by Day 30 and reallocate to top channel. |
 
 ### Recommended Activation Steps
 - Run python3 autopilot.py sync-analytics && python3 autopilot.py sync-stores daily to ingest Whop Forum views, DEV.to views, and checkout conversions.
@@ -67,13 +67,13 @@
 
 | Tag | Verified Posts | Total Views | Avg Views / Post |
 | :--- | :--- | :--- | :--- |
+| `#automation` | `1` | `45` | `45.00` |
 | `#llm` | `1` | `45` | `45.00` |
 | `#tutorial` | `1` | `45` | `45.00` |
 | `#performance` | `2` | `81` | `40.50` |
-| `#automation` | `1` | `35` | `35.00` |
+| `#llms` | `1` | `39` | `39.00` |
 | `#architecture` | `8` | `239` | `29.88` |
-| `#llms` | `1` | `29` | `29.00` |
 
 ### Trend Harvester Directives
-- Double down on highest-velocity tags (#llm, #tutorial, #performance) via live DEV.to & HN trend harvesting.
+- Double down on highest-velocity tags (#automation, #llm, #tutorial) via live DEV.to & HN trend harvesting.
 - Auto-demoted low-CTR static tags (#fintech) below live AI/MCP/SQLite trending signals.

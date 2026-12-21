@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+  "description": "Day 36/60 of 30 Days of Zero-Cost Production Python & AI Reliability: What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite\u2014and eliminating `OperationalError: database is locked` with `WAL` + `BEGIN IMMEDIATE`. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 89.47 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #ai #agents",
+  "alt_text": "1000x1500 technical infographic for Day 36 of 60 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors \u2014 verified in Python 3.11+ stdlib sandbox (869 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/pinterest_pin.svg",
+  "png_size_bytes": 10751,
+  "png_sha256": "64d9e2ff0956d02664aad2f05e63d73fb9e8323591cc76e185efc877692c3f61",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14336
+  }
+}
