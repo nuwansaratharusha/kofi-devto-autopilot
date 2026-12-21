@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-21T05:31:56Z",
+  "generated_at": "2026-12-21T15:45:53Z",
   "date_colombo": "2026-12-21",
   "offline": false,
-  "verified_articles": 35,
+  "verified_articles": 36,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,24 +11,51 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 74,
-      "posts_matched": 35,
+      "remote_posts_checked": 76,
+      "posts_matched": 36,
       "views_total": 37,
       "engagement_total": 0,
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 7,
+      "inserted": 0,
       "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
+      {
+        "pillar": "pillar_c",
+        "blueprint_key": "pillar_c_ai_api_abuse_guard",
+        "title": "Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/ipaddress.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
+      {
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_multi_agent_sqlite_wal",
+        "title": "Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/wal.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
@@ -40,39 +67,21 @@
       },
       {
         "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_canary_shadow_scoring",
-        "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/subprocess.html",
         "score": 0,
-        "composite_score": 65.713
+        "composite_score": 98.2762
       },
       {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
-        "source": "github_rest",
-        "source_url": "https://github.com/langgenius/dify",
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_fts5_bm25_hybrid_search",
+        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/fts5.html",
         "score": 0,
-        "composite_score": 54.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "AI Agent Guardrails: The Caf\u00e9's New Barista Did Exactly What It Was Told",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
-        "score": 0,
-        "composite_score": 52.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
-        "source": "github_rest",
-        "source_url": "https://github.com/Panniantong/Agent-Reach",
-        "score": 0,
-        "composite_score": 52.0
+        "composite_score": 95.1611
       }
     ]
   },
@@ -84,43 +93,43 @@
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
         "articles_count": 15,
-        "views": 402,
+        "views": 432,
         "clicks": 7,
         "engagement": 7,
-        "ctr_pct": 1.74,
+        "ctr_pct": 1.62,
         "net_usd": 0.0,
-        "live_trend_candidates": 15,
-        "market_demand_share_pct": 100.0
+        "live_trend_candidates": 9,
+        "market_demand_share_pct": 53.8
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
-        "articles_count": 11,
-        "views": 223,
+        "articles_count": 12,
+        "views": 263,
         "clicks": 1,
         "engagement": 1,
-        "ctr_pct": 0.45,
+        "ctr_pct": 0.38,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 23.3
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
         "articles_count": 9,
-        "views": 178,
+        "views": 188,
         "clicks": 1,
         "engagement": 1,
-        "ctr_pct": 0.56,
+        "ctr_pct": 0.53,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 23.0
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 573,
+        "views": 653,
         "clicks": 9,
         "reactions": 5,
         "comments": 4
@@ -171,6 +180,13 @@
         "clicks": 0
       },
       {
+        "slug": "eliminating-overlapping-cron-double-execution-with-sqlite-wal-leases-and-b373d4",
+        "series_day": 5,
+        "title": "Eliminating Overlapping Cron Double-Execution With SQLite WAL Leases and Stale-Lock Takeover",
+        "views": 45,
+        "clicks": 0
+      },
+      {
         "slug": "one-unprotected-ai-endpoint-can-drain-your-api-budget-overnight-0f1817",
         "series_day": 29,
         "title": "One Unprotected AI Endpoint Can Drain Your API Budget Overnight: Per-Key Token Ceilings and AIMD Rate Control in Python",
@@ -189,13 +205,6 @@
         "series_day": 13,
         "title": "Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
         "views": 42,
-        "clicks": 0
-      },
-      {
-        "slug": "content-addressed-sqlite-wal-caching-for-deterministic-tool-embedding-deduplication-17c709",
-        "series_day": 25,
-        "title": "Content-Addressed SQLite WAL Caching for Deterministic Tool & Embedding Deduplication",
-        "views": 39,
         "clicks": 0
       }
     ],
@@ -217,20 +226,20 @@
         "ctr_pct": 1.96
       },
       {
+        "slug": "shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3",
+        "series_day": 27,
+        "title": "One Leaky MCP Tool Subprocess Can Freeze Your AI Agent: Hardening Stdio JSON-RPC in Python",
+        "views": 39,
+        "clicks": 1,
+        "ctr_pct": 2.56
+      },
+      {
         "slug": "mcp-stdio-json-rpc-sandboxing-and-tool-call-guardrails-in-665f39",
         "series_day": 32,
         "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
         "views": 36,
         "clicks": 1,
         "ctr_pct": 2.78
-      },
-      {
-        "slug": "shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3",
-        "series_day": 27,
-        "title": "One Leaky MCP Tool Subprocess Can Freeze Your AI Agent: Hardening Stdio JSON-RPC in Python",
-        "views": 29,
-        "clicks": 1,
-        "ctr_pct": 3.45
       },
       {
         "slug": "eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42",
@@ -242,44 +251,44 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.8% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
     "date": "2026-12-21",
-    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 35,
+    "checked_posts": 36,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 35,
-      "posts_total": 35
+      "posts_passed": 36,
+      "posts_total": 36
     }
   },
   "indexnow": {
-    "ok": true,
-    "status": "unchanged_cached",
+    "ok": false,
+    "status": "error",
     "status_code": 0,
     "submitted": 0,
-    "url_count": 39,
+    "url_count": 40,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 15,
+    "cycle_num": 16,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "4h 27m",
+    "countdown_short": "18h 13m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }
