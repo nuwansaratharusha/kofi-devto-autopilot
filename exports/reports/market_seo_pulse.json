@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:45:53Z",
+  "generated_at": "2026-12-21T17:45:30Z",
   "date_colombo": "2026-12-21",
   "offline": false,
   "verified_articles": 36,
@@ -18,16 +18,7 @@
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "The read operation timed out"
   },
   "trend_research": {
     "raw_count": 0,
@@ -286,7 +277,7 @@
     "cycle_num": 16,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "18h 13m",
+    "countdown_short": "16h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

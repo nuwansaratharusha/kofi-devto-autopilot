@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `56-354` impressions (base `142`), `3-26` est. clicks (base `9`), `+0-15` new followers (base `+6`)
+- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `50-316` impressions (base `128`), `3-24` est. clicks (base `8`), `+0-14` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Can you prove why your AI declined a customer? (100 pts · 144 comments)
+### 1. [DEV.to #ai] Can you prove why your AI declined a customer? (100 pts · 143 comments)
 - Open Thread: https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/)
 ```
 
-### 2. [DEV.to #ai] I got tired of my AI chatbot either knowing too much or too little about my project (82 pts · 35 comments)
+### 2. [DEV.to #ai] I got tired of my AI chatbot either knowing too much or too little about my project (83 pts · 35 comments)
 - Open Thread: https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,7 +59,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead (33 pts · 48 comments)
+### 3. [DEV.to #ai] Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead (35 pts · 57 comments)
 - Open Thread: https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -70,8 +70,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] To Ship or Not to Ship... Not Quite (44 pts · 23 comments)
-- Open Thread: https://dev.to/earlgreyhot1701d/to-ship-or-not-to-ship-not-quite-g34
+### 4. [DEV.to #python] The Startup Café Weekly ☕ Edition 2, pull up a chair (44 pts · 29 comments)
+- Open Thread: https://dev.to/startupcafe/the-startup-cafe-weekly-edition-2-pull-up-a-chair-306n
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 5. [DEV.to #python] The Startup Café Weekly ☕ Edition 2, pull up a chair (44 pts · 21 comments)
-- Open Thread: https://dev.to/startupcafe/the-startup-cafe-weekly-edition-2-pull-up-a-chair-306n
+### 5. [DEV.to #ai] To Ship or Not to Ship... Not Quite (44 pts · 23 comments)
+- Open Thread: https://dev.to/earlgreyhot1701d/to-ship-or-not-to-ship-not-quite-g34
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
