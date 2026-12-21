@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `50-316` impressions (base `128`), `3-24` est. clicks (base `8`), `+0-14` new followers (base `+6`)
+- **24h Reach Forecast (`16.1h` until 3:30 PM IST):** `49-314` impressions (base `127`), `3-24` est. clicks (base `8`), `+0-14` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -70,7 +70,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #python] The Startup Café Weekly ☕ Edition 2, pull up a chair (44 pts · 29 comments)
+### 4. [DEV.to #python] The Startup Café Weekly ☕ Edition 2, pull up a chair (44 pts · 30 comments)
 - Open Thread: https://dev.to/startupcafe/the-startup-cafe-weekly-edition-2-pull-up-a-chair-306n
 - Reply Angle (ZERO-LINK Profile Magnet):
 
