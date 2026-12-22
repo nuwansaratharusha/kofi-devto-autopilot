@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T17:53:17Z",
-  "date_colombo": "2026-12-21",
+  "generated_at": "2026-12-22T02:07:39Z",
+  "date_colombo": "2026-12-22",
   "offline": false,
   "verified_articles": 36,
   "rebuilt_site": false,
@@ -24,7 +24,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 3,
+      "inserted": 8,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -45,7 +45,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid",
         "score": 0,
-        "composite_score": 65.713
+        "composite_score": 66.4876
       },
       {
         "pillar": "pillar_a",
@@ -59,18 +59,18 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
-        "source": "github_rest",
-        "source_url": "https://github.com/Panniantong/Agent-Reach",
+        "title": "AI Agent Guardrails: The Caf\u00e9's New Barista Did Exactly What It Was Told",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
         "score": 0,
         "composite_score": 52.0
       },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "browser-use/browser-use: Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1",
+        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
         "source": "github_rest",
-        "source_url": "https://github.com/browser-use/browser-use",
+        "source_url": "https://github.com/Panniantong/Agent-Reach",
         "score": 0,
         "composite_score": 52.0
       }
@@ -89,8 +89,8 @@
         "engagement": 7,
         "ctr_pct": 1.62,
         "net_usd": 0.0,
-        "live_trend_candidates": 15,
-        "market_demand_share_pct": 100.0
+        "live_trend_candidates": 14,
+        "market_demand_share_pct": 93.5
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -101,8 +101,8 @@
         "engagement": 1,
         "ctr_pct": 0.38,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 1,
+        "market_demand_share_pct": 6.5
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -242,13 +242,13 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.5% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
@@ -267,9 +267,9 @@
   },
   "indexnow": {
     "ok": true,
-    "status": "submitted",
-    "status_code": 200,
-    "submitted": 40,
+    "status": "unchanged_cached",
+    "status_code": 0,
+    "submitted": 0,
     "url_count": 40,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
@@ -277,7 +277,7 @@
     "cycle_num": 16,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "16h 06m",
+    "countdown_short": "7h 52m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
