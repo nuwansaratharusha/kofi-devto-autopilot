@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`22.5h` until 3:30 PM IST):** `69-443` impressions (base `177`), `3-32` est. clicks (base `12`), `+0-18` new followers (base `+6`)
+- **24h Reach Forecast (`17.5h` until 3:30 PM IST):** `54-345` impressions (base `138`), `3-25` est. clicks (base `9`), `+0-15` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,8 +36,8 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I got tired of my AI chatbot either knowing too much or too little about my project (85 pts · 40 comments)
-- Open Thread: https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf
+### 1. [DEV.to #ai] The Third Cup: My Build Passed, My First Video Didn't (68 pts · 42 comments)
+- Open Thread: https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/)
 ```
 
-### 2. [DEV.to #ai] The Third Cup: My Build Passed, My First Video Didn't (68 pts · 41 comments)
-- Open Thread: https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc
+### 2. [DEV.to #ai] ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎 (59 pts · 32 comments)
+- Open Thread: https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] My Agent Ran for 3 Hours, Opened 12 Loops, and the Summary Forgot the Commit Hash (21 pts · 39 comments)
-- Open Thread: https://dev.to/debashish_ghosal/my-agent-ran-for-3-hours-opened-12-loops-and-the-summary-forgot-the-commit-hash-43km
+### 3. [DEV.to #ai] 12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language (42 pts · 33 comments)
+- Open Thread: https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,19 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 4. [DEV.to #ai] 12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language (36 pts · 29 comments)
-- Open Thread: https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h
+### 4. [DEV.to #python] How I Reduced 2.7 Million Database Queries to 1,386 Without Changing a Single Decision (18 pts · 39 comments)
+- Open Thread: https://dev.to/sneha_kumari/how-i-reduced-27-million-database-queries-to-1386-without-changing-a-single-decision-1eg4
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
+
+1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
+2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
+```
+
+### 5. [DEV.to #python] My phone felt the microwave running. My agent read the numbers and said it didn't know. (37 pts · 28 comments)
+- Open Thread: https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -78,16 +89,6 @@ Two production rules that save MCP stdio servers from silent breakage:
 
 1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
-```
-
-### 5. [DEV.to #python] My phone felt the microwave running. My agent read the numbers and said it didn't know. (36 pts · 27 comments)
-- Open Thread: https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
-
-Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)

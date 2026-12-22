@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T10:02:43Z",
+  "generated_at": "2026-12-22T16:32:14Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -179,18 +179,18 @@
       "posts_prepared": 37,
       "posts_remote_id_logged": 37,
       "views": 663,
-      "clicks": 10,
-      "ctr_pct": 1.51,
+      "clicks": 11,
+      "ctr_pct": 1.66,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (663 views, 10 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (663 views, 11 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (663 views, 10 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (663 views, 11 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -320,14 +320,14 @@
       "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
       "articles_verified": 10,
       "views": 188,
-      "clicks": 1,
-      "ctr_pct": 0.53,
+      "clicks": 2,
+      "ctr_pct": 1.06,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (188 views, 1 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (188 views, 2 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     }
   },
   "diagnostics": {
@@ -385,8 +385,8 @@
         "posts_prepared": 37,
         "posts_remote_id_logged": 37,
         "views": 663,
-        "clicks": 10,
-        "diagnostic_note": "Top-of-funnel reach confirmed (663 views, 10 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "clicks": 11,
+        "diagnostic_note": "Top-of-funnel reach confirmed (663 views, 11 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",

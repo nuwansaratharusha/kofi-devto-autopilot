@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:30:41Z",
+  "generated_at": "2026-12-22T16:31:09Z",
   "date_colombo": "2026-12-22",
   "offline": false,
   "verified_articles": 37,
@@ -34,7 +34,7 @@
     "scored_count": 15,
     "persisted_count": {
       "inserted": 4,
-      "boosted": 1,
+      "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
@@ -118,9 +118,9 @@
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
         "articles_count": 10,
         "views": 188,
-        "clicks": 1,
-        "engagement": 1,
-        "ctr_pct": 0.53,
+        "clicks": 2,
+        "engagement": 2,
+        "ctr_pct": 1.06,
         "net_usd": 0.0,
         "live_trend_candidates": 0,
         "market_demand_share_pct": 0.0
@@ -130,8 +130,8 @@
     "channel_totals": {
       "devto": {
         "views": 663,
-        "clicks": 10,
-        "reactions": 6,
+        "clicks": 11,
+        "reactions": 7,
         "comments": 4
       },
       "patreon": {
@@ -258,7 +258,7 @@
   },
   "radar": {
     "date": "2026-12-22",
-    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
@@ -276,9 +276,9 @@
   },
   "indexnow": {
     "ok": true,
-    "status": "submitted",
-    "status_code": 200,
-    "submitted": 41,
+    "status": "unchanged_cached",
+    "status_code": 0,
+    "submitted": 0,
     "url_count": 41,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
@@ -286,9 +286,9 @@
     "cycle_num": 17,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "22h 29m",
+    "countdown_short": "17h 27m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }
