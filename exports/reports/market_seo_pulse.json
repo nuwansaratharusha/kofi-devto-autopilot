@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T02:07:39Z",
+  "generated_at": "2026-12-22T11:30:41Z",
   "date_colombo": "2026-12-22",
   "offline": false,
-  "verified_articles": 36,
+  "verified_articles": 37,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,21 +11,30 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 76,
-      "posts_matched": 36,
+      "remote_posts_checked": 78,
+      "posts_matched": 37,
       "views_total": 37,
       "engagement_total": 0,
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 8,
-      "boosted": 0,
+      "inserted": 4,
+      "boosted": 1,
       "demoted_static": 0
     },
     "top_signals": [
@@ -84,30 +93,30 @@
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
         "articles_count": 15,
-        "views": 432,
+        "views": 442,
         "clicks": 7,
         "engagement": 7,
-        "ctr_pct": 1.62,
+        "ctr_pct": 1.58,
         "net_usd": 0.0,
-        "live_trend_candidates": 14,
-        "market_demand_share_pct": 93.5
+        "live_trend_candidates": 15,
+        "market_demand_share_pct": 100.0
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 12,
         "views": 263,
-        "clicks": 1,
-        "engagement": 1,
-        "ctr_pct": 0.38,
+        "clicks": 2,
+        "engagement": 2,
+        "ctr_pct": 0.76,
         "net_usd": 0.0,
-        "live_trend_candidates": 1,
-        "market_demand_share_pct": 6.5
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
-        "articles_count": 9,
+        "articles_count": 10,
         "views": 188,
         "clicks": 1,
         "engagement": 1,
@@ -120,9 +129,9 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 653,
-        "clicks": 9,
-        "reactions": 5,
+        "views": 663,
+        "clicks": 10,
+        "reactions": 6,
         "comments": 4
       },
       "patreon": {
@@ -242,7 +251,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.5% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -254,30 +263,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 36,
+    "checked_posts": 37,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 36,
-      "posts_total": 36
+      "posts_passed": 37,
+      "posts_total": 37
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 40,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 41,
+    "url_count": 41,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 16,
+    "cycle_num": 17,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "7h 52m",
+    "countdown_short": "22h 29m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
