@@ -59,6 +59,7 @@
 - [[Day 34/60] Stateless Offline Digital Product License Verification With Canonical Signed Claims](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/): Issuing compact, URL-safe signed entitlement tokens for CLI & desktop toolkits that verify offline in microseconds without phoning home on every run.
 - [[Day 35/60] Idle-Chunk SSE Streaming Watchdogs and Partial JSON Recovery for LLM Routers](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
 - [[Day 36/60] Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/): What actually happens when 10 parallel Python AI agents write shared memory and claim tasks in SQLite—and eliminating OperationalError: database is locked with WAL + BEGIN IMMEDIATE.
+- [[Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a/): Preventing delayed order.created webhooks from overwriting settled order.paid or order.refunded records using monotonic SQLite state-rank guards.
 
 ## Full Article Dossiers
 
@@ -709,3 +710,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 89.5 ms across 869 prose words.
   - Q: How does this dispatch connect to the SQLite & Queues pillar?
     A: It is Day 36/60 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/concurrent-multi-agent-writes-in-sqlite-wal-without-database-locked-c7d23b/ with sibling patterns linked in the topic cluster.
+
+### [Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a/
+- Interactive Reader URL: https://faultlessai.whop.site/article/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a
+- Pillar: Idempotent Webhooks & Double-Entry Ledger Teardowns (pillar_c)
+- Series Position: Day 37/60
+- Tags: python, api, fintech, architecture
+- Metrics: 833 words | 2 verified blocks | 61.7 ms
+- Summary: Preventing delayed order.created webhooks from overwriting settled order.paid or order.refunded records using monotonic SQLite state-rank guards — Payment gateways dispatch order.created, order.paid, and order.refunded across distributed worker pools. In real traffic, order.created routinely hits a transient TCP stall and arrives 4 seconds after...
+- FAQs:
+  - Q: What production reliability failure does [Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards address?
+    A: Preventing delayed order.created webhooks from overwriting settled order.paid or order.refunded records using monotonic SQLite state-rank guards — Payment gateways dispatch order.created, order.paid, and order.refunded across distributed worker pools. In real traffic, order.created routinely hits a transient TCP stall and arrives 4 seconds after... This guide is part of the Idempotent Webhooks & Double-Entry Ledger Teardowns track (Day 37/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 61.7 ms across 833 prose words.
+  - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
+    A: It is Day 37/60 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a/ with sibling patterns linked in the topic cluster.

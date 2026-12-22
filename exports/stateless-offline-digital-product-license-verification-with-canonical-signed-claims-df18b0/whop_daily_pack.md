@@ -22,7 +22,7 @@ Today's lab tackles Issuing compact, URL-safe signed entitlement tokens for CLI 
 
 What we verified inside an isolated `python3 -I` sandbox (103.85 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (36/60 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (37/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/stateless-offline-digital-product-license-verification-with-canonical-signed-claims-df18b0/

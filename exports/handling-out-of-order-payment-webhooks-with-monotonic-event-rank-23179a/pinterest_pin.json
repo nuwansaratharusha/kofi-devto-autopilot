@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards",
+  "description": "Day 37/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Preventing delayed order.created webhooks from overwriting settled order.paid or order.refunded records using monotonic SQLite state-rank guards. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 61.66 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #api #fintech #architecture",
+  "alt_text": "1000x1500 technical infographic for Day 37 of 60 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards \u2014 verified in Python 3.11+ stdlib sandbox (833 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a/pinterest_pin.svg",
+  "png_size_bytes": 10846,
+  "png_sha256": "b2fd595e783f9641b12e9557bed14f1ae31380a93f4ff69e0d2bfc26a1ff558b",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14464
+  }
+}

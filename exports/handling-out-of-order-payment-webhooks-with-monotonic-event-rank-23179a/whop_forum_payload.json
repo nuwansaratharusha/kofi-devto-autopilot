@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank...",
+  "content": "**[Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards**\n*Track: Idempotent Webhooks & Double-Entry Ledger Teardowns \u00b7 833 words \u00b7 2 Python 3.11+ blocks verified in 61.66 ms*\n\nPreventing delayed order.created webhooks from overwriting settled order.paid or order.refunded records using monotonic SQLite state-rank guards.\n\n- **Read Full Ordered Tutorial (`Day 37/60`):** https://faultlessai.whop.site/article/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day37&slug=handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}
