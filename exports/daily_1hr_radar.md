@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`0.2h` until 3:30 PM IST):** `0-2` impressions (base `0`), `0-3` est. clicks (base `0`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`22.6h` until 3:30 PM IST):** `70-446` impressions (base `179`), `3-33` est. clicks (base `12`), `+0-18` new followers (base `+7`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -59,7 +59,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (39 pts · 45 comments)
+### 3. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (41 pts · 46 comments)
 - Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. (24 pts · 29 comments)
+### 5. [DEV.to #python] Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. (26 pts · 30 comments)
 - Open Thread: https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o
 - Reply Angle (ZERO-LINK Profile Magnet):
 
