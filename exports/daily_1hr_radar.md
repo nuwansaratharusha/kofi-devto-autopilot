@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`9.5h` until 3:30 PM IST):** `30-187` impressions (base `76`), `1-14` est. clicks (base `5`), `+0-8` new followers (base `+3`)
+- **24h Reach Forecast (`6.2h` until 3:30 PM IST):** `19-121` impressions (base `48`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/)
 ```
 
-### 2. [DEV.to #ai] ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎 (60 pts · 33 comments)
+### 2. [DEV.to #ai] ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎 (61 pts · 35 comments)
 - Open Thread: https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,7 +59,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] 12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language (44 pts · 34 comments)
+### 3. [DEV.to #ai] 12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language (44 pts · 36 comments)
 - Open Thread: https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +69,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 4. [DEV.to #python] My phone felt the microwave running. My agent read the numbers and said it didn't know. (37 pts · 31 comments)
-- Open Thread: https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c
+### 4. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (36 pts · 36 comments)
+- Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (35 pts · 28 comments)
-- Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
+### 5. [DEV.to #python] My phone felt the microwave running. My agent read the numbers and said it didn't know. (36 pts · 31 comments)
+- Open Thread: https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
