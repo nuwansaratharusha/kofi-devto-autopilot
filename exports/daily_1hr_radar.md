@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.2h` until 3:30 PM IST):** `19-121` impressions (base `48`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`0.2h` until 3:30 PM IST):** `0-2` impressions (base `0`), `0-3` est. clicks (base `0`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Preventing delayed order.created webhooks from overwriting settled order.paid or order.refunded records using monotonic SQLite state-rank guards.
+Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.
 
-Just verified [Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate Quotas] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 37/60] Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards. Verified 2 python3 -I blocks in 62 ms, zero...
+1/2 [Day 38/60] Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate Quotas. Verified 2 python3 -I blocks in 36 ms, zero...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/
 
-2/2 Preventing delayed order.created webhooks from overwriting settled order.paid or...
+2/2 Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day37&slug=handling-out-of-order-pa&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day38&slug=adaptive-aimd-concurrenc&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] The Third Cup: My Build Passed, My First Video Didn't (72 pts · 47 comments)
+### 1. [DEV.to #ai] The Third Cup: My Build Passed, My First Video Didn't (74 pts · 49 comments)
 - Open Thread: https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -46,10 +46,10 @@ Two subtle failure modes bite hard here in production Python:
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/idle-chunk-sse-streaming-watchdogs-and-partial-json-recovery-for-0c388c/)
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
 ```
 
-### 2. [DEV.to #ai] ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎 (61 pts · 35 comments)
+### 2. [DEV.to #ai] ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎 (62 pts · 42 comments)
 - Open Thread: https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] 12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language (44 pts · 36 comments)
-- Open Thread: https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h
+### 3. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (39 pts · 45 comments)
+- Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 4. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (36 pts · 36 comments)
-- Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
+### 4. [DEV.to #python] My phone felt the microwave running. My agent read the numbers and said it didn't know. (36 pts · 32 comments)
+- Open Thread: https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] My phone felt the microwave running. My agent read the numbers and said it didn't know. (36 pts · 31 comments)
-- Open Thread: https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c
+### 5. [DEV.to #python] Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. (24 pts · 29 comments)
+- Open Thread: https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -137,13 +137,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Focus on multi-agent SQLite state contention, AIMD 429 control, or MCP tool sandboxing; zero commercial links in the Reddit post itself.
 
 ```text
-Title Idea: Handling Out-of-Order Payment Webhooks With Monotonic Event-Rank State Guards (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate Quotas (Pure Python 3.11+ Stdlib Benchmark)
 
-Preventing delayed order.created webhooks from overwriting settled order.paid or order.refunded records using monotonic SQLite state-rank guards.
+Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/handling-out-of-order-payment-webhooks-with-monotonic-event-rank-23179a/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-23
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-23
 ```

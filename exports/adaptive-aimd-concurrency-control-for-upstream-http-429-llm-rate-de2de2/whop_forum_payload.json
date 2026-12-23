@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 38/60] Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate...",
+  "content": "**[Day 38/60] Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate Quotas**\n*Track: Fault-Tolerant AI & API Guardrails \u00b7 796 words \u00b7 2 Python 3.11+ blocks verified in 35.69 ms*\n\nReplacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.\n\n- **Read Full Ordered Tutorial (`Day 38/60`):** https://faultlessai.whop.site/article/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day38&slug=adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}

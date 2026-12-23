@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 38/60] Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate Quotas",
+  "description": "Day 38/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 35.69 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #api #ai #devops",
+  "alt_text": "1000x1500 technical infographic for Day 38 of 60 (Fault-Tolerant AI & API Guardrails): Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate Quotas \u2014 verified in Python 3.11+ stdlib sandbox (796 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/pinterest_pin.svg",
+  "png_size_bytes": 10602,
+  "png_sha256": "7c5c79f16cacf00a5747e717952f90e0fad02a6eec3733e014ec540a8943cf75",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14136
+  }
+}
