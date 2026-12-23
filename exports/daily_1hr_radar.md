@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `64-401` impressions (base `161`), `3-29` est. clicks (base `11`), `+0-17` new followers (base `+6`)
+- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `56-360` impressions (base `144`), `3-26` est. clicks (base `9`), `+0-15` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,31 +36,31 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] The Third Cup: My Build Passed, My First Video Didn't (74 pts · 49 comments)
-- Open Thread: https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc
+### 1. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (49 pts · 64 comments)
+- Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
 - Reply Angle (Includes 1 Canonical Benchmark Link):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
+```
+
+### 2. [DEV.to #ai] ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎 (62 pts · 44 comments)
+- Open Thread: https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib
+- Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
 ```
 
-### 2. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (46 pts · 57 comments)
-- Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-```
-
-### 3. [DEV.to #ai] ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎 (62 pts · 42 comments)
-- Open Thread: https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib
+### 3. [DEV.to #python] Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. (27 pts · 37 comments)
+- Open Thread: https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] My phone felt the microwave running. My agent read the numbers and said it didn't know. (36 pts · 34 comments)
-- Open Thread: https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c
+### 4. [DEV.to #ai] Why AI Makes Solo Devs Faster but Teams Slower (37 pts · 19 comments)
+- Open Thread: https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. (26 pts · 35 comments)
-- Open Thread: https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o
+### 5. [DEV.to #ai] I run four agents from four files. Here is every line of the setup. (10 pts · 14 comments)
+- Open Thread: https://dev.to/shubham399/i-run-four-agents-from-four-files-here-is-every-line-of-the-setup-56og
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text

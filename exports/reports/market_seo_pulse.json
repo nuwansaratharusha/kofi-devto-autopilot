@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:45:41Z",
+  "generated_at": "2026-12-23T15:45:34Z",
   "date_colombo": "2026-12-23",
   "offline": false,
   "verified_articles": 38,
@@ -49,15 +49,6 @@
       },
       {
         "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_canary_shadow_scoring",
-        "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid",
-        "score": 0,
-        "composite_score": 66.4876
-      },
-      {
-        "pillar": "pillar_a",
         "blueprint_key": "pillar_a_canonical_prompt_cache",
         "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
         "source": "arxiv_atom",
@@ -82,6 +73,15 @@
         "source_url": "https://github.com/langgenius/dify",
         "score": 0,
         "composite_score": 54.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "AI Agent Guardrails: The Caf\u00e9's New Barista Did Exactly What It Was Told",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+        "score": 0,
+        "composite_score": 52.0
       }
     ]
   },
@@ -99,7 +99,7 @@
         "ctr_pct": 1.58,
         "net_usd": 0.0,
         "live_trend_candidates": 14,
-        "market_demand_share_pct": 93.4
+        "market_demand_share_pct": 93.0
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -111,7 +111,7 @@
         "ctr_pct": 0.76,
         "net_usd": 0.0,
         "live_trend_candidates": 1,
-        "market_demand_share_pct": 6.6
+        "market_demand_share_pct": 7.0
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -251,7 +251,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.4% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.0% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -286,7 +286,7 @@
     "cycle_num": 18,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "20h 12m",
+    "countdown_short": "18h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
