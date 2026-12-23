@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T11:26:40Z",
-  "evaluated_at_utc": "2026-12-23T11:26:40Z",
-  "evaluated_at_colombo": "Dec 23, 2026 \u00b7 4:56 PM IST",
+  "updated_at": "2026-12-23T18:58:24Z",
+  "evaluated_at_utc": "2026-12-23T18:58:24Z",
+  "evaluated_at_colombo": "Dec 24, 2026 \u00b7 12:28 AM IST",
   "timezone": "Asia/Colombo",
   "cutoff_label": "3:30 PM Asia/Colombo",
   "anchor_start_iso": "2026-12-06T15:30:00+05:30",
@@ -15,9 +15,9 @@
     "window_end_label": "Dec 24, 2026 \u00b7 3:30 PM IST",
     "window_label": "Dec 23 \u00b7 3:30 PM \u2192 Dec 24 \u00b7 3:30 PM IST",
     "cutoff_epoch_ms": 1798106400000,
-    "seconds_remaining": 81199,
-    "countdown_hms": "22h 33m 19s",
-    "countdown_short": "22h 33m",
+    "seconds_remaining": 54095,
+    "countdown_hms": "15h 01m 35s",
+    "countdown_short": "15h 01m",
     "paid_orders": 0,
     "free_orders": 0,
     "gross_usd": 0.0,
@@ -489,11 +489,11 @@
     "badge_class": "badge-warn"
   },
   "reach_forecast": {
-    "evaluated_at_utc": "2026-12-23T11:26:40Z",
+    "evaluated_at_utc": "2026-12-23T18:58:24Z",
     "cutoff_label": "3:30 PM Asia/Colombo",
     "window_end_label": "Dec 24, 2026 \u00b7 3:30 PM IST",
-    "hours_remaining": 22.56,
-    "window_scale": 0.94,
+    "hours_remaining": 15.03,
+    "window_scale": 0.6262,
     "observed_baseline": {
       "verified_articles": 38,
       "total_views": 893,
@@ -523,21 +523,21 @@
         "observed_views": 663,
         "observed_clicks": 11,
         "impressions": {
-          "conservative": 19,
-          "base": 38,
-          "upside": 83
+          "conservative": 13,
+          "base": 25,
+          "upside": 55
         },
         "clicks": {
           "conservative": 0,
-          "base": 1,
-          "upside": 4
+          "base": 0,
+          "upside": 2
         },
         "new_followers": {
           "conservative": 0,
-          "base": 2,
-          "upside": 3
+          "base": 1,
+          "upside": 2
         },
-        "expected_paid_orders_base": 0.018,
+        "expected_paid_orders_base": 0.0,
         "rationale": "38 live posts (663 cumulative views, 11 clicks); 1x/day flagship tag feed discovery."
       },
       {
@@ -548,21 +548,21 @@
         "observed_views": 37,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 7,
-          "base": 20,
-          "upside": 50
+          "conservative": 5,
+          "base": 13,
+          "upside": 33
         },
         "clicks": {
           "conservative": 1,
-          "base": 3,
-          "upside": 8
+          "base": 2,
+          "upside": 5
         },
         "new_followers": {
           "conservative": 0,
           "base": 1,
-          "upside": 3
+          "upside": 2
         },
-        "expected_paid_orders_base": 0.175,
+        "expected_paid_orders_base": 0.13,
         "rationale": "38 forum dispatches + 4 catalog SKUs (1 free lead); high buyer-intent clicks."
       },
       {
@@ -573,21 +573,21 @@
         "observed_views": 42,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 7,
-          "base": 17,
-          "upside": 33
+          "conservative": 5,
+          "base": 11,
+          "upside": 22
         },
         "clicks": {
           "conservative": 1,
-          "base": 2,
-          "upside": 4
+          "base": 1,
+          "upside": 3
         },
         "new_followers": {
           "conservative": 0,
           "base": 1,
           "upside": 2
         },
-        "expected_paid_orders_base": 0.13,
+        "expected_paid_orders_base": 0.065,
         "rationale": "30 posts + 29 warm followers; highest 24h conversion leverage via flagship post."
       },
       {
@@ -598,19 +598,19 @@
         "observed_views": 0,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 8,
-          "base": 19,
-          "upside": 50
+          "conservative": 5,
+          "base": 13,
+          "upside": 33
         },
         "clicks": {
           "conservative": 0,
           "base": 1,
-          "upside": 4
+          "upside": 3
         },
         "new_followers": {
           "conservative": 0,
           "base": 1,
-          "upside": 3
+          "upside": 2
         },
         "expected_paid_orders_base": 0.025,
         "rationale": "30 archive issues; 1 daily Substack Note drives non-follower profile visits."
@@ -623,14 +623,14 @@
         "observed_views": 19,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 6,
-          "base": 18,
-          "upside": 50
+          "conservative": 4,
+          "base": 12,
+          "upside": 33
         },
         "clicks": {
           "conservative": 0,
           "base": 1,
-          "upside": 4
+          "upside": 2
         },
         "new_followers": {
           "conservative": 0,
@@ -648,9 +648,9 @@
         "observed_views": 126,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 4,
-          "base": 11,
-          "upside": 31
+          "conservative": 3,
+          "base": 8,
+          "upside": 21
         },
         "clicks": {
           "conservative": 0,
@@ -673,39 +673,39 @@
         "observed_views": 6,
         "observed_clicks": 0,
         "impressions": {
-          "conservative": 19,
-          "base": 56,
-          "upside": 149
+          "conservative": 13,
+          "base": 38,
+          "upside": 100
         },
         "clicks": {
           "conservative": 1,
-          "base": 3,
-          "upside": 7
+          "base": 2,
+          "upside": 4
         },
         "new_followers": {
           "conservative": 0,
           "base": 1,
-          "upside": 4
+          "upside": 2
         },
-        "expected_paid_orders_base": 0.075,
+        "expected_paid_orders_base": 0.05,
         "rationale": "Fresh X sign-in + pinned 2-post zero-hashtag thread + 2-3 stdlib replies; cold-start discovery."
       }
     ],
     "totals": {
       "impressions": {
-        "conservative": 70,
-        "base": 179,
-        "upside": 446
+        "conservative": 48,
+        "base": 120,
+        "upside": 297
       },
       "clicks": {
         "conservative": 3,
-        "base": 12,
-        "upside": 33
+        "base": 8,
+        "upside": 21
       },
       "new_followers": {
         "conservative": 0,
-        "base": 7,
-        "upside": 18
+        "base": 6,
+        "upside": 13
       }
     },
     "conversion_math": {
@@ -729,21 +729,21 @@
         "upside": 2355
       },
       "expected_paid_orders": {
-        "conservative": 0.147,
-        "base": 0.458,
-        "upside": 1.168
+        "conservative": 0.098,
+        "base": 0.305,
+        "upside": 0.778
       },
       "hit_1usd_probability_pct": {
-        "conservative": 13.6,
-        "base": 36.7,
-        "upside": 68.9
+        "conservative": 9.3,
+        "base": 26.3,
+        "upside": 54.1
       },
       "warm_conversion_paths": [
         "1 flagship post to 29 warm Patreon followers (1 x $5 tier = $4.35 net)",
         "1 personal Whop welcome DM to free-kit lead(s) (1 lead -> $2 Tip = $1.59 net or $6 Pack = $5.36 net)",
         "Pinned 2-post zero-hashtag X thread + 2-3 helpful Python/SQLite replies/day"
       ],
-      "honest_assessment": "With 38 verified posts (893 tracked views, 1.23% CTR) and 29 warm Patreon followers over the next 22.6h until 3:30 PM IST, projected reach is 70-446 impressions (base 179), 3-33 clicks (base 12), and 0-18 new followers (base 7); clearing $2.00 net works via 1 x $6 Code Pack ($5.36 net), 1 x $5 Patreon tier ($4.35 net), or 2 x $2 Tips ($3.18 net), whereas cold views alone need ~4,060 views for 1 sale."
+      "honest_assessment": "With 38 verified posts (893 tracked views, 1.23% CTR) and 29 warm Patreon followers over the next 15.0h until 3:30 PM IST, projected reach is 48-297 impressions (base 120), 3-21 clicks (base 8), and 0-13 new followers (base 6); clearing $2.00 net works via 1 x $6 Code Pack ($5.36 net), 1 x $5 Patreon tier ($4.35 net), or 2 x $2 Tips ($3.18 net), whereas cold views alone need ~4,060 views for 1 sale."
     }
   }
 }
