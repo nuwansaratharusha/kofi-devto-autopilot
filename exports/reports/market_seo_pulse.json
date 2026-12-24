@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T13:45:41Z",
-  "date_colombo": "2026-12-24",
+  "generated_at": "2026-12-24T18:43:04Z",
+  "date_colombo": "2026-12-25",
   "offline": false,
   "verified_articles": 39,
   "rebuilt_site": false,
@@ -18,16 +18,7 @@
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
   },
   "trend_research": {
     "raw_count": 0,
@@ -257,8 +248,8 @@
     ]
   },
   "radar": {
-    "date": "2026-12-24",
-    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
+    "date": "2026-12-25",
+    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
@@ -286,9 +277,9 @@
     "cycle_num": 19,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "20h 13m",
+    "countdown_short": "15h 16m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }

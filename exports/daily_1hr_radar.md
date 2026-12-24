@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-24 · Thursday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-25 · Friday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `65-405` impressions (base `163`), `3-29` est. clicks (base `11`), `+0-17` new followers (base `+6`)
+- **24h Reach Forecast (`15.3h` until 3:30 PM IST):** `48-305` impressions (base `122`), `3-23` est. clicks (base `8`), `+0-14` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,31 +36,31 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. (39 pts · 43 comments)
-- Open Thread: https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o
+### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (51 pts · 51 comments)
+- Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
-```
-
-### 2. [DEV.to #ai] I run four agents from four files. Here is every line of the setup. (15 pts · 51 comments)
-- Open Thread: https://dev.to/shubham399/i-run-four-agents-from-four-files-here-is-every-line-of-the-setup-56og
-- Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
 ```
 
-### 3. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (44 pts · 15 comments)
-- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
+### 2. [DEV.to #ai] I run four agents from four files. Here is every line of the setup. (16 pts · 64 comments)
+- Open Thread: https://dev.to/shubham399/i-run-four-agents-from-four-files-here-is-every-line-of-the-setup-56og
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+```
+
+### 3. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (59 pts · 15 comments)
+- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (50 pts · 8 comments)
-- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
+### 4. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (53 pts · 15 comments)
+- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] I Asked My C# Agent How Many Customers Live in Dubai. It Tried to Send 67,000 Tokens. (12 pts · 18 comments)
+### 5. [DEV.to #ai] I Asked My C# Agent How Many Customers Live in Dubai. It Tried to Send 67,000 Tokens. (12 pts · 20 comments)
 - Open Thread: https://dev.to/umerfarooqofficial/i-asked-my-c-agent-how-many-customers-live-in-dubai-it-tried-to-send-67000-tokens-212m
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — X (x.com) + LinkedIn Engineering Thread
-- Submit Page: https://x.com/compose/post
-- Anti-Ban Rule: Post a 2-part zero-hashtag X thread (<= 280 chars/post: Post 1 benchmark hook + canonical link, Post 2 takeaway + 1 utm_source=x CTA) and mirror on LinkedIn.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/madeinpython or r/FastAPI
+- Submit Page: https://www.reddit.com/r/madeinpython/submit
+- Anti-Ban Rule: Share open stdlib architecture pattern + unit-test snippet; answer every technical comment within 2 hours to maximize weekend top-feed placement.
 
 ```text
 Title Idea: Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for t
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-24
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-25
 ```
