@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:58:18Z",
+  "generated_at": "2026-12-24T00:18:05Z",
   "date_colombo": "2026-12-24",
   "offline": false,
   "verified_articles": 38,
@@ -18,13 +18,22 @@
       "pinned_views_total": 2,
       "pinned_likes_total": 0
     },
-    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 3,
+      "inserted": 2,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -37,6 +46,15 @@
         "source_url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
         "score": 0,
         "composite_score": 100.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+        "score": 0,
+        "composite_score": 74.0
       },
       {
         "pillar": "pillar_a",
@@ -64,15 +82,6 @@
         "source_url": "https://github.com/Panniantong/Agent-Reach",
         "score": 0,
         "composite_score": 52.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "browser-use/browser-use: Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1",
-        "source": "github_rest",
-        "source_url": "https://github.com/browser-use/browser-use",
-        "score": 0,
-        "composite_score": 52.0
       }
     ]
   },
@@ -90,7 +99,7 @@
         "ctr_pct": 1.58,
         "net_usd": 0.0,
         "live_trend_candidates": 14,
-        "market_demand_share_pct": 93.7
+        "market_demand_share_pct": 93.9
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -102,7 +111,7 @@
         "ctr_pct": 0.76,
         "net_usd": 0.0,
         "live_trend_candidates": 1,
-        "market_demand_share_pct": 6.3
+        "market_demand_share_pct": 6.1
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -242,7 +251,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.7% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.9% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -277,7 +286,7 @@
     "cycle_num": 18,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "15h 01m",
+    "countdown_short": "9h 41m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
