@@ -22,7 +22,7 @@ Today's lab tackles Turning ordinary SQLite ledger tables into tamper-evident cr
 
 What we verified inside an isolated `python3 -I` sandbox (126.38 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (38/60 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (39/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7/

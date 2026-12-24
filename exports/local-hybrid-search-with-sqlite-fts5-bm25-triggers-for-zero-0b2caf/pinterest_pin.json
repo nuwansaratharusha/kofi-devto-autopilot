@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 39/60] Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
+  "description": "Day 39/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 49.41 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #ai #search",
+  "alt_text": "1000x1500 technical infographic for Day 39 of 60 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents \u2014 verified in Python 3.11+ stdlib sandbox (814 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/pinterest_pin.svg",
+  "png_size_bytes": 11213,
+  "png_sha256": "617dd904172d60d4d06bbe78c836653db2eec6f725296aef81428bf4afa164cf",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14952
+  }
+}
