@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`23.9h` until 3:30 PM IST):** `75-477` impressions (base `192`), `3-35` est. clicks (base `12`), `+0-20` new followers (base `+8`)
+- **24h Reach Forecast (`22.6h` until 3:30 PM IST):** `70-450` impressions (base `182`), `3-34` est. clicks (base `12`), `+0-18` new followers (base `+7`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (64 pts · 99 comments)
+### 1. [DEV.to #ai] I gave an AI agent delete rights in my AWS account. It went for prod 6 times. (65 pts · 100 comments)
 - Open Thread: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] I run four agents from four files. Here is every line of the setup. (15 pts · 44 comments)
+### 4. [DEV.to #ai] I run four agents from four files. Here is every line of the setup. (15 pts · 47 comments)
 - Open Thread: https://dev.to/shubham399/i-run-four-agents-from-four-files-here-is-every-line-of-the-setup-56og
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (47 pts · 7 comments)
+### 5. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (50 pts · 7 comments)
 - Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
