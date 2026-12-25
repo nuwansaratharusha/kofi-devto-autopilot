@@ -198,8 +198,20 @@ Dual-key HMAC + SQLite WAL nonce dedup: 200 webhooks in 182.0ms (1099 req/sec)
 python3 -I -m unittest discover -s tests -v
 ```
 
+## Free OSS Core vs. Runnable Cost-Firewall Gateway
+
+| Capability | `faultless-guardrails` (MIT OSS) | Gateway Suite (`faultless_gateway.py` + `/admin` UI) |
+| :--- | :---: | :---: |
+| `TokenBudgetGuard`, `AimdRateController`, `SqliteWalLease`, `verify_hmac_and_nonce` | Included | Included |
+| Drop-in HTTP Server (`python3 faultless_gateway.py --port 8090`) | — | Included |
+| Live `/admin` Web Dashboard, `/v1/metrics` & Multi-Key Controls | — | Included |
+| SQLite WAL Dead-Letter Queue (DLQ) & Safe Replay Endpoints | — | Included |
+| Complete 30+ Day Verified `.py` Reliability Suite & Unit Tests | — | Included |
+
+- **Download the Gateway Suite (MIT):** <https://whop.com/checkout/plan_xZHuNiWiiXNuQ/> — use code **`YEAREND50`** for **50% off (\$3 instead of \$6)** through Dec 31, 2026 (first 25 builders).
+
 ## Links
 
 - Source Repository: <https://github.com/nuwansaratharusha/faultless-guardrails>
-- Full Gateway & Production Toolkits: <https://faultlessai.whop.site/>
+- Full Gateway & Interactive Reader: <https://faultlessai.whop.site/>
 - Production Reliability Consulting: <https://zipsolutions.lk>

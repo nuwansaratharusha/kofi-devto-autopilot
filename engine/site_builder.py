@@ -2488,13 +2488,14 @@ def _render_article_page(
 {seo_geo_payload["faq_html"]}
         </article>
         <div class="article-end-callout">
-          <h2>Drop-in Python modules from this article</h2>
-          <p>Download the MIT-licensed, zero-dependency reference implementations and unit tests.</p>
+          <h2>Stop Runaway LLM &amp; Retry Bills in 60 Seconds</h2>
+          <p>Download the runnable <strong>faultless_gateway.py</strong> HTTP server + live <code>/admin</code> Web UI, SQLite WAL budget guards, DLQ replay &amp; full verified <code>.py</code> suite (MIT). <strong>Year-End Code <code>YEAREND50</code>: 50% off through Dec 31 (25 spots).</strong></p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="{impulse_url}" rel="noopener">Get $6 Complete 18-Day .py Pack</a>
-            <a class="btn" href="{paid_url}" rel="noopener">$14 Pro Starter Kit</a>
-            <a class="btn" href="{free_url}" rel="noopener">Free $0 Mini-Kit</a>
+            <a class="btn btn-primary" href="{impulse_url}" rel="noopener">Get Gateway + .py Pack ($3 w/ YEAREND50)</a>
+            <a class="btn" href="{paid_url}" rel="noopener">Pro Python+TS Kit ($7 w/ YEAREND50)</a>
+            <a class="btn" href="../../playground.html">Try Live Simulator</a>
           </div>
+          <p style="margin:0.75rem 0 0;font-size:0.86rem;color:var(--text-muted);">Open-Source Core (MIT): <a href="https://github.com/nuwansaratharusha/faultless-guardrails" rel="noopener">github.com/nuwansaratharusha/faultless-guardrails</a> &middot; Just browsing? <a href="{free_url}" rel="noopener">Free $0 Mini-Kit</a></p>
         </div>
         {seo_geo_payload["cluster_links_html"]}
         {read_next_html}
@@ -3171,10 +3172,11 @@ def _render_playground_page(
 
       <section class="pg-consulting-band" aria-labelledby="pg-cta-band-heading">
         <h2 id="pg-cta-band-heading">Ship Faultless AI Guardrails or Book a Production Sprint</h2>
-        <p style="margin:0 0 1rem;color:var(--text-muted);max-width:68ch;">Deploy the MIT-licensed stdlib gateway in minutes with the $6 code pack or $14 multi-runtime Pro Stack, or work directly with Tharusha Nuwansara for custom agent reliability architecture.</p>
+        <p style="margin:0 0 0.55rem;color:var(--text-muted);max-width:68ch;">Deploy the MIT-licensed stdlib gateway in minutes with the runnable <strong>faultless_gateway.py</strong> + live <code>/admin</code> Web UI ($6 pack) or the $14 multi-runtime Pro Stack, inspect the free OSS core at <a href="https://github.com/nuwansaratharusha/faultless-guardrails" rel="noopener">github.com/nuwansaratharusha/faultless-guardrails</a>, or work directly with Tharusha Nuwansara for custom reliability sprints.</p>
+        <p style="margin:0 0 1rem;font-size:0.9rem;color:var(--text);"><strong>Year-End Launch Code <code>YEAREND50</code> &mdash; 50% OFF through Dec 31 (first 25 builders):</strong> <strong>$3</strong> Gateway Pack &middot; <strong>$7</strong> Pro Python+TS Stack.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="{impulse_url}" rel="noopener">Get $6 Code Pack + Gateway</a>
-          <a class="btn" href="{paid_url}" rel="noopener">Get $14 Pro Agent Stack</a>
+          <a class="btn btn-primary" href="{impulse_url}" rel="noopener">Get Gateway + Code Pack ($3 w/ YEAREND50)</a>
+          <a class="btn" href="{paid_url}" rel="noopener">Get Pro Agent Stack ($7 w/ YEAREND50)</a>
           <a class="btn" href="{consulting_url}" rel="noopener">Book a Production Reliability Sprint</a>
         </div>
       </section>
@@ -3701,18 +3703,27 @@ def _build_articles_catalog_json(
                 f'<a href="/article/{html.escape(next_art.slug, quote=True)}">{n_title} &rarr;</a></p>'
             )
 
+        playground_link_url = html.escape(
+            f"{config.canonical_base_url.rstrip('/')}/playground.html",
+            quote=True,
+        )
         top_banner_html = (
             f'<blockquote><p><strong>Ordered Curriculum (Day {day_num:02d}/{denom_num}):</strong> {nav_bar_html}<br />'
-            f'<strong>Runnable Code:</strong> '
-            f'<a href="{imp_top_url}" rel="noopener">Get Complete {total_days}-Day Python &amp; SQLite Code Pack ($6 MIT) &rarr;</a>'
-            f'{tip_top_html} &middot; '
-            f'<a href="{free_top_url}" rel="noopener">Free $0 Mini-Kit</a></p></blockquote>\n'
+            f'<strong>Live Demo &amp; Gateway:</strong> '
+            f'<a href="{playground_link_url}" rel="noopener">Try Live $420/hr &rarr; $2.00 Cost-Firewall Simulator</a> &middot; '
+            f'<a href="{imp_top_url}" rel="noopener">Get Runnable faultless_gateway.py + /admin UI ($3 w/ code YEAREND50 &middot; 50% off $6 thru Dec 31, MIT) &rarr;</a></p></blockquote>\n'
+        )
+        oss_footer_html = (
+            f'<p><small>Open-Source Core (MIT): <a href="https://github.com/nuwansaratharusha/faultless-guardrails" rel="noopener">github.com/nuwansaratharusha/faultless-guardrails</a>'
+            f' &middot; Need Node/TS + 4 CI workflows? Pro Kit is $7 w/ <code>YEAREND50</code>.</small></p>'
         )
         clean_html = (
             top_banner_html
             + clean_html
-            + f'\n<hr /><p><strong>⚡ Complete {total_days}-Day Python &amp; SQLite Reliability Code Pack ($6 &middot; MIT License):</strong> '
-            f'<a href="{imp_json_url}" rel="noopener">Download all verified <code>.py</code> modules, unit tests &amp; curriculum cheat sheet &rarr;</a></p>'
+            + f'\n<hr /><p><strong>⚡ Stop Runaway LLM &amp; Retry Bills in 60 Seconds &mdash; Runnable AI Cost-Firewall Gateway + Live /admin UI (MIT):</strong> '
+            f'Drop-in <code>faultless_gateway.py --port 8090</code> (SQLite WAL <code>BEGIN IMMEDIATE</code> cent/token caps, TCP-AIMD 429 control, <code>@token_budget_guard</code> decorators, DLQ replay &amp; all {total_days} verified <code>.py</code> modules). '
+            f'<a href="{imp_json_url}" rel="noopener">Download Instant .zip &mdash; $3 with code YEAREND50 (50% off $6 thru Dec 31 &middot; 25 spots) &rarr;</a></p>'
+            + oss_footer_html
             + tip_bot_html
             + next_callout_html
         )

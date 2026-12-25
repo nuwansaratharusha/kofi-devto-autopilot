@@ -129,9 +129,10 @@ def format_ordered_curriculum_navigator(
     lines.append("</details>")
     lines.append("")
     lines.append(
-        f"> 📖 **Interactive Reader & Runnable `.py` Downloads (`Days 01 → {max_day:02d}`):** "
-        f"Read cleanly with 1-click code copy, support with a **$2 One-Time Tip**, or grab the **$6 Complete Code Pack** at "
-        f"**[faultlessai.whop.site/article/{article.slug}](https://faultlessai.whop.site/article/{article.slug})**."
+        f"> 📖 **Live `$420/hr → $2.00` Cost-Firewall Simulator & Reader (`Days 01 → {max_day:02d}`):** "
+        f"Test runaway loop cutoffs interactively at "
+        f"**[faultlessai.whop.site/article/{article.slug}](https://faultlessai.whop.site/article/{article.slug})** "
+        f"or inspect the MIT open-source core at **[github.com/nuwansaratharusha/faultless-guardrails](https://github.com/nuwansaratharusha/faultless-guardrails)**."
     )
 
     if (
@@ -151,8 +152,9 @@ def format_ordered_curriculum_navigator(
         )
         lines.append("")
         lines.append(
-            f"> ⚡ **Want all verified `.py` modules + unit tests in one download?** "
-            f"Grab the [**Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)**]({imp_utm})."
+            f"> ⚡ **Runnable AI Cost-Firewall Gateway (`faultless_gateway.py` + Live `/admin` UI) & Verified `.py` Suite:** "
+            f"Download instantly for **$3 with code `YEAREND50`** (50% off $6 thru Dec 31 · 25 spots · MIT) — "
+            f"[**Grab the Gateway Suite on Whop →**]({imp_utm})."
         )
 
     lines.append("")

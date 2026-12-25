@@ -53,6 +53,18 @@ DAY_CAPTIONS: dict[int, str] = {
     40: "Plate XL — Sunlit Pier Bronze Chimes · Plein-Air Oil · Faultless AI Collection",
     41: "Plate XLI — Sunbeam Equatorial Sundial · Impasto Oil · Faultless AI Collection",
     42: "Plate XLII — Golden Sunrise River Regatta · Plein-Air Oil · Faultless AI Collection",
+    43: "Plate XLIII — Sunlit Pergola Sighting Terrace · Plein-Air Oil · Faultless AI Collection",
+    44: "Plate XLIV — Golden-Hour Tidal Sluice Gates · Impasto Oil · Faultless AI Collection",
+    45: "Plate XLV — Sunbeam Atrium Bell-Jar Study · Oil & Gouache · Faultless AI Collection",
+    46: "Plate XLVI — Sunrise Highland Signal Ridge · Plein-Air Oil · Faultless AI Collection",
+    47: "Plate XLVII — Sun-Drenched Courtyard Astrolabe · Colored Pencil & Oil · Faultless AI Collection",
+    48: "Plate XLVIII — Morning Canal Lock Equilibrium · Impasto Oil · Faultless AI Collection",
+    49: "Plate XLIX — Sunbeam Canyon Bridge Riggers · Plein-Air Oil · Faultless AI Collection",
+    50: "Plate L — Sunlit Travertine Acoustic Study · Gouache & Oil · Faultless AI Collection",
+    51: "Plate LI — Cliffside Heliograph Sunburst · Plein-Air Oil · Faultless AI Collection",
+    52: "Plate LII — Sunlit Orangery Glass Hydrometer · Colored Pencil & Gouache · Faultless AI Collection",
+    53: "Plate LIII — Sunrise Tidal Arch Causeway · Impasto Oil · Faultless AI Collection",
+    54: "Plate LIV — Alpine Sunrise Observatory Dome · Plein-Air Oil · Faultless AI Collection",
 }
 
 _ARCHIVAL_PALETTES: tuple[tuple[str, str, str, str, str], ...] = (
