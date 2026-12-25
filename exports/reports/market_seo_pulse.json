@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T06:00:00Z",
+  "generated_at": "2026-12-25T15:42:19Z",
   "date_colombo": "2026-12-25",
   "offline": false,
-  "verified_articles": 39,
+  "verified_articles": 40,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,8 +11,8 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 82,
-      "posts_matched": 39,
+      "remote_posts_checked": 84,
+      "posts_matched": 40,
       "views_total": 37,
       "engagement_total": 0,
       "pinned_views_total": 2,
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 8,
+      "inserted": 4,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -54,7 +54,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
         "score": 0,
-        "composite_score": 74.0
+        "composite_score": 70.4446
       },
       {
         "pillar": "pillar_a",
@@ -105,10 +105,10 @@
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 13,
-        "views": 273,
+        "views": 293,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 0.73,
+        "ctr_pct": 0.68,
         "net_usd": 0.0,
         "live_trend_candidates": 0,
         "market_demand_share_pct": 0.0
@@ -116,7 +116,7 @@
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
-        "articles_count": 10,
+        "articles_count": 11,
         "views": 188,
         "clicks": 2,
         "engagement": 2,
@@ -129,7 +129,7 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 693,
+        "views": 713,
         "clicks": 12,
         "reactions": 8,
         "comments": 4
@@ -263,30 +263,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 39,
+    "checked_posts": 40,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 39,
-      "posts_total": 39
+      "posts_passed": 40,
+      "posts_total": 40
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 43,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 44,
+    "url_count": 44,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 19,
+    "cycle_num": 20,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "3h 59m",
+    "countdown_short": "18h 17m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

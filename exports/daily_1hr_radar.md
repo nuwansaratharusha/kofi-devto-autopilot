@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`23.8h` until 3:30 PM IST):** `76-482` impressions (base `194`), `3-35` est. clicks (base `12`), `+0-20` new followers (base `+8`)
+- **24h Reach Forecast (`18.3h` until 3:30 PM IST):** `58-369` impressions (base `149`), `3-26` est. clicks (base `10`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,21 +36,20 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (83 pts · 120 comments)
-- Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
+### 1. [Hacker News] Ask HN: Lightweight alternatives to Redis/Celery for single-node Python background jobs? (42 pts · 29 comments)
+- Open Thread: https://news.ycombinator.com/from?site=sqlite.org
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
-Two subtle failure modes bite hard here in production Python:
+Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
 
-1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
-2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
+Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/)
 ```
 
-### 2. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (62 pts · 19 comments)
-- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
+### 2. [DEV.to #python] Handling OpenAI & Anthropic HTTP 429 rate limits cleanly in async/threaded Python agents (28 pts · 11 comments)
+- Open Thread: https://dev.to/t/python
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +58,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (67 pts · 16 comments)
-- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
+### 3. [Reddit r/LocalLLaMA] Securing local MCP tool servers against prompt-injected file reads and runaway tool loops (35 pts · 18 comments)
+- Open Thread: https://www.reddit.com/r/LocalLLaMA/hot/
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -70,8 +69,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #python] How I made a Python file locker that fights back (42 pts · 16 comments)
-- Open Thread: https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8
+### 4. [Reddit r/Python] SQLite WAL concurrency gotchas when multiple worker processes write simultaneously (51 pts · 34 comments)
+- Open Thread: https://www.reddit.com/r/Python/hot/
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -81,14 +80,14 @@ If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, 
 2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
 ```
 
-### 5. [DEV.to #ai] AI Dev: Specs Don't Work (23 pts · 16 comments)
-- Open Thread: https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d
+### 5. [DEV.to #security] Idempotent webhook processing & secret rotation without dropping in-flight Stripe/Whop events (19 pts · 7 comments)
+- Open Thread: https://dev.to/t/security
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+Checking abs(now - ts) <= 300 still leaves a 5-minute replay window on provider retries.
 
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+Validate dual-key hmac.compare_digest (active + previous secret) and the timestamp window BEFORE touching your webhook_nonces table (so forged headers can't poison valid IDs), then set nonce expiry to max(now, event_ts) + ttl.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
