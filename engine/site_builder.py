@@ -2931,7 +2931,7 @@ def _render_playground_page(
         ),
         quote=True,
     )
-    consulting_url = "https://zipsolutions.lk"
+    consulting_url = "https://zipsolutions.co"
 
     size_by_slug: dict[str, int] = {}
     for prod in products or []:

@@ -717,7 +717,7 @@ class TestSeoGeoEngine(unittest.TestCase):
                 self.assertIn(font_name, style_css)
 
             self.assertIn("plan_xZHuNiWiiXNuQ", pg_html)
-            self.assertIn("https://zipsolutions.lk", pg_html)
+            self.assertIn("https://zipsolutions.co", pg_html)
             self.assertIn('id="sim-budget"', pg_html)
             self.assertIn('id="sim-aimd"', pg_html)
             self.assertIn('id="sim-explorer"', pg_html)
@@ -816,7 +816,7 @@ class TestSeoGeoEngine(unittest.TestCase):
             self.assertNotIn("`", pg_html)
             self.assertNotIn("<table", pg_html.lower())
             self.assertIn("plan_xZHuNiWiiXNuQ", pg_html)
-            self.assertIn("https://zipsolutions.lk", pg_html)
+            self.assertIn("https://zipsolutions.co", pg_html)
 
             cat_json = json.loads((cfg.site_dir / "articles.json").read_text(encoding="utf-8"))
             self.assertEqual(cat_json.get("playground_url"), f"{base}/playground.html")

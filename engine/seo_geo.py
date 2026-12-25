@@ -48,7 +48,7 @@ AUTHOR_IMAGE_URL = "https://avatars.githubusercontent.com/u/228377590?v=4"
 AUTHOR_SAME_AS: tuple[str, ...] = (
     "https://www.linkedin.com/in/tharusha-n/",
     "https://github.com/nuwansaratharusha",
-    "https://zipsolutions.lk/",
+    "https://zipsolutions.co/",
     "https://faultlessai.whop.site/",
     "https://nuwansaratharusha.github.io/kofi-devto-autopilot/",
     "https://github.com/nuwansaratharusha/faultless-guardrails",
@@ -74,7 +74,7 @@ def build_author_person_ld(author_name: str = DEFAULT_AUTHOR) -> dict[str, Any]:
             "worksFor": {
                 "@type": "Organization",
                 "name": "Zip Solutions",
-                "url": "https://zipsolutions.lk/",
+                "url": "https://zipsolutions.co/",
             },
             "sameAs": list(AUTHOR_SAME_AS),
         }

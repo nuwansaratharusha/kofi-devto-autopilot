@@ -700,7 +700,7 @@ class TestTier1PillarR3(unittest.TestCase):
             html_text,
             r'<a\b[^>]*\bhref="https://whop\.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/[^"]*sku=production-agent-automation-kit[^"]*"',
         )
-        self.assertRegex(html_text, r'<a\b[^>]*\bhref="https://zipsolutions\.lk(?:/[^"]*)?"')
+        self.assertRegex(html_text, r'<a\b[^>]*\bhref="https://zipsolutions\.co(?:/[^"]*)?"')
 
     def test_r3_playground_nav_link_in_index_and_every_post(self) -> None:
         index_path = PROJECT_ROOT / "site" / "index.html"
