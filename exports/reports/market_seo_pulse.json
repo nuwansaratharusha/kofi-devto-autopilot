@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:12:36Z",
+  "generated_at": "2026-12-25T06:00:00Z",
   "date_colombo": "2026-12-25",
   "offline": false,
   "verified_articles": 39,
@@ -33,29 +33,11 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 0,
+      "inserted": 8,
       "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
-      {
-        "pillar": "pillar_c",
-        "blueprint_key": "pillar_c_ai_api_abuse_guard",
-        "title": "Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
-        "source": "offline_trend_seed",
-        "source_url": "https://docs.python.org/3/library/ipaddress.html",
-        "score": 0,
-        "composite_score": 100.0
-      },
-      {
-        "pillar": "pillar_b",
-        "blueprint_key": "pillar_b_multi_agent_sqlite_wal",
-        "title": "Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
-        "source": "offline_trend_seed",
-        "source_url": "https://www.sqlite.org/wal.html",
-        "score": 0,
-        "composite_score": 100.0
-      },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
@@ -68,20 +50,38 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
-        "source": "offline_trend_seed",
-        "source_url": "https://docs.python.org/3/library/subprocess.html",
+        "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
         "score": 0,
-        "composite_score": 98.2762
+        "composite_score": 74.0
       },
       {
-        "pillar": "pillar_b",
-        "blueprint_key": "pillar_b_fts5_bm25_hybrid_search",
-        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
-        "source": "offline_trend_seed",
-        "source_url": "https://www.sqlite.org/fts5.html",
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+        "source": "arxiv_atom",
+        "source_url": "https://arxiv.org/abs/2612.41397v1",
         "score": 0,
-        "composite_score": 95.1611
+        "composite_score": 56.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+        "source": "arxiv_atom",
+        "source_url": "https://arxiv.org/abs/2612.41406v1",
+        "score": 0,
+        "composite_score": 56.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+        "source": "arxiv_atom",
+        "source_url": "https://arxiv.org/abs/2612.41368v1",
+        "score": 0,
+        "composite_score": 56.0
       }
     ]
   },
@@ -98,8 +98,8 @@
         "engagement": 8,
         "ctr_pct": 1.73,
         "net_usd": 0.0,
-        "live_trend_candidates": 9,
-        "market_demand_share_pct": 54.1
+        "live_trend_candidates": 15,
+        "market_demand_share_pct": 100.0
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -110,8 +110,8 @@
         "engagement": 2,
         "ctr_pct": 0.73,
         "net_usd": 0.0,
-        "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.1
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -122,8 +122,8 @@
         "engagement": 2,
         "ctr_pct": 1.06,
         "net_usd": 0.0,
-        "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.8
+        "live_trend_candidates": 0,
+        "market_demand_share_pct": 0.0
       }
     },
     "top_channel": "devto",
@@ -251,7 +251,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (54.1% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -286,7 +286,7 @@
     "cycle_num": 19,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "9h 46m",
+    "countdown_short": "3h 59m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
