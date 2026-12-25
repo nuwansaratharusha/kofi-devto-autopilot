@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `57-368` impressions (base `148`), `3-26` est. clicks (base `10`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `51-328` impressions (base `132`), `3-25` est. clicks (base `8`), `+0-14` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (83 pts · 134 comments)
+### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (90 pts · 134 comments)
 - Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -59,8 +59,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 3. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (72 pts · 17 comments)
-- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
+### 3. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (67 pts · 21 comments)
+- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (67 pts · 19 comments)
-- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
+### 4. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (72 pts · 17 comments)
+- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] How I made a Python file locker that fights back (42 pts · 20 comments)
+### 5. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 22 comments)
 - Open Thread: https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8
 - Reply Angle (ZERO-LINK Profile Magnet):
 
