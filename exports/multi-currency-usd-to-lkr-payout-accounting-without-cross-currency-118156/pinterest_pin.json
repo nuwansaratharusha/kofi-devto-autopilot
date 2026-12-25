@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+  "description": "Day 40/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 86.1 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #sql #python #fintech #architecture",
+  "alt_text": "1000x1500 technical infographic for Day 40 of 60 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 verified in Python 3.11+ stdlib sandbox (868 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/pinterest_pin.svg",
+  "png_size_bytes": 10766,
+  "png_sha256": "afe680e15421202229d1d3f3ef990b3875af323193462903574c5e8d10fe7beb",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14356
+  }
+}

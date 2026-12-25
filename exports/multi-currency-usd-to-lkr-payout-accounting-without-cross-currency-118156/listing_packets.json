@@ -1,0 +1,255 @@
+{
+  "slug": "multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156",
+  "series_day": 40,
+  "series_denominator": 60,
+  "day_badge": "Day 40/60",
+  "pillar": "pillar_c",
+  "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+  "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+  "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+  "max_storefront_links_allowed": 2,
+  "max_storefront_links_observed": 2,
+  "channels": {
+    "canonical_web_hub": {
+      "channel": "canonical_web_hub",
+      "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "whop_site_url": "https://faultlessai.whop.site/article/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156",
+      "seo_geo_ready": true,
+      "copy": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nCanonical Hub: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nWhop Reader Mirror: https://faultlessai.whop.site/article/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=canonical_site&utm_medium=distribution_packet&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "whop_forum": {
+      "channel": "whop_forum",
+      "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "whop_url": "https://whop.com/tharusha-nuwansara",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "copy": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift (Idempotent Webhooks & Double-Entry Ledger Teardowns)\n\nSandbox verified (2 blocks in 86 ms, 0 third-party pip packages): Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull runnable walkthrough: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nToolkit download: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_drop&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "devto": {
+      "channel": "devto",
+      "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "tags": [
+        "sql",
+        "python",
+        "fintech",
+        "architecture"
+      ],
+      "series": null,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "copy": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nCanonical reference: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=devto&utm_medium=syndication&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=devto&utm_medium=syndication&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "substack": {
+      "channel": "substack",
+      "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "substack_url": "https://faultlessai.substack.com",
+      "rss_feed": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+      "table_free": true,
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "copy": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nVerified in python3 -I (86 ms across 2 blocks). Read full issue: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=substack&utm_medium=newsletter&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=substack&utm_medium=newsletter&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "patreon": {
+      "channel": "patreon",
+      "public_title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "paid_title": "[Members & Shop \u00b7 Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "patreon_url": "https://www.patreon.com/NuwansaraT",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "copy": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Idempotent Webhooks & Double-Entry Ledger Teardowns\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\nCanonical archive: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nFull kit & member ZIPs: https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=patreon&utm_medium=tier_drop&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "medium": {
+      "channel": "medium",
+      "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "import_url": "https://medium.com/p/import",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "reading_list_url": "https://medium.com/@nuwansarat/list/python-ai-reliability-curriculum-days-01-18-2ee31b38b4b4",
+      "unmetered": true,
+      "copy": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nImport via https://medium.com/p/import from canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\n- Free Starter Mini-Kit ($0): https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=canonical_import&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit\n- Runnable Python & SQLite Code Pack ($6/$14 MIT): https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=medium&utm_medium=canonical_import&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 2
+    },
+    "x": {
+      "channel": "x",
+      "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift",
+      "x_profile_url": "https://x.com",
+      "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "single_post": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 verified 2 python3 -I checks in 86 ms (0...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "thread_post_1": "1/2 [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Verified 2 python3 -I blocks in 86 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "thread_post_2": "2/2 Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day40&slug=multi-currency-usd-to-lk&sku=complete-18day-python-reliability-code-pack",
+      "char_counts": {
+        "single_post": 276,
+        "thread_post_1": 277,
+        "thread_post_2": 278,
+        "whop_single_post": 258,
+        "whop_thread_post_1": 275
+      },
+      "hashtag_count": 0,
+      "copy": "1/2 [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Verified 2 python3 -I blocks in 86 ms,...\n\nhttps://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\n\n2/2 Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire...\n\nhttps://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day40&slug=multi-currency-usd-to-lk&sku=complete-18day-python-reliability-code-pack",
+      "storefront_links": 1
+    }
+  },
+  "discovery_signals": {
+    "sitemap": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/sitemap.xml",
+      "article_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/"
+    },
+    "rss": {
+      "feeds": [
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/substack_feed.xml",
+        "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pinterest_feed.xml"
+      ]
+    },
+    "indexnow": {
+      "endpoint": "https://api.indexnow.org/indexnow",
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+      "key_location_pattern": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/<indexnow_key>.txt"
+    },
+    "llms": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms.txt"
+    },
+    "llms_full": {
+      "url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/llms-full.txt"
+    }
+  },
+  "publications_and_radar": {
+    "publications": [
+      {
+        "publication": "The Repo",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "focus": "Production Python engineering, standard-library architecture & reproducible benchmarks",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for The Repo (Idempotent Webhooks & Double-Entry Ledger Teardowns): [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (86 ms).",
+        "body_excerpt": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Production Python engineering, standard-library architecture & reproducible benchmarks\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_the_repo&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Stackademic",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "focus": "Software engineering deep-dives, backend resilience & SQLite WAL concurrency",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Stackademic (Idempotent Webhooks & Double-Entry Ledger Teardowns): [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (86 ms).",
+        "body_excerpt": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Software engineering deep-dives, backend resilience & SQLite WAL concurrency\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_stackademic&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Towards AI",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "focus": "Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Towards AI (Idempotent Webhooks & Double-Entry Ledger Teardowns): [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (86 ms).",
+        "body_excerpt": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Fault-tolerant AI agents, LLM routing, tool orchestration & reliability guardrails\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_towards_ai&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Level Up Coding",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "focus": "Systems debugging, API security, HMAC webhooks & zero-dependency engineering",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Level Up Coding (Idempotent Webhooks & Double-Entry Ledger Teardowns): [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (86 ms).",
+        "body_excerpt": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Systems debugging, API security, HMAC webhooks & zero-dependency engineering\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_level_up_coding&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      },
+      {
+        "publication": "Python in Plain English",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "focus": "Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits",
+        "submission_mode": "Medium canonical import (unmetered)",
+        "canonical_import_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "unmetered": true,
+        "pitch_summary": "Canonical submission for Python in Plain English (Idempotent Webhooks & Double-Entry Ledger Teardowns): [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Unmetered Python 3.11+ stdlib engineering teardown verified in python3 -I (86 ms).",
+        "body_excerpt": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Practical Python 3.11+ patterns, stdlib concurrency & testable backend kits\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull benchmark & canonical source: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/\nFree $0 stdlib mini-kit: https://whop.com/checkout/plan_rNDWoO6bujfMk/?utm_source=medium&utm_medium=pub_python_in_plain_english&utm_campaign=multi-currency-usd-to-lkr-payout-accounting-with&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=free-idempotent-cron-mini-kit",
+        "storefront_links": 1
+      }
+    ],
+    "radar_threads": [
+      {
+        "community": "Hacker News",
+        "thread_type": "Show HN / Technical Benchmark",
+        "community_url": "https://news.ycombinator.com/submit",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "headline": "Show HN: Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift (100% Python Stdlib, 86 ms Sandbox Benchmark)",
+        "post_body": "Built and benchmarked a zero-dependency Python 3.11+ solution for idempotent webhooks & double-entry ledger teardowns.\n\nKey finding: Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nVerified 2 isolated python3 -I test blocks in 86 ms. Full teardown and reproducible code: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/Python",
+        "thread_type": "Stdlib Benchmark & Reliability Discussion",
+        "community_url": "https://www.reddit.com/r/Python/",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "headline": "[Idempotent Webhooks & Double-Entry Ledger Teardowns] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 86 ms, zero external packages).\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/LocalLLaMA",
+        "thread_type": "AI Agent Routing & Failover Guardrails",
+        "community_url": "https://www.reddit.com/r/LocalLLaMA/",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "headline": "[Idempotent Webhooks & Double-Entry Ledger Teardowns] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 86 ms, zero external packages).\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/MachineLearning",
+        "thread_type": "Reproducible LLM Systems Reliability",
+        "community_url": "https://www.reddit.com/r/MachineLearning/",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "headline": "[Idempotent Webhooks & Double-Entry Ledger Teardowns] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 86 ms, zero external packages).\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/backend",
+        "thread_type": "SQLite WAL Queues, Idempotency & Webhooks",
+        "community_url": "https://www.reddit.com/r/backend/",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "headline": "[Idempotent Webhooks & Double-Entry Ledger Teardowns] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 86 ms, zero external packages).\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      },
+      {
+        "community": "r/programming",
+        "thread_type": "Zero-Dependency Production Teardown",
+        "community_url": "https://www.reddit.com/r/programming/",
+        "pillar": "pillar_c",
+        "pillar_label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
+        "headline": "[Idempotent Webhooks & Double-Entry Ledger Teardowns] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift \u2014 Python 3.11+ Stdlib Benchmark",
+        "post_body": "Sharing an engineering teardown tested in python3 -I (2 blocks, 86 ms, zero external packages).\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums \u2014 Creators selling globally from Asia/Colombo (or Europe, India, and LATAM) accrue storefront balances in USD cents ($56.00 = 5,600 USD cen\n\nFull write-up & reproducible script: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "canonical_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/",
+        "anti_spam_compliant": true,
+        "storefront_links": 0
+      }
+    ]
+  }
+}

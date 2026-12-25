@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currenc...",
+  "content": "**[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift**\n*Track: Idempotent Webhooks & Double-Entry Ledger Teardowns \u00b7 868 words \u00b7 2 Python 3.11+ blocks verified in 86.1 ms*\n\nReconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums.\n\n- **Read Full Ordered Tutorial (`Day 40/60`):** https://faultlessai.whop.site/article/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day40&slug=multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}

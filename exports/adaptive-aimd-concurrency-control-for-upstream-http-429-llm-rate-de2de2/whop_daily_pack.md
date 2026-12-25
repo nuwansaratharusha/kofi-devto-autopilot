@@ -22,7 +22,7 @@ Today's lab tackles Replacing static worker counts with TCP-inspired Additive-In
 
 What we verified inside an isolated `python3 -I` sandbox (35.69 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (39/60 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (40/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/

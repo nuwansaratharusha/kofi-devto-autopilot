@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`4.0h` until 3:30 PM IST):** `11-80` impressions (base `32`), `0-7` est. clicks (base `1`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`23.8h` until 3:30 PM IST):** `76-482` impressions (base `194`), `3-35` est. clicks (base `12`), `+0-20` new followers (base `+8`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
+Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums.
 
-Just verified [Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 39/60] Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents. Verified 2 python3 -I blocks in 49 ms, zero...
+1/2 [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Verified 2 python3 -I blocks in 86 ms,...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/
 
-2/2 Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of...
+2/2 Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day39&slug=local-hybrid-search-with&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day40&slug=multi-currency-usd-to-lk&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (67 pts · 69 comments)
+### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (83 pts · 120 comments)
 - Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
 ```
 
-### 2. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (66 pts · 16 comments)
-- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
+### 2. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (62 pts · 19 comments)
+- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (61 pts · 18 comments)
-- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
+### 3. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (67 pts · 16 comments)
+- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -70,24 +70,25 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] I Asked My C# Agent How Many Customers Live in Dubai. It Tried to Send 67,000 Tokens. (12 pts · 21 comments)
-- Open Thread: https://dev.to/umerfarooqofficial/i-asked-my-c-agent-how-many-customers-live-in-dubai-it-tried-to-send-67000-tokens-212m
+### 4. [DEV.to #python] How I made a Python file locker that fights back (42 pts · 16 comments)
+- Open Thread: https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
+
+1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
+2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
+```
+
+### 5. [DEV.to #ai] AI Dev: Specs Don't Work (23 pts · 16 comments)
+- Open Thread: https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
 Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
 
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-```
-
-### 5. [DEV.to #ai] Why JSON.stringify(tool) Can Print {} for a Working WebMCP Tool (22 pts · 14 comments)
-- Open Thread: https://dev.to/gde/why-jsonstringifytool-can-print-for-a-working-webmcp-tool-283e
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
-
-Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
@@ -137,13 +138,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Share open stdlib architecture pattern + unit-test snippet; answer every technical comment within 2 hours to maximize weekend top-feed placement.
 
 ```text
-Title Idea: Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift (Pure Python 3.11+ Stdlib Benchmark)
 
-Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
+Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-25
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-25
 ```
