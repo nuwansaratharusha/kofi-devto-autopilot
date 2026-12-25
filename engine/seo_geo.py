@@ -42,6 +42,46 @@ INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 DEFAULT_BASE_URL = "https://nuwansaratharusha.github.io/kofi-devto-autopilot"
 DEFAULT_AUTHOR = "Tharusha Nuwansara"
 DEFAULT_BRAND = "Faultless AI"
+AUTHOR_ENTITY_HOME = "https://nuwansaratharusha.github.io/"
+AUTHOR_ENTITY_ID = "https://nuwansaratharusha.github.io/#person"
+AUTHOR_IMAGE_URL = "https://avatars.githubusercontent.com/u/228377590?v=4"
+AUTHOR_SAME_AS: tuple[str, ...] = (
+    "https://www.linkedin.com/in/tharusha-n/",
+    "https://github.com/nuwansaratharusha",
+    "https://zipsolutions.lk/",
+    "https://faultlessai.whop.site/",
+    "https://nuwansaratharusha.github.io/kofi-devto-autopilot/",
+    "https://github.com/nuwansaratharusha/faultless-guardrails",
+    "https://x.com/NuwansaraT",
+    "https://medium.com/@nuwansarat",
+    "https://dev.to/faultlessai",
+    "https://www.patreon.com/NuwansaraT",
+    "https://faultlessai.substack.com/",
+)
+
+
+def build_author_person_ld(author_name: str = DEFAULT_AUTHOR) -> dict[str, Any]:
+    """Return enriched Schema.org Person JSON-LD linked to Tharusha Nuwansara's canonical @id entity."""
+    clean_author = _strip_backticks(author_name or DEFAULT_AUTHOR)
+    if clean_author == DEFAULT_AUTHOR:
+        return {
+            "@type": "Person",
+            "@id": AUTHOR_ENTITY_ID,
+            "name": clean_author,
+            "url": AUTHOR_ENTITY_HOME,
+            "image": AUTHOR_IMAGE_URL,
+            "jobTitle": "Founder of Zip Solutions & Creator of Faultless AI",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Zip Solutions",
+                "url": "https://zipsolutions.lk/",
+            },
+            "sameAs": list(AUTHOR_SAME_AS),
+        }
+    return {
+        "@type": "Person",
+        "name": clean_author,
+    }
 
 DESK_LABELS: dict[str, str] = {
     "pillar_a": "AI Agents",
@@ -273,10 +313,7 @@ def build_article_seo_geo_payload(
         "wordCount": word_count,
         "articleSection": pillar_label,
         "keywords": ", ".join(clean_tags) if clean_tags else desk_label,
-        "author": {
-            "@type": "Person",
-            "name": clean_author,
-        },
+        "author": build_author_person_ld(clean_author),
         "publisher": {
             "@type": "Organization",
             "name": clean_brand,
@@ -336,10 +373,7 @@ def build_article_seo_geo_payload(
         "name": clean_brand,
         "url": f"{base}/",
         "logo": f"{base}/logo.png",
-        "founder": {
-            "@type": "Person",
-            "name": clean_author,
-        },
+        "founder": build_author_person_ld(clean_author),
     }
 
     citation_summary_html = (
@@ -475,6 +509,7 @@ def render_llms_txt(
         f"- **Constant-Time HMAC Webhooks, Double-Entry Ledgers & API Security (`pillar_c`)**: {PILLAR_META['pillar_c']['label']} — {base}/?topic=backend",
         "",
         "## Discovery Feeds & Sitemaps",
+        f"- [Author Entity Home — {DEFAULT_AUTHOR}]({AUTHOR_ENTITY_HOME}): Official biography, Zip Solutions & Faultless AI ventures, and verified profile graph.",
         "- [Interactive Reader Hub (Whop Site)](https://faultlessai.whop.site/): Live interactive reader mirror for all ordered Python 3.11+ & AI reliability dispatches.",
         f"- [Full LLM Knowledge Index]({base}/llms-full.txt): Complete article summaries, metrics, and FAQs.",
         f"- [XML Sitemap]({base}/sitemap.xml): Canonical URL index for search and AI crawlers.",

@@ -67,6 +67,30 @@ def _load_products_for_test(project_root: Path) -> list[dict[str, object]]:
 
 
 class TestSeoGeoEngine(unittest.TestCase):
+    def test_author_person_entity_id_and_same_as_knowledge_graph(self) -> None:
+        base = "https://nuwansaratharusha.github.io/kofi-devto-autopilot"
+        art = ArticleRecord(
+            slug="entity-graph-test",
+            signal_fingerprint="fp_ent",
+            pillar="pillar_a",
+            scheduled_slot="monday",
+            title="Entity Graph Verification",
+            subtitle="Verifies Person @id and sameAs linkage.",
+            tags=["python"],
+            canonical_url=f"{base}/posts/entity-graph-test/",
+            markdown_body="Testing Person JSON-LD knowledge graph.\n",
+            word_count=120,
+            status="published_live",
+            series_day=1,
+        )
+        payload = build_article_seo_geo_payload(art, [art], base)
+        tech_ld = payload["json_ld_blocks"][0]
+        org_ld = payload["json_ld_blocks"][3]
+        self.assertEqual(tech_ld["author"]["@id"], "https://nuwansaratharusha.github.io/#person")
+        self.assertEqual(org_ld["founder"]["@id"], "https://nuwansaratharusha.github.io/#person")
+        self.assertIn("https://www.linkedin.com/in/tharusha-n/", tech_ld["author"]["sameAs"])
+        self.assertIn("https://github.com/nuwansaratharusha/faultless-guardrails", tech_ld["author"]["sameAs"])
+
     def test_robots_txt_allows_all_9_crawlers_and_preserves_subpath(self) -> None:
         base = "https://nuwansaratharusha.github.io/kofi-devto-autopilot/"
         robots = render_robots_txt(base)

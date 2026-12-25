@@ -27,7 +27,9 @@ from engine.rich_syndicator import (
     formatted_day_title,
 )
 from engine.seo_geo import (
+    AUTHOR_ENTITY_HOME,
     build_article_seo_geo_payload,
+    build_author_person_ld,
     render_llms_full_txt,
     render_llms_txt,
     render_robots_txt,
@@ -2363,7 +2365,7 @@ def _render_article_page(
         config,
     )
     read_min = _reading_time_minutes(article.word_count)
-    author_href = html.escape(config.kofi_profile_url or "../../index.html", quote=True)
+    author_href = html.escape(config.kofi_profile_url or AUTHOR_ENTITY_HOME, quote=True)
 
     free_url = html.escape(
         _canonical_store_url(
@@ -2859,6 +2861,7 @@ def _render_index_page(
         "@type": "WebSite",
         "name": brand_label,
         "url": f"{config.canonical_base_url}/",
+        "author": build_author_person_ld(_strip_backticks(config.author_name)),
         "publisher": {
             "@type": "Organization",
             "name": brand_label,
