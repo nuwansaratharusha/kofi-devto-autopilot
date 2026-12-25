@@ -266,7 +266,7 @@ def build_article_distribution_packets(
         if free_url:
             lines.append(f"- Free Starter Mini-Kit ($0): {free_url}")
         if paid_url:
-            lines.append(f"- Runnable Python & SQLite Code Pack ($6/$14 MIT): {paid_url}")
+            lines.append(f"- Runnable faultless_gateway.py + /admin UI & Python Suite ($3 w/ code YEAREND50 · 50% off $6 thru Dec 31 · MIT): {paid_url}")
         return "\n".join(lines)
 
     # 1. Configured Channels (7 channels incl. X / x.com)

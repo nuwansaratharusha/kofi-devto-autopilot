@@ -2075,7 +2075,7 @@ def compose_article(
     if use_impulse_mid_cta:
         markdown_body = re.sub(
             r"\[([^\]]*(?:Free Idempotent Cron|Mini-Kit)[^\]]*)\]\((https://[^)]+sku=complete-18day-python-reliability-code-pack[^)]*)\)",
-            r"[Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)](\2)",
+            r"[Runnable AI Cost-Firewall Gateway + 30-Day Python Suite ($3 w/ code YEAREND50 · 50% off $6 thru Dec 31 · MIT)](\2)",
             markdown_body,
         )
     canonical_url = f"{config.canonical_base_url}/posts/{slug}/"
@@ -2121,7 +2121,7 @@ def refresh_article_storefront_links(article: ArticleRecord, config: AppConfig) 
         sku = qs.get("sku", "").strip()
         if promote_mid_to_impulse and sku == "free-idempotent-cron-mini-kit":
             sku = "complete-18day-python-reliability-code-pack"
-            label = "Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)"
+            label = "Runnable AI Cost-Firewall Gateway + 30-Day Python Suite ($3 w/ code YEAREND50 · 50% off $6 thru Dec 31 · MIT)"
         new_base = sku_targets.get(sku, "").strip()
         if not sku or not new_base:
             return match.group(0)

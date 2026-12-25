@@ -40,6 +40,7 @@ jobs:
       WHOP_COMPANY_ID: ${{ vars.WHOP_COMPANY_ID || secrets.WHOP_COMPANY_ID || 'biz_Af4z3lgivbct7t' }}
       WHOP_STORE_URL: ${{ vars.WHOP_STORE_URL || secrets.WHOP_STORE_URL || 'https://whop.com/tharusha-nuwansara' }}
       WHOP_FREE_CHECKOUT_URL: ${{ vars.WHOP_FREE_CHECKOUT_URL || secrets.WHOP_FREE_CHECKOUT_URL || 'https://whop.com/checkout/plan_rNDWoO6bujfMk/' }}
+      WHOP_MICRO_CHECKOUT_URL: ${{ vars.WHOP_MICRO_CHECKOUT_URL || secrets.WHOP_MICRO_CHECKOUT_URL || 'https://whop.com/checkout/plan_CAcJaGu00Zr9N/' }}
       WHOP_IMPULSE_CHECKOUT_URL: ${{ vars.WHOP_IMPULSE_CHECKOUT_URL || secrets.WHOP_IMPULSE_CHECKOUT_URL || 'https://whop.com/checkout/plan_xZHuNiWiiXNuQ/' }}
       WHOP_PAID_CHECKOUT_URL: ${{ vars.WHOP_PAID_CHECKOUT_URL || secrets.WHOP_PAID_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/' }}
       WHOP_CHALLENGE_CHECKOUT_URL: ${{ vars.WHOP_CHALLENGE_CHECKOUT_URL || secrets.WHOP_CHALLENGE_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/' }}

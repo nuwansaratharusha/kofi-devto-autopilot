@@ -146,7 +146,7 @@ def rewrite_storefront_links_for_channel(
                 sku="complete-18day-python-reliability-code-pack",
                 configured_ls_url=config.lemonsqueezy_store_url,
             )
-            return f"[Complete 21-Day Python & SQLite Reliability Code Pack ($6 · MIT License)]({target})"
+            return f"[Runnable AI Cost-Firewall Gateway + 30-Day Python Suite ($3 w/ code YEAREND50 · 50% off $6 thru Dec 31 · MIT)]({target})"
         if "sku=complete-18day-python-reliability-code-pack" in url and impulse_base:
             target = append_storefront_utm(
                 impulse_base,
@@ -564,7 +564,7 @@ def build_x_thread_copy(
         f"zero third-party packages."
     )
     p2_prose = (
-        f"2/2 {clean_sub or 'Runnable stdlib code and tests ready.'} Full Python code pack:"
+        f"2/2 {clean_sub or 'Runnable stdlib code and tests ready.'} Gateway + .py suite ($3 w/ code YEAREND50):"
     )
 
     single_post = _fit_x_post(single_prose, art_url, max_chars=max_chars)

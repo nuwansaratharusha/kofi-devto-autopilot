@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-25 · Friday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-26 · Saturday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `51-328` impressions (base `132`), `3-25` est. clicks (base `8`), `+0-14` new followers (base `+6`)
+- **24h Reach Forecast (`13.2h` until 3:30 PM IST):** `41-265` impressions (base `106`), `2-19` est. clicks (base `7`), `+0-12` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (90 pts · 134 comments)
+### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (90 pts · 136 comments)
 - Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
 ```
 
-### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (10 pts · 70 comments)
+### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (11 pts · 78 comments)
 - Open Thread: https://dev.to/bzdvdn/your-types-are-the-graph-auditable-python-agents-without-a-mutable-state-dict-2490
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,7 +59,7 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 3. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (67 pts · 21 comments)
+### 3. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (68 pts · 24 comments)
 - Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (72 pts · 17 comments)
+### 4. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (73 pts · 19 comments)
 - Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 22 comments)
+### 5. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 23 comments)
 - Open Thread: https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -133,9 +133,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/madeinpython or r/FastAPI
-- Submit Page: https://www.reddit.com/r/madeinpython/submit
-- Anti-Ban Rule: Share open stdlib architecture pattern + unit-test snippet; answer every technical comment within 2 hours to maximize weekend top-feed placement.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — DEV.to `#discuss` Question Thread + Medium CodeX/Stackademic
+- Submit Page: https://dev.to/new
+- Anti-Ban Rule: Publish 1 short `#discuss` `#python` architecture question on DEV.to (drives massive comment & follower velocity!) + submit 1 draft from studio.html into CodeX/Stackademic.
 
 ```text
 Title Idea: Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift (Pure Python 3.11+ Stdlib Benchmark)
@@ -146,5 +146,5 @@ Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR l
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-25
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-26
 ```

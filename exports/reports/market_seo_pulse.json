@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T17:45:31Z",
-  "date_colombo": "2026-12-25",
+  "generated_at": "2026-12-25T20:49:22Z",
+  "date_colombo": "2026-12-26",
   "offline": false,
   "verified_articles": 40,
   "rebuilt_site": false,
@@ -11,11 +11,11 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 84,
+      "remote_posts_checked": 85,
       "posts_matched": 40,
-      "views_total": 37,
+      "views_total": 38,
       "engagement_total": 0,
-      "pinned_views_total": 2,
+      "pinned_views_total": 3,
       "pinned_likes_total": 0
     },
     "substack": {
@@ -33,11 +33,29 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 2,
+      "inserted": 0,
       "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
+      {
+        "pillar": "pillar_c",
+        "blueprint_key": "pillar_c_ai_api_abuse_guard",
+        "title": "Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/ipaddress.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
+      {
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_multi_agent_sqlite_wal",
+        "title": "Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/wal.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
@@ -50,38 +68,20 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/subprocess.html",
         "score": 0,
-        "composite_score": 70.4446
+        "composite_score": 98.2762
       },
       {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
-        "source": "arxiv_atom",
-        "source_url": "https://arxiv.org/abs/2612.41397v1",
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_fts5_bm25_hybrid_search",
+        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/fts5.html",
         "score": 0,
-        "composite_score": 56.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
-        "source": "arxiv_atom",
-        "source_url": "https://arxiv.org/abs/2612.41406v1",
-        "score": 0,
-        "composite_score": 56.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-        "source": "arxiv_atom",
-        "source_url": "https://arxiv.org/abs/2612.41368v1",
-        "score": 0,
-        "composite_score": 56.0
+        "composite_score": 95.1611
       }
     ]
   },
@@ -98,8 +98,8 @@
         "engagement": 8,
         "ctr_pct": 1.73,
         "net_usd": 0.0,
-        "live_trend_candidates": 15,
-        "market_demand_share_pct": 100.0
+        "live_trend_candidates": 9,
+        "market_demand_share_pct": 53.9
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -110,32 +110,32 @@
         "engagement": 2,
         "ctr_pct": 0.68,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 23.2
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
         "articles_count": 11,
-        "views": 188,
+        "views": 199,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 1.06,
+        "ctr_pct": 1.01,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 22.9
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 713,
+        "views": 723,
         "clicks": 12,
         "reactions": 8,
         "comments": 4
       },
       "whop": {
-        "views": 37,
+        "views": 38,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
@@ -251,13 +251,13 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.9% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
@@ -286,7 +286,7 @@
     "cycle_num": 20,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "16h 13m",
+    "countdown_short": "13h 09m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
