@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`13.2h` until 3:30 PM IST):** `41-265` impressions (base `106`), `2-19` est. clicks (base `7`), `+0-12` new followers (base `+6`)
+- **24h Reach Forecast (`12.7h` until 3:30 PM IST):** `40-257` impressions (base `103`), `2-18` est. clicks (base `7`), `+0-12` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
 ```
 
-### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (11 pts · 78 comments)
+### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (11 pts · 81 comments)
 - Open Thread: https://dev.to/bzdvdn/your-types-are-the-graph-auditable-python-agents-without-a-mutable-state-dict-2490
 - Reply Angle (ZERO-LINK Profile Magnet):
 
