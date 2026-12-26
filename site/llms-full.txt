@@ -64,6 +64,7 @@
 - [[Day 38/60] Adaptive AIMD Concurrency Control for Upstream HTTP 429 LLM Rate Quotas](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/): Replacing static worker counts with TCP-inspired Additive-Increase Multiplicative-Decrease concurrency windows that adapt automatically to hidden API quotas.
 - [[Day 39/60] Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 - [[Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/): Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums.
+- [[Day 41/60] I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 ## Full Article Dossiers
 
@@ -786,3 +787,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 86.1 ms across 868 prose words.
   - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
     A: It is Day 40/60 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/ with sibling patterns linked in the topic cluster.
+
+### [Day 41/60] I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/
+- Interactive Reader URL: https://faultlessai.whop.site/article/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 41/60
+- Tags: ai, opensource, python, agents
+- Metrics: 872 words | 2 verified blocks | 157.2 ms
+- Summary: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- FAQs:
+  - Q: What production reliability failure does [Day 41/60] I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈 address?
+    A: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 41/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 41/60] I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈 require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 157.2 ms across 872 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 41/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/ with sibling patterns linked in the topic cluster.

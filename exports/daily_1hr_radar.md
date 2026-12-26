@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`12.7h` until 3:30 PM IST):** `40-257` impressions (base `103`), `2-18` est. clicks (base `7`), `+0-12` new followers (base `+6`)
+- **24h Reach Forecast (`6.7h` until 3:30 PM IST):** `21-136` impressions (base `55`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums.
+Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
-Just verified [Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 40/60] Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift. Verified 2 python3 -I blocks in 86 ms,...
+1/2 [Day 41/60] I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈. Verified 2 python3 -I blocks in 157 ms, zero...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/
 
-2/2 Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire...
+2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day40&slug=multi-currency-usd-to-lk&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day41&slug=i-built-a-vs-code-extens&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (90 pts · 136 comments)
+### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (91 pts · 138 comments)
 - Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -46,10 +46,10 @@ Two subtle failure modes bite hard here in production Python:
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/adaptive-aimd-concurrency-control-for-upstream-http-429-llm-rate-de2de2/)
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (11 pts · 81 comments)
+### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (11 pts · 93 comments)
 - Open Thread: https://dev.to/bzdvdn/your-types-are-the-graph-auditable-python-agents-without-a-mutable-state-dict-2490
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,28 +59,7 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 3. [DEV.to #ai] Three Years of Trust in an Imperfect Human–AI Working Relationship (68 pts · 24 comments)
-- Open Thread: https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
-
-Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
-```
-
-### 4. [DEV.to #ai] A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts (73 pts · 19 comments)
-- Open Thread: https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Two production rules that save MCP stdio servers from silent breakage:
-
-1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
-2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
-```
-
-### 5. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 23 comments)
+### 3. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 23 comments)
 - Open Thread: https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -89,6 +68,27 @@ If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, 
 
 1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
 2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
+```
+
+### 4. [DEV.to #ai] Replying to a comment is much harder now 😖 (56 pts · 17 comments)
+- Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
+
+Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
+```
+
+### 5. [DEV.to #ai] AI Dev: Specs Don't Work (25 pts · 26 comments)
+- Open Thread: https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two production rules that save MCP stdio servers from silent breakage:
+
+1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
+2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
@@ -138,13 +138,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Publish 1 short `#discuss` `#python` architecture question on DEV.to (drives massive comment & follower velocity!) + submit 1 draft from studio.html into CodeX/Stackademic.
 
 ```text
-Title Idea: Multi-Currency USD-to-LKR Payout Accounting Without Cross-Currency Ledger Drift (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈 (Pure Python 3.11+ Stdlib Benchmark)
 
-Reconciling USD digital-product sales on Lemon Squeezy and Gumroad against LKR local bank wire payouts without mixing currencies in SQL sums.
+Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/multi-currency-usd-to-lkr-payout-accounting-without-cross-currency-118156/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-26
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-26
 ```
