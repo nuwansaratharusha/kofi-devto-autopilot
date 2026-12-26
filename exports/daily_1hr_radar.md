@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.2h` until 3:30 PM IST):** `20-127` impressions (base `51`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`4.2h` until 3:30 PM IST):** `13-85` impressions (base `35`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (91 pts · 138 comments)
+### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (91 pts · 139 comments)
 - Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (11 pts · 93 comments)
+### 2. [DEV.to #python] Your types are the graph: auditable Python agents without a mutable state dict (11 pts · 94 comments)
 - Open Thread: https://dev.to/bzdvdn/your-types-are-the-graph-auditable-python-agents-without-a-mutable-state-dict-2490
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -70,8 +70,8 @@ If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, 
 2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
 ```
 
-### 4. [DEV.to #ai] Replying to a comment is much harder now 😖 (56 pts · 18 comments)
-- Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
+### 4. [DEV.to #python] LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160 (10 pts · 42 comments)
+- Open Thread: https://dev.to/vladimir_beskorovainyi/llm-as-a-judge-i-made-the-wrong-answer-longer-and-right-verdicts-fell-from-144-to-116-of-160-2nig
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 5. [DEV.to #ai] AI Dev: Specs Don't Work (25 pts · 26 comments)
-- Open Thread: https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d
+### 5. [DEV.to #ai] Replying to a comment is much harder now 😖 (56 pts · 18 comments)
+- Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
