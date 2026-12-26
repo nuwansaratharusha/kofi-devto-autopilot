@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`22.2h` until 3:30 PM IST):** `72-451` impressions (base `183`), `3-33` est. clicks (base `12`), `+0-19` new followers (base `+7`)
+- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `57-371` impressions (base `149`), `3-27` est. clicks (base `10`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,30 +36,30 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (93 pts · 144 comments)
-- Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
+### 1. [DEV.to #python] LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160 (16 pts · 82 comments)
+- Open Thread: https://dev.to/vladimir_beskorovainyi/llm-as-a-judge-i-made-the-wrong-answer-longer-and-right-verdicts-fell-from-144-to-116-of-160-2nig
 - Reply Angle (Includes 1 Canonical Benchmark Link):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
+```
+
+### 2. [DEV.to #ai] Free Coffee for Anyone Who Doesn't Ask (58 pts · 26 comments)
+- Open Thread: https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e
+- Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #python] LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160 (12 pts · 52 comments)
-- Open Thread: https://dev.to/vladimir_beskorovainyi/llm-as-a-judge-i-made-the-wrong-answer-longer-and-right-verdicts-fell-from-144-to-116-of-160-2nig
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-```
-
-### 3. [DEV.to #ai] Replying to a comment is much harder now 😖 (61 pts · 21 comments)
+### 3. [DEV.to #ai] Replying to a comment is much harder now 😖 (62 pts · 21 comments)
 - Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] Free Coffee for Anyone Who Doesn't Ask (53 pts · 25 comments)
-- Open Thread: https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e
+### 4. [DEV.to #python] My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it. (24 pts · 36 comments)
+- Open Thread: https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,15 +80,14 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 25 comments)
-- Open Thread: https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8
+### 5. [DEV.to #ai] AI Dev: Specs Don't Work (26 pts · 28 comments)
+- Open Thread: https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
+Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
 
-1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
-2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
+Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
