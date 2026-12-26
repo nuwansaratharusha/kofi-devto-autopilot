@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:54:11Z",
+  "generated_at": "2026-12-26T16:13:53Z",
   "date_colombo": "2026-12-26",
   "offline": false,
   "verified_articles": 41,
@@ -84,10 +84,10 @@
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
         "articles_count": 17,
-        "views": 473,
+        "views": 483,
         "clicks": 9,
         "engagement": 9,
-        "ctr_pct": 1.9,
+        "ctr_pct": 1.86,
         "net_usd": 0.0,
         "live_trend_candidates": 15,
         "market_demand_share_pct": 100.0
@@ -120,7 +120,7 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 744,
+        "views": 754,
         "clicks": 13,
         "reactions": 9,
         "comments": 4
@@ -277,7 +277,7 @@
     "cycle_num": 21,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "18h 05m",
+    "countdown_short": "17h 45m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

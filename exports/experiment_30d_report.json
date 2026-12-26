@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:11:16Z",
+  "generated_at": "2026-12-26T16:14:06Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -178,19 +178,19 @@
       "channel": "devto",
       "posts_prepared": 41,
       "posts_remote_id_logged": 41,
-      "views": 744,
+      "views": 754,
       "clicks": 13,
-      "ctr_pct": 1.75,
+      "ctr_pct": 1.72,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (744 views, 13 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (754 views, 13 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (744 views, 13 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (754 views, 13 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -291,15 +291,15 @@
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
       "articles_verified": 17,
-      "views": 473,
+      "views": 483,
       "clicks": 9,
-      "ctr_pct": 1.9,
+      "ctr_pct": 1.86,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (473 views, 9 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (483 views, 9 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "pillar_b": {
       "pillar": "pillar_b",
@@ -384,9 +384,9 @@
         "missing_env_keys": [],
         "posts_prepared": 41,
         "posts_remote_id_logged": 41,
-        "views": 744,
+        "views": 754,
         "clicks": 13,
-        "diagnostic_note": "Top-of-funnel reach confirmed (744 views, 13 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "diagnostic_note": "Top-of-funnel reach confirmed (754 views, 13 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",
@@ -461,10 +461,10 @@
           "agents"
         ],
         "age_days": 1,
-        "total_views": 11,
+        "total_views": 21,
         "total_clicks": 1,
-        "views_per_day": 11.0,
-        "engagement_rate_pct": 9.09,
+        "views_per_day": 21.0,
+        "engagement_rate_pct": 4.76,
         "devto_live": true
       },
       {
@@ -584,10 +584,10 @@
         "avg_views_per_article": 27.5
       },
       {
-        "tag": "sqlite",
-        "articles": 15,
-        "total_views": 394,
-        "avg_views_per_article": 26.27
+        "tag": "ai",
+        "articles": 19,
+        "total_views": 502,
+        "avg_views_per_article": 26.42
       }
     ],
     "underperforming_tags": [
