@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-26 · Saturday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-27 · Sunday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `53-331` impressions (base `134`), `3-25` est. clicks (base `8`), `+0-15` new followers (base `+6`)
+- **24h Reach Forecast (`12.9h` until 3:30 PM IST):** `41-264` impressions (base `105`), `2-19` est. clicks (base `7`), `+0-12` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160 (16 pts · 86 comments)
+### 1. [DEV.to #python] LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160 (16 pts · 87 comments)
 - Open Thread: https://dev.to/vladimir_beskorovainyi/llm-as-a-judge-i-made-the-wrong-answer-longer-and-right-verdicts-fell-from-144-to-116-of-160-2nig
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -59,8 +59,8 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #ai] Replying to a comment is much harder now 😖 (62 pts · 21 comments)
-- Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
+### 3. [DEV.to #python] My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it. (25 pts · 42 comments)
+- Open Thread: https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it. (25 pts · 39 comments)
-- Open Thread: https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27
+### 4. [DEV.to #ai] Replying to a comment is much harder now 😖 (63 pts · 21 comments)
+- Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (38 pts · 24 comments)
+### 5. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (39 pts · 25 comments)
 - Open Thread: https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — DEV.to `#discuss` Question Thread + Medium CodeX/Stackademic
-- Submit Page: https://dev.to/new
-- Anti-Ban Rule: Publish 1 short `#discuss` `#python` architecture question on DEV.to (drives massive comment & follower velocity!) + submit 1 draft from studio.html into CodeX/Stackademic.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Patreon (29 Warm Subscribers) + Substack Weekly Digest
+- Submit Page: https://www.patreon.com/NuwansaraT
+- Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
 
 ```text
 Title Idea: I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈 (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and 
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-26
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-27
 ```
