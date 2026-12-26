@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`23.8h` until 3:30 PM IST):** `77-486` impressions (base `196`), `3-36` est. clicks (base `12`), `+0-20` new followers (base `+8`)
+- **24h Reach Forecast (`22.2h` until 3:30 PM IST):** `72-451` impressions (base `183`), `3-33` est. clicks (base `12`), `+0-19` new followers (base `+7`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (91 pts · 144 comments)
+### 1. [DEV.to #ai] My account got suspended, because of my own tool 😢 (93 pts · 144 comments)
 - Open Thread: https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #python] LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160 (12 pts · 50 comments)
+### 2. [DEV.to #python] LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160 (12 pts · 52 comments)
 - Open Thread: https://dev.to/vladimir_beskorovainyi/llm-as-a-judge-i-made-the-wrong-answer-longer-and-right-verdicts-fell-from-144-to-116-of-160-2nig
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 24 comments)
+### 5. [DEV.to #python] How I made a Python file locker that fights back (48 pts · 25 comments)
 - Open Thread: https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8
 - Reply Angle (ZERO-LINK Profile Magnet):
 
