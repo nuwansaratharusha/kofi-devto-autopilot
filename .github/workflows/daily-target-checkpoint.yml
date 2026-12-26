@@ -1,0 +1,136 @@
+name: Daily 3:30 PM $2.00 Revenue & 1,000+ Views Target Checkpoint
+
+on:
+  schedule:
+    # Daily at 10:00 UTC (03:30 PM Asia/Colombo — 24/7 cloud target checkpoint)
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kofi-devto-autopilot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  daily-target-checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+      DEVTO_ORGANIZATION_ID: ${{ vars.DEVTO_ORGANIZATION_ID || secrets.DEVTO_ORGANIZATION_ID || '16720' }}
+      BRAND_NAME: ${{ vars.BRAND_NAME || 'Faultless AI' }}
+      AUTHOR_NAME: ${{ vars.AUTHOR_NAME || 'Tharusha Nuwansara' }}
+      TIMEZONE: 'Asia/Colombo'
+      PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'live' }}
+      WHOP_COMPANY_ID: ${{ vars.WHOP_COMPANY_ID || secrets.WHOP_COMPANY_ID || 'biz_Af4z3lgivbct7t' }}
+      WHOP_STORE_URL: ${{ vars.WHOP_STORE_URL || secrets.WHOP_STORE_URL || 'https://whop.com/tharusha-nuwansara' }}
+      WHOP_FREE_CHECKOUT_URL: ${{ vars.WHOP_FREE_CHECKOUT_URL || secrets.WHOP_FREE_CHECKOUT_URL || 'https://whop.com/checkout/plan_rNDWoO6bujfMk/' }}
+      WHOP_MICRO_CHECKOUT_URL: ${{ vars.WHOP_MICRO_CHECKOUT_URL || secrets.WHOP_MICRO_CHECKOUT_URL || 'https://whop.com/checkout/plan_CAcJaGu00Zr9N/' }}
+      WHOP_IMPULSE_CHECKOUT_URL: ${{ vars.WHOP_IMPULSE_CHECKOUT_URL || secrets.WHOP_IMPULSE_CHECKOUT_URL || 'https://whop.com/checkout/plan_xZHuNiWiiXNuQ/' }}
+      WHOP_PAID_CHECKOUT_URL: ${{ vars.WHOP_PAID_CHECKOUT_URL || secrets.WHOP_PAID_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/production-ai-agent-zero-cost-backend-reliability-starter-kit/' }}
+      WHOP_CHALLENGE_CHECKOUT_URL: ${{ vars.WHOP_CHALLENGE_CHECKOUT_URL || secrets.WHOP_CHALLENGE_CHECKOUT_URL || 'https://whop.com/tharusha-nuwansara/7-day-fault-tolerant-python-ai-agent-reliability-challenge-pack/' }}
+      WHOP_AFFILIATE_HANDLE: ${{ vars.WHOP_AFFILIATE_HANDLE || secrets.WHOP_AFFILIATE_HANDLE || 'widerrung53' }}
+      WHOP_API_KEY: ${{ secrets.WHOP_API_KEY || '' }}
+      WHOP_WEBHOOK_SECRET: ${{ secrets.WHOP_WEBHOOK_SECRET || '' }}
+      WHOP_FORUM_EXPERIENCE_ID: ${{ vars.WHOP_FORUM_EXPERIENCE_ID || secrets.WHOP_FORUM_EXPERIENCE_ID || '' }}
+      WHOP_CHAT_EXPERIENCE_ID: ${{ vars.WHOP_CHAT_EXPERIENCE_ID || secrets.WHOP_CHAT_EXPERIENCE_ID || '' }}
+      NASIO_STORE_URL: ${{ vars.NASIO_STORE_URL || secrets.NASIO_STORE_URL || '' }}
+      NASIO_WEBHOOK_SECRET: ${{ secrets.NASIO_WEBHOOK_SECRET || '' }}
+      PATREON_URL: ${{ vars.PATREON_URL || secrets.PATREON_URL || '' }}
+      PATREON_CREATOR_ACCESS_TOKEN: ${{ secrets.PATREON_CREATOR_ACCESS_TOKEN }}
+      PATREON_CAMPAIGN_ID: ${{ vars.PATREON_CAMPAIGN_ID || secrets.PATREON_CAMPAIGN_ID || '' }}
+      PATREON_CLIENT_ID: ${{ vars.PATREON_CLIENT_ID || secrets.PATREON_CLIENT_ID || '' }}
+      PATREON_CLIENT_SECRET: ${{ secrets.PATREON_CLIENT_SECRET }}
+      PATREON_CREATOR_REFRESH_TOKEN: ${{ secrets.PATREON_CREATOR_REFRESH_TOKEN }}
+      LEMONSQUEEZY_API_KEY: ${{ secrets.LEMONSQUEEZY_API_KEY }}
+      LEMONSQUEEZY_STORE_ID: ${{ vars.LEMONSQUEEZY_STORE_ID || '' }}
+      LEMONSQUEEZY_STORE_URL: ${{ vars.LEMONSQUEEZY_STORE_URL || '' }}
+      GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+      GUMROAD_STORE_URL: ${{ vars.GUMROAD_STORE_URL || '' }}
+      BLOGGER_BLOG_ID: ${{ vars.BLOGGER_BLOG_ID || secrets.BLOGGER_BLOG_ID || '' }}
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_PUBLISH_MODE: ${{ vars.BLOGGER_PUBLISH_MODE || 'draft' }}
+      PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+      PINTEREST_BOARD_ID: ${{ vars.PINTEREST_BOARD_ID || secrets.PINTEREST_BOARD_ID || '' }}
+      KOFI_PROFILE_URL: ${{ vars.KOFI_PROFILE_URL || '' }}
+      PRIMARY_STORE_URL: ${{ vars.PRIMARY_STORE_URL || '' }}
+      MIRROR_STORE_URL: ${{ vars.MIRROR_STORE_URL || '' }}
+      CANONICAL_BASE_URL: ${{ vars.CANONICAL_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      SUBSTACK_PUBLICATION_URL: ${{ vars.SUBSTACK_PUBLICATION_URL || 'https://faultlessai.substack.com' }}
+      EXPERIMENT_START_DATE: ${{ vars.EXPERIMENT_START_DATE || '2026-11-18' }}
+      EXPERIMENT_END_DATE: ${{ vars.EXPERIMENT_END_DATE || '2026-12-18' }}
+      DAILY_BUDGET_START_ISO: ${{ vars.DAILY_BUDGET_START_ISO || '2026-12-06T15:30:00+05:30' }}
+      DAILY_BUDGET_TARGET_CENTS: ${{ vars.DAILY_BUDGET_TARGET_CENTS || '200' }}
+      DAILY_VIEWS_TARGET: ${{ vars.DAILY_VIEWS_TARGET || '1000' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib-only, zero pip install)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js 22 (for zero-dep Node guardrail kit tests)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run full offline deterministic test suite
+        env:
+          SUBSTACK_PUBLICATION_URL: ''
+        run: python3 -m unittest discover -s tests -t . -v
+
+      - name: Reconcile stores & analytics, roll over target window, refresh radar & rebuild hub
+        run: |
+          python3 autopilot.py sync-stores --json
+          python3 autopilot.py sync-analytics --json
+          python3 autopilot.py check-daily-target --json
+          python3 autopilot.py pulse-market-seo --json
+          python3 autopilot.py build-site --json
+          python3 autopilot.py audit-seo-geo --json
+
+      - name: Persist updated state, dashboard & reports on main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/ site/ exports/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(target): cloud daily 3:30 PM \$2.00 revenue & 1000+ views checkpoint [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin main
+          fi
+
+      - name: Upload static canonical hub for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy-pages:
+    needs: daily-target-checkpoint
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    steps:
+      - name: Deploy canonical static site to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retrying transient GitHub Pages failure
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 12
+
+      - name: Retry canonical static site deploy to GitHub Pages
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4

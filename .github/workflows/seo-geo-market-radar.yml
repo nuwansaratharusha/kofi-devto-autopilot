@@ -2,12 +2,14 @@ name: Always-On Market Analysis, Trend Research & SEO/GEO Radar
 
 on:
   schedule:
-    # Every 4 hours at :15 UTC (01:45, 05:45, 09:45, 13:45, 17:45 & 21:45 Asia/Colombo — 24/7 cloud companion)
-    - cron: '15 */4 * * *'
+    # Every 2 hours at :45 UTC (01:15, 03:15, 05:15, 07:15, 09:15, 11:15, 13:15, 15:15, 17:15, 19:15, 21:15 & 23:15 Asia/Colombo — 24/7 cloud parity)
+    - cron: '45 1,3,5,7,9,11,13,15,17,19,21,23 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: kofi-devto-autopilot-${{ github.ref }}
@@ -51,12 +53,40 @@ jobs:
         run: python3 autopilot.py pulse-market-seo --json
 
       - name: Commit & push updated market intelligence, radar & SEO/GEO state
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/ site/ exports/
           if ! git diff --staged --quiet; then
-            git commit -m "chore(radar): 24/7 cloud market analysis, trend research & SEO/GEO pulse"
-            git pull --rebase origin main
+            git commit -m "chore(radar): 24/7 cloud market analysis, trend research & SEO/GEO pulse [skip ci]"
+            git pull --rebase --autostash origin main
             git push origin main
           fi
+
+      - name: Upload static canonical hub for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy-pages:
+    needs: market-seo-geo-pulse
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    steps:
+      - name: Deploy canonical static site to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retrying transient GitHub Pages failure
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 12
+
+      - name: Retry canonical static site deploy to GitHub Pages
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
