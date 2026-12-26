@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.7h` until 3:30 PM IST):** `21-136` impressions (base `55`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`6.2h` until 3:30 PM IST):** `20-127` impressions (base `51`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -70,7 +70,7 @@ If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, 
 2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
 ```
 
-### 4. [DEV.to #ai] Replying to a comment is much harder now 😖 (56 pts · 17 comments)
+### 4. [DEV.to #ai] Replying to a comment is much harder now 😖 (56 pts · 18 comments)
 - Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
 - Reply Angle (ZERO-LINK Profile Magnet):
 

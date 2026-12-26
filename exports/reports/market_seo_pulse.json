@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T21:18:51Z",
+  "generated_at": "2026-12-26T03:45:28Z",
   "date_colombo": "2026-12-26",
   "offline": false,
-  "verified_articles": 40,
+  "verified_articles": 41,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,9 +11,9 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 85,
-      "posts_matched": 40,
-      "views_total": 38,
+      "remote_posts_checked": 87,
+      "posts_matched": 41,
+      "views_total": 39,
       "engagement_total": 0,
       "pinned_views_total": 3,
       "pinned_likes_total": 0
@@ -54,7 +54,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
         "score": 0,
-        "composite_score": 70.8537
+        "composite_score": 71.2034
       },
       {
         "pillar": "pillar_a",
@@ -68,18 +68,18 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
-        "source": "github_rest",
-        "source_url": "https://github.com/Panniantong/Agent-Reach",
+        "title": "Your tenacity Retry Wraps an SDK That Already Retries Twice: 3 Attempts Become 9",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/gabrielanhaia/your-tenacity-retry-wraps-an-sdk-that-already-retries-twice-3-attempts-become-9-3eed",
         "score": 0,
-        "composite_score": 52.0
+        "composite_score": 52.4067
       },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "browser-use/browser-use: Stealth browser infrastructure for AI agents",
+        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
         "source": "github_rest",
-        "source_url": "https://github.com/browser-use/browser-use",
+        "source_url": "https://github.com/Panniantong/Agent-Reach",
         "score": 0,
         "composite_score": 52.0
       }
@@ -92,7 +92,7 @@
       "pillar_a": {
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
-        "articles_count": 16,
+        "articles_count": 17,
         "views": 462,
         "clicks": 8,
         "engagement": 8,
@@ -105,10 +105,10 @@
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 13,
-        "views": 293,
+        "views": 304,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 0.68,
+        "ctr_pct": 0.66,
         "net_usd": 0.0,
         "live_trend_candidates": 0,
         "market_demand_share_pct": 0.0
@@ -129,13 +129,13 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 723,
+        "views": 733,
         "clicks": 12,
         "reactions": 8,
         "comments": 4
       },
       "whop": {
-        "views": 38,
+        "views": 39,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
@@ -258,37 +258,37 @@
   },
   "radar": {
     "date": "2026-12-26",
-    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 40,
+    "checked_posts": 41,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 40,
-      "posts_total": 40
+      "posts_passed": 41,
+      "posts_total": 41
     }
   },
   "indexnow": {
-    "ok": true,
-    "status": "unchanged_cached",
+    "ok": false,
+    "status": "error",
     "status_code": 0,
     "submitted": 0,
-    "url_count": 44,
+    "url_count": 45,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
     "cycle_num": 20,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "12h 40m",
+    "countdown_short": "6h 13m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }

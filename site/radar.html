@@ -50,7 +50,7 @@
       <div class="kpi">
         <div class="kpi-lbl">Daily $2.00 Target (3:30 PM IST)</div>
         <div class="kpi-val">$0.00 / $2.00</div>
-        <div class="kpi-sub">Runway: 0.00d · $2.00 left (6h 39m)</div>
+        <div class="kpi-sub">Runway: 0.00d · $2.00 left (6h 13m)</div>
       </div>
       <div class="kpi">
         <div class="kpi-lbl">30-Day $100+ Net Target</div>
@@ -64,8 +64,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-lbl">24h Reach &amp; Follower Forecast</div>
-        <div class="kpi-val">21–136 Views</div>
-        <div class="kpi-sub">Base 55 views · 3 est. clicks · +0–6 followers</div>
+        <div class="kpi-val">20–127 Views</div>
+        <div class="kpi-sub">Base 51 views · 3 est. clicks · +0–6 followers</div>
       </div>
     </div>
 
@@ -122,7 +122,7 @@ Just verified [I built a VS Code extension to replace paid AI coding agents by e
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/bzdvdn/your-types-are-the-graph-auditable-python-agents-without-a-mutable-state-dict-2490" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_2">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_3" /> <span><strong>[DEV.to #python]</strong> How I made a Python file locker that fights back</span></label><div class="rmeta"><span>SQLite WAL / Queues / Cron Concurrency</span> · <span>48 reactions/pts · 23 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
 
 1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
-2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at &lt; now so OOM-killed workers self-heal.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_3">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_4" /> <span><strong>[DEV.to #ai]</strong> Replying to a comment is much harder now 😖</span></label><div class="rmeta"><span>HTTP 429 / AIMD Rate Control</span> · <span>56 reactions/pts · 17 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
+2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at &lt; now so OOM-killed workers self-heal.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_3">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_4" /> <span><strong>[DEV.to #ai]</strong> Replying to a comment is much harder now 😖</span></label><div class="rmeta"><span>HTTP 429 / AIMD Rate Control</span> · <span>56 reactions/pts · 18 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
 
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_4">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_5" /> <span><strong>[DEV.to #ai]</strong> AI Dev: Specs Don't Work</span></label><div class="rmeta"><span>MCP Stdio &amp; Tool Sandboxing</span> · <span>25 reactions/pts · 26 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Two production rules that save MCP stdio servers from silent breakage:
 
