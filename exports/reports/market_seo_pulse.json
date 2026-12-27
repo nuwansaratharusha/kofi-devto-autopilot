@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T10:13:02Z",
+  "generated_at": "2026-12-27T11:45:28Z",
   "date_colombo": "2026-12-27",
   "offline": false,
   "verified_articles": 42,
@@ -13,7 +13,7 @@
       "experience_id": "exp_PZIkF3VfAuEVXy",
       "remote_posts_checked": 89,
       "posts_matched": 42,
-      "views_total": 39,
+      "views_total": 47,
       "engagement_total": 0,
       "pinned_views_total": 3,
       "pinned_likes_total": 0
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 3,
+      "inserted": 4,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -93,10 +93,10 @@
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
         "articles_count": 17,
-        "views": 483,
+        "views": 486,
         "clicks": 9,
         "engagement": 9,
-        "ctr_pct": 1.86,
+        "ctr_pct": 1.85,
         "net_usd": 0.0,
         "live_trend_candidates": 15,
         "market_demand_share_pct": 100.0
@@ -105,10 +105,10 @@
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 14,
-        "views": 324,
+        "views": 327,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 0.62,
+        "ctr_pct": 0.61,
         "net_usd": 0.0,
         "live_trend_candidates": 0,
         "market_demand_share_pct": 0.0
@@ -117,10 +117,10 @@
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
         "articles_count": 11,
-        "views": 199,
+        "views": 201,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 1.01,
+        "ctr_pct": 1.0,
         "net_usd": 0.0,
         "live_trend_candidates": 0,
         "market_demand_share_pct": 0.0
@@ -135,7 +135,7 @@
         "comments": 4
       },
       "whop": {
-        "views": 39,
+        "views": 47,
         "clicks": 0,
         "reactions": 0,
         "comments": 0
@@ -286,7 +286,7 @@
     "cycle_num": 22,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "23h 46m",
+    "countdown_short": "22h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
