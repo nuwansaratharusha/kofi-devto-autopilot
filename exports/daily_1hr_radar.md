@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `59-374` impressions (base `150`), `3-27` est. clicks (base `11`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`17.4h` until 3:30 PM IST):** `57-356` impressions (base `144`), `3-25` est. clicks (base `10`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -48,7 +48,7 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (13 pts · 66 comments)
+### 2. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (13 pts · 73 comments)
 - Open Thread: https://dev.to/shubham399/i-planted-7-bugs-for-my-qa-agent-did-it-say-invalid-4kd4
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,8 +59,8 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (42 pts · 48 comments)
-- Open Thread: https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij
+### 3. [DEV.to #ai] My AI Wrote a Tutorial. I Trashed It and Started Over. (50 pts · 46 comments)
+- Open Thread: https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] My AI Wrote a Tutorial. I Trashed It and Started Over. (49 pts · 44 comments)
-- Open Thread: https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48
+### 4. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (42 pts · 48 comments)
+- Open Thread: https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
