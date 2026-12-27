@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:45:28Z",
+  "generated_at": "2026-12-27T10:13:02Z",
   "date_colombo": "2026-12-27",
   "offline": false,
   "verified_articles": 42,
@@ -54,7 +54,7 @@
         "source": "devto_trending",
         "source_url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
         "score": 0,
-        "composite_score": 72.378
+        "composite_score": 72.5887
       },
       {
         "pillar": "pillar_a",
@@ -105,10 +105,10 @@
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 14,
-        "views": 304,
+        "views": 324,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 0.66,
+        "ctr_pct": 0.62,
         "net_usd": 0.0,
         "live_trend_candidates": 0,
         "market_demand_share_pct": 0.0
@@ -129,7 +129,7 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 754,
+        "views": 774,
         "clicks": 13,
         "reactions": 9,
         "comments": 4
@@ -283,10 +283,10 @@
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 21,
+    "cycle_num": 22,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "2h 13m",
+    "countdown_short": "23h 46m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
