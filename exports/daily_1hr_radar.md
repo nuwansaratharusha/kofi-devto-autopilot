@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-27 · Sunday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2026-12-28 · Monday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `53-334` impressions (base `135`), `3-25` est. clicks (base `9`), `+0-15` new followers (base `+6`)
+- **24h Reach Forecast (`12.4h` until 3:30 PM IST):** `39-253` impressions (base `103`), `2-18` est. clicks (base `7`), `+0-12` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (15 pts · 80 comments)
+### 1. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (16 pts · 85 comments)
 - Open Thread: https://dev.to/shubham399/i-planted-7-bugs-for-my-qa-agent-did-it-say-invalid-4kd4
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -48,7 +48,7 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #python] My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it. (36 pts · 64 comments)
+### 2. [DEV.to #python] My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it. (38 pts · 64 comments)
 - Open Thread: https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (42 pts · 48 comments)
+### 4. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (42 pts · 49 comments)
 - Open Thread: https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens (49 pts · 34 comments)
-- Open Thread: https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2
+### 5. [DEV.to #python] My claims agent would have paid LKR 3 million on claims it should have refused (23 pts · 48 comments)
+- Open Thread: https://dev.to/mohamednizzad/my-claims-agent-would-have-paid-lkr-3-million-on-claims-it-should-have-refused-5ak6
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -132,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Patreon (29 Warm Subscribers) + Substack Weekly Digest
-- Submit Page: https://www.patreon.com/NuwansaraT
-- Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/Python (1.2M devs)
+- Submit Page: https://www.reddit.com/r/Python/submit
+- Anti-Ban Rule: Post full runnable stdlib breakdown + benchmark numbers in text body; put ONLY 1 ad-free GitHub Pages canonical link at the bottom (never a raw whop.com link).
 
 ```text
 Title Idea: Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents (Pure Python 3.11+ Stdlib Benchmark)
@@ -145,5 +145,5 @@ Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for t
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-27
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-28
 ```
