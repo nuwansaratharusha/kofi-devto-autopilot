@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`5.4h` until 3:30 PM IST):** `19-110` impressions (base `45`), `0-9` est. clicks (base `2`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`4.2h` until 3:30 PM IST):** `13-85` impressions (base `35`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it. (29 pts · 50 comments)
+### 1. [DEV.to #python] My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it. (30 pts · 52 comments)
 - Open Thread: https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -59,7 +59,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #ai] Replying to a comment is much harder now 😖 (63 pts · 21 comments)
+### 3. [DEV.to #ai] Replying to a comment is much harder now 😖 (63 pts · 23 comments)
 - Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (41 pts · 27 comments)
+### 4. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (41 pts · 28 comments)
 - Open Thread: https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] My coding agent doesn't decide when it's done. A 9-line script does, and it has two holes (16 pts · 37 comments)
+### 5. [DEV.to #ai] My coding agent doesn't decide when it's done. A 9-line script does, and it has two holes (16 pts · 39 comments)
 - Open Thread: https://dev.to/dot_phil/my-coding-agent-doesnt-decide-when-its-done-a-9-line-script-does-and-it-has-two-holes-2og3
 - Reply Angle (ZERO-LINK Profile Magnet):
 
