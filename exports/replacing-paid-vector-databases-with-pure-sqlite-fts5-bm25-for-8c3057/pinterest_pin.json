@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 42/60] Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents",
+  "description": "Day 42/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 146.12 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #ai #python #sqlite #programming",
+  "alt_text": "1000x1500 technical infographic for Day 42 of 60 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents \u2014 verified in Python 3.11+ stdlib sandbox (827 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/pinterest_pin.svg",
+  "png_size_bytes": 11245,
+  "png_sha256": "cc64943d3532090d660db1fc75191791578f776eb948418c7fdc4908bce517d5",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14996
+  }
+}

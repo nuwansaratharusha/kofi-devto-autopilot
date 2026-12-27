@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`4.2h` until 3:30 PM IST):** `13-85` impressions (base `35`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`4.1h` until 3:30 PM IST):** `13-84` impressions (base `34`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
-Just verified [I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 41/60] I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈. Verified 2 python3 -I blocks in 157 ms, zero...
+1/2 [Day 42/60] Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents. Verified 2 python3 -I blocks in 146 ms, zero...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/
 
-2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...
+2/2 Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day41&slug=i-built-a-vs-code-extens&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day42&slug=replacing-paid-vector-da&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -48,8 +48,8 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #ai] Free Coffee for Anyone Who Doesn't Ask (59 pts · 28 comments)
-- Open Thread: https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e
+### 2. [DEV.to #ai] Replying to a comment is much harder now 😖 (68 pts · 24 comments)
+- Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +59,8 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #ai] Replying to a comment is much harder now 😖 (63 pts · 23 comments)
-- Open Thread: https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe
+### 3. [DEV.to #ai] Free Coffee for Anyone Who Doesn't Ask (59 pts · 28 comments)
+- Open Thread: https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -137,13 +137,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Send 1 curated weekly engineering roundup to your warm Patreon + Substack subscribers highlighting top 3 benchmarks + the $6 Complete Python Code Pack.
 
 ```text
-Title Idea: I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈 (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents (Pure Python 3.11+ Stdlib Benchmark)
 
-Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-27
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-27
 ```

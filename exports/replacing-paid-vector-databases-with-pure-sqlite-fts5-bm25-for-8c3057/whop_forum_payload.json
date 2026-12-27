@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 42/60] Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Lo...",
+  "content": "**[Day 42/60] Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents**\n*Track: Zero-Cost Backend, SQLite WAL Queues & Cron Automation \u00b7 827 words \u00b7 2 Python 3.11+ blocks verified in 146.12 ms*\n\nDelivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.\n\n- **Read Full Ordered Tutorial (`Day 42/60`):** https://faultlessai.whop.site/article/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day42&slug=replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}
