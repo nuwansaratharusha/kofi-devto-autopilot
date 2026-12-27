@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`17.4h` until 3:30 PM IST):** `57-356` impressions (base `144`), `3-25` est. clicks (base `10`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`17.1h` until 3:30 PM IST):** `57-351` impressions (base `143`), `3-25` est. clicks (base `10`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -48,7 +48,7 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/)
 ```
 
-### 2. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (13 pts · 73 comments)
+### 2. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (14 pts · 75 comments)
 - Open Thread: https://dev.to/shubham399/i-planted-7-bugs-for-my-qa-agent-did-it-say-invalid-4kd4
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens (49 pts · 32 comments)
+### 5. [DEV.to #python] Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens (49 pts · 33 comments)
 - Open Thread: https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
