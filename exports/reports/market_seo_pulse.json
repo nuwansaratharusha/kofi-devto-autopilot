@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:19:56Z",
+  "generated_at": "2026-12-28T20:46:06Z",
   "date_colombo": "2026-12-29",
   "offline": false,
   "verified_articles": 43,
@@ -18,22 +18,13 @@
       "pinned_views_total": 3,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 1,
+      "inserted": 0,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -99,37 +90,37 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 53.9
+        "market_demand_share_pct": 53.8
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 14,
-        "views": 338,
+        "views": 339,
         "clicks": 3,
         "engagement": 3,
-        "ctr_pct": 0.89,
+        "ctr_pct": 0.88,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.2
+        "market_demand_share_pct": 23.3
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
         "articles_count": 12,
-        "views": 211,
+        "views": 231,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 0.95,
+        "ctr_pct": 0.87,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.9
+        "market_demand_share_pct": 23.0
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 805,
+        "views": 826,
         "clicks": 14,
         "reactions": 9,
         "comments": 5
@@ -242,16 +233,16 @@
         "ctr_pct": 2.78
       },
       {
-        "slug": "eliminating-dual-write-split-brain-with-a-sqlite-wal-transactional-d3fc42",
-        "series_day": 14,
-        "title": "Eliminating Dual-Write Split-Brain With a SQLite WAL Transactional Outbox Relay",
-        "views": 22,
+        "slug": "replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057",
+        "series_day": 42,
+        "title": "Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents",
+        "views": 23,
         "clicks": 1,
-        "ctr_pct": 4.55
+        "ctr_pct": 4.35
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.9% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.8% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -276,9 +267,9 @@
   },
   "indexnow": {
     "ok": true,
-    "status": "submitted",
-    "status_code": 200,
-    "submitted": 47,
+    "status": "unchanged_cached",
+    "status_code": 0,
+    "submitted": 0,
     "url_count": 47,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
@@ -286,7 +277,7 @@
     "cycle_num": 23,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "13h 39m",
+    "countdown_short": "13h 13m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
