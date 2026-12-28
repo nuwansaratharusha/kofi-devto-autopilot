@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T08:52:10Z",
+  "generated_at": "2026-12-28T12:11:34Z",
   "date_colombo": "2026-12-28",
   "offline": false,
-  "verified_articles": 42,
+  "verified_articles": 43,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,14 +11,23 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 89,
-      "posts_matched": 42,
+      "remote_posts_checked": 91,
+      "posts_matched": 43,
       "views_total": 47,
       "engagement_total": 0,
       "pinned_views_total": 3,
       "pinned_likes_total": 0
     },
-    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
@@ -90,37 +99,37 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 53.9
+        "market_demand_share_pct": 52.7
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 14,
-        "views": 328,
+        "views": 338,
         "clicks": 3,
         "engagement": 3,
-        "ctr_pct": 0.91,
+        "ctr_pct": 0.89,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.2
+        "market_demand_share_pct": 23.8
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
-        "articles_count": 11,
-        "views": 201,
+        "articles_count": 12,
+        "views": 211,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 1.0,
+        "ctr_pct": 0.95,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.9
+        "market_demand_share_pct": 23.5
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 785,
+        "views": 805,
         "clicks": 14,
         "reactions": 9,
         "comments": 5
@@ -192,10 +201,10 @@
         "clicks": 0
       },
       {
-        "slug": "cutting-p99-llm-api-tail-latency-with-speculative-hedged-requests-70da42",
-        "series_day": 13,
-        "title": "Cutting P99 LLM & API Tail Latency With Speculative Hedged Requests and Token Caps",
-        "views": 42,
+        "slug": "zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-a7ff91",
+        "series_day": 12,
+        "title": "Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Verification",
+        "views": 43,
         "clicks": 0
       }
     ],
@@ -242,44 +251,44 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.9% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (52.7% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
     "date": "2026-12-28",
-    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
+    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 42,
+    "checked_posts": 43,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 42,
-      "posts_total": 42
+      "posts_passed": 43,
+      "posts_total": 43
     }
   },
   "indexnow": {
-    "ok": true,
-    "status": "unchanged_cached",
+    "ok": false,
+    "status": "error",
     "status_code": 0,
     "submitted": 0,
-    "url_count": 46,
+    "url_count": 47,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 22,
+    "cycle_num": 23,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "1h 07m",
+    "countdown_short": "21h 30m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }
