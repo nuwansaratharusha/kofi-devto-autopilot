@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`12.4h` until 3:30 PM IST):** `39-253` impressions (base `103`), `2-18` est. clicks (base `7`), `+0-12` new followers (base `+6`)
+- **24h Reach Forecast (`8.3h` until 3:30 PM IST):** `28-169` impressions (base `69`), `1-11` est. clicks (base `3`), `+0-7` new followers (base `+2`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (16 pts · 85 comments)
+### 1. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (17 pts · 92 comments)
 - Open Thread: https://dev.to/shubham399/i-planted-7-bugs-for-my-qa-agent-did-it-say-invalid-4kd4
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -59,7 +59,7 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #ai] My AI Wrote a Tutorial. I Trashed It and Started Over. (50 pts · 47 comments)
+### 3. [DEV.to #ai] My AI Wrote a Tutorial. I Trashed It and Started Over. (52 pts · 50 comments)
 - Open Thread: https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (42 pts · 49 comments)
+### 4. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (42 pts · 50 comments)
 - Open Thread: https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij
 - Reply Angle (ZERO-LINK Profile Magnet):
 
