@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 43/60] Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
+  "description": "Day 43/60 of 30 Days of Zero-Cost Production Python & AI Reliability: How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 43.02 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #ai #security #api",
+  "alt_text": "1000x1500 technical infographic for Day 43 of 60 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python \u2014 verified in Python 3.11+ stdlib sandbox (864 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb/pinterest_pin.svg",
+  "png_size_bytes": 10787,
+  "png_sha256": "510fd483a63da0ade1e549109d053773e9d11dc9352d60e5da391be777c8309c",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14384
+  }
+}

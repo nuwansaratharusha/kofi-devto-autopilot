@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 43/60] Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in...",
+  "content": "**[Day 43/60] Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python**\n*Track: Idempotent Webhooks & Double-Entry Ledger Teardowns \u00b7 864 words \u00b7 2 Python 3.11+ blocks verified in 43.02 ms*\n\nHow to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.\n\n- **Read Full Ordered Tutorial (`Day 43/60`):** https://faultlessai.whop.site/article/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day43&slug=blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}
