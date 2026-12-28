@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`2.6h` until 3:30 PM IST):** `9-53` impressions (base `21`), `0-6` est. clicks (base `0`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`1.1h` until 3:30 PM IST):** `2-24` impressions (base `10`), `0-3` est. clicks (base `0`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (19 pts · 105 comments)
+### 1. [DEV.to #ai] I planted 7 bugs for my QA agent. Did it say INVALID? (19 pts · 107 comments)
 - Open Thread: https://dev.to/shubham399/i-planted-7-bugs-for-my-qa-agent-did-it-say-invalid-4kd4
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -59,8 +59,8 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 3. [DEV.to #python] Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1 (42 pts · 51 comments)
-- Open Thread: https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij
+### 3. [DEV.to #python] Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens (50 pts · 46 comments)
+- Open Thread: https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens (50 pts · 44 comments)
-- Open Thread: https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2
+### 4. [DEV.to #python] My claims agent would have paid LKR 3 million on claims it should have refused (28 pts · 51 comments)
+- Open Thread: https://dev.to/mohamednizzad/my-claims-agent-would-have-paid-lkr-3-million-on-claims-it-should-have-refused-5ak6
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] My claims agent would have paid LKR 3 million on claims it should have refused (28 pts · 50 comments)
-- Open Thread: https://dev.to/mohamednizzad/my-claims-agent-would-have-paid-lkr-3-million-on-claims-it-should-have-refused-5ak6
+### 5. [DEV.to #ai] Did Google Delete a Post Because Of My Comment? That's Kinda Lame, Tho! (44 pts · 37 comments)
+- Open Thread: https://dev.to/wiseai/did-google-delete-a-post-because-of-my-comment-thats-kinda-lame-tho-6nj
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
