@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T17:45:29Z",
-  "date_colombo": "2026-12-28",
+  "generated_at": "2026-12-28T20:19:56Z",
+  "date_colombo": "2026-12-29",
   "offline": false,
   "verified_articles": 43,
   "rebuilt_site": false,
@@ -99,7 +99,7 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 52.8
+        "market_demand_share_pct": 53.9
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -111,7 +111,7 @@
         "ctr_pct": 0.89,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.8
+        "market_demand_share_pct": 23.2
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -123,7 +123,7 @@
         "ctr_pct": 0.95,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.5
+        "market_demand_share_pct": 22.9
       }
     },
     "top_channel": "devto",
@@ -251,14 +251,14 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (52.8% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.9% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
-    "date": "2026-12-28",
-    "radar_html": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/radar.html",
+    "date": "2026-12-29",
+    "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
   "seo_geo": {
@@ -275,10 +275,10 @@
     }
   },
   "indexnow": {
-    "ok": false,
-    "status": "error",
-    "status_code": 0,
-    "submitted": 0,
+    "ok": true,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 47,
     "url_count": 47,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
@@ -286,9 +286,9 @@
     "cycle_num": 23,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "16h 10m",
+    "countdown_short": "13h 39m",
     "verdict": "IN PROGRESS"
   },
-  "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
-  "report_md": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
+  "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
+  "report_md": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.md"
 }
