@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.0h` until 3:30 PM IST):** `67-415` impressions (base `168`), `3-32` est. clicks (base `11`), `+0-17` new followers (base `+6`)
+- **24h Reach Forecast (`18.2h` until 3:30 PM IST):** `60-379` impressions (base `153`), `3-27` est. clicks (base `11`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,30 +36,30 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Over 400 comments fixed my AI audit record (78 pts · 70 comments)
-- Open Thread: https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7
+### 1. [DEV.to #ai] My agent scored all 10 jobs, then submitted an empty list. The status said success. (31 pts · 99 comments)
+- Open Thread: https://dev.to/kidkender/my-agent-scored-all-10-jobs-then-submitted-an-empty-list-the-status-said-success-3al7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
+```
+
+### 2. [DEV.to #ai] Over 400 comments fixed my AI audit record (78 pts · 70 comments)
+- Open Thread: https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7
+- Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
 ```
 
-### 2. [DEV.to #ai] My agent scored all 10 jobs, then submitted an empty list. The status said success. (29 pts · 92 comments)
-- Open Thread: https://dev.to/kidkender/my-agent-scored-all-10-jobs-then-submitted-an-empty-list-the-status-said-success-3al7
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-```
-
-### 3. [DEV.to #python] I Injected 16 Bugs Into My ML Experiment. The Tests Caught Only 5. (46 pts · 29 comments)
+### 3. [DEV.to #python] I Injected 16 Bugs Into My ML Experiment. The Tests Caught Only 5. (46 pts · 31 comments)
 - Open Thread: https://dev.to/necoz/i-injected-16-bugs-into-my-ml-experiment-the-tests-caught-only-5-1nfa
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (54 pts · 13 comments)
+### 4. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (59 pts · 13 comments)
 - Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (26 pts · 24 comments)
+### 5. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (26 pts · 25 comments)
 - Open Thread: https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7
 - Reply Angle (ZERO-LINK Profile Magnet):
 
