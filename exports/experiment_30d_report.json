@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:46:13Z",
+  "generated_at": "2026-12-29T03:25:35Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -9,7 +9,7 @@
     "days_elapsed": 30,
     "days_remaining": 0,
     "target_daily_articles": 30,
-    "verified_articles_built": 43
+    "verified_articles_built": 44
   },
   "totals": {
     "paid_orders": 0,
@@ -119,8 +119,8 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 43,
-      "posts_remote_id_logged": 44,
+      "posts_prepared": 44,
+      "posts_remote_id_logged": 45,
       "views": 47,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -137,7 +137,7 @@
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 43,
+      "posts_prepared": 44,
       "posts_remote_id_logged": 30,
       "views": 42,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 43,
+      "posts_prepared": 44,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,7 +176,7 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 43,
+      "posts_prepared": 44,
       "posts_remote_id_logged": 43,
       "views": 826,
       "clicks": 14,
@@ -194,8 +194,8 @@
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 43,
-      "posts_remote_id_logged": 43,
+      "posts_prepared": 44,
+      "posts_remote_id_logged": 44,
       "views": 126,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 43,
+      "posts_prepared": 44,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -233,7 +233,7 @@
     },
     "medium": {
       "channel": "medium",
-      "posts_prepared": 43,
+      "posts_prepared": 44,
       "posts_remote_id_logged": 19,
       "views": 19,
       "clicks": 0,
@@ -251,7 +251,7 @@
     },
     "substack": {
       "channel": "substack",
-      "posts_prepared": 43,
+      "posts_prepared": 44,
       "posts_remote_id_logged": 30,
       "views": 0,
       "clicks": 0,
@@ -269,7 +269,7 @@
     },
     "x": {
       "channel": "x",
-      "posts_prepared": 43,
+      "posts_prepared": 44,
       "posts_remote_id_logged": 6,
       "views": 6,
       "clicks": 0,
@@ -290,7 +290,7 @@
     "pillar_a": {
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
-      "articles_verified": 17,
+      "articles_verified": 18,
       "views": 496,
       "clicks": 9,
       "ctr_pct": 1.81,
@@ -349,8 +349,8 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 43,
-        "posts_remote_id_logged": 44,
+        "posts_prepared": 44,
+        "posts_remote_id_logged": 45,
         "views": 47,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (47 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -359,7 +359,7 @@
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 43,
+        "posts_prepared": 44,
         "posts_remote_id_logged": 30,
         "views": 42,
         "clicks": 0,
@@ -372,7 +372,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 43,
+        "posts_prepared": 44,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -382,7 +382,7 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 43,
+        "posts_prepared": 44,
         "posts_remote_id_logged": 43,
         "views": 826,
         "clicks": 14,
@@ -392,8 +392,8 @@
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 43,
-        "posts_remote_id_logged": 43,
+        "posts_prepared": 44,
+        "posts_remote_id_logged": 44,
         "views": 126,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (126 views, 0 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -405,7 +405,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 43,
+        "posts_prepared": 44,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -415,7 +415,7 @@
         "channel": "medium",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 43,
+        "posts_prepared": 44,
         "posts_remote_id_logged": 19,
         "views": 19,
         "clicks": 0,
@@ -425,7 +425,7 @@
         "channel": "substack",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 43,
+        "posts_prepared": 44,
         "posts_remote_id_logged": 30,
         "views": 0,
         "clicks": 0,
@@ -435,7 +435,7 @@
         "channel": "x",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 43,
+        "posts_prepared": 44,
         "posts_remote_id_logged": 6,
         "views": 6,
         "clicks": 0,
@@ -578,16 +578,16 @@
         "avg_views_per_article": 30.25
       },
       {
-        "tag": "backend",
-        "articles": 13,
-        "total_views": 374,
-        "avg_views_per_article": 28.77
-      },
-      {
         "tag": "sqlite",
         "articles": 16,
         "total_views": 429,
         "avg_views_per_article": 26.81
+      },
+      {
+        "tag": "backend",
+        "articles": 14,
+        "total_views": 374,
+        "avg_views_per_article": 26.71
       }
     ],
     "underperforming_tags": [

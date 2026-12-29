@@ -67,6 +67,7 @@
 - [[Day 41/60] I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/i-built-a-vs-code-extension-to-replace-paid-ai-7a795c/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 - [[Day 42/60] Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 - [[Day 43/60] Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb/): How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.
+- [[Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
 
 ## Full Article Dossiers
 
@@ -843,3 +844,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 43.0 ms across 864 prose words.
   - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
     A: It is Day 43/60 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb/ with sibling patterns linked in the topic cluster.
+
+### [Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python)
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/
+- Interactive Reader URL: https://faultlessai.whop.site/article/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 44/60
+- Tags: ai, python, backend, programming
+- Metrics: 889 words | 2 verified blocks | 103.9 ms
+- Summary: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly — Streaming Server-Sent Events (text/event-stream) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns HTTP 200 OK and flushes the first four...
+- FAQs:
+  - Q: What production reliability failure does [Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python) address?
+    A: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly — Streaming Server-Sent Events (text/event-stream) from an LLM or realtime webhook relay changes the failure geometry completely. An upstream gateway routinely returns HTTP 200 OK and flushes the first four... This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 44/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python) require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 103.9 ms across 889 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 44/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/ with sibling patterns linked in the topic cluster.

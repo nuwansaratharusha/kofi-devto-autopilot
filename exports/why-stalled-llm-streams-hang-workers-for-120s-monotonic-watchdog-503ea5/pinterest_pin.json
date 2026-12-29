@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python)",
+  "description": "Day 44/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes\u2014and recovering valid partial payloads cleanly. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 103.93 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #ai #python #backend #programming",
+  "alt_text": "1000x1500 technical infographic for Day 44 of 60 (Fault-Tolerant AI & API Guardrails): Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python) \u2014 verified in Python 3.11+ stdlib sandbox (889 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/pinterest_pin.svg",
+  "png_size_bytes": 10698,
+  "png_sha256": "a47c3620fdecd174ce0e73efc814ace41e2616e83858b80eca5d7e6f48a2f8aa",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14264
+  }
+}
