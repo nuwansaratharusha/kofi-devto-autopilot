@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T17:53:25Z",
-  "date_colombo": "2026-12-29",
+  "generated_at": "2026-12-29T21:55:25Z",
+  "date_colombo": "2026-12-30",
   "offline": false,
   "verified_articles": 44,
   "rebuilt_site": false,
@@ -18,16 +18,7 @@
       "pinned_views_total": 3,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
   },
   "trend_research": {
     "raw_count": 0,
@@ -50,24 +41,6 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Decorum: Rule Evolution in Multi-Agent Forums",
-        "source": "arxiv_atom",
-        "source_url": "https://arxiv.org/abs/2612.45269v1",
-        "score": 0,
-        "composite_score": 56.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
-        "source": "arxiv_atom",
-        "source_url": "https://arxiv.org/abs/2612.45306v1",
-        "score": 0,
-        "composite_score": 56.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
         "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
         "source": "github_rest",
         "source_url": "https://github.com/langgenius/dify",
@@ -82,6 +55,24 @@
         "source_url": "https://github.com/Panniantong/Agent-Reach",
         "score": 0,
         "composite_score": 52.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "browser-use/browser-use: Stealth browser infrastructure for AI agents",
+        "source": "github_rest",
+        "source_url": "https://github.com/browser-use/browser-use",
+        "score": 0,
+        "composite_score": 52.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "Decorum: Rule Evolution in Multi-Agent Forums",
+        "source": "arxiv_atom",
+        "source_url": "https://arxiv.org/abs/2612.45269v1",
+        "score": 0,
+        "composite_score": 50.4
       }
     ]
   },
@@ -99,7 +90,7 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 13,
-        "market_demand_share_pct": 93.0
+        "market_demand_share_pct": 96.0
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -111,7 +102,7 @@
         "ctr_pct": 0.88,
         "net_usd": 0.0,
         "live_trend_candidates": 2,
-        "market_demand_share_pct": 7.0
+        "market_demand_share_pct": 4.0
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -251,13 +242,13 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (93.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (96.0% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
@@ -286,7 +277,7 @@
     "cycle_num": 24,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "16h 06m",
+    "countdown_short": "12h 04m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
