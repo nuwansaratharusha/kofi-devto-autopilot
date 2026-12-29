@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T05:45:48Z",
+  "generated_at": "2026-12-29T07:45:31Z",
   "date_colombo": "2026-12-29",
   "offline": false,
   "verified_articles": 44,
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 2,
+      "inserted": 3,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -98,8 +98,8 @@
         "engagement": 9,
         "ctr_pct": 1.81,
         "net_usd": 0.0,
-        "live_trend_candidates": 8,
-        "market_demand_share_pct": 49.0
+        "live_trend_candidates": 9,
+        "market_demand_share_pct": 53.7
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -110,8 +110,8 @@
         "engagement": 3,
         "ctr_pct": 0.88,
         "net_usd": 0.0,
-        "live_trend_candidates": 4,
-        "market_demand_share_pct": 27.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 23.3
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -123,7 +123,7 @@
         "ctr_pct": 0.87,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 24.0
+        "market_demand_share_pct": 23.0
       }
     },
     "top_channel": "devto",
@@ -251,7 +251,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (49.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.7% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -286,7 +286,7 @@
     "cycle_num": 23,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "4h 09m",
+    "countdown_short": "2h 10m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
