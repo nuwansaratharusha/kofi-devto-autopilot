@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`20.2h` until 3:30 PM IST):** `67-421` impressions (base `169`), `3-32` est. clicks (base `11`), `+0-17` new followers (base `+7`)
+- **24h Reach Forecast (`20.0h` until 3:30 PM IST):** `67-415` impressions (base `168`), `3-32` est. clicks (base `11`), `+0-17` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -59,7 +59,7 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 3. [DEV.to #python] I Injected 16 Bugs Into My ML Experiment. The Tests Caught Only 5. (46 pts · 28 comments)
+### 3. [DEV.to #python] I Injected 16 Bugs Into My ML Experiment. The Tests Caught Only 5. (46 pts · 29 comments)
 - Open Thread: https://dev.to/necoz/i-injected-16-bugs-into-my-ml-experiment-the-tests-caught-only-5-1nfa
 - Reply Angle (ZERO-LINK Profile Magnet):
 
