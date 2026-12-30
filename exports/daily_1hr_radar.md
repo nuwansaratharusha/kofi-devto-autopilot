@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`12.1h` until 3:30 PM IST):** `38-252` impressions (base `101`), `2-19` est. clicks (base `7`), `+0-12` new followers (base `+6`)
+- **24h Reach Forecast (`6.3h` until 3:30 PM IST):** `20-130` impressions (base `53`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,8 +36,8 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Over 400 comments fixed my AI audit record (80 pts · 82 comments)
-- Open Thread: https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7
+### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (70 pts · 20 comments)
+- Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
 ```
 
-### 2. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (67 pts · 16 comments)
-- Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
+### 2. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (33 pts · 28 comments)
+- Open Thread: https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,18 +59,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (31 pts · 25 comments)
-- Open Thread: https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Two production rules that save MCP stdio servers from silent breakage:
-
-1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
-2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
-```
-
-### 4. [DEV.to #python] My agent is built for villages with no power, so I traced its battery (29 pts · 25 comments)
+### 3. [DEV.to #python] My agent is built for villages with no power, so I traced its battery (29 pts · 25 comments)
 - Open Thread: https://dev.to/aryanraj12/my-agent-is-built-for-villages-with-no-power-so-i-traced-its-battery-50l2
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -80,8 +69,19 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 5. [DEV.to #ai] Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree (29 pts · 18 comments)
+### 4. [DEV.to #ai] Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree (30 pts · 20 comments)
 - Open Thread: https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two production rules that save MCP stdio servers from silent breakage:
+
+1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
+2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
+```
+
+### 5. [DEV.to #ai] I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well (26 pts · 18 comments)
+- Open Thread: https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
