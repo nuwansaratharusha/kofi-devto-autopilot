@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`5.8h` until 3:30 PM IST):** `20-122` impressions (base `48`), `0-9` est. clicks (base `2`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`4.2h` until 3:30 PM IST):** `14-88` impressions (base `36`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (70 pts · 29 comments)
+### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (76 pts · 42 comments)
 - Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
 ```
 
-### 2. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (35 pts · 28 comments)
+### 2. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (35 pts · 29 comments)
 - Open Thread: https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #python] My agent is built for villages with no power, so I traced its battery (29 pts · 25 comments)
-- Open Thread: https://dev.to/aryanraj12/my-agent-is-built-for-villages-with-no-power-so-i-traced-its-battery-50l2
+### 3. [DEV.to #ai] Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree (30 pts · 20 comments)
+- Open Thread: https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 4. [DEV.to #ai] Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree (30 pts · 20 comments)
-- Open Thread: https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g
+### 4. [DEV.to #ai] I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well (27 pts · 18 comments)
+- Open Thread: https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well (26 pts · 18 comments)
-- Open Thread: https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5
+### 5. [DEV.to #ai] OpenAI's researchers couldn't say what their own AI agents decided (33 pts · 8 comments)
+- Open Thread: https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
