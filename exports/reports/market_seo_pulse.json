@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:36:46Z",
+  "generated_at": "2026-12-30T15:45:29Z",
   "date_colombo": "2026-12-30",
   "offline": false,
   "verified_articles": 45,
@@ -7,8 +7,27 @@
   "analytics_sync": {
     "mode": "live",
     "devto_error": "'DevtoClient' object has no attribute 'sync_analytics'",
-    "whop_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>",
-    "substack_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    "whop": {
+      "status": "synced",
+      "company_id": "biz_Af4z3lgivbct7t",
+      "experience_id": "exp_PZIkF3VfAuEVXy",
+      "remote_posts_checked": 95,
+      "posts_matched": 45,
+      "views_total": 47,
+      "engagement_total": 0,
+      "pinned_views_total": 3,
+      "pinned_likes_total": 0
+    },
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
@@ -80,7 +99,7 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 52.2
+        "market_demand_share_pct": 50.9
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -92,7 +111,7 @@
         "ctr_pct": 0.79,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 24.1
+        "market_demand_share_pct": 24.7
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -104,7 +123,7 @@
         "ctr_pct": 0.83,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.8
+        "market_demand_share_pct": 24.4
       }
     },
     "top_channel": "devto",
@@ -232,7 +251,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (52.2% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (50.9% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -267,7 +286,7 @@
     "cycle_num": 25,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "19h 19m",
+    "countdown_short": "18h 10m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
