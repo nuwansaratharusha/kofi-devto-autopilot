@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.3h` until 3:30 PM IST):** `20-130` impressions (base `53`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`6.1h` until 3:30 PM IST):** `20-126` impressions (base `51`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (70 pts · 20 comments)
+### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (70 pts · 21 comments)
 - Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
 ```
 
-### 2. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (33 pts · 28 comments)
+### 2. [DEV.to #ai] Trying to Get Hired While AI Writes the Code? (35 pts · 28 comments)
 - Open Thread: https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7
 - Reply Angle (ZERO-LINK Profile Magnet):
 

@@ -50,7 +50,7 @@
       <div class="kpi">
         <div class="kpi-lbl">Daily $2.00 Target (3:30 PM IST)</div>
         <div class="kpi-val">$0.00 / $2.00</div>
-        <div class="kpi-sub">Runway: 0.00d · $2.00 left (6h 15m)</div>
+        <div class="kpi-sub">Runway: 0.00d · $2.00 left (6h 05m)</div>
       </div>
       <div class="kpi">
         <div class="kpi-lbl">30-Day $100+ Net Target</div>
@@ -64,8 +64,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-lbl">24h Reach &amp; Follower Forecast</div>
-        <div class="kpi-val">20–130 Views</div>
-        <div class="kpi-sub">Base 53 views · 3 est. clicks · +0–6 followers</div>
+        <div class="kpi-val">20–126 Views</div>
+        <div class="kpi-sub">Base 51 views · 3 est. clicks · +0–6 followers</div>
       </div>
     </div>
 
@@ -112,12 +112,12 @@ Just verified [Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog
 
     <section class="block-sec">
       <h2>Minutes 15–40 · Live Developer Q&amp;A Radar (5 Pure Technical Replies = Daily Followers)</h2>
-      <div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_1" /> <span><strong>[DEV.to #ai]</strong> DEV Gave Me a One Year Badge. I Made Some for You.</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>70 reactions/pts · 20 comments</span> · <span class="tag-canon">1 Canonical Benchmark Link</span></div><pre>Two subtle failure modes bite hard here in production Python:
+      <div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_1" /> <span><strong>[DEV.to #ai]</strong> DEV Gave Me a One Year Badge. I Made Some for You.</span></label><div class="rmeta"><span>AI / Rate Limits / MCP Guardrails</span> · <span>70 reactions/pts · 21 comments</span> · <span class="tag-canon">1 Canonical Benchmark Link</span></div><pre>Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_1">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_2" /> <span><strong>[DEV.to #ai]</strong> Trying to Get Hired While AI Writes the Code?</span></label><div class="rmeta"><span>HTTP 429 / AIMD Rate Control</span> · <span>33 reactions/pts · 28 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_1">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_2" /> <span><strong>[DEV.to #ai]</strong> Trying to Get Hired While AI Writes the Code?</span></label><div class="rmeta"><span>HTTP 429 / AIMD Rate Control</span> · <span>35 reactions/pts · 28 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
 
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.</pre><div class="ractions"><a class="rbtn rbtn-primary" href="https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7" target="_blank" rel="noopener">1. Open Live Thread ↗</a><button type="button" class="rbtn" data-copy="reply_2">2. Copy Technical Reply</button></div></div><div class="rcard"><label class="chk-row"><input type="checkbox" data-task="thread_3" /> <span><strong>[DEV.to #python]</strong> My agent is built for villages with no power, so I traced its battery</span></label><div class="rmeta"><span>Runaway Agent Cost Guardrails</span> · <span>29 reactions/pts · 25 comments</span> · <span class="tag-safe">Zero-Link Follower Reply</span></div><pre>Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
 
