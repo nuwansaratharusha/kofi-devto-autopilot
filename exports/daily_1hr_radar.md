@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.1h` until 3:30 PM IST):** `20-126` impressions (base `51`), `0-9` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`5.8h` until 3:30 PM IST):** `20-122` impressions (base `48`), `0-9` est. clicks (base `2`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
+Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
-Just verified [Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python)] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python). Verified 2 python3 -I blocks in 104 ms,...
+1/2 [Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors. Verified 2 python3 -I blocks in 149 ms, zero...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/
 
-2/2 Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for...
+2/2 Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day44&slug=why-stalled-llm-streams-&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day45&slug=supernova-scaling-vector&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (70 pts · 21 comments)
+### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (70 pts · 29 comments)
 - Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -137,13 +137,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Focus on multi-agent SQLite state contention, AIMD 429 control, or MCP tool sandboxing; zero commercial links in the Reddit post itself.
 
 ```text
-Title Idea: Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python) (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors (Pure Python 3.11+ Stdlib Benchmark)
 
-Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
+Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-30
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-30
 ```

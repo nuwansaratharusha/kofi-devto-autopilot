@@ -68,6 +68,7 @@
 - [[Day 42/60] Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 - [[Day 43/60] Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/blocking-multi-account-sybil-api-abuse-and-subnet-quota-drain-b65ceb/): How to stop multi-account free-tier farming, shared-IP burst scripts, and replayed requests from draining your OpenAI/Anthropic/Gemini API budget using atomic SQLite spend ledgers.
 - [[Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
+- [[Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 
 ## Full Article Dossiers
 
@@ -862,3 +863,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 103.9 ms across 889 prose words.
   - Q: How does this dispatch connect to the AI Agents pillar?
     A: It is Day 44/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/ with sibling patterns linked in the topic cluster.
+
+### [Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/
+- Interactive Reader URL: https://faultlessai.whop.site/article/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 45/60
+- Tags: python, sqlite, ai, search
+- Metrics: 829 words | 2 verified blocks | 149.5 ms
+- Summary: Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5 — Full-table WHERE body LIKE '%sqlite%' queries force O(N) sequential scans across every article body and return unranked matches, yet paying $50/month for an external search SaaS on a 10,000-document developer...
+- FAQs:
+  - Q: What production reliability failure does [Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors address?
+    A: Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5 — Full-table WHERE body LIKE '%sqlite%' queries force O(N) sequential scans across every article body and return unranked matches, yet paying $50/month for an external search SaaS on a 10,000-document developer... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 45/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 149.5 ms across 829 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 45/60 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/ with sibling patterns linked in the topic cluster.
