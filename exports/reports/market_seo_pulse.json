@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:46:20Z",
+  "generated_at": "2026-12-30T10:14:40Z",
   "date_colombo": "2026-12-30",
   "offline": false,
   "verified_articles": 45,
@@ -18,13 +18,22 @@
       "pinned_views_total": 3,
       "pinned_likes_total": 0
     },
-    "substack_error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    "substack": {
+      "status": "synced",
+      "publication_url": "https://faultlessai.substack.com",
+      "source_mode": "archive_api_v1",
+      "remote_posts_checked": 12,
+      "posts_matched": 30,
+      "reactions_total": 0,
+      "comments_total": 0,
+      "engagement_total": 0
+    }
   },
   "trend_research": {
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 1,
+      "inserted": 0,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -90,19 +99,19 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 53.2
+        "market_demand_share_pct": 52.8
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 15,
-        "views": 359,
+        "views": 379,
         "clicks": 3,
         "engagement": 3,
-        "ctr_pct": 0.84,
+        "ctr_pct": 0.79,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.6
+        "market_demand_share_pct": 23.7
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -114,13 +123,13 @@
         "ctr_pct": 0.83,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 23.3
+        "market_demand_share_pct": 23.4
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 856,
+        "views": 876,
         "clicks": 14,
         "reactions": 9,
         "comments": 5
@@ -242,7 +251,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.2% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (52.8% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -274,10 +283,10 @@
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 24,
+    "cycle_num": 25,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "2h 06m",
+    "countdown_short": "23h 43m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

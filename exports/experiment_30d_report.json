@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:14:07Z",
+  "generated_at": "2026-12-30T10:16:51Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
@@ -178,19 +178,19 @@
       "channel": "devto",
       "posts_prepared": 45,
       "posts_remote_id_logged": 45,
-      "views": 856,
+      "views": 876,
       "clicks": 14,
-      "ctr_pct": 1.64,
+      "ctr_pct": 1.6,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (856 views, 14 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (876 views, 14 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (856 views, 14 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (876 views, 14 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "canonical_site": {
       "channel": "canonical_site",
@@ -305,15 +305,15 @@
       "pillar": "pillar_b",
       "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
       "articles_verified": 15,
-      "views": 359,
+      "views": 379,
       "clicks": 3,
-      "ctr_pct": 0.84,
+      "ctr_pct": 0.79,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (359 views, 3 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (379 views, 3 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "pillar_c": {
       "pillar": "pillar_c",
@@ -384,9 +384,9 @@
         "missing_env_keys": [],
         "posts_prepared": 45,
         "posts_remote_id_logged": 45,
-        "views": 856,
+        "views": 876,
         "clicks": 14,
-        "diagnostic_note": "Top-of-funnel reach confirmed (856 views, 14 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "diagnostic_note": "Top-of-funnel reach confirmed (876 views, 14 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "canonical_site": {
         "channel": "canonical_site",
@@ -461,9 +461,9 @@
           "search"
         ],
         "age_days": 1,
-        "total_views": 10,
+        "total_views": 20,
         "total_clicks": 0,
-        "views_per_day": 10.0,
+        "views_per_day": 20.0,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -504,6 +504,24 @@
         "devto_live": true
       },
       {
+        "slug": "local-hybrid-search-with-sqlite-fts5-bm25-triggers-for-zero-0b2caf",
+        "series_day": 39,
+        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
+        "pillar": "pillar_b",
+        "tags": [
+          "python",
+          "sqlite",
+          "ai",
+          "search"
+        ],
+        "age_days": 7,
+        "total_views": 31,
+        "total_clicks": 0,
+        "views_per_day": 4.43,
+        "engagement_rate_pct": 0.0,
+        "devto_live": true
+      },
+      {
         "slug": "i-built-a-vs-code-extension-to-replace-paid-ai-7a795c",
         "series_day": 41,
         "title": "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots \ud83d\ude08",
@@ -519,24 +537,6 @@
         "total_clicks": 1,
         "views_per_day": 4.4,
         "engagement_rate_pct": 4.55,
-        "devto_live": true
-      },
-      {
-        "slug": "preventing-multi-gigabyte-sqlite-wal-file-bloat-with-passive-truncate-f008b5",
-        "series_day": 33,
-        "title": "Preventing Multi-Gigabyte SQLite WAL File Bloat With Passive & Truncate Checkpoint Guards",
-        "pillar": "pillar_b",
-        "tags": [
-          "python",
-          "sqlite",
-          "database",
-          "devops"
-        ],
-        "age_days": 13,
-        "total_views": 41,
-        "total_clicks": 0,
-        "views_per_day": 3.15,
-        "engagement_rate_pct": 0.0,
         "devto_live": true
       }
     ],
@@ -584,10 +584,10 @@
         "avg_views_per_article": 27.62
       },
       {
-        "tag": "architecture",
-        "articles": 10,
-        "total_views": 271,
-        "avg_views_per_article": 27.1
+        "tag": "sqlite",
+        "articles": 17,
+        "total_views": 469,
+        "avg_views_per_article": 27.59
       }
     ],
     "underperforming_tags": [
