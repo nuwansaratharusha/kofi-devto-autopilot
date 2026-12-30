@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T17:36:29Z",
-  "date_colombo": "2026-12-30",
+  "generated_at": "2026-12-30T18:43:14Z",
+  "date_colombo": "2026-12-31",
   "offline": false,
   "verified_articles": 45,
   "rebuilt_site": false,
@@ -25,7 +25,7 @@
     "scored_count": 15,
     "persisted_count": {
       "inserted": 0,
-      "boosted": 1,
+      "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
@@ -90,7 +90,7 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 54.7
+        "market_demand_share_pct": 54.2
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -102,7 +102,7 @@
         "ctr_pct": 0.79,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.8
+        "market_demand_share_pct": 23.1
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -114,7 +114,7 @@
         "ctr_pct": 0.83,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.5
+        "market_demand_share_pct": 22.8
       }
     },
     "top_channel": "devto",
@@ -242,13 +242,13 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (54.7% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (54.2% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
@@ -277,7 +277,7 @@
     "cycle_num": 25,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "16h 23m",
+    "countdown_short": "15h 16m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
