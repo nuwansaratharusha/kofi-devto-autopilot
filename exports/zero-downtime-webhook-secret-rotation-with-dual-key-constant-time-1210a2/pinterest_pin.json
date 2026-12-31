@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 46/60] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Guards",
+  "description": "Day 46/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 71.35 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #security #api #backend",
+  "alt_text": "1000x1500 technical infographic for Day 46 of 60 (Idempotent Webhooks & Double-Entry Ledger Teardowns): Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Guards \u2014 verified in Python 3.11+ stdlib sandbox (816 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2.png",
+  "png_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/site/pins/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2.png",
+  "svg_path": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2/pinterest_pin.svg",
+  "png_size_bytes": 11342,
+  "png_sha256": "478dd4b9f60d7e671a9be52651930fea1bc1614f4666f14791e6f4f40faeee68",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 15124
+  }
+}

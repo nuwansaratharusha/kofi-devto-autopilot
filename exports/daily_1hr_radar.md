@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`4.1h` until 3:30 PM IST):** `13-86` impressions (base `33`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`3.9h` until 3:30 PM IST):** `12-83` impressions (base `33`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
+Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
 
-Just verified [Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Guards] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors. Verified 2 python3 -I blocks in 149 ms, zero...
+1/2 [Day 46/60] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Guards. Verified 2 python3 -I blocks in 71 ms,...
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2/
 
-2/2 Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of...
+2/2 Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day45&slug=supernova-scaling-vector&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day46&slug=zero-downtime-webhook-se&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] My agent team costs 3.3x one chat. Here is what it bought. (18 pts · 83 comments)
+### 1. [DEV.to #ai] My agent team costs 3.3x one chat. Here is what it bought. (19 pts · 86 comments)
 - Open Thread: https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -48,7 +48,7 @@ Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIAT
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
 ```
 
-### 2. [DEV.to #ai] My AI agent said it cleared two queues. It never made the call. (41 pts · 47 comments)
+### 2. [DEV.to #ai] My AI agent said it cleared two queues. It never made the call. (41 pts · 48 comments)
 - Open Thread: https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -58,8 +58,8 @@ Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers s
 Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
-### 3. [DEV.to #ai] OpenAI's researchers couldn't say what their own AI agents decided (55 pts · 40 comments)
-- Open Thread: https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g
+### 3. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (85 pts · 25 comments)
+- Open Thread: https://dev.to/necoz/changelog-bot-v100-is-here-1gcl
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Two subtle failure modes bite hard here in production Python:
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
 ```
 
-### 4. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (85 pts · 24 comments)
-- Open Thread: https://dev.to/necoz/changelog-bot-v100-is-here-1gcl
+### 4. [DEV.to #ai] OpenAI's researchers couldn't say what their own AI agents decided (55 pts · 40 comments)
+- Open Thread: https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -137,13 +137,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Post a 2-part zero-hashtag X thread (<= 280 chars/post: Post 1 benchmark hook + canonical link, Post 2 takeaway + 1 utm_source=x CTA) and mirror on LinkedIn.
 
 ```text
-Title Idea: Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Guards (Pure Python 3.11+ Stdlib Benchmark)
 
-Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
+Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-31
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2026-12-31
 ```
