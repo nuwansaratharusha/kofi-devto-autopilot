@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`16.5h` until 3:30 PM IST):** `56-350` impressions (base `141`), `3-26` est. clicks (base `10`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`16.2h` until 3:30 PM IST):** `53-344` impressions (base `138`), `3-25` est. clicks (base `8`), `+0-16` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (105 pts · 69 comments)
+### 1. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (105 pts · 70 comments)
 - Open Thread: https://dev.to/necoz/changelog-bot-v100-is-here-1gcl
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -69,7 +69,7 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] My AI agent said it cleared two queues. It never made the call. (46 pts · 61 comments)
+### 4. [DEV.to #ai] My AI agent said it cleared two queues. It never made the call. (47 pts · 61 comments)
 - Open Thread: https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -79,7 +79,7 @@ Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers s
 Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
-### 5. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (34 pts · 21 comments)
+### 5. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (34 pts · 23 comments)
 - Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
 - Reply Angle (ZERO-LINK Profile Magnet):
 

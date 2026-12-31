@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:30:34Z",
+  "generated_at": "2026-12-31T17:50:27Z",
   "date_colombo": "2026-12-31",
   "offline": false,
   "verified_articles": 46,
@@ -18,16 +18,7 @@
       "pinned_views_total": 3,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
   },
   "trend_research": {
     "raw_count": 0,
@@ -93,10 +84,10 @@
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
         "articles_count": 18,
-        "views": 496,
+        "views": 506,
         "clicks": 9,
         "engagement": 9,
-        "ctr_pct": 1.81,
+        "ctr_pct": 1.78,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
         "market_demand_share_pct": 54.7
@@ -129,7 +120,7 @@
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 896,
+        "views": 906,
         "clicks": 14,
         "reactions": 9,
         "comments": 5
@@ -286,7 +277,7 @@
     "cycle_num": 26,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "16h 29m",
+    "countdown_short": "16h 09m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

@@ -1,6 +1,6 @@
 # Faultless AI — Always-On Market Analysis, Trend Research & SEO/GEO Pulse
 
-- **Generated At (UTC):** `2026-12-31T17:30:34Z`
+- **Generated At (UTC):** `2026-12-31T17:50:27Z`
 - **Mode:** `live`
 - **Verified Curriculum Articles:** `46`
 - **Winning Market Pillar:** `pillar_a` (Fault-Tolerant AI & API Guardrails)
@@ -9,7 +9,7 @@
 
 ## 1. 3-Pillar Market Demand & Funnel Split
 
-- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `54.7%` · `9` live signals · `18` articles · `496` views · `9` clicks (`1.81%` CTR) · `$0.00` net
+- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `54.7%` · `9` live signals · `18` articles · `506` views · `9` clicks (`1.78%` CTR) · `$0.00` net
 - **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `22.8%` · `3` live signals · `15` articles · `389` views · `3` clicks (`0.77%` CTR) · `$0.00` net
 - **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `22.5%` · `3` live signals · `13` articles · `251` views · `2` clicks (`0.8%` CTR) · `$0.00` net
 
