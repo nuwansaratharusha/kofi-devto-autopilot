@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`15.3h` until 3:30 PM IST):** `51-321` impressions (base `129`), `3-24` est. clicks (base `8`), `+0-15` new followers (base `+6`)
+- **24h Reach Forecast (`9.3h` until 3:30 PM IST):** `32-197` impressions (base `79`), `1-15` est. clicks (base `4`), `+0-9` new followers (base `+3`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,8 +36,8 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] Revisiting MicroPython: What Survives When the Power Goes Out? (22 pts · 20 comments)
-- Open Thread: https://dev.to/kenwalger/revisiting-micropython-what-survives-when-the-power-goes-out-43d8
+### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (96 pts · 50 comments)
+- Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
 ```
 
-### 2. [DEV.to #python] Before You Let Your Agent Cook, Blow Its Mind (19 pts · 9 comments)
-- Open Thread: https://dev.to/copyleftdev/before-you-let-your-agent-cook-blow-its-mind-40e6
+### 2. [DEV.to #ai] My agent team costs 3.3x one chat. Here is what it bought. (17 pts · 74 comments)
+- Open Thread: https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +59,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 3. [DEV.to #python] I hid seven bits in a lowercase g. Then I deleted it. (14 pts · 7 comments)
-- Open Thread: https://dev.to/copyleftdev/i-hid-seven-bits-in-a-lowercase-g-then-i-deleted-it-3ggi
+### 3. [DEV.to #ai] OpenAI's researchers couldn't say what their own AI agents decided (54 pts · 38 comments)
+- Open Thread: https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,18 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #python] My Scrapy spider finished with 0 errors and 0 prices (5 pts · 9 comments)
-- Open Thread: https://dev.to/devsam7t3/my-scrapy-spider-finished-with-0-errors-and-0-prices-2ndj
+### 4. [DEV.to #ai] My AI agent said it cleared two queues. It never made the call. (39 pts · 44 comments)
+- Open Thread: https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
+
+Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
+```
+
+### 5. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (64 pts · 20 comments)
+- Open Thread: https://dev.to/necoz/changelog-bot-v100-is-here-1gcl
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -78,16 +88,6 @@ Two production rules that save MCP stdio servers from silent breakage:
 
 1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
-```
-
-### 5. [DEV.to #python] Why My Agent Memory Tool Won't Replace an Approved Rule (4 pts · 7 comments)
-- Open Thread: https://dev.to/naheel0/why-my-agent-memory-tool-wont-replace-an-approved-rule-g2a
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
-
-Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
