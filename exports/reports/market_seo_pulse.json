@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T10:16:26Z",
+  "generated_at": "2026-12-31T11:47:06Z",
   "date_colombo": "2026-12-31",
   "offline": false,
   "verified_articles": 46,
@@ -7,31 +7,12 @@
   "analytics_sync": {
     "mode": "live",
     "devto_error": "'DevtoClient' object has no attribute 'sync_analytics'",
-    "whop": {
-      "status": "synced",
-      "company_id": "biz_Af4z3lgivbct7t",
-      "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 97,
-      "posts_matched": 46,
-      "views_total": 47,
-      "engagement_total": 0,
-      "pinned_views_total": 3,
-      "pinned_likes_total": 0
-    },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "whop_error": "<urlopen error _ssl.c:1063: The handshake operation timed out>",
+    "substack_error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
   },
   "trend_research": {
     "raw_count": 0,
-    "scored_count": 13,
+    "scored_count": 15,
     "persisted_count": {
       "inserted": 0,
       "boosted": 0,
@@ -98,8 +79,8 @@
         "engagement": 9,
         "ctr_pct": 1.81,
         "net_usd": 0.0,
-        "live_trend_candidates": 7,
-        "market_demand_share_pct": 48.9
+        "live_trend_candidates": 9,
+        "market_demand_share_pct": 53.3
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -111,7 +92,7 @@
         "ctr_pct": 0.77,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 25.7
+        "market_demand_share_pct": 23.5
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -123,7 +104,7 @@
         "ctr_pct": 0.8,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 25.4
+        "market_demand_share_pct": 23.2
       }
     },
     "top_channel": "devto",
@@ -251,7 +232,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (48.9% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.3% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -286,7 +267,7 @@
     "cycle_num": 26,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "23h 38m",
+    "countdown_short": "22h 08m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
