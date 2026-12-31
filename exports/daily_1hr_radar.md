@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`9.3h` until 3:30 PM IST):** `32-197` impressions (base `79`), `1-15` est. clicks (base `4`), `+0-9` new followers (base `+3`)
+- **24h Reach Forecast (`4.1h` until 3:30 PM IST):** `13-86` impressions (base `33`), `0-8` est. clicks (base `1`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,40 +36,19 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] DEV Gave Me a One Year Badge. I Made Some for You. (96 pts · 50 comments)
-- Open Thread: https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7
-- Reply Angle (Includes 1 Canonical Benchmark Link):
-
-```text
-Two subtle failure modes bite hard here in production Python:
-
-1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
-2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
-```
-
-### 2. [DEV.to #ai] My agent team costs 3.3x one chat. Here is what it bought. (17 pts · 74 comments)
+### 1. [DEV.to #ai] My agent team costs 3.3x one chat. Here is what it bought. (18 pts · 83 comments)
 - Open Thread: https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4
-- Reply Angle (ZERO-LINK Profile Magnet):
+- Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
 Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
 
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/)
 ```
 
-### 3. [DEV.to #ai] OpenAI's researchers couldn't say what their own AI agents decided (54 pts · 38 comments)
-- Open Thread: https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
-
-Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
-```
-
-### 4. [DEV.to #ai] My AI agent said it cleared two queues. It never made the call. (39 pts · 44 comments)
+### 2. [DEV.to #ai] My AI agent said it cleared two queues. It never made the call. (41 pts · 47 comments)
 - Open Thread: https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -79,8 +58,29 @@ Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers s
 Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
-### 5. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (64 pts · 20 comments)
+### 3. [DEV.to #ai] OpenAI's researchers couldn't say what their own AI agents decided (55 pts · 40 comments)
+- Open Thread: https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Two subtle failure modes bite hard here in production Python:
+
+1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
+2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
+```
+
+### 4. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (85 pts · 24 comments)
 - Open Thread: https://dev.to/necoz/changelog-bot-v100-is-here-1gcl
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
+
+Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
+```
+
+### 5. [DEV.to #ai] I Asked AI Tutors to Cut the Flattery. They Cut Praise for Good Work Too (14 pts · 34 comments)
+- Open Thread: https://dev.to/p0rt/i-asked-ai-tutors-to-cut-the-flattery-they-cut-praise-for-good-work-too-5djl
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
