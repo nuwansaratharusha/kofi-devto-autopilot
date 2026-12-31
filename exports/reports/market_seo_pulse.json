@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T05:55:03Z",
+  "generated_at": "2026-12-31T07:45:26Z",
   "date_colombo": "2026-12-31",
   "offline": false,
-  "verified_articles": 45,
+  "verified_articles": 46,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,8 +11,8 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 95,
-      "posts_matched": 45,
+      "remote_posts_checked": 97,
+      "posts_matched": 46,
       "views_total": 47,
       "engagement_total": 0,
       "pinned_views_total": 3,
@@ -33,7 +33,7 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 1,
+      "inserted": 0,
       "boosted": 0,
       "demoted_static": 0
     },
@@ -99,37 +99,37 @@
         "ctr_pct": 1.81,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 54.6
+        "market_demand_share_pct": 53.3
       },
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
         "articles_count": 15,
-        "views": 379,
+        "views": 389,
         "clicks": 3,
         "engagement": 3,
-        "ctr_pct": 0.79,
+        "ctr_pct": 0.77,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.9
+        "market_demand_share_pct": 23.5
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
-        "articles_count": 12,
-        "views": 241,
+        "articles_count": 13,
+        "views": 251,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 0.83,
+        "ctr_pct": 0.8,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.6
+        "market_demand_share_pct": 23.2
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 876,
+        "views": 896,
         "clicks": 14,
         "reactions": 9,
         "comments": 5
@@ -221,9 +221,17 @@
         "slug": "tamper-evident-sha-256-hash-chained-audit-logs-in-double-06f1c7",
         "series_day": 31,
         "title": "Tamper-Evident SHA-256 Hash-Chained Audit Logs in Double-Entry SQLite Ledgers",
-        "views": 51,
+        "views": 61,
         "clicks": 1,
-        "ctr_pct": 1.96
+        "ctr_pct": 1.64
+      },
+      {
+        "slug": "replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057",
+        "series_day": 42,
+        "title": "Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents",
+        "views": 43,
+        "clicks": 1,
+        "ctr_pct": 2.33
       },
       {
         "slug": "shubhamsaboo-awesome-llm-apps-100-ai-agents-agent-skills-and-d148b3",
@@ -240,18 +248,10 @@
         "views": 36,
         "clicks": 1,
         "ctr_pct": 2.78
-      },
-      {
-        "slug": "replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057",
-        "series_day": 42,
-        "title": "Replacing Paid Vector Databases With Pure SQLite FTS5 BM25 for Local AI Agents",
-        "views": 33,
-        "clicks": 1,
-        "ctr_pct": 3.03
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (54.6% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (53.3% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -263,30 +263,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 45,
+    "checked_posts": 46,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 45,
-      "posts_total": 45
+      "posts_passed": 46,
+      "posts_total": 46
     }
   },
   "indexnow": {
-    "ok": true,
-    "status": "unchanged_cached",
+    "ok": false,
+    "status": "error",
     "status_code": 0,
     "submitted": 0,
-    "url_count": 49,
+    "url_count": 50,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
     "cycle_num": 25,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "4h 04m",
+    "countdown_short": "2h 08m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/Users/tharushanuwansara/.gemini/antigravity/scratch/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
