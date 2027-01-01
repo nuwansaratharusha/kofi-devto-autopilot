@@ -1,15 +1,15 @@
 # Faultless AI — Always-On Market Analysis, Trend Research & SEO/GEO Pulse
 
-- **Generated At (UTC):** `2026-12-31T22:51:00Z`
+- **Generated At (UTC):** `2027-01-01T04:01:48Z`
 - **Mode:** `live`
-- **Verified Curriculum Articles:** `46`
+- **Verified Curriculum Articles:** `47`
 - **Winning Market Pillar:** `pillar_a` (Fault-Tolerant AI & API Guardrails)
-- **SEO/GEO Audit:** `PASS` (`46/46` posts, `llms.txt=True`, `sitemap.xml=True`)
-- **IndexNow Status:** `unchanged_cached` (`submitted=0`, `url_count=50`)
+- **SEO/GEO Audit:** `PASS` (`47/47` posts, `llms.txt=True`, `sitemap.xml=True`)
+- **IndexNow Status:** `submitted` (`submitted=51`, `url_count=51`)
 
 ## 1. 3-Pillar Market Demand & Funnel Split
 
-- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `100.0%` · `15` live signals · `18` articles · `507` views · `9` clicks (`1.78%` CTR) · `$0.00` net
+- **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `100.0%` · `15` live signals · `19` articles · `507` views · `9` clicks (`1.78%` CTR) · `$0.00` net
 - **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `0.0%` · `0` live signals · `15` articles · `390` views · `3` clicks (`0.77%` CTR) · `$0.00` net
 - **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `0.0%` · `0` live signals · `13` articles · `253` views · `2` clicks (`0.79%` CTR) · `$0.00` net
 
@@ -17,9 +17,9 @@
 
 - **[pillar_a -> `pillar_a_mcp_stdio_guard` | score `0`]** Shubhamsaboo/awesome-llm-apps: 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source *(source: `github_rest`)*
 - **[pillar_a -> `pillar_a_mcp_stdio_guard` | score `0`]** My AI agent said it cleared two queues. It never made the call *(source: `devto_trending`)*
+- **[pillar_a -> `pillar_a_mcp_stdio_guard` | score `0`]** OpenAI's researchers couldn't say what their own AI agents decided *(source: `devto_trending`)*
+- **[pillar_a -> `pillar_a_mcp_stdio_guard` | score `0`]** XTwin: A Zero-Middleware Governance and Reliability Microkernel for Always-On LLM Agents *(source: `arxiv_atom`)*
 - **[pillar_a -> `pillar_a_mcp_stdio_guard` | score `0`]** langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative *(source: `github_rest`)*
-- **[pillar_a -> `pillar_a_mcp_stdio_guard` | score `0`]** Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube *(source: `github_rest`)*
-- **[pillar_a -> `pillar_a_mcp_stdio_guard` | score `0`]** browser-use/browser-use: Stealth browser infrastructure for AI agents *(source: `github_rest`)*
 
 ## 3. Actionable Funnel & Conversion Recommendations
 

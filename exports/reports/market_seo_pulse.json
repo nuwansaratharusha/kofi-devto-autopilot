@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T22:51:00Z",
+  "generated_at": "2027-01-01T04:01:48Z",
   "date_colombo": "2027-01-01",
   "offline": false,
-  "verified_articles": 46,
+  "verified_articles": 47,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,8 +11,8 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 97,
-      "posts_matched": 46,
+      "remote_posts_checked": 99,
+      "posts_matched": 47,
       "views_total": 51,
       "engagement_total": 0,
       "pinned_views_total": 4,
@@ -25,7 +25,7 @@
     "scored_count": 15,
     "persisted_count": {
       "inserted": 3,
-      "boosted": 1,
+      "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
@@ -50,29 +50,29 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "OpenAI's researchers couldn't say what their own AI agents decided",
+        "source": "devto_trending",
+        "source_url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
+        "score": 0,
+        "composite_score": 84.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
+        "title": "XTwin: A Zero-Middleware Governance and Reliability Microkernel for Always-On LLM Agents",
+        "source": "arxiv_atom",
+        "source_url": "https://arxiv.org/abs/2612.50241v1",
+        "score": 0,
+        "composite_score": 56.0
+      },
+      {
+        "pillar": "pillar_a",
+        "blueprint_key": "pillar_a_mcp_stdio_guard",
         "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
         "source": "github_rest",
         "source_url": "https://github.com/langgenius/dify",
         "score": 0,
         "composite_score": 54.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "Panniantong/Agent-Reach: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
-        "source": "github_rest",
-        "source_url": "https://github.com/Panniantong/Agent-Reach",
-        "score": 0,
-        "composite_score": 52.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "browser-use/browser-use: Stealth browser infrastructure for AI agents",
-        "source": "github_rest",
-        "source_url": "https://github.com/browser-use/browser-use",
-        "score": 0,
-        "composite_score": 52.0
       }
     ]
   },
@@ -83,7 +83,7 @@
       "pillar_a": {
         "pillar": "pillar_a",
         "label": "Fault-Tolerant AI & API Guardrails",
-        "articles_count": 18,
+        "articles_count": 19,
         "views": 507,
         "clicks": 9,
         "engagement": 9,
@@ -254,30 +254,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 46,
+    "checked_posts": 47,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 46,
-      "posts_total": 46
+      "posts_passed": 47,
+      "posts_total": 47
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 50,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 51,
+    "url_count": 51,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
     "cycle_num": 26,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "11h 08m",
+    "countdown_short": "5h 57m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
