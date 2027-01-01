@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T04:01:48Z",
+  "generated_at": "2027-01-01T13:57:24Z",
   "date_colombo": "2027-01-01",
   "offline": false,
   "verified_articles": 47,
@@ -24,11 +24,29 @@
     "raw_count": 0,
     "scored_count": 15,
     "persisted_count": {
-      "inserted": 3,
+      "inserted": 1,
       "boosted": 0,
       "demoted_static": 0
     },
     "top_signals": [
+      {
+        "pillar": "pillar_c",
+        "blueprint_key": "pillar_c_ai_api_abuse_guard",
+        "title": "Blocking Multi-Account Sybil API Abuse and Subnet Quota Drain in Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/ipaddress.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
+      {
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_multi_agent_sqlite_wal",
+        "title": "Concurrent Multi-Agent Writes in SQLite WAL Without Database Locked Errors",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/wal.html",
+        "score": 0,
+        "composite_score": 100.0
+      },
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
@@ -41,38 +59,20 @@
       {
         "pillar": "pillar_a",
         "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "My AI agent said it cleared two queues. It never made the call",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
+        "title": "MCP stdio JSON-RPC Sandboxing and Tool-Call Guardrails in Pure Python",
+        "source": "offline_trend_seed",
+        "source_url": "https://docs.python.org/3/library/subprocess.html",
         "score": 0,
-        "composite_score": 88.0
+        "composite_score": 98.2762
       },
       {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "OpenAI's researchers couldn't say what their own AI agents decided",
-        "source": "devto_trending",
-        "source_url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
+        "pillar": "pillar_b",
+        "blueprint_key": "pillar_b_fts5_bm25_hybrid_search",
+        "title": "Local Hybrid Search With SQLite FTS5 BM25 Triggers for Zero-Cost AI Agents",
+        "source": "offline_trend_seed",
+        "source_url": "https://www.sqlite.org/fts5.html",
         "score": 0,
-        "composite_score": 84.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "XTwin: A Zero-Middleware Governance and Reliability Microkernel for Always-On LLM Agents",
-        "source": "arxiv_atom",
-        "source_url": "https://arxiv.org/abs/2612.50241v1",
-        "score": 0,
-        "composite_score": 56.0
-      },
-      {
-        "pillar": "pillar_a",
-        "blueprint_key": "pillar_a_mcp_stdio_guard",
-        "title": "langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative",
-        "source": "github_rest",
-        "source_url": "https://github.com/langgenius/dify",
-        "score": 0,
-        "composite_score": 54.0
+        "composite_score": 95.1611
       }
     ]
   },
@@ -89,8 +89,8 @@
         "engagement": 9,
         "ctr_pct": 1.78,
         "net_usd": 0.0,
-        "live_trend_candidates": 15,
-        "market_demand_share_pct": 100.0
+        "live_trend_candidates": 9,
+        "market_demand_share_pct": 55.9
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -101,8 +101,8 @@
         "engagement": 3,
         "ctr_pct": 0.77,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 22.2
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -113,8 +113,8 @@
         "engagement": 2,
         "ctr_pct": 0.79,
         "net_usd": 0.0,
-        "live_trend_candidates": 0,
-        "market_demand_share_pct": 0.0
+        "live_trend_candidates": 3,
+        "market_demand_share_pct": 21.9
       }
     },
     "top_channel": "devto",
@@ -242,7 +242,7 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (100.0% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (55.9% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
@@ -267,17 +267,17 @@
   },
   "indexnow": {
     "ok": true,
-    "status": "submitted",
-    "status_code": 200,
-    "submitted": 51,
+    "status": "unchanged_cached",
+    "status_code": 0,
+    "submitted": 0,
     "url_count": 51,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 26,
+    "cycle_num": 27,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "5h 57m",
+    "countdown_short": "20h 02m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

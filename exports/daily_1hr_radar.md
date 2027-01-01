@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.0h` until 3:30 PM IST):** `20-127` impressions (base `52`), `0-9` est. clicks (base `2`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`20.0h` until 3:30 PM IST):** `69-428` impressions (base `173`), `3-32` est. clicks (base `11`), `+0-18` new followers (base `+7`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (112 pts · 74 comments)
+### 1. [DEV.to #ai] changelog-bot v1.0.0 Is Here!! 🎉🤖 (115 pts · 88 comments)
 - Open Thread: https://dev.to/necoz/changelog-bot-v100-is-here-1gcl
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,7 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/)
 ```
 
-### 2. [DEV.to #python] My agent retrained itself on its own mistakes. Its gate rejected the new model. (15 pts · 36 comments)
+### 2. [DEV.to #python] My agent retrained itself on its own mistakes. Its gate rejected the new model. (16 pts · 42 comments)
 - Open Thread: https://dev.to/mzee04/my-agent-retrained-itself-on-its-own-mistakes-its-gate-rejected-the-new-model-2hco
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -59,8 +59,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 3. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (36 pts · 25 comments)
-- Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
+### 3. [DEV.to #ai] The newest Claude is on AWS. If your data stays in the UK, you want the older one (46 pts · 24 comments)
+- Open Thread: https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +69,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] The newest Claude is on AWS. If your data stays in the UK, you want the older one (45 pts · 19 comments)
-- Open Thread: https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc
+### 4. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (39 pts · 26 comments)
+- Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,7 +80,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #ai] This organization is waiting for the DEV.to team to fix an issue. 🥺🙏 (50 pts · 15 comments)
+### 5. [DEV.to #ai] This organization is waiting for the DEV.to team to fix an issue. (50 pts · 15 comments)
 - Open Thread: https://dev.to/reptclip/this-organization-is-waiting-for-the-devto-team-to-fix-an-issue-5g2e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
