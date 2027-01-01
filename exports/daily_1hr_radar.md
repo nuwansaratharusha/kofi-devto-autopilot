@@ -1,9 +1,9 @@
-# Daily 60-Minute Follower & $100/mo Execution Desk (2027-01-01 · Friday)
+# Daily 60-Minute Follower & $100/mo Execution Desk (2027-01-02 · Saturday)
 
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`15.9h` until 3:30 PM IST):** `53-338` impressions (base `138`), `3-25` est. clicks (base `8`), `+0-16` new followers (base `+6`)
+- **24h Reach Forecast (`12.2h` until 3:30 PM IST):** `41-260` impressions (base `104`), `2-19` est. clicks (base `7`), `+0-12` new followers (base `+6`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,31 +36,21 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #python] My agent retrained itself on its own mistakes. Its gate rejected the new model. (16 pts · 45 comments)
-- Open Thread: https://dev.to/mzee04/my-agent-retrained-itself-on-its-own-mistakes-its-gate-rejected-the-new-model-2hco
-- Reply Angle (Includes 1 Canonical Benchmark Link):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
-
-(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/)
-```
-
-### 2. [DEV.to #ai] The newest Claude is on AWS. If your data stays in the UK, you want the older one (47 pts · 25 comments)
+### 1. [DEV.to #ai] The newest Claude is on AWS. If your data stays in the UK, you want the older one (47 pts · 27 comments)
 - Open Thread: https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc
-- Reply Angle (ZERO-LINK Profile Magnet):
+- Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
 Two subtle failure modes bite hard here in production Python:
 
 1. Fixed 2^n retries wake throttled workers up in lockstep (HTTP 429 retry storms). Using TCP-style AIMD (+1 slot on clean rounds, x0.6 backoff on 429, min_limit=1 floor) converges without deadlocking.
 2. If validating tool JSON in Python, watch out for isinstance(True, int) == True (bool subclasses int), so always guard with not isinstance(val, bool) and isinstance(val, int) alongside Path.resolve() root checks.
+
+(Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/)
 ```
 
-### 3. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (41 pts · 26 comments)
-- Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
+### 2. [DEV.to #ai] Ink & Diff: Your AI Moved the Code. Your Map Didn't. (57 pts · 20 comments)
+- Open Thread: https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -69,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 4. [DEV.to #ai] Ink & Diff: Your AI Moved the Code. Your Map Didn't. (53 pts · 19 comments)
-- Open Thread: https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f
+### 3. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (41 pts · 26 comments)
+- Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,15 +70,24 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] I Optimized My Database. Then PostgreSQL Made Me Ask Better Questions. (16 pts · 32 comments)
-- Open Thread: https://dev.to/sneha_kumari/i-optimized-my-database-then-postgresql-made-me-ask-better-questions-10pd
+### 4. [DEV.to #ai] This organization is waiting for the DEV.to team to fix an issue. (50 pts · 15 comments)
+- Open Thread: https://dev.to/reptclip/this-organization-is-waiting-for-the-devto-team-to-fix-an-issue-5g2e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
-If you're hitting SQLITE_BUSY or overlapping cron double-runs on a single node, you usually don't need Redis yet — two stdlib tweaks fix 99% of contention:
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
 
-1. Open connections with PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;.
-2. Start write transactions with BEGIN IMMEDIATE instead of default deferred BEGIN (which deadlocks when two readers try upgrading to writers simultaneously), and claim jobs using lease_expires_at < now so OOM-killed workers self-heal.
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+```
+
+### 5. [DEV.to #ai] Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0 (33 pts · 8 comments)
+- Open Thread: https://dev.to/necoz/show-dev-you-broke-readme-common-sense-v140-heres-everything-fixed-in-v150-48g5
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Most SQLITE_BUSY errors come from Python's default deferred BEGIN: two readers start, both try upgrading to a write lock, and SQLite immediately throws busy regardless of busy_timeout.
+
+Pair PRAGMA journal_mode=WAL + busy_timeout=5000 with explicit BEGIN IMMEDIATE for writes and TTL-based lease_expires_at takeover for cron jobs.
 ```
 
 ## Block 2B: Live X Conversation Search Radar (Zero-Link Senior-Engineer Replies)
@@ -133,9 +132,9 @@ If you see 'database is locked' even with WAL + busy_timeout=5000, it's usually 
 Opening write transactions with BEGIN IMMEDIATE up front serializes writers cleanly via busy_timeout instead of failing mid-flight.
 ```
 
-## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — Reddit r/madeinpython or r/FastAPI
-- Submit Page: https://www.reddit.com/r/madeinpython/submit
-- Anti-Ban Rule: Share open stdlib architecture pattern + unit-test snippet; answer every technical comment within 2 hours to maximize weekend top-feed placement.
+## Block 3 (Minutes 40–60): Today's Rotating Flagship Drop — DEV.to `#discuss` Question Thread + Medium CodeX/Stackademic
+- Submit Page: https://dev.to/new
+- Anti-Ban Rule: Publish 1 short `#discuss` `#python` architecture question on DEV.to (drives massive comment & follower velocity!) + submit 1 draft from studio.html into CodeX/Stackademic.
 
 ```text
 Title Idea: My AI agent said it cleared two queues. It never made the call (Pure Python 3.11+ Stdlib Benchmark)
@@ -146,5 +145,5 @@ Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and 
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2027-01-01
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2027-01-02
 ```

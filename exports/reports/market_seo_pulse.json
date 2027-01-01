@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T18:06:11Z",
-  "date_colombo": "2027-01-01",
+  "generated_at": "2027-01-01T21:49:55Z",
+  "date_colombo": "2027-01-02",
   "offline": false,
   "verified_articles": 47,
   "rebuilt_site": false,
@@ -18,16 +18,7 @@
       "pinned_views_total": 4,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
   },
   "trend_research": {
     "raw_count": 0,
@@ -99,7 +90,7 @@
         "ctr_pct": 1.71,
         "net_usd": 0.0,
         "live_trend_candidates": 9,
-        "market_demand_share_pct": 55.9
+        "market_demand_share_pct": 55.2
       },
       "pillar_b": {
         "pillar": "pillar_b",
@@ -111,7 +102,7 @@
         "ctr_pct": 0.77,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.2
+        "market_demand_share_pct": 22.6
       },
       "pillar_c": {
         "pillar": "pillar_c",
@@ -123,7 +114,7 @@
         "ctr_pct": 0.79,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 21.9
+        "market_demand_share_pct": 22.3
       }
     },
     "top_channel": "devto",
@@ -251,13 +242,13 @@
       }
     ],
     "recommendations": [
-      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (55.9% live developer demand share).",
+      "Prioritize pillar_a (Fault-Tolerant AI & API Guardrails) on next publish slot (55.2% live developer demand share).",
       "Tighten above-the-fold whop.site/$2 Tip CTA on Day 24 ('Zero-Penny-Lost Revenue Splits: Largest-Remainder Integer-Cent Allocation in Python', 46 views with 0 clicks).",
       "Amplify Day 01 ('Zero-Dependency Python Circuit Breakers & Self-Repairing JSON Routers for Unreliable LLM APIs', 5 clicks / 125 views) on X and Substack Notes."
     ]
   },
   "radar": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "radar_html": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/radar.html",
     "live_threads_count": 0
   },
@@ -286,7 +277,7 @@
     "cycle_num": 27,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "15h 53m",
+    "countdown_short": "12h 09m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",
