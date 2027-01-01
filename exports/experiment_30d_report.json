@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-31T17:50:33Z",
+  "generated_at": "2027-01-01T03:22:08Z",
   "series_name": "30 Days of Zero-Cost Production Python & AI Reliability",
   "window": {
     "start_date": "2026-11-18",
     "end_date": "2026-12-18",
-    "as_of_date": "2026-12-31",
+    "as_of_date": "2027-01-01",
     "timezone": "Asia/Colombo",
     "days_elapsed": 30,
     "days_remaining": 0,
     "target_daily_articles": 30,
-    "verified_articles_built": 46
+    "verified_articles_built": 47
   },
   "totals": {
     "paid_orders": 0,
@@ -119,9 +119,9 @@
   "channels": {
     "whop": {
       "channel": "whop",
-      "posts_prepared": 46,
-      "posts_remote_id_logged": 47,
-      "views": 47,
+      "posts_prepared": 47,
+      "posts_remote_id_logged": 48,
+      "views": 51,
       "clicks": 0,
       "ctr_pct": 0.0,
       "free_downloads": 1,
@@ -130,14 +130,14 @@
       "net_usd": 0.0,
       "conversion_rate_pct": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (47 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
+      "action_note": "Top-of-funnel reach confirmed (51 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA.",
       "readiness": "LIVE_ACTIVE",
       "missing_env_keys": [],
-      "diagnostic_note": "Top-of-funnel reach confirmed (47 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "diagnostic_note": "Top-of-funnel reach confirmed (51 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "patreon": {
       "channel": "patreon",
-      "posts_prepared": 46,
+      "posts_prepared": 47,
       "posts_remote_id_logged": 30,
       "views": 42,
       "clicks": 0,
@@ -155,7 +155,7 @@
     },
     "blogger": {
       "channel": "blogger",
-      "posts_prepared": 46,
+      "posts_prepared": 47,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -176,7 +176,7 @@
     },
     "devto": {
       "channel": "devto",
-      "posts_prepared": 46,
+      "posts_prepared": 47,
       "posts_remote_id_logged": 46,
       "views": 906,
       "clicks": 14,
@@ -194,8 +194,8 @@
     },
     "canonical_site": {
       "channel": "canonical_site",
-      "posts_prepared": 46,
-      "posts_remote_id_logged": 46,
+      "posts_prepared": 47,
+      "posts_remote_id_logged": 47,
       "views": 126,
       "clicks": 0,
       "ctr_pct": 0.0,
@@ -212,7 +212,7 @@
     },
     "pinterest": {
       "channel": "pinterest",
-      "posts_prepared": 46,
+      "posts_prepared": 47,
       "posts_remote_id_logged": 0,
       "views": 0,
       "clicks": 0,
@@ -233,7 +233,7 @@
     },
     "medium": {
       "channel": "medium",
-      "posts_prepared": 46,
+      "posts_prepared": 47,
       "posts_remote_id_logged": 19,
       "views": 19,
       "clicks": 0,
@@ -251,7 +251,7 @@
     },
     "substack": {
       "channel": "substack",
-      "posts_prepared": 46,
+      "posts_prepared": 47,
       "posts_remote_id_logged": 30,
       "views": 0,
       "clicks": 0,
@@ -269,7 +269,7 @@
     },
     "x": {
       "channel": "x",
-      "posts_prepared": 46,
+      "posts_prepared": 47,
       "posts_remote_id_logged": 6,
       "views": 6,
       "clicks": 0,
@@ -290,8 +290,8 @@
     "pillar_a": {
       "pillar": "pillar_a",
       "label": "Fault-Tolerant AI & API Guardrails",
-      "articles_verified": 18,
-      "views": 506,
+      "articles_verified": 19,
+      "views": 507,
       "clicks": 9,
       "ctr_pct": 1.78,
       "free_downloads": 0,
@@ -299,13 +299,13 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (506 views, 9 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (507 views, 9 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "pillar_b": {
       "pillar": "pillar_b",
       "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
       "articles_verified": 15,
-      "views": 389,
+      "views": 390,
       "clicks": 3,
       "ctr_pct": 0.77,
       "free_downloads": 0,
@@ -313,21 +313,21 @@
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (389 views, 3 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (390 views, 3 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     },
     "pillar_c": {
       "pillar": "pillar_c",
       "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
       "articles_verified": 13,
-      "views": 251,
+      "views": 253,
       "clicks": 2,
-      "ctr_pct": 0.8,
+      "ctr_pct": 0.79,
       "free_downloads": 0,
       "paid_orders": 0,
       "net_cents": 0,
       "net_usd": 0.0,
       "verdict": "BOTTLENECK \u2014 KEEP CHANNEL, FIX CTA",
-      "action_note": "Top-of-funnel reach confirmed (251 views, 2 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+      "action_note": "Top-of-funnel reach confirmed (253 views, 2 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
     }
   },
   "diagnostics": {
@@ -349,17 +349,17 @@
         "channel": "whop",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 46,
-        "posts_remote_id_logged": 47,
-        "views": 47,
+        "posts_prepared": 47,
+        "posts_remote_id_logged": 48,
+        "views": 51,
         "clicks": 0,
-        "diagnostic_note": "Top-of-funnel reach confirmed (47 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
+        "diagnostic_note": "Top-of-funnel reach confirmed (51 views, 0 clicks, 1 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
       },
       "patreon": {
         "channel": "patreon",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 46,
+        "posts_prepared": 47,
         "posts_remote_id_logged": 30,
         "views": 42,
         "clicks": 0,
@@ -372,7 +372,7 @@
           "BLOGGER_BLOG_ID",
           "BLOGGER_REFRESH_TOKEN"
         ],
-        "posts_prepared": 46,
+        "posts_prepared": 47,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -382,7 +382,7 @@
         "channel": "devto",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 46,
+        "posts_prepared": 47,
         "posts_remote_id_logged": 46,
         "views": 906,
         "clicks": 14,
@@ -392,8 +392,8 @@
         "channel": "canonical_site",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 46,
-        "posts_remote_id_logged": 46,
+        "posts_prepared": 47,
+        "posts_remote_id_logged": 47,
         "views": 126,
         "clicks": 0,
         "diagnostic_note": "Top-of-funnel reach confirmed (126 views, 0 clicks, 0 free downloads) with $0 paid checkout \u2014 keep publishing and tighten above-the-fold $15 Challenge / $14 Kit CTA."
@@ -405,7 +405,7 @@
           "PINTEREST_ACCESS_TOKEN",
           "PINTEREST_BOARD_ID"
         ],
-        "posts_prepared": 46,
+        "posts_prepared": 47,
         "posts_remote_id_logged": 0,
         "views": 0,
         "clicks": 0,
@@ -415,7 +415,7 @@
         "channel": "medium",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 46,
+        "posts_prepared": 47,
         "posts_remote_id_logged": 19,
         "views": 19,
         "clicks": 0,
@@ -425,7 +425,7 @@
         "channel": "substack",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 46,
+        "posts_prepared": 47,
         "posts_remote_id_logged": 30,
         "views": 0,
         "clicks": 0,
@@ -435,7 +435,7 @@
         "channel": "x",
         "readiness": "LIVE_ACTIVE",
         "missing_env_keys": [],
-        "posts_prepared": 46,
+        "posts_prepared": 47,
         "posts_remote_id_logged": 6,
         "views": 6,
         "clicks": 0,
@@ -447,26 +447,8 @@
     ]
   },
   "content_velocity": {
-    "as_of_date": "2026-12-31",
+    "as_of_date": "2027-01-01",
     "top_articles": [
-      {
-        "slug": "supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab",
-        "series_day": 45,
-        "title": "Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors",
-        "pillar": "pillar_b",
-        "tags": [
-          "python",
-          "sqlite",
-          "ai",
-          "search"
-        ],
-        "age_days": 2,
-        "total_views": 20,
-        "total_clicks": 0,
-        "views_per_day": 10.0,
-        "engagement_rate_pct": 0.0,
-        "devto_live": true
-      },
       {
         "slug": "replacing-paid-vector-databases-with-pure-sqlite-fts5-bm25-for-8c3057",
         "series_day": 42,
@@ -478,11 +460,29 @@
           "sqlite",
           "programming"
         ],
-        "age_days": 5,
+        "age_days": 6,
         "total_views": 43,
         "total_clicks": 1,
-        "views_per_day": 8.6,
+        "views_per_day": 7.17,
         "engagement_rate_pct": 2.33,
+        "devto_live": true
+      },
+      {
+        "slug": "supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab",
+        "series_day": 45,
+        "title": "Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors",
+        "pillar": "pillar_b",
+        "tags": [
+          "python",
+          "sqlite",
+          "ai",
+          "search"
+        ],
+        "age_days": 3,
+        "total_views": 21,
+        "total_clicks": 0,
+        "views_per_day": 7.0,
+        "engagement_rate_pct": 0.0,
         "devto_live": true
       },
       {
@@ -496,10 +496,10 @@
           "security",
           "api"
         ],
-        "age_days": 4,
-        "total_views": 20,
+        "age_days": 5,
+        "total_views": 21,
         "total_clicks": 0,
-        "views_per_day": 5.0,
+        "views_per_day": 4.2,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -514,10 +514,10 @@
           "ai",
           "search"
         ],
-        "age_days": 8,
+        "age_days": 9,
         "total_views": 31,
         "total_clicks": 0,
-        "views_per_day": 3.88,
+        "views_per_day": 3.44,
         "engagement_rate_pct": 0.0,
         "devto_live": true
       },
@@ -532,10 +532,10 @@
           "python",
           "agents"
         ],
-        "age_days": 6,
+        "age_days": 7,
         "total_views": 22,
         "total_clicks": 1,
-        "views_per_day": 3.67,
+        "views_per_day": 3.14,
         "engagement_rate_pct": 4.55,
         "devto_live": true
       }
@@ -580,8 +580,8 @@
       {
         "tag": "sqlite",
         "articles": 17,
-        "total_views": 489,
-        "avg_views_per_article": 28.76
+        "total_views": 490,
+        "avg_views_per_article": 28.82
       },
       {
         "tag": "architecture",

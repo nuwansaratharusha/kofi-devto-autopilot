@@ -70,6 +70,7 @@
 - [[Day 44/60] Why Stalled LLM Streams Hang Workers for 120s (Monotonic Watchdog Fix in Python)](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/): Detecting mid-stream SSE socket stalls in 1.5 seconds instead of hanging worker threads for two minutes—and recovering valid partial payloads cleanly.
 - [[Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 - [[Day 46/60] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Guards](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2/): Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
+- [[Day 47/60] My AI agent said it cleared two queues. It never made the call](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
 
 ## Full Article Dossiers
 
@@ -900,3 +901,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 71.3 ms across 816 prose words.
   - Q: How does this dispatch connect to the Webhooks & Ledgers pillar?
     A: It is Day 46/60 under Idempotent Webhooks & Double-Entry Ledger Teardowns (Webhooks & Ledgers), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2/ with sibling patterns linked in the topic cluster.
+
+### [Day 47/60] My AI agent said it cleared two queues. It never made the call
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/
+- Interactive Reader URL: https://faultlessai.whop.site/article/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92
+- Pillar: Fault-Tolerant AI & API Guardrails (pillar_a)
+- Series Position: Day 47/60
+- Tags: ai, aws, python, agents
+- Metrics: 880 words | 2 verified blocks | 172.0 ms
+- Summary: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- FAQs:
+  - Q: What production reliability failure does [Day 47/60] My AI agent said it cleared two queues. It never made the call address?
+    A: Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library. This guide is part of the Fault-Tolerant AI & API Guardrails track (Day 47/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 47/60] My AI agent said it cleared two queues. It never made the call require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 172.0 ms across 880 prose words.
+  - Q: How does this dispatch connect to the AI Agents pillar?
+    A: It is Day 47/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/ with sibling patterns linked in the topic cluster.
