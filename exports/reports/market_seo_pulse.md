@@ -1,17 +1,17 @@
 # Faultless AI — Always-On Market Analysis, Trend Research & SEO/GEO Pulse
 
-- **Generated At (UTC):** `2027-01-02T03:42:04Z`
+- **Generated At (UTC):** `2027-01-02T10:50:58Z`
 - **Mode:** `live`
-- **Verified Curriculum Articles:** `47`
+- **Verified Curriculum Articles:** `48`
 - **Winning Market Pillar:** `pillar_a` (Fault-Tolerant AI & API Guardrails)
-- **SEO/GEO Audit:** `PASS` (`47/47` posts, `llms.txt=True`, `sitemap.xml=True`)
-- **IndexNow Status:** `unchanged_cached` (`submitted=0`, `url_count=51`)
+- **SEO/GEO Audit:** `PASS` (`48/48` posts, `llms.txt=True`, `sitemap.xml=True`)
+- **IndexNow Status:** `submitted` (`submitted=52`, `url_count=52`)
 
 ## 1. 3-Pillar Market Demand & Funnel Split
 
 - **Fault-Tolerant AI & API Guardrails (`pillar_a`):** Demand Share `55.2%` · `9` live signals · `19` articles · `527` views · `9` clicks (`1.71%` CTR) · `$0.00` net
-- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `22.6%` · `3` live signals · `15` articles · `390` views · `3` clicks (`0.77%` CTR) · `$0.00` net
-- **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `22.3%` · `3` live signals · `13` articles · `253` views · `2` clicks (`0.79%` CTR) · `$0.00` net
+- **Zero-Cost Backend, SQLite WAL Queues & Cron Automation (`pillar_b`):** Demand Share `22.5%` · `3` live signals · `16` articles · `390` views · `3` clicks (`0.77%` CTR) · `$0.00` net
+- **Idempotent Webhooks & Double-Entry Ledger Teardowns (`pillar_c`):** Demand Share `22.2%` · `3` live signals · `13` articles · `263` views · `2` clicks (`0.76%` CTR) · `$0.00` net
 
 ## 2. Top Scored Developer & AI Trend Signals
 

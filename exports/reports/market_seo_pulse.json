@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-02T03:42:04Z",
+  "generated_at": "2027-01-02T10:50:58Z",
   "date_colombo": "2027-01-02",
   "offline": false,
-  "verified_articles": 47,
+  "verified_articles": 48,
   "rebuilt_site": false,
   "analytics_sync": {
     "mode": "live",
@@ -11,23 +11,14 @@
       "status": "synced",
       "company_id": "biz_Af4z3lgivbct7t",
       "experience_id": "exp_PZIkF3VfAuEVXy",
-      "remote_posts_checked": 99,
-      "posts_matched": 47,
+      "remote_posts_checked": 101,
+      "posts_matched": 48,
       "views_total": 51,
       "engagement_total": 0,
       "pinned_views_total": 4,
       "pinned_likes_total": 0
     },
-    "substack": {
-      "status": "synced",
-      "publication_url": "https://faultlessai.substack.com",
-      "source_mode": "archive_api_v1",
-      "remote_posts_checked": 12,
-      "posts_matched": 30,
-      "reactions_total": 0,
-      "comments_total": 0,
-      "engagement_total": 0
-    }
+    "substack_error": "Substack archive & RSS returned HTTP 403 for https://faultlessai.substack.com"
   },
   "trend_research": {
     "raw_count": 0,
@@ -104,32 +95,32 @@
       "pillar_b": {
         "pillar": "pillar_b",
         "label": "Zero-Cost Backend, SQLite WAL Queues & Cron Automation",
-        "articles_count": 15,
+        "articles_count": 16,
         "views": 390,
         "clicks": 3,
         "engagement": 3,
         "ctr_pct": 0.77,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.6
+        "market_demand_share_pct": 22.5
       },
       "pillar_c": {
         "pillar": "pillar_c",
         "label": "Idempotent Webhooks & Double-Entry Ledger Teardowns",
         "articles_count": 13,
-        "views": 253,
+        "views": 263,
         "clicks": 2,
         "engagement": 2,
-        "ctr_pct": 0.79,
+        "ctr_pct": 0.76,
         "net_usd": 0.0,
         "live_trend_candidates": 3,
-        "market_demand_share_pct": 22.3
+        "market_demand_share_pct": 22.2
       }
     },
     "top_channel": "devto",
     "channel_totals": {
       "devto": {
-        "views": 926,
+        "views": 936,
         "clicks": 14,
         "reactions": 9,
         "comments": 5
@@ -263,30 +254,30 @@
   },
   "seo_geo": {
     "passed": true,
-    "checked_posts": 47,
+    "checked_posts": 48,
     "errors": [],
     "checks": {
       "robots_txt": true,
       "llms_txt": true,
       "llms_full_txt": true,
       "sitemap_xml": true,
-      "posts_passed": 47,
-      "posts_total": 47
+      "posts_passed": 48,
+      "posts_total": 48
     }
   },
   "indexnow": {
     "ok": true,
-    "status": "unchanged_cached",
-    "status_code": 0,
-    "submitted": 0,
-    "url_count": 51,
+    "status": "submitted",
+    "status_code": 200,
+    "submitted": 52,
+    "url_count": 52,
     "key_location": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/806a8c6ea669081a8040f0f191d9f190.txt"
   },
   "daily_target": {
-    "cycle_num": 27,
+    "cycle_num": 28,
     "net_usd": 0.0,
     "target_usd": 2.0,
-    "countdown_short": "6h 17m",
+    "countdown_short": "23h 08m",
     "verdict": "IN PROGRESS"
   },
   "report_json": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/reports/market_seo_pulse.json",

@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`23.8h` until 3:30 PM IST):** `83-516` impressions (base `208`), `3-38` est. clicks (base `13`), `+0-21` new followers (base `+8`)
+- **24h Reach Forecast (`23.1h` until 3:30 PM IST):** `80-500` impressions (base `202`), `3-37` est. clicks (base `13`), `+0-21` new followers (base `+7`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -59,7 +59,17 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0 (33 pts · 8 comments)
+### 3. [DEV.to #python] I overstated what my agent's rejected model showed (11 pts · 19 comments)
+- Open Thread: https://dev.to/mzee04/i-overstated-what-my-agents-rejected-model-showed-2pm0
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
+
+Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
+```
+
+### 4. [DEV.to #ai] Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0 (33 pts · 8 comments)
 - Open Thread: https://dev.to/necoz/show-dev-you-broke-readme-common-sense-v140-heres-everything-fixed-in-v150-48g5
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -68,16 +78,6 @@ Two production rules that save MCP stdio servers from silent breakage:
 
 1. Keep stdout strictly reserved for JSON-RPC frames (route every log/warning to stderr) and pin file paths with Path.resolve().is_relative_to(root).
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
-```
-
-### 4. [DEV.to #python] I overstated what my agent's rejected model showed (11 pts · 18 comments)
-- Open Thread: https://dev.to/mzee04/i-overstated-what-my-agents-rejected-model-showed-2pm0
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers can blow past a daily limit before the first invoice webhook lands.
-
-Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
 ### 5. [DEV.to #python] I Gave an AI 60 Bank Lines. It Guessed Until I Let It Ask (3 pts · 22 comments)
