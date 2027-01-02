@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`12.2h` until 3:30 PM IST):** `41-260` impressions (base `104`), `2-19` est. clicks (base `7`), `+0-12` new followers (base `+6`)
+- **24h Reach Forecast (`6.3h` until 3:30 PM IST):** `20-135` impressions (base `55`), `0-10` est. clicks (base `3`), `+0-6` new followers (base `+1`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -36,8 +36,8 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] The newest Claude is on AWS. If your data stays in the UK, you want the older one (47 pts · 27 comments)
-- Open Thread: https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc
+### 1. [DEV.to #ai] Ink & Diff: Your AI Moved the Code. Your Map Didn't. (58 pts · 29 comments)
+- Open Thread: https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
 ```text
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/)
 ```
 
-### 2. [DEV.to #ai] Ink & Diff: Your AI Moved the Code. Your Map Didn't. (57 pts · 20 comments)
-- Open Thread: https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f
+### 2. [DEV.to #ai] The newest Claude is on AWS. If your data stays in the UK, you want the older one (48 pts · 27 comments)
+- Open Thread: https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -70,7 +70,7 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] This organization is waiting for the DEV.to team to fix an issue. (50 pts · 15 comments)
+### 4. [DEV.to #ai] This organization is waiting for the DEV.to team to fix an issue. (51 pts · 15 comments)
 - Open Thread: https://dev.to/reptclip/this-organization-is-waiting-for-the-devto-team-to-fix-an-issue-5g2e
 - Reply Angle (ZERO-LINK Profile Magnet):
 
