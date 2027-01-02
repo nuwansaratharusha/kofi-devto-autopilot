@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`23.1h` until 3:30 PM IST):** `80-500` impressions (base `202`), `3-37` est. clicks (base `13`), `+0-21` new followers (base `+7`)
+- **24h Reach Forecast (`22.2h` until 3:30 PM IST):** `77-479` impressions (base `195`), `3-35` est. clicks (base `13`), `+0-20` new followers (base `+7`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -49,17 +49,7 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/)
 ```
 
-### 2. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (42 pts · 27 comments)
-- Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
-- Reply Angle (ZERO-LINK Profile Magnet):
-
-```text
-Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
-
-Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
-```
-
-### 3. [DEV.to #python] I overstated what my agent's rejected model showed (11 pts · 19 comments)
+### 2. [DEV.to #python] I overstated what my agent's rejected model showed (12 pts · 20 comments)
 - Open Thread: https://dev.to/mzee04/i-overstated-what-my-agents-rejected-model-showed-2pm0
 - Reply Angle (ZERO-LINK Profile Magnet):
 
@@ -69,8 +59,18 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 4. [DEV.to #ai] Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0 (33 pts · 8 comments)
+### 3. [DEV.to #ai] Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0 (33 pts · 8 comments)
 - Open Thread: https://dev.to/necoz/show-dev-you-broke-readme-common-sense-v140-heres-everything-fixed-in-v150-48g5
+- Reply Angle (ZERO-LINK Profile Magnet):
+
+```text
+Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps tripping upstream 429s.
+
+Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
+```
+
+### 4. [DEV.to #python] I Gave an AI 60 Bank Lines. It Guessed Until I Let It Ask (3 pts · 22 comments)
+- Open Thread: https://dev.to/vladimir_beskorovainyi/i-gave-an-ai-60-bank-lines-it-guessed-until-i-let-it-ask-12nh
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 5. [DEV.to #python] I Gave an AI 60 Bank Lines. It Guessed Until I Let It Ask (3 pts · 22 comments)
-- Open Thread: https://dev.to/vladimir_beskorovainyi/i-gave-an-ai-60-bank-lines-it-guessed-until-i-let-it-ask-12nh
+### 5. [DEV.to #python] My own Gemma 4 inference loop (5 pts · 14 comments)
+- Open Thread: https://dev.to/aravindsekr/my-own-gemma-4-inference-loop-46ji
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
