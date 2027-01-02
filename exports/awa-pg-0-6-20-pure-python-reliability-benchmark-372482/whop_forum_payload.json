@@ -1,0 +1,7 @@
+{
+  "experience_id": "exp_PZIkF3VfAuEVXy",
+  "title": "[Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark",
+  "content": "**[Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark**\n*Track: Zero-Cost Backend, SQLite WAL Queues & Cron Automation \u00b7 832 words \u00b7 2 Python 3.11+ blocks verified in 65.68 ms*\n\nBenchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.\n\n- **Read Full Ordered Tutorial (`Day 48/60`):** https://faultlessai.whop.site/article/awa-pg-0-6-20-pure-python-reliability-benchmark-372482\n- **Download Complete 18-Day Python & SQLite Reliability Code Pack ($6 USD \u00b7 MIT License):** https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=whop&utm_medium=forum_post&utm_campaign=30d_day48&slug=awa-pg-0-6-20-pure-python-reliability-benchmark-372482&sku=complete-18day-python-reliability-code-pack\n",
+  "pinned": false,
+  "is_mention": false
+}

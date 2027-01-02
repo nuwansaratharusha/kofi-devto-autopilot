@@ -3,7 +3,7 @@
 - **Current Net Earned:** `$0.00 USD` (`0` paid sales, `1` free Whop leads)
 - **24-Hour `$2.00` Net Target:** `1 × $6.00` Complete `.py` Pack = **`~$5.36 net USD`** (`$2.00` remaining)
 - **30-Day `$100+` Net Target:** `10 × $6.00 + 4 × $14.00 = 14 sales` = **`~$105.20 net USD`** (`$100.00` remaining)
-- **24h Reach Forecast (`6.3h` until 3:30 PM IST):** `20-135` impressions (base `55`), `0-10` est. clicks (base `3`), `+0-6` new followers (base `+1`)
+- **24h Reach Forecast (`23.8h` until 3:30 PM IST):** `83-516` impressions (base `208`), `3-38` est. clicks (base `13`), `+0-21` new followers (base `+8`)
 
 ## Block 1 (Minutes 0–15): Owned Channels, Substack Note, X Thread & Medium Publication
 1. **Post 1 Substack Note (`substack.com/notes`):**
@@ -11,21 +11,21 @@
 ```text
 Production Python reliability rule of thumb:
 
-Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.
 
-Just verified [My AI agent said it cleared two queues. It never made the call] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
+Just verified [awa-pg 0.6.20: Pure Python Reliability Benchmark] inside an isolated `python3 -I` sandbox (`0` third-party pip packages). Full benchmark + stdlib code on Faultless AI: https://faultlessai.whop.site/
 ```
 
 2. **Post 1 Zero-Hashtag 2-Part X Thread (`https://x.com/compose/post` · `<= 280` chars/post):**
 
 ```text
-1/2 [Day 47/60] My AI agent said it cleared two queues. It never made the call. Verified 2 python3 -I blocks in 172 ms, zero third-party packages.
+1/2 [Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark. Verified 2 python3 -I blocks in 66 ms, zero third-party packages.
 
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/awa-pg-0-6-20-pure-python-reliability-benchmark-372482/
 
-2/2 Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool...
+2/2 Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and...
 
-https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day47&slug=my-ai-agent-said-it-clea&sku=complete-18day-python-reliability-code-pack
+https://whop.com/checkout/plan_xZHuNiWiiXNuQ/?utm_source=x&utm_medium=x_thread&utm_campaign=day48&slug=awa-pg-0-6-20-pure-pytho&sku=complete-18day-python-reliability-code-pack
 ```
 
 3. **Submit 1 Lesson from Studio (`https://nuwansaratharusha.github.io/kofi-devto-autopilot/studio.html`) to `CodeX` or `Stackademic` (`88K+` followers).**
@@ -36,7 +36,7 @@ Hey! Saw you grabbed the Free Python Cron & Circuit-Breaker Mini-Kit on Faultles
 ```
 
 ## Block 2 (Minutes 15–40): 5 Pure Technical Replies on Active Developer Threads (Follower Magnet)
-### 1. [DEV.to #ai] Ink & Diff: Your AI Moved the Code. Your Map Didn't. (58 pts · 29 comments)
+### 1. [DEV.to #ai] Ink & Diff: Your AI Moved the Code. Your Map Didn't. (65 pts · 30 comments)
 - Open Thread: https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f
 - Reply Angle (Includes 1 Canonical Benchmark Link):
 
@@ -49,8 +49,8 @@ Two subtle failure modes bite hard here in production Python:
 (Full stdlib benchmark if useful: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/)
 ```
 
-### 2. [DEV.to #ai] The newest Claude is on AWS. If your data stays in the UK, you want the older one (48 pts · 27 comments)
-- Open Thread: https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc
+### 2. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (42 pts · 27 comments)
+- Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -59,8 +59,8 @@ Fixed exponential backoff (2^n) wakes workers up in synchronized waves and keeps
 Replacing static sleep with a shared TCP-AIMD concurrency window (+1 slot per clean call, x0.6 multiplicative decrease floored at min_limit=1) lets workers drain at the true upstream ceiling without lockstep retry storms.
 ```
 
-### 3. [DEV.to #ai] I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather (41 pts · 26 comments)
-- Open Thread: https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp
+### 3. [DEV.to #ai] Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0 (33 pts · 8 comments)
+- Open Thread: https://dev.to/necoz/show-dev-you-broke-readme-common-sense-v140-heres-everything-fixed-in-v150-48g5
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -70,8 +70,8 @@ Two production rules that save MCP stdio servers from silent breakage:
 2. Reject bool explicitly in integer validators (not isinstance(v, bool) and isinstance(v, int)) so True never slips into a limit or timeout field.
 ```
 
-### 4. [DEV.to #ai] This organization is waiting for the DEV.to team to fix an issue. (51 pts · 15 comments)
-- Open Thread: https://dev.to/reptclip/this-organization-is-waiting-for-the-devto-team-to-fix-an-issue-5g2e
+### 4. [DEV.to #python] I overstated what my agent's rejected model showed (11 pts · 18 comments)
+- Open Thread: https://dev.to/mzee04/i-overstated-what-my-agents-rejected-model-showed-2pm0
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -80,8 +80,8 @@ Post-hoc billing alerts don't stop runaway agent loops — 20 concurrent workers
 Reserve estimated integer cents/tokens up front inside SQLite WAL BEGIN IMMEDIATE, then reconcile actual usage on completion (or release on exception) so concurrent threads cannot race past the hard cap.
 ```
 
-### 5. [DEV.to #ai] Show DEV: You Broke readme-common-sense v1.4.0 — Here's Everything Fixed in v1.5.0 (33 pts · 8 comments)
-- Open Thread: https://dev.to/necoz/show-dev-you-broke-readme-common-sense-v140-heres-everything-fixed-in-v150-48g5
+### 5. [DEV.to #python] I Gave an AI 60 Bank Lines. It Guessed Until I Let It Ask (3 pts · 22 comments)
+- Open Thread: https://dev.to/vladimir_beskorovainyi/i-gave-an-ai-60-bank-lines-it-guessed-until-i-let-it-ask-12nh
 - Reply Angle (ZERO-LINK Profile Magnet):
 
 ```text
@@ -137,13 +137,13 @@ Opening write transactions with BEGIN IMMEDIATE up front serializes writers clea
 - Anti-Ban Rule: Publish 1 short `#discuss` `#python` architecture question on DEV.to (drives massive comment & follower velocity!) + submit 1 draft from studio.html into CodeX/Stackademic.
 
 ```text
-Title Idea: My AI agent said it cleared two queues. It never made the call (Pure Python 3.11+ Stdlib Benchmark)
+Title Idea: awa-pg 0.6.20: Pure Python Reliability Benchmark (Pure Python 3.11+ Stdlib Benchmark)
 
-Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.
 
 - Tested inside an isolated `python3 -I` environment (`returncode == 0`, zero pip dependencies).
 - Covers deterministic failure-injection + sub-millisecond SQLite WAL / stdlib guardrails.
 
 Full runnable code & captured stdout benchmark:
-https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2027-01-02
+https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/awa-pg-0-6-20-pure-python-reliability-benchmark-372482/?utm_source=community&utm_medium=daily_drop&utm_campaign=radar_2027-01-02
 ```

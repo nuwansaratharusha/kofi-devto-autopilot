@@ -71,6 +71,7 @@
 - [[Day 45/60] Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/supernova-scaling-vector-search-evaluation-to-10-billion-vectors-a217ab/): Delivering sub-millisecond BM25 relevance ranking and snippet highlighting for tens of thousands of technical articles using built-in SQLite FTS5.
 - [[Day 46/60] Zero-Downtime Webhook Secret Rotation With Dual-Key Constant-Time HMAC Guards](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/zero-downtime-webhook-secret-rotation-with-dual-key-constant-time-1210a2/): Rotating compromised or expiring payment webhook secrets with zero dropped orders by verifying ordered active/retiring HMAC key rings in constant time.
 - [[Day 47/60] My AI agent said it cleared two queues. It never made the call](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/): Blocking path-traversal escapes, boolean-as-integer JSON-RPC coercion bugs, and runaway tool loops inside Model Context Protocol (MCP) servers using 100% Python 3.11+ standard library.
+- [[Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark](https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/awa-pg-0-6-20-pure-python-reliability-benchmark-372482/): Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file.
 
 ## Full Article Dossiers
 
@@ -919,3 +920,21 @@
     A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 172.0 ms across 880 prose words.
   - Q: How does this dispatch connect to the AI Agents pillar?
     A: It is Day 47/60 under Fault-Tolerant AI & API Guardrails (AI Agents), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/my-ai-agent-said-it-cleared-two-queues-it-never-9e5f92/ with sibling patterns linked in the topic cluster.
+
+### [Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark
+- Canonical URL: https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/awa-pg-0-6-20-pure-python-reliability-benchmark-372482/
+- Interactive Reader URL: https://faultlessai.whop.site/article/awa-pg-0-6-20-pure-python-reliability-benchmark-372482
+- Pillar: Zero-Cost Backend, SQLite WAL Queues & Cron Automation (pillar_b)
+- Series Position: Day 48/60
+- Tags: python, sqlite, database, backend
+- Metrics: 832 words | 2 verified blocks | 65.7 ms
+- Summary: Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file — Spinning up an external Redis instance, Celery worker fleet, and broker health monitor before your service handles thousands of concurrent writes per second introduces three immediate operational taxes...
+- FAQs:
+  - Q: What production reliability failure does [Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark address?
+    A: Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file — Spinning up an external Redis instance, Celery worker fleet, and broker health monitor before your service handles thousands of concurrent writes per second introduces three immediate operational taxes... This guide is part of the Zero-Cost Backend, SQLite WAL Queues & Cron Automation track (Day 48/60) in 30 Days of Zero-Cost Production Python & AI Reliability.
+  - Q: Does [Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark require external pip dependencies?
+    A: No. Every implementation in Faultless AI runs on the Python 3.11+ standard library with zero third-party packages, making it safe for cron runners, CI jobs, and minimal containers.
+  - Q: How is the sample code in this article verified?
+    A: All 2 runnable code block(s) executed cleanly in an isolated python3 -I sandbox with scrubbed environment variables in 65.7 ms across 832 prose words.
+  - Q: How does this dispatch connect to the SQLite & Queues pillar?
+    A: It is Day 48/60 under Zero-Cost Backend, SQLite WAL Queues & Cron Automation (SQLite & Queues), published canonically at https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/awa-pg-0-6-20-pure-python-reliability-benchmark-372482/ with sibling patterns linked in the topic cluster.

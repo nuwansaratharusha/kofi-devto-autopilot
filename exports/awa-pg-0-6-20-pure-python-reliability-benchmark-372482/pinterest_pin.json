@@ -1,0 +1,23 @@
+{
+  "board_id": "<set PINTEREST_BOARD_ID in .env>",
+  "pinterest_pin_id": null,
+  "pinterest_url": null,
+  "title": "[Day 48/60] awa-pg 0.6.20: Pure Python Reliability Benchmark",
+  "description": "Day 48/60 of 30 Days of Zero-Cost Production Python & AI Reliability: Benchmarking atomic BEGIN IMMEDIATE visibility leases, duplicate webhook suppression, and poison-pill dead-letter isolation on a single SQLite WAL file. Every Python 3.11+ & shell benchmark block passed isolated python3 -I sandbox verification (2 blocks, 65.68 ms, 0 third-party dependencies). Includes free $0+ Idempotent Cron Mini-Kit & MIT Production Starter Kit. #python #sqlite #database #backend",
+  "alt_text": "1000x1500 technical infographic for Day 48 of 60 (Zero-Cost Backend, SQLite WAL Queues & Cron Automation): awa-pg 0.6.20: Pure Python Reliability Benchmark \u2014 verified in Python 3.11+ stdlib sandbox (832 words).",
+  "link": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/awa-pg-0-6-20-pure-python-reliability-benchmark-372482/?utm_source=pinterest&utm_medium=pin&utm_campaign=30d_exp_2026_11&slug=awa-pg-0-6-20-pure-python-reliability-benchmark-372482",
+  "public_image_url": "https://nuwansaratharusha.github.io/kofi-devto-autopilot/pins/awa-pg-0-6-20-pure-python-reliability-benchmark-372482.png",
+  "png_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/site/pins/awa-pg-0-6-20-pure-python-reliability-benchmark-372482.png",
+  "svg_path": "/home/runner/work/kofi-devto-autopilot/kofi-devto-autopilot/exports/awa-pg-0-6-20-pure-python-reliability-benchmark-372482/pinterest_pin.svg",
+  "png_size_bytes": 10905,
+  "png_sha256": "046c50bfcad556bcb9394ebe996f7e6578faa998c925fff2b59c6e9e61a80fab",
+  "dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "media_source": {
+    "source_type": "image_base64",
+    "content_type": "image/png",
+    "base64_length": 14540
+  }
+}

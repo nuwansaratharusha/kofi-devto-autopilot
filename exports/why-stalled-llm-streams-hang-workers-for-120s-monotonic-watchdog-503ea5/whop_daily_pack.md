@@ -22,7 +22,7 @@ Today's lab tackles Detecting mid-stream SSE socket stalls in 1.5 seconds instea
 
 What we verified inside an isolated `python3 -I` sandbox (103.93 ms runtime across 2 executable blocks):
 - Why happy-path wrappers fail under real concurrency, retry storms, or malformed upstream payloads
-- How to eliminate the failure mode using 100% Python standard library primitives (47/60 lessons live)
+- How to eliminate the failure mode using 100% Python standard library primitives (48/60 lessons live)
 
 Read today's full runnable benchmark free:
 https://nuwansaratharusha.github.io/kofi-devto-autopilot/posts/why-stalled-llm-streams-hang-workers-for-120s-monotonic-watchdog-503ea5/
